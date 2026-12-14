@@ -1,0 +1,28 @@
+{
+  "szenarien": [
+    "b1-buerogebaeude",
+    "b2-schule",
+    "b3-sporthalle-schwimmbad",
+    "b4-hotel",
+    "b5-garagenwerkstatt",
+    "b6-industriehalle",
+    "b7-oeffentliche-beleuchtung",
+    "b8-tiefgarage",
+    "h1-einfamilienhaus",
+    "h2-altbau-nachruestung",
+    "h3-energiehaus",
+    "h4-mehrfamilienhaus"
+  ],
+  "theorie": [
+    "aktoren",
+    "bus",
+    "energie",
+    "medien",
+    "netze",
+    "osi",
+    "regelung",
+    "sensoren",
+    "sicherheit",
+    "signale"
+  ]
+}

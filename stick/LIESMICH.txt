@@ -1,0 +1,35 @@
+WERKSTATT SMARTHOME SMARTBUILDING – Stick-Fassung
+=================================================
+
+DEUTSCH
+
+Starten
+  Doppelklick auf „Smarthome-Smartbuilding.html“. Die Werkstatt öffnet
+  sich im Browser. Kein Internet, keine Anmeldung, keine Installation
+  nötig. Läuft in jedem aktuellen Browser (Edge, Chrome, Firefox,
+  Safari).
+
+Ergebnisse
+  Ergebnisse und Einstellungen bleiben im Browser DIESES Rechners.
+  Schul-PCs löschen sie oft beim Abmelden. Auf einem anderen Rechner
+  beginnt die Werkstatt neu.
+
+Datenschutz
+  Nichts geht ins Internet. Alles bleibt auf diesem Rechner.
+
+
+FRANÇAIS
+
+Démarrer
+  Double-cliquer sur « Smarthome-Smartbuilding.html ». L’atelier
+  s’ouvre dans le navigateur. Ni Internet, ni connexion, ni
+  installation. Fonctionne dans tout navigateur récent (Edge, Chrome,
+  Firefox, Safari).
+
+Résultats
+  Les résultats et réglages restent dans le navigateur de CET
+  ordinateur. Les PC de l’école les effacent souvent à la déconnexion.
+  Sur un autre ordinateur, l’atelier recommence à zéro.
+
+Protection des données
+  Rien n’est envoyé sur Internet. Tout reste sur cet ordinateur.

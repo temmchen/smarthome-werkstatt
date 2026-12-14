@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+# nur lokal: Rohübersetzung und Pfade zu den Unterrichtsskripten
+werkzeug/uebersetzen.mjs
+docs/QUELLEN.md

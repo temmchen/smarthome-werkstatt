@@ -1,0 +1,2113 @@
+{
+  "id": "h2-altbau-nachruestung",
+  "welt": "home",
+  "nr": 2,
+  "titel": {
+    "de": "Altbau, Nachrüstung mit Funk",
+    "fr": "Maison ancienne, rééquipement sans fil"
+  },
+  "kurz": {
+    "de": "Altbau ohne neue Leitungen: Zigbee, Thread/Matter und EnOcean am Glasfaseranschluss mit Mesh-WLAN und IoT-VLAN.",
+    "fr": "Maison ancienne sans nouveaux câbles : Zigbee, Thread/Matter et EnOcean sur un accès fibre optique avec WLAN maillé et VLAN IoT."
+  },
+  "lage": {
+    "de": "Ein Paar hat ein Haus von 1958 gekauft und möchte es ohne Stemmarbeiten modernisieren. Heizkörperthermostate und Wassermelder laufen bereits auf Zigbee, neue Zwischenstecker und Sensoren sollen mit Matter über Thread arbeiten, Lichttaster werden als batterielose EnOcean-Taster aufgeklebt. Dazu kommen Fensterkontakte, vernetzte Rauchwarnmelder und ein Feuchtesensor für den Badlüfter. Das Internet kommt als Glasfaser bis ins Haus (FTTH); hinter dem ONT verteilen Router, Switch und Mesh-Access-Points das Netz, die Smart-Home-Geräte liegen in einem eigenen VLAN und werden über WLAN aktualisiert (OTA).",
+    "fr": "Un couple a acheté une maison de 1958 et souhaite la moderniser sans saignées dans les murs. Les têtes thermostatiques et les détecteurs de fuite d'eau fonctionnent déjà en Zigbee, de nouvelles prises connectées et de nouveaux capteurs doivent fonctionner en Matter via Thread, et des boutons-poussoirs EnOcean sans pile sont collés au mur pour l'éclairage. S'y ajoutent des contacts de fenêtre, des détecteurs de fumée interconnectés et un capteur d'humidité pour l'extracteur de la salle de bains. Internet arrive par fibre optique jusqu'au logement (FTTH) ; derrière l'ONT, un routeur, un switch et des points d'accès maillés distribuent le réseau, les appareils domotiques se trouvent dans un VLAN dédié et sont mis à jour par WLAN (OTA)."
+  },
+  "eckdaten": [
+    {
+      "k": {
+        "de": "Baujahr",
+        "fr": "Année de construction"
+      },
+      "v": "1958"
+    },
+    {
+      "k": {
+        "de": "Wohnfläche",
+        "fr": "Surface habitable"
+      },
+      "v": "120 m²"
+    },
+    {
+      "k": {
+        "de": "Internet",
+        "fr": "Internet"
+      },
+      "v": {
+        "de": "Glasfaser (FTTH), 1 Gbit/s",
+        "fr": "Fibre optique (FTTH), 1 Gbit/s"
+      }
+    },
+    {
+      "k": {
+        "de": "Funk",
+        "fr": "Radio"
+      },
+      "v": {
+        "de": "Zigbee, Thread/Matter, EnOcean",
+        "fr": "Zigbee, Thread/Matter, EnOcean"
+      }
+    },
+    {
+      "k": {
+        "de": "Heizung",
+        "fr": "Chauffage"
+      },
+      "v": {
+        "de": "Gaskessel, 9 Heizkörper",
+        "fr": "Chaudière gaz, 9 radiateurs"
+      }
+    },
+    {
+      "k": {
+        "de": "Netz",
+        "fr": "Réseau"
+      },
+      "v": {
+        "de": "Router, Switch, 2 Mesh-Access-Points, IoT-VLAN",
+        "fr": "Routeur, switch, 2 points d'accès maillés, VLAN IoT"
+      }
+    }
+  ],
+  "stationen": [
+    {
+      "id": "s1",
+      "art": "zuordnen",
+      "feld": "sensorik",
+      "titel": {
+        "de": "Funkgeräte im Altbau nach Rollen",
+        "fr": "Les appareils radio de la maison ancienne et leur rôle"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Gerät der Nachrüstung seiner Rolle zu: Sensor, Aktor, Regel- oder Steuergerät oder Netzwerkgerät. Ein Teil bleibt im Vorrat.",
+        "fr": "Associe chaque appareil du rééquipement à son rôle : capteur, actionneur, appareil de régulation ou de commande, ou équipement réseau. Un élément reste dans la réserve."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "sensor",
+          "t": {
+            "de": "Sensor",
+            "fr": "Capteur"
+          }
+        },
+        {
+          "id": "aktor",
+          "t": {
+            "de": "Aktor",
+            "fr": "Actionneur"
+          }
+        },
+        {
+          "id": "regel",
+          "t": {
+            "de": "Regel- oder Steuergerät",
+            "fr": "Appareil de régulation ou de commande"
+          }
+        },
+        {
+          "id": "netz",
+          "t": {
+            "de": "Netzwerkgerät",
+            "fr": "Équipement réseau"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Fensterkontakt (Zigbee) am Schlafzimmerfenster",
+            "fr": "Contact de fenêtre (Zigbee) à la fenêtre de la chambre"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Der Fensterkontakt erfasst über einen Magneten, ob das Fenster offen ist, und meldet den Zustand per Funk.",
+            "fr": "Le contact de fenêtre détecte via un aimant si la fenêtre est ouverte et transmet l'état par radio."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Vernetzter Rauchwarnmelder im Flur",
+            "fr": "Détecteur de fumée interconnecté dans le couloir"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Der Rauchwarnmelder erkennt Rauch über eine optische Streulichtkammer und meldet ihn an die anderen Melder und an die Zentrale.",
+            "fr": "Le détecteur de fumée reconnaît la fumée grâce à une chambre optique à lumière diffusée et la signale aux autres détecteurs et à la centrale."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Wassermelder unter der Waschmaschine",
+            "fr": "Détecteur de fuite d'eau sous le lave-linge"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Der Wassermelder erfasst über zwei Kontakte am Boden austretendes Wasser und sendet einen Alarm.",
+            "fr": "Le détecteur de fuite d'eau détecte par deux contacts l'eau qui s'écoule au sol et envoie une alarme."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Batterieloser EnOcean-Taster an der Wohnzimmerwand",
+            "fr": "Bouton-poussoir EnOcean sans pile au mur du séjour"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Der Taster erfasst den Tastendruck und gewinnt aus dessen Bewegung die Energie für sein Funktelegramm.",
+            "fr": "Le bouton-poussoir détecte l'appui et tire de ce mouvement l'énergie nécessaire à son télégramme radio."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Zwischenstecker mit Schaltrelais an der Stehleuchte",
+            "fr": "Prise connectée avec relais pour le lampadaire"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Der Zwischenstecker schaltet die angeschlossene Leuchte über sein Relais ein und aus und ist damit ein Aktor.",
+            "fr": "La prise connectée allume et éteint le luminaire raccordé via son relais ; c'est donc un actionneur."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Unterputz-Schaltaktor hinter dem Lichtschalter im Bad",
+            "fr": "Actionneur de commutation encastré derrière l'interrupteur de la salle de bains"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Der Unterputz-Schaltaktor schaltet die Deckenleuchte und den Badlüfter auf Funkbefehl.",
+            "fr": "L'actionneur de commutation encastré commute le plafonnier et l'extracteur de la salle de bains sur ordre radio."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Stellmotor im Heizkörperthermostat",
+            "fr": "Moteur de la tête thermostatique"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Der Stellmotor drückt den Ventilstößel und verändert so den Heizwasserstrom – er ist der Aktor im Thermostat.",
+            "fr": "Le moteur pousse la tige de la vanne et modifie ainsi le débit d'eau de chauffage – c'est l'actionneur de la tête thermostatique."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Smart-Home-Zentrale mit Wenn-dann-Regeln",
+            "fr": "Centrale domotique avec règles si-alors"
+          },
+          "ziel": "regel",
+          "warum": {
+            "de": "Die Zentrale verknüpft Meldungen der Sensoren nach Regeln und gibt daraus Befehle an die Aktoren aus.",
+            "fr": "La centrale combine les messages des capteurs selon des règles et en déduit des ordres pour les actionneurs."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Raumthermostat im Wohnzimmer, führt die Heizkörperthermostate",
+            "fr": "Thermostat d'ambiance du séjour, pilote les têtes thermostatiques"
+          },
+          "ziel": "regel",
+          "warum": {
+            "de": "Das Raumthermostat vergleicht Soll- und Istwert der Raumtemperatur und gibt den Heizkörperthermostaten die Stellbefehle vor.",
+            "fr": "Le thermostat d'ambiance compare la valeur de consigne et la valeur réelle de la température ambiante et transmet les ordres de réglage aux têtes thermostatiques."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "ONT am Glasfaser-Hausanschluss",
+            "fr": "ONT au point d'entrée de la fibre optique"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Das ONT wandelt das Lichtsignal der Glasfaser in ein elektrisches Datensignal für den Router um.",
+            "fr": "L'ONT convertit le signal lumineux de la fibre optique en signal de données électrique pour le routeur."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Router mit Firewall",
+            "fr": "Routeur avec pare-feu"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Der Router verbindet das Heimnetz mit dem Internet und trennt die Teilnetze voneinander.",
+            "fr": "Le routeur relie le réseau domestique à Internet et sépare les sous-réseaux les uns des autres."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Mesh-Access-Point im Obergeschoss",
+            "fr": "Point d'accès maillé à l'étage"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Der Mesh-Access-Point stellt WLAN bereit und bildet mit den anderen Stationen ein gemeinsames Funknetz.",
+            "fr": "Le point d'accès maillé fournit le WLAN et forme avec les autres points d'accès un réseau radio commun."
+          }
+        },
+        {
+          "id": "k13",
+          "t": {
+            "de": "Thread-Border-Router",
+            "fr": "Routeur de bordure Thread (border router)"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Der Thread-Border-Router verbindet das Thread-Funknetz mit dem WLAN und dem LAN des Hauses.",
+            "fr": "Le routeur de bordure Thread relie le réseau radio Thread au WLAN et au LAN de la maison."
+          }
+        },
+        {
+          "id": "k14",
+          "t": {
+            "de": "Gussheizkörper im Wohnzimmer",
+            "fr": "Radiateur en fonte du séjour"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Der Heizkörper gibt nur Wärme ab; er misst nichts, entscheidet nichts und wird selbst nicht angesteuert.",
+            "fr": "Le radiateur ne fait que céder de la chaleur ; il ne mesure rien, ne décide rien et n'est pas commandé lui-même."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "art": "zuordnen",
+      "feld": "gewerke",
+      "titel": {
+        "de": "Gewerke der Nachrüstung",
+        "fr": "Lots techniques du rééquipement"
+      },
+      "auftrag": {
+        "de": "Ordne jede nachgerüstete Funktion dem passenden Gewerk zu.",
+        "fr": "Associe chaque fonction ajoutée au lot technique correspondant."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "licht",
+          "t": {
+            "de": "Beleuchtung",
+            "fr": "Éclairage"
+          }
+        },
+        {
+          "id": "heizung",
+          "t": {
+            "de": "Heizung",
+            "fr": "Chauffage"
+          }
+        },
+        {
+          "id": "energie",
+          "t": {
+            "de": "Energie",
+            "fr": "Énergie"
+          }
+        },
+        {
+          "id": "sicherheit",
+          "t": {
+            "de": "Sicherheit",
+            "fr": "Sécurité"
+          }
+        },
+        {
+          "id": "netz",
+          "t": {
+            "de": "Netzwerk",
+            "fr": "Réseau"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "EnOcean-Taster schaltet die Deckenleuchte im Wohnzimmer",
+            "fr": "Un bouton-poussoir EnOcean commute le plafonnier du séjour"
+          },
+          "ziel": "licht",
+          "warum": {
+            "de": "Der Taster bedient hier das Licht und gehört deshalb zur Beleuchtung.",
+            "fr": "Le bouton-poussoir commande ici l'éclairage et appartient donc à l'éclairage."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Szene „Abend“ dimmt die Stehleuchte auf 30 %",
+            "fr": "La scène « Soir » règle le lampadaire à 30 %"
+          },
+          "ziel": "licht",
+          "warum": {
+            "de": "Das Dimmen einer Leuchte ist eine reine Lichtfunktion.",
+            "fr": "Faire varier un luminaire est une pure fonction d'éclairage."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Heizkörperthermostate mit Zeitprogramm",
+            "fr": "Têtes thermostatiques avec programme horaire"
+          },
+          "ziel": "heizung",
+          "warum": {
+            "de": "Die Thermostate regeln die Raumtemperatur nach Zeitprogramm und gehören zur Heizung.",
+            "fr": "Les têtes thermostatiques régulent la température ambiante selon un programme horaire et appartiennent au chauffage."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Fensterkontakt schließt beim Lüften das Thermostat",
+            "fr": "Le contact de fenêtre ferme la tête thermostatique pendant l'aération"
+          },
+          "ziel": "heizung",
+          "warum": {
+            "de": "In dieser Funktion verhindert der Fensterkontakt, dass gegen das offene Fenster geheizt wird – eine Heizungsfunktion.",
+            "fr": "Dans cette fonction, le contact de fenêtre évite de chauffer fenêtre ouverte – une fonction du chauffage."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Zwischenstecker misst den Verbrauch der Waschmaschine",
+            "fr": "La prise connectée mesure la consommation du lave-linge"
+          },
+          "ziel": "energie",
+          "warum": {
+            "de": "Das Messen und Auswerten des Stromverbrauchs gehört zum Energiemanagement.",
+            "fr": "La mesure et l'exploitation de la consommation électrique relèvent de la gestion de l'énergie."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Zwischenstecker trennt nachts den Fernseher vom Netz (Standby)",
+            "fr": "La prise connectée coupe la nuit l'alimentation du téléviseur (veille)"
+          },
+          "ziel": "energie",
+          "warum": {
+            "de": "Das Abschalten des Standby-Verbrauchs spart Energie und gehört deshalb zum Gewerk Energie.",
+            "fr": "Supprimer la consommation en veille économise de l'énergie et relève donc du lot énergie."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Vernetzte Rauchwarnmelder in Flur und Schlafräumen",
+            "fr": "Détecteurs de fumée interconnectés dans le couloir et les chambres"
+          },
+          "ziel": "sicherheit",
+          "warum": {
+            "de": "Rauchwarnmelder schützen Leben und gehören zur Sicherheit.",
+            "fr": "Les détecteurs de fumée protègent des vies et relèvent de la sécurité."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Wassermelder schließt das motorische Absperrventil",
+            "fr": "Le détecteur de fuite d'eau ferme la vanne d'arrêt motorisée"
+          },
+          "ziel": "sicherheit",
+          "warum": {
+            "de": "Die Leckageüberwachung verhindert Wasserschäden und ist eine Sicherheitsfunktion.",
+            "fr": "La surveillance des fuites évite les dégâts des eaux et constitue une fonction de sécurité."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "ONT und Router am Glasfaseranschluss",
+            "fr": "ONT et routeur à l'accès fibre optique"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "ONT und Router bilden den Internetzugang des Hauses und gehören zum Netzwerk.",
+            "fr": "L'ONT et le routeur forment l'accès Internet de la maison et relèvent du réseau."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Mesh-Access-Points in beiden Geschossen",
+            "fr": "Points d'accès maillés aux deux niveaux"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Die Access Points verteilen das WLAN im Haus und sind Netzwerkgeräte.",
+            "fr": "Les points d'accès distribuent le WLAN dans la maison et sont des équipements réseau."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Eigenes VLAN für die IoT-Geräte",
+            "fr": "VLAN dédié aux appareils IoT"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Das VLAN trennt die Smart-Home-Geräte logisch vom übrigen Heimnetz und ist eine Maßnahme der Netzwerktechnik.",
+            "fr": "Le VLAN sépare logiquement les appareils domotiques du reste du réseau domestique ; c'est une mesure de la technique réseau."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "art": "plan",
+      "feld": "aktorik",
+      "titel": {
+        "de": "Grundriss der Nachrüstung",
+        "fr": "Plan du rééquipement"
+      },
+      "auftrag": {
+        "de": "Lege jedes Funkgerät und Netzwerkgerät auf den Platz im Grundriss, an dem es richtig montiert ist.",
+        "fr": "Place chaque appareil radio et chaque équipement réseau à l'endroit du plan où il est monté correctement."
+      },
+      "plan": {
+        "b": 1000,
+        "h": 600,
+        "raeume": [
+          {
+            "x": 20,
+            "y": 20,
+            "w": 360,
+            "h": 260,
+            "t": {
+              "de": "Wohnzimmer",
+              "fr": "Séjour"
+            },
+            "art": "raum"
+          },
+          {
+            "x": 380,
+            "y": 20,
+            "w": 260,
+            "h": 260,
+            "t": {
+              "de": "Küche",
+              "fr": "Cuisine"
+            },
+            "art": "raum"
+          },
+          {
+            "x": 640,
+            "y": 20,
+            "w": 340,
+            "h": 260,
+            "t": {
+              "de": "Bad",
+              "fr": "Salle de bains"
+            },
+            "art": "raum"
+          },
+          {
+            "x": 20,
+            "y": 280,
+            "w": 360,
+            "h": 200,
+            "t": {
+              "de": "Schlafzimmer",
+              "fr": "Chambre"
+            },
+            "art": "raum"
+          },
+          {
+            "x": 380,
+            "y": 280,
+            "w": 260,
+            "h": 200,
+            "t": {
+              "de": "Flur",
+              "fr": "Couloir"
+            },
+            "art": "raum"
+          },
+          {
+            "x": 640,
+            "y": 280,
+            "w": 340,
+            "h": 200,
+            "t": {
+              "de": "Hausanschlussraum",
+              "fr": "Local de raccordement"
+            },
+            "art": "technik"
+          },
+          {
+            "x": 20,
+            "y": 480,
+            "w": 960,
+            "h": 100,
+            "t": {
+              "de": "Straße",
+              "fr": "Rue"
+            },
+            "art": "aussen"
+          }
+        ],
+        "linien": [
+          {
+            "p": [
+              [
+                950,
+                560
+              ],
+              [
+                950,
+                320
+              ],
+              [
+                890,
+                320
+              ]
+            ],
+            "art": "lwl",
+            "t": {
+              "de": "Glasfaser",
+              "fr": "Fibre optique"
+            }
+          },
+          {
+            "p": [
+              [
+                810,
+                348
+              ],
+              [
+                810,
+                372
+              ]
+            ],
+            "art": "lan"
+          },
+          {
+            "p": [
+              [
+                730,
+                410
+              ],
+              [
+                660,
+                410
+              ],
+              [
+                660,
+                440
+              ],
+              [
+                592,
+                440
+              ]
+            ],
+            "art": "lan",
+            "t": "LAN"
+          }
+        ],
+        "texte": [],
+        "plaetze": [
+          {
+            "id": "p1",
+            "x": 200,
+            "y": 80,
+            "t": {
+              "de": "Wand neben der Tür",
+              "fr": "Mur à côté de la porte"
+            }
+          },
+          {
+            "id": "p2",
+            "x": 200,
+            "y": 210,
+            "t": {
+              "de": "unter dem Fenster",
+              "fr": "Sous la fenêtre"
+            }
+          },
+          {
+            "id": "p3",
+            "x": 510,
+            "y": 150,
+            "t": {
+              "de": "Arbeitsplatte",
+              "fr": "Plan de travail"
+            }
+          },
+          {
+            "id": "p4",
+            "x": 810,
+            "y": 80,
+            "t": {
+              "de": "Boden hinter Gerät",
+              "fr": "Sol derrière l'appareil"
+            }
+          },
+          {
+            "id": "p5",
+            "x": 810,
+            "y": 210,
+            "t": {
+              "de": "Wand neben Spiegel",
+              "fr": "Mur à côté du miroir"
+            }
+          },
+          {
+            "id": "p6",
+            "x": 200,
+            "y": 330,
+            "t": {
+              "de": "Fensterflügel",
+              "fr": "Ouvrant de la fenêtre"
+            }
+          },
+          {
+            "id": "p7",
+            "x": 200,
+            "y": 430,
+            "t": {
+              "de": "Decke Raummitte",
+              "fr": "Plafond, centre de la pièce"
+            }
+          },
+          {
+            "id": "p8",
+            "x": 510,
+            "y": 330,
+            "t": {
+              "de": "Decke Flurmitte",
+              "fr": "Plafond, centre du couloir"
+            }
+          },
+          {
+            "id": "p9",
+            "x": 510,
+            "y": 440,
+            "t": {
+              "de": "Flurwand oben",
+              "fr": "Haut du mur du couloir"
+            }
+          },
+          {
+            "id": "p10",
+            "x": 810,
+            "y": 320,
+            "t": {
+              "de": "Hauseinführung",
+              "fr": "Entrée des câbles"
+            }
+          },
+          {
+            "id": "p11",
+            "x": 810,
+            "y": 400,
+            "t": {
+              "de": "Medienkasten",
+              "fr": "Coffret multimédia"
+            }
+          }
+        ]
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "EnOcean-Taster",
+            "fr": "Bouton-poussoir EnOcean"
+          },
+          "platz": "p1",
+          "warum": {
+            "de": "Der batterielose Taster wird ohne Kabel an die Wand neben der Tür geklebt, dort wo man das Licht erwartet.",
+            "fr": "Le bouton-poussoir sans pile est collé sans câble au mur à côté de la porte, là où l'on cherche l'interrupteur."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Heizkörperthermostat",
+            "fr": "Tête thermostatique"
+          },
+          "platz": "p2",
+          "warum": {
+            "de": "Das Thermostat ersetzt den alten Thermostatkopf am Heizkörperventil unter dem Fenster.",
+            "fr": "La tête connectée remplace l'ancienne tête thermostatique sur la vanne du radiateur, sous la fenêtre."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Zwischenstecker",
+            "fr": "Prise connectée"
+          },
+          "platz": "p3",
+          "warum": {
+            "de": "Der Zwischenstecker kommt in die Steckdose über der Arbeitsplatte, zum Beispiel für den Kaffeeautomaten.",
+            "fr": "La prise connectée se branche dans la prise au-dessus du plan de travail, par exemple pour la machine à café."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Wassermelder",
+            "fr": "Détecteur de fuite d'eau"
+          },
+          "platz": "p4",
+          "warum": {
+            "de": "Der Wassermelder liegt auf dem Boden hinter der Waschmaschine, wo austretendes Wasser zuerst hinläuft.",
+            "fr": "Le détecteur de fuite d'eau est posé au sol derrière le lave-linge, là où l'eau qui fuit arrive en premier."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Temperatur-Feuchte-Sensor",
+            "fr": "Sonde de température et d'humidité"
+          },
+          "platz": "p5",
+          "warum": {
+            "de": "Der Sensor misst an der Wand des Bades die Luftfeuchte für den Badlüfter, nicht direkt über der Dusche.",
+            "fr": "La sonde mesure l'humidité de l'air pour l'extracteur sur le mur de la salle de bains, pas directement au-dessus de la douche."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Fensterkontakt",
+            "fr": "Contact de fenêtre"
+          },
+          "platz": "p6",
+          "warum": {
+            "de": "Der Fensterkontakt sitzt am Fensterflügel, der Magnet gegenüber am Rahmen.",
+            "fr": "Le contact se fixe sur l'ouvrant de la fenêtre, l'aimant en face sur le dormant."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Rauchwarnmelder",
+            "fr": "Détecteur de fumée"
+          },
+          "platz": [
+            "p7",
+            "p8"
+          ],
+          "warum": {
+            "de": "Rauchwarnmelder gehören in Schlafräume und Flure als Fluchtweg, und zwar mittig an die Decke, wo sich Rauch zuerst sammelt.",
+            "fr": "Les détecteurs de fumée se placent dans les chambres et dans les couloirs servant de chemin d'évacuation, au centre du plafond, là où la fumée s'accumule en premier."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Rauchwarnmelder",
+            "fr": "Détecteur de fumée"
+          },
+          "platz": [
+            "p7",
+            "p8"
+          ],
+          "warum": {
+            "de": "Rauchwarnmelder gehören in Schlafräume und Flure als Fluchtweg, und zwar mittig an die Decke, wo sich Rauch zuerst sammelt.",
+            "fr": "Les détecteurs de fumée se placent dans les chambres et dans les couloirs servant de chemin d'évacuation, au centre du plafond, là où la fumée s'accumule en premier."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Mesh-Access-Point",
+            "fr": "Point d'accès maillé"
+          },
+          "platz": "p9",
+          "warum": {
+            "de": "Der Access Point hängt zentral im Flur hoch an der Wand und ist per LAN mit dem Router verbunden; die Deckenmitte bleibt dem Rauchwarnmelder vorbehalten.",
+            "fr": "Le point d'accès est fixé en haut du mur au centre du couloir et relié au routeur par LAN ; le centre du plafond reste réservé au détecteur de fumée."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "ONT",
+            "fr": "ONT"
+          },
+          "platz": "p10",
+          "warum": {
+            "de": "Das ONT sitzt dort, wo die Glasfaser von der Straße ins Haus eingeführt wird.",
+            "fr": "L'ONT se trouve là où la fibre optique entre dans la maison depuis la rue."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Router mit Firewall",
+            "fr": "Routeur avec pare-feu"
+          },
+          "platz": "p11",
+          "warum": {
+            "de": "Der Router steht im Medienkasten direkt am ONT und verteilt von dort das Netz im Haus.",
+            "fr": "Le routeur se trouve dans le coffret multimédia, juste à côté de l'ONT, et distribue de là le réseau dans la maison."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Rauchwarnmelder immer an die Decke in Raummitte; Netzwerkgeräte so zentral wie möglich, damit das Funknetz alle Räume erreicht.",
+        "fr": "Les détecteurs de fumée se placent toujours au plafond, au centre de la pièce ; les équipements réseau aussi au centre que possible, pour que le réseau radio atteigne toutes les pièces."
+      }
+    },
+    {
+      "id": "s4",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Steuern oder Regeln im Altbau?",
+        "fr": "Commande ou régulation dans la maison ancienne ?"
+      },
+      "auftrag": {
+        "de": "Entscheide für jeden Vorgang der Nachrüstung, ob gesteuert oder geregelt wird.",
+        "fr": "Pour chaque processus du rééquipement, décide s'il s'agit d'une commande ou d'une régulation."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "steuern",
+          "t": {
+            "de": "Steuern (offene Wirkungskette)",
+            "fr": "Commande (chaîne d'action ouverte)"
+          }
+        },
+        {
+          "id": "regeln",
+          "t": {
+            "de": "Regeln (geschlossene Wirkungskette)",
+            "fr": "Régulation (boucle fermée)"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Das Heizkörperthermostat hält das Schlafzimmer auf 18 °C und misst dazu die Temperatur.",
+            "fr": "La tête thermostatique maintient la chambre à 18 °C et mesure pour cela la température."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Die gemessene Temperatur wird mit dem Sollwert verglichen, und der Stellmotor wirkt auf sie zurück – ein geschlossener Kreis.",
+            "fr": "La température mesurée est comparée à la valeur de consigne, et le moteur agit en retour sur elle – une boucle fermée."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Das Raumthermostat im Wohnzimmer misst 19,5 °C und öffnet die Heizkörperthermostate weiter.",
+            "fr": "Le thermostat d'ambiance du séjour mesure 19,5 °C et ouvre davantage les têtes thermostatiques."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Das Raumthermostat misst die Wirkung seiner eigenen Stellbefehle und führt sie nach.",
+            "fr": "Le thermostat d'ambiance mesure l'effet de ses propres ordres de réglage et les corrige."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Der Badlüfter läuft, bis die Feuchte unter 60 % gefallen ist.",
+            "fr": "L'extracteur de la salle de bains tourne jusqu'à ce que l'humidité soit descendue sous 60 %."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Die Feuchte wird gemessen, und die Wirkung des Lüfters wird über den Sensor zurückgemeldet.",
+            "fr": "L'humidité est mesurée, et l'effet de l'extracteur revient par le capteur."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Der Gaskessel hält die Vorlauftemperatur mit seinem Vorlauffühler auf 60 °C.",
+            "fr": "La chaudière à gaz maintient la température de départ à 60 °C grâce à sa sonde de départ."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Kessel misst die Vorlauftemperatur, die er selbst beeinflusst, und regelt den Brenner nach.",
+            "fr": "La chaudière mesure la température de départ qu'elle influence elle-même et règle le brûleur en conséquence."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Ein Druck auf den EnOcean-Taster schaltet die Deckenleuchte ein.",
+            "fr": "Un appui sur le bouton-poussoir EnOcean allume le plafonnier."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Tastendruck löst einen Befehl aus, ohne dass eine Größe gemessen und zurückgeführt wird.",
+            "fr": "L'appui déclenche un ordre sans qu'aucune grandeur ne soit mesurée et ramenée."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Der Wassermelder schließt bei Alarm das Absperrventil.",
+            "fr": "Le détecteur de fuite d'eau ferme la vanne d'arrêt en cas d'alarme."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Das Ventil wird einmal geschlossen; ob dadurch weniger Wasser auf dem Boden steht, wird nicht als Regelgröße zurückgeführt.",
+            "fr": "La vanne est fermée une fois ; savoir s'il reste moins d'eau au sol n'est pas ramené comme grandeur réglée."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Bei Rauchalarm schalten alle Leuchten auf 100 %.",
+            "fr": "En cas d'alarme fumée, tous les luminaires passent à 100 %."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Alarm löst feste Schaltbefehle aus, eine Rückmeldung über die Wirkung gibt es nicht.",
+            "fr": "L'alarme déclenche des ordres de commutation fixes ; aucun retour d'information sur l'effet n'est prévu."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Öffnet der Fensterkontakt, geht das Thermostat auf Frostschutz.",
+            "fr": "Si le contact de fenêtre s'ouvre, la tête thermostatique passe en hors-gel."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Thermostatstellung hat keinen Einfluss auf den Fensterkontakt, die Wirkungskette bleibt offen.",
+            "fr": "La position de la tête thermostatique n'influence pas le contact de fenêtre ; la chaîne d'action reste ouverte."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Um 23:00 Uhr trennt der Zwischenstecker den Fernseher vom Netz.",
+            "fr": "À 23 h 00, la prise connectée coupe l'alimentation du téléviseur."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Uhrzeit löst das Abschalten aus, eine Größe wird dabei nicht zurückgeführt.",
+            "fr": "L'heure déclenche la coupure ; aucune grandeur n'est ramenée."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Bei Sonnenuntergang (Astrozeit) schaltet die Stehleuchte ein.",
+            "fr": "Au coucher du soleil (horloge astronomique), le lampadaire s'allume."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die berechnete Astrozeit ist ein reines Auslösesignal; die Leuchte beeinflusst sie nicht.",
+            "fr": "L'heure astronomique calculée est un simple signal de déclenchement ; le luminaire ne l'influence pas."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Bei Abwesenheit schaltet die Zentrale Leuchten nach Zufallsmuster (Anwesenheitssimulation).",
+            "fr": "En cas d'absence, la centrale allume les luminaires de façon aléatoire (simulation de présence)."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Anwesenheitssimulation schaltet nach einem Programm, ohne eine Größe zu messen.",
+            "fr": "La simulation de présence commute selon un programme, sans mesurer aucune grandeur."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "art": "plan",
+      "feld": "regelung",
+      "titel": {
+        "de": "Regelkreis Schlafzimmer",
+        "fr": "Boucle de régulation chambre"
+      },
+      "auftrag": {
+        "de": "Im Schlafzimmer regelt ein Heizkörperthermostat mit externem Funk-Raumfühler auf 18 °C. Lege jede Karte auf den richtigen Platz; zwei Karten gehören nicht dazu.",
+        "fr": "Dans la chambre, une tête thermostatique avec sonde d'ambiance radio externe régule à 18 °C. Place chaque carte au bon endroit ; deux cartes n'en font pas partie."
+      },
+      "plan": {
+        "vorlage": "regelkreis"
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Sollwert 18 °C",
+            "fr": "Valeur de consigne 18 °C"
+          },
+          "platz": "w",
+          "warum": {
+            "de": "Der Sollwert 18 °C für die Nacht ist die Führungsgröße w.",
+            "fr": "La valeur de consigne de 18 °C pour la nuit est la grandeur de consigne w."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "e = 18 °C − 17,2 °C",
+            "fr": "e = 18 °C − 17,2 °C"
+          },
+          "platz": "e",
+          "warum": {
+            "de": "Die Regeldifferenz e = w − x beträgt 0,8 K; aus ihr berechnet der Regler die Stellgröße.",
+            "fr": "L'écart de réglage e = w − x vaut 0,8 K ; le régulateur en déduit la grandeur réglante."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "PI-Regler im Thermostat",
+            "fr": "Régulateur PI de la tête thermostatique"
+          },
+          "platz": "regler",
+          "warum": {
+            "de": "Der Regler im Thermostat vergleicht w und x und bildet daraus den Stellbefehl.",
+            "fr": "Le régulateur de la tête thermostatique compare w et x et en déduit l'ordre de réglage."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Ventilhub 0–100 %",
+            "fr": "Course de la vanne 0–100 %"
+          },
+          "platz": "y",
+          "warum": {
+            "de": "Der vorgegebene Ventilhub ist die Stellgröße y, die an den Stellmotor geht.",
+            "fr": "La course de vanne demandée est la grandeur réglante y, transmise au moteur."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Heizkörperventil mit Motor",
+            "fr": "Vanne de radiateur motorisée"
+          },
+          "platz": "stellglied",
+          "warum": {
+            "de": "Das Heizkörperventil mit Stellmotor verändert den Heizwasserstrom und ist das Stellglied.",
+            "fr": "La vanne de radiateur avec son moteur modifie le débit d'eau de chauffage ; c'est l'organe de réglage."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Schlafraum mit Heizkörper",
+            "fr": "Chambre avec radiateur"
+          },
+          "platz": "strecke",
+          "warum": {
+            "de": "Heizkörper und Raum bilden die Regelstrecke, deren Temperatur geregelt wird.",
+            "fr": "Le radiateur et la pièce forment le système réglé dont la température est régulée."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Zugluft am alten Fenster",
+            "fr": "Courant d'air par l'ancienne fenêtre"
+          },
+          "platz": "z",
+          "warum": {
+            "de": "Die Zugluft am undichten Altbaufenster kühlt den Raum von außen und ist eine Störgröße.",
+            "fr": "Le courant d'air par la vieille fenêtre non étanche refroidit la pièce de l'extérieur ; c'est une grandeur perturbatrice."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Raumtemperatur 17,2 °C",
+            "fr": "Température ambiante 17,2 °C"
+          },
+          "platz": "x",
+          "warum": {
+            "de": "Die gemessene Raumtemperatur ist die Regelgröße x.",
+            "fr": "La température ambiante mesurée est la grandeur réglée x."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Funk-Raumfühler (Wand)",
+            "fr": "Sonde d'ambiance radio (murale)"
+          },
+          "platz": "messglied",
+          "warum": {
+            "de": "Der externe Fühler misst die Temperatur im Raum statt direkt am warmen Heizkörper und meldet sie per Funk zurück.",
+            "fr": "La sonde externe mesure la température dans la pièce plutôt que juste à côté du radiateur chaud, et la renvoie par radio."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "ONT im Hausanschlussraum",
+            "fr": "ONT dans le local de raccordement"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Das ONT gehört zum Internetanschluss und hat mit dem Heizungsregelkreis nichts zu tun.",
+            "fr": "L'ONT fait partie de la connexion Internet et n'a rien à voir avec la boucle de régulation de chauffage."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Wassermelder im Bad",
+            "fr": "Détecteur de fuite d'eau (salle de bains)"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Der Wassermelder überwacht Leckagen und ist kein Glied dieses Regelkreises.",
+            "fr": "Le détecteur de fuite d'eau surveille les fuites et ne fait pas partie de cette boucle de régulation."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Ein externer Raumfühler verbessert die Regelung, weil der Fühler im Thermostatkopf direkt neben dem warmen Heizkörper zu früh meldet.",
+        "fr": "Une sonde d'ambiance externe améliore la régulation, car la sonde de la tête thermostatique, juste à côté du radiateur chaud, signale trop tôt que la pièce est chaude."
+      }
+    },
+    {
+      "id": "s6",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Größen in zwei Regelkreisen des Altbaus",
+        "fr": "Grandeurs de deux boucles de régulation de la maison ancienne"
+      },
+      "auftrag": {
+        "de": "Ordne die Größen der Heizkörperregelung im Wohnzimmer und der Feuchteregelung im Bad zu. Zwei Angaben sind keine Regelkreisgrößen.",
+        "fr": "Associe les grandeurs de la régulation des radiateurs du séjour et de la régulation d'humidité de la salle de bains aux notions correspondantes. Deux indications ne sont pas des grandeurs de boucle de régulation."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "z",
+          "t": {
+            "de": "Störgröße z",
+            "fr": "Grandeur perturbatrice z"
+          }
+        },
+        {
+          "id": "w",
+          "t": {
+            "de": "Führungsgröße w",
+            "fr": "Grandeur de consigne w"
+          }
+        },
+        {
+          "id": "x",
+          "t": {
+            "de": "Regelgröße x",
+            "fr": "Grandeur réglée x"
+          }
+        },
+        {
+          "id": "y",
+          "t": {
+            "de": "Stellgröße y",
+            "fr": "Grandeur réglante y"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Sollwert Wohnzimmer 21 °C",
+            "fr": "Valeur de consigne du séjour 21 °C"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Der eingestellte Sollwert ist die Führungsgröße der Raumtemperaturregelung.",
+            "fr": "La valeur de consigne réglée est la grandeur de consigne de la régulation de température ambiante."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Gemessene Temperatur Wohnzimmer 19,8 °C",
+            "fr": "Température mesurée dans le séjour : 19,8 °C"
+          },
+          "ziel": "x",
+          "warum": {
+            "de": "Die gemessene Raumtemperatur ist die Regelgröße.",
+            "fr": "La température ambiante mesurée est la grandeur réglée."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Ventilhub der Heizkörperthermostate 40 %",
+            "fr": "Course de vanne des têtes thermostatiques : 40 %"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Der Ventilhub ist der Eingriff des Reglers über das Stellglied, also die Stellgröße.",
+            "fr": "La course de vanne est l'action du régulateur sur l'organe de réglage, donc la grandeur réglante."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Wärmeverlust durch die ungedämmte Außenwand",
+            "fr": "Perte de chaleur par le mur extérieur non isolé"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Der Wärmeverlust durch die Altbauwand hängt vom Wetter ab und verändert die Raumtemperatur von außen.",
+            "fr": "La perte de chaleur par le mur de la maison ancienne dépend de la météo et modifie la température ambiante de l'extérieur."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Wärme vom Kaminofen",
+            "fr": "Chaleur du poêle à bois"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Der Kaminofen heizt den Raum zusätzlich und wirkt als Störgröße auf die Raumtemperatur.",
+            "fr": "Le poêle chauffe la pièce en plus et agit comme grandeur perturbatrice sur la température ambiante."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Feuchte-Grenzwert im Bad 60 % rF",
+            "fr": "Valeur limite d'humidité de la salle de bains : 60 % HR"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Der Grenzwert gibt die gewünschte Luftfeuchte vor und ist die Führungsgröße der Lüfterregelung.",
+            "fr": "La valeur limite fixe l'humidité souhaitée ; c'est la grandeur de consigne de la régulation de l'extracteur."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Gemessene Luftfeuchte im Bad 78 % rF",
+            "fr": "Humidité mesurée dans la salle de bains : 78 % HR"
+          },
+          "ziel": "x",
+          "warum": {
+            "de": "Die gemessene Feuchte ist die Regelgröße.",
+            "fr": "L'humidité mesurée est la grandeur réglée."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Schaltbefehl „Lüfter EIN“ an den Schaltaktor",
+            "fr": "Ordre de commutation « Extracteur ON » vers l'actionneur de commutation"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Der Schaltbefehl ist bei dieser Zweipunktregelung die Stellgröße, die nur zwei Werte kennt.",
+            "fr": "Dans cette régulation tout ou rien, l'ordre de commutation est la grandeur réglante ; il ne connaît que deux valeurs."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Wasserdampf beim Duschen",
+            "fr": "Vapeur d'eau pendant la douche"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Der Wasserdampf erhöht die Luftfeuchte von außen und ist die Störgröße der Feuchteregelung.",
+            "fr": "La vapeur d'eau augmente l'humidité de l'air sans que le régulateur le veuille ; c'est la grandeur perturbatrice de la régulation d'humidité."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Batteriestand des Fensterkontakts 85 %",
+            "fr": "Niveau de la pile du contact de fenêtre : 85 %"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Der Batteriestand ist eine Wartungsmeldung und keine Größe eines der beiden Regelkreise.",
+            "fr": "Le niveau de la pile est un message de maintenance et non une grandeur de l'une des deux boucles de régulation."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Zigbee-Funkkanal 15",
+            "fr": "Canal radio Zigbee 15"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Der Funkkanal ist eine Einstellung des Funknetzes und keine Regelkreisgröße.",
+            "fr": "Le canal radio est un paramètre du réseau radio et non une grandeur de boucle de régulation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "art": "zuordnen",
+      "feld": "osi",
+      "titel": {
+        "de": "Funk und Glasfaser im ISO/OSI-Modell",
+        "fr": "Radio et fibre optique dans le modèle ISO/OSI"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Gerät, Protokoll und Medium des Altbaus der ISO/OSI-Schicht zu, auf der es hauptsächlich arbeitet.",
+        "fr": "Associe chaque appareil, protocole et support de la maison ancienne à la couche ISO/OSI sur laquelle il travaille principalement."
+      },
+      "layout": "stapel",
+      "ziele": [
+        {
+          "id": "s7",
+          "t": {
+            "de": "Schicht 7 – Anwendung",
+            "fr": "Couche 7 – application"
+          }
+        },
+        {
+          "id": "s6",
+          "t": {
+            "de": "Schicht 6 – Darstellung",
+            "fr": "Couche 6 – présentation"
+          }
+        },
+        {
+          "id": "s5",
+          "t": {
+            "de": "Schicht 5 – Sitzung",
+            "fr": "Couche 5 – session"
+          }
+        },
+        {
+          "id": "s4",
+          "t": {
+            "de": "Schicht 4 – Transport",
+            "fr": "Couche 4 – transport"
+          }
+        },
+        {
+          "id": "s3",
+          "t": {
+            "de": "Schicht 3 – Vermittlung",
+            "fr": "Couche 3 – réseau"
+          }
+        },
+        {
+          "id": "s2",
+          "t": {
+            "de": "Schicht 2 – Sicherung",
+            "fr": "Couche 2 – liaison de données"
+          }
+        },
+        {
+          "id": "s1",
+          "t": {
+            "de": "Schicht 1 – Bitübertragung",
+            "fr": "Couche 1 – physique"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "App meldet „Wasser im Bad“",
+            "fr": "L'application signale « Eau dans la salle de bains »"
+          },
+          "ziel": "s7",
+          "warum": {
+            "de": "Die App ist die Anwendung, die der Bewohner sieht und bedient – Schicht 7.",
+            "fr": "L'application est le programme que l'occupant voit et utilise – couche 7."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Matter-Befehl „Ein/Aus“ an den Zwischenstecker",
+            "fr": "Commande Matter « ON/OFF » vers la prise connectée"
+          },
+          "ziel": "s7",
+          "warum": {
+            "de": "Matter beschreibt Geräte und ihre Befehle auf der Anwendungsschicht und nutzt darunter IP.",
+            "fr": "Matter décrit les appareils et leurs commandes au niveau de la couche application et utilise IP en dessous."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Verschlüsselung des Fernzugriffs (TLS)",
+            "fr": "Chiffrement de l'accès à distance (TLS)"
+          },
+          "ziel": "s6",
+          "warum": {
+            "de": "Das Skript ordnet Ver- und Entschlüsseln der Darstellungsschicht zu.",
+            "fr": "Le cours range le chiffrement et le déchiffrement dans la couche présentation."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Messwerte als JSON-Text kodiert",
+            "fr": "Valeurs mesurées encodées en texte JSON"
+          },
+          "ziel": "s6",
+          "warum": {
+            "de": "Das Datenformat legt fest, wie die Werte dargestellt werden, damit Sender und Empfänger sie gleich deuten.",
+            "fr": "Le format de données définit la représentation des valeurs, afin que l'émetteur et le récepteur les interprètent de la même manière."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Angemeldete Sitzung in der Router-Oberfläche",
+            "fr": "Session connectée dans l'interface du routeur"
+          },
+          "ziel": "s5",
+          "warum": {
+            "de": "Die Anmeldung, die bis zum Abmelden oder Zeitablauf besteht, ist eine Sitzung – Schicht 5.",
+            "fr": "La connexion qui dure jusqu'à la déconnexion ou à l'expiration du délai est une session – couche 5."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "TCP überträgt die Firmware-Datei vollständig",
+            "fr": "TCP transmet le fichier firmware en entier"
+          },
+          "ziel": "s4",
+          "warum": {
+            "de": "TCP zerlegt die Datei in Segmente und sorgt für vollständige, geordnete Übergabe – Schicht 4.",
+            "fr": "TCP découpe le fichier en segments et assure une remise complète et dans l'ordre – couche 4."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "IPv6-Adresse jedes Thread-Geräts",
+            "fr": "Adresse IPv6 de chaque appareil Thread"
+          },
+          "ziel": "s3",
+          "warum": {
+            "de": "Die IPv6-Adresse ist eine logische Adresse für die Wegefindung und gehört zu Schicht 3.",
+            "fr": "L'adresse IPv6 est une adresse logique pour le routage et appartient à la couche 3."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Router trennt das IoT-VLAN 192.168.30.0/24 vom Heimnetz",
+            "fr": "Le routeur sépare le VLAN IoT 192.168.30.0/24 du réseau domestique"
+          },
+          "ziel": "s3",
+          "warum": {
+            "de": "Zwischen zwei IP-Netzen vermittelt der Router anhand der IP-Adressen – Schicht 3.",
+            "fr": "Entre deux réseaux IP, le routeur achemine les paquets d'après les adresses IP – couche 3."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Thread-Border-Router zwischen Funk-Mesh und WLAN",
+            "fr": "Routeur de bordure Thread entre le maillage radio et le WLAN"
+          },
+          "ziel": "s3",
+          "warum": {
+            "de": "Der Border Router leitet IPv6-Pakete zwischen dem Thread-Netz und dem Heimnetz weiter, er routet also auf Schicht 3.",
+            "fr": "Le routeur de bordure relaie les paquets IPv6 entre le réseau Thread et le réseau domestique ; il route donc en couche 3."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Switch setzt die VLAN-Kennung in den Rahmen",
+            "fr": "Le switch insère l'identifiant VLAN dans la trame"
+          },
+          "ziel": "s2",
+          "warum": {
+            "de": "Die VLAN-Kennung wird im Ethernet-Rahmen geführt; Rahmen sind Aufgabe der Sicherungsschicht.",
+            "fr": "L'identifiant VLAN est transporté dans la trame Ethernet ; les trames relèvent de la couche liaison de données."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "MAC-Adresse des Mesh-Access-Points",
+            "fr": "Adresse MAC du point d'accès maillé"
+          },
+          "ziel": "s2",
+          "warum": {
+            "de": "Die MAC-Adresse ist die lokale Hardwareadresse der Sicherungsschicht.",
+            "fr": "L'adresse MAC est l'adresse matérielle locale de la couche liaison de données."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Lichtsignal in der Glasfaser",
+            "fr": "Signal lumineux dans la fibre optique"
+          },
+          "ziel": "s1",
+          "warum": {
+            "de": "Das Licht in der Faser überträgt die Bits physikalisch – Schicht 1.",
+            "fr": "La lumière dans la fibre transmet physiquement les bits – couche 1."
+          }
+        },
+        {
+          "id": "k13",
+          "t": {
+            "de": "Funk im 2,4-GHz-Band nach IEEE 802.15.4 (Zigbee, Thread)",
+            "fr": "Radio en bande 2,4 GHz selon IEEE 802.15.4 (Zigbee, Thread)"
+          },
+          "ziel": "s1",
+          "warum": {
+            "de": "Die Funkwelle ist das Medium von Zigbee und Thread und gehört zur Bitübertragungsschicht.",
+            "fr": "L'onde radio est le support de Zigbee et Thread et appartient à la couche physique."
+          }
+        },
+        {
+          "id": "k14",
+          "t": {
+            "de": "Cat-6-Leitung vom Router zum Access Point",
+            "fr": "Câble Cat 6 du routeur au point d'accès"
+          },
+          "ziel": "s1",
+          "warum": {
+            "de": "Die Kupferleitung ist das physikalische Medium – Schicht 1.",
+            "fr": "Le câble en cuivre est le support physique – couche 1."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Ein VLAN ist eine Sache der Schicht 2; das Weiterleiten zwischen VLANs übernimmt der Router auf Schicht 3.",
+        "fr": "Un VLAN relève de la couche 2 ; le routage entre VLAN est assuré par le routeur en couche 3."
+      }
+    },
+    {
+      "id": "s8",
+      "art": "zuordnen",
+      "feld": "bus",
+      "titel": {
+        "de": "Welche Übertragung für welche Aufgabe?",
+        "fr": "Quelle transmission pour quelle fonction ?"
+      },
+      "auftrag": {
+        "de": "Ordne jede Aufgabe der Nachrüstung der passenden Übertragung zu. Im Haus gibt es ein bestehendes Zigbee-Netz und ein neues Thread-Netz für Matter-Geräte.",
+        "fr": "Associe chaque tâche du rééquipement à la transmission adaptée. La maison possède déjà un réseau Zigbee et reçoit un nouveau réseau Thread pour les appareils Matter."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "lwl",
+          "t": {
+            "de": "Glasfaser (FTTH)",
+            "fr": "Fibre optique (FTTH)"
+          }
+        },
+        {
+          "id": "eth",
+          "t": {
+            "de": "Ethernet (Kupfer)",
+            "fr": "Ethernet (cuivre)"
+          }
+        },
+        {
+          "id": "wlan",
+          "t": {
+            "de": "WLAN",
+            "fr": "WLAN"
+          }
+        },
+        {
+          "id": "enocean",
+          "t": {
+            "de": "EnOcean",
+            "fr": "EnOcean"
+          }
+        },
+        {
+          "id": "zigbee",
+          "t": {
+            "de": "Zigbee",
+            "fr": "Zigbee"
+          }
+        },
+        {
+          "id": "thread",
+          "t": {
+            "de": "Thread/Matter",
+            "fr": "Thread/Matter"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Daten vom Verteilerpunkt in der Straße bis ins Haus",
+            "fr": "Données du point de distribution dans la rue jusque dans la maison"
+          },
+          "ziel": "lwl",
+          "warum": {
+            "de": "Der Anschluss bis ins Haus (Fiber To The Home) besteht aus einer Glasfaser, die am ONT endet.",
+            "fr": "Le raccordement jusqu'au logement (Fiber To The Home) est une fibre optique qui se termine sur l'ONT."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Verbindung vom ONT zum Router",
+            "fr": "Liaison de l'ONT au routeur"
+          },
+          "ziel": "eth",
+          "warum": {
+            "de": "ONT und Router werden über eine kurze Netzwerkleitung mit RJ45-Steckern verbunden.",
+            "fr": "L'ONT et le routeur sont reliés par un court câble réseau avec connecteurs RJ45."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Verbindung vom Router zum Access Point im Obergeschoss über ein vorhandenes Leerrohr",
+            "fr": "Liaison du routeur au point d'accès de l'étage par une gaine existante"
+          },
+          "ziel": "eth",
+          "warum": {
+            "de": "Wo ein Leerrohr vorhanden ist, ist eine Kupferleitung für die Verbindung der Access Points schneller und stabiler als eine Funkstrecke durch dicke Altbauwände.",
+            "fr": "Là où une gaine existe, un câble en cuivre relie les points d'accès plus vite et de façon plus stable qu'une liaison radio à travers les murs épais d'une maison ancienne."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Laptop und Smartphones der Bewohner",
+            "fr": "Ordinateurs portables et smartphones des habitants"
+          },
+          "ziel": "wlan",
+          "warum": {
+            "de": "Mobile Endgeräte verbinden sich über WLAN mit dem Heimnetz.",
+            "fr": "Les terminaux mobiles se connectent au réseau domestique via WLAN."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Lichttaster ohne Batterie und ohne Kabel",
+            "fr": "Bouton-poussoir d'éclairage sans pile et sans câble"
+          },
+          "ziel": "enocean",
+          "warum": {
+            "de": "EnOcean-Taster gewinnen die Energie für ihr Funktelegramm aus dem Tastendruck.",
+            "fr": "Les boutons-poussoirs EnOcean tirent l'énergie de leur télégramme radio de l'appui sur la touche."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Fenstergriff, der seine Energie aus der Griffdrehung gewinnt",
+            "fr": "Poignée de fenêtre qui tire son énergie de la rotation de la poignée"
+          },
+          "ziel": "enocean",
+          "warum": {
+            "de": "Der energieautarke Fenstergriff ist ein typisches EnOcean-Gerät ohne Batterie.",
+            "fr": "La poignée de fenêtre autonome en énergie est un appareil EnOcean typique sans pile."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Vorhandene Heizkörperthermostate an der bestehenden Zentrale",
+            "fr": "Têtes thermostatiques déjà raccordées à la centrale existante"
+          },
+          "ziel": "zigbee",
+          "warum": {
+            "de": "Die Thermostate sind Teil des bestehenden Zigbee-Netzes und bleiben dort.",
+            "fr": "Les têtes thermostatiques font partie du réseau Zigbee existant et y restent."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Wassermelder mit Knopfzelle aus dem bestehenden Funknetz",
+            "fr": "Détecteur de fuite d'eau à pile bouton du réseau radio existant"
+          },
+          "ziel": "zigbee",
+          "warum": {
+            "de": "Der Wassermelder gehört zum vorhandenen Zigbee-Mesh und nutzt dessen Zentrale.",
+            "fr": "Le détecteur de fuite d'eau fait partie du maillage Zigbee existant et utilise sa centrale."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Neuer Zwischenstecker mit Matter-Logo, ohne eigene Bridge, mit IPv6-Adresse im Funk-Mesh",
+            "fr": "Nouvelle prise connectée avec logo Matter, sans passerelle propre, avec une adresse IPv6 dans le maillage radio"
+          },
+          "ziel": "thread",
+          "warum": {
+            "de": "Ein Funk-Mesh mit IPv6 ohne herstellereigene Bridge ist Thread, die gemeinsame Anwendungssprache darüber ist Matter.",
+            "fr": "Un maillage radio avec IPv6 sans passerelle propriétaire du fabricant, c'est Thread ; le langage applicatif commun au-dessus est Matter."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Fensterkontakt, den zwei verschiedene Apps gleichzeitig nutzen sollen",
+            "fr": "Contact de fenêtre que deux applications différentes doivent utiliser en même temps"
+          },
+          "ziel": "thread",
+          "warum": {
+            "de": "Matter erlaubt mehrere Steuerzentralen für dasselbe Gerät; im Funk läuft es hier über Thread.",
+            "fr": "Matter permet à plusieurs centrales de commander le même appareil ; la radio utilisée ici est Thread."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Altbau: Glasfaser bis ins Haus, Kupfer wo ein Rohr liegt, WLAN für mobile Geräte, Funk-Mesh für die Sensoren und Aktoren.",
+        "fr": "Maison ancienne : fibre optique jusqu'au logement, cuivre là où une gaine existe, WLAN pour les appareils mobiles, maillage radio pour les capteurs et les actionneurs."
+      }
+    },
+    {
+      "id": "s9",
+      "art": "reihenfolge",
+      "feld": "netz",
+      "titel": {
+        "de": "Der Weg eines Updates über das WLAN",
+        "fr": "Le chemin d'une mise à jour via le WLAN"
+      },
+      "auftrag": {
+        "de": "Ein WLAN-Zwischenstecker im Garten erhält eine neue Firmware (OTA, Over-the-Air). Bringe die Stationen vom Hersteller bis zum Gerät in die richtige Reihenfolge.",
+        "fr": "Une prise connectée WLAN du jardin reçoit un nouveau firmware (OTA, Over-the-Air). Range les étapes du fabricant jusqu'à l'appareil dans le bon ordre."
+      },
+      "glieder": [
+        {
+          "id": "g1",
+          "t": {
+            "de": "Update-Server Hersteller",
+            "fr": "Serveur de mise à jour du fabricant"
+          }
+        },
+        {
+          "id": "g2",
+          "t": {
+            "de": "Glasfaser bis ins Haus",
+            "fr": "Fibre optique jusqu'au logement"
+          }
+        },
+        {
+          "id": "g3",
+          "t": {
+            "de": "ONT im Hausanschluss",
+            "fr": "ONT au point d'entrée"
+          }
+        },
+        {
+          "id": "g4",
+          "t": {
+            "de": "Router mit Firewall",
+            "fr": "Routeur avec pare-feu"
+          }
+        },
+        {
+          "id": "g5",
+          "t": {
+            "de": "Switch mit IoT-VLAN",
+            "fr": "Switch avec VLAN IoT"
+          }
+        },
+        {
+          "id": "g6",
+          "t": {
+            "de": "Mesh-Access-Point",
+            "fr": "Point d'accès maillé"
+          }
+        },
+        {
+          "id": "g7",
+          "t": {
+            "de": "WLAN-Funk 2,4 GHz",
+            "fr": "Radio WLAN 2,4 GHz"
+          }
+        },
+        {
+          "id": "g8",
+          "t": {
+            "de": "WLAN-Zwischenstecker",
+            "fr": "Prise connectée WLAN"
+          }
+        }
+      ],
+      "warum": {
+        "de": "Die Firmware kommt über das Internet und die Glasfaser zum ONT, das Licht in ein elektrisches Signal wandelt; der Router lässt sie in das IoT-VLAN, der Switch reicht sie an den Access Point weiter, der sie per Funk an den Zwischenstecker überträgt.",
+        "fr": "Le firmware arrive par Internet et la fibre optique jusqu'à l'ONT, qui convertit la lumière en signal électrique ; le routeur le laisse passer dans le VLAN IoT, le switch le transmet au point d'accès, qui l'envoie par radio à la prise connectée."
+      },
+      "hinweis": {
+        "de": "IoT-Geräte gehören in ein eigenes VLAN: Sie dürfen Updates aus dem Internet holen, aber nicht auf die Rechner im Heimnetz zugreifen.",
+        "fr": "Les appareils IoT ont leur place dans un VLAN dédié : ils peuvent chercher des mises à jour sur Internet, mais pas accéder aux ordinateurs du réseau domestique."
+      }
+    },
+    {
+      "id": "s10",
+      "art": "mc",
+      "feld": "signale",
+      "titel": {
+        "de": "Rechnen und entscheiden im Funk-Altbau",
+        "fr": "Calculer et décider dans la maison ancienne équipée en radio"
+      },
+      "auftrag": {
+        "de": "Beantworte die Fragen zur Nachrüstung.",
+        "fr": "Réponds aux questions sur le rééquipement."
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "daten": {
+            "de": "Glasfaseranschluss 1 Gbit/s; Firmware-Datei des Mesh-Systems 500 MB",
+            "fr": "Accès fibre optique 1 Gbit/s ; fichier firmware du système maillé : 500 Mo"
+          },
+          "f": {
+            "de": "Wie lange dauert der Download im Idealfall mindestens?",
+            "fr": "Combien de temps dure au minimum le téléchargement dans le cas idéal ?"
+          },
+          "a": [
+            {
+              "de": "4 s",
+              "fr": "4 s"
+            },
+            {
+              "de": "0,5 s",
+              "fr": "0,5 s"
+            },
+            {
+              "de": "40 s",
+              "fr": "40 s"
+            },
+            {
+              "de": "4000 s",
+              "fr": "4000 s"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "500 MB · 8 bit/Byte = 4000 Mbit; 4000 Mbit / 1000 Mbit/s = 4 s. 0,5 s erhält, wer Byte und Bit verwechselt.",
+            "fr": "500 Mo · 8 bit/octet = 4000 Mbit ; 4000 Mbit / 1000 Mbit/s = 4 s. 0,5 s s'obtient en confondant octets et bits."
+          }
+        },
+        {
+          "id": "f2",
+          "daten": {
+            "de": "Zwischenstecker misst am Fernseher im Standby 8 W, das ganze Jahr über (8760 h)",
+            "fr": "La prise connectée mesure 8 W sur le téléviseur en veille, toute l'année (8760 h)"
+          },
+          "f": {
+            "de": "Wie viel Energie verbraucht der Standby im Jahr?",
+            "fr": "Quelle énergie la veille consomme-t-elle en un an ?"
+          },
+          "a": [
+            {
+              "de": "70 kWh",
+              "fr": "70 kWh"
+            },
+            {
+              "de": "7 kWh",
+              "fr": "7 kWh"
+            },
+            {
+              "de": "192 kWh",
+              "fr": "192 kWh"
+            },
+            {
+              "de": "700 kWh",
+              "fr": "700 kWh"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "W = P · t = 8 W · 8760 h = 70 080 Wh ≈ 70 kWh. 192 entsteht aus 8 W · 24 h = 192 Wh, also nur einem Tag.",
+            "fr": "W = P · t = 8 W · 8760 h = 70 080 Wh ≈ 70 kWh. 192 provient de 8 W · 24 h = 192 Wh, soit un seul jour."
+          }
+        },
+        {
+          "id": "f3",
+          "daten": {
+            "de": "Fensterkontakt mit Knopfzelle 230 mAh, mittlere Stromaufnahme 10 µA",
+            "fr": "Contact de fenêtre avec pile bouton 230 mAh, consommation moyenne 10 µA"
+          },
+          "f": {
+            "de": "Wie lange hält die Batterie rechnerisch?",
+            "fr": "Combien de temps la pile tient-elle en théorie ?"
+          },
+          "a": [
+            {
+              "de": "etwa 2,6 Jahre",
+              "fr": "environ 2,6 ans"
+            },
+            {
+              "de": "etwa 0,26 Jahre",
+              "fr": "environ 0,26 an"
+            },
+            {
+              "de": "etwa 26 Jahre",
+              "fr": "environ 26 ans"
+            },
+            {
+              "de": "etwa 23 Jahre",
+              "fr": "environ 23 ans"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "t = 230 mAh / 0,010 mA = 23 000 h; 23 000 h / 8760 h je Jahr ≈ 2,6 Jahre.",
+            "fr": "t = 230 mAh / 0,010 mA = 23 000 h ; 23 000 h / 8760 h par an ≈ 2,6 ans."
+          }
+        },
+        {
+          "id": "f4",
+          "daten": {
+            "de": "Funk-Raumfühler, Messbereich −10 … +40 °C, Analog-Digital-Umsetzer mit 10 bit",
+            "fr": "Sonde d'ambiance radio, plage de mesure −10 … +40 °C, convertisseur analogique-numérique 10 bit"
+          },
+          "f": {
+            "de": "Wie fein kann der Fühler die Temperatur auflösen?",
+            "fr": "Quelle est la résolution de la sonde en température ?"
+          },
+          "a": [
+            {
+              "de": "etwa 0,05 K",
+              "fr": "environ 0,05 K"
+            },
+            {
+              "de": "etwa 0,04 K",
+              "fr": "environ 0,04 K"
+            },
+            {
+              "de": "etwa 0,2 K",
+              "fr": "environ 0,2 K"
+            },
+            {
+              "de": "etwa 5 K",
+              "fr": "environ 5 K"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Der Messbereich umfasst 50 K; 10 bit ergeben 2¹⁰ = 1024 Stufen; 50 K / 1024 ≈ 0,049 K. 0,04 K entsteht, wenn man nur die 40 K bis zur Obergrenze nimmt.",
+            "fr": "La plage de mesure couvre 50 K ; 10 bit donnent 2¹⁰ = 1024 pas ; 50 K / 1024 ≈ 0,049 K. On obtient 0,04 K en ne prenant que les 40 K jusqu'à la limite supérieure."
+          }
+        },
+        {
+          "id": "f5",
+          "f": {
+            "de": "Der Badlüfter wird über einen Unterputz-Schaltaktor nur ein- und ausgeschaltet und nach der Luftfeuchte geführt. Welche Reglerart passt?",
+            "fr": "L'extracteur de la salle de bains est seulement mis en marche et arrêté par un actionneur de commutation encastré, en fonction de l'humidité. Quel type de régulateur convient ?"
+          },
+          "a": [
+            {
+              "de": "Zweipunktregler mit Hysterese, z. B. ein bei 70 % rF, aus bei 60 % rF",
+              "fr": "Régulateur tout ou rien avec hystérésis, p. ex. marche à 70 % HR, arrêt à 60 % HR"
+            },
+            {
+              "de": "PID-Regler mit stetigem Ausgang",
+              "fr": "Régulateur PID avec sortie continue"
+            },
+            {
+              "de": "Zweipunktregler ohne Hysterese bei 65 % rF",
+              "fr": "Régulateur tout ou rien sans hystérésis à 65 % HR"
+            },
+            {
+              "de": "P-Regler mit 0–10-V-Ausgang",
+              "fr": "Régulateur P avec sortie 0–10 V"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Ein Schaltaktor kennt nur EIN und AUS, deshalb passt ein Zweipunktregler; die Hysterese verhindert, dass der Lüfter um den Schaltpunkt herum ständig ein- und ausschaltet.",
+            "fr": "Un actionneur de commutation ne connaît que MARCHE et ARRÊT, c'est pourquoi un régulateur tout ou rien convient ; l'hystérésis évite que l'extracteur s'allume et s'éteigne sans cesse autour du point de commutation."
+          }
+        },
+        {
+          "id": "f6",
+          "f": {
+            "de": "Zu welcher Ebene der Gebäudeautomation gehören Wassermelder, Fensterkontakt und Heizkörperthermostat?",
+            "fr": "À quel niveau de l'automatisation du bâtiment appartiennent le détecteur de fuite d'eau, le contact de fenêtre et la tête thermostatique ?"
+          },
+          "a": [
+            {
+              "de": "Feldebene",
+              "fr": "Niveau terrain"
+            },
+            {
+              "de": "Automationsebene",
+              "fr": "Niveau automatisation"
+            },
+            {
+              "de": "Managementebene",
+              "fr": "Niveau gestion"
+            },
+            {
+              "de": "Vermittlungsschicht",
+              "fr": "Couche réseau"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Sensoren und Aktoren am Prozess bilden die Feldebene; die Vermittlungsschicht gehört zum OSI-Modell.",
+            "fr": "Les capteurs et les actionneurs reliés au processus forment le niveau terrain ; la couche réseau appartient au modèle OSI."
+          }
+        },
+        {
+          "id": "f7",
+          "f": {
+            "de": "Welche Leitung wird für die Verbindung Router – Access Point (30 m, 1 Gbit/s, Versorgung über PoE) gewählt?",
+            "fr": "Quel câble choisit-on pour la liaison routeur – point d'accès (30 m, 1 Gbit/s, alimentation PoE) ?"
+          },
+          "a": [
+            {
+              "de": "Cat-6-Netzwerkleitung (S/FTP)",
+              "fr": "Câble réseau Cat 6 (S/FTP)"
+            },
+            {
+              "de": "NYM-J 3×1,5 mm²",
+              "fr": "NYM-J 3×1,5 mm²"
+            },
+            {
+              "de": "J-Y(St)Y 2×2×0,8",
+              "fr": "J-Y(St)Y 2×2×0,8"
+            },
+            {
+              "de": "Koaxialkabel",
+              "fr": "Câble coaxial"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Eine Cat-6-Leitung überträgt 1 Gbit/s sicher über die zulässigen 100 m und führt zugleich die PoE-Versorgung; Fernmelde- und Energieleitungen sind dafür nicht ausgelegt.",
+            "fr": "Un câble Cat 6 transmet 1 Gbit/s de façon fiable sur les 100 m admissibles et transporte en même temps l'alimentation PoE ; les câbles de télécommunication et les câbles d'énergie ne sont pas conçus pour cela."
+          }
+        }
+      ]
+    }
+  ]
+}

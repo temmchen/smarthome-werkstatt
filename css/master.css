@@ -1,0 +1,86 @@
+/* Lehrkraft-Ansicht (js/master.js). Nur Klassen mit Vorsatz m-, Farben nur über die Variablen aus css/app.css. */
+
+.m-master { font-family: var(--f-text); color: var(--text); display: grid; gap: 16px; }
+.m-kopf { display: grid; gap: 8px; }
+.m-titel { margin: 0; font-size: 1.3rem; }
+.m-hinweis { color: var(--text2); font-size: 0.92rem; margin: 0; }
+.m-fehler { color: var(--schlecht); font-weight: 600; margin: 6px 0 0; min-height: 1.2em; }
+.m-fehler:empty { min-height: 0; }
+
+.m-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.m-reiter, .m-knopf {
+  font: inherit; font-weight: 600; cursor: pointer; border-radius: 8px; padding: 8px 14px;
+  background: var(--flaeche2); color: var(--text); border: 1px solid var(--linie);
+}
+.m-reiter[aria-pressed="true"] { background: var(--akzent); color: var(--flaeche); border-color: var(--akzent); }
+.m-knopf:disabled { opacity: 0.55; cursor: default; }
+.m-haupt { background: var(--akzent); color: var(--flaeche); border-color: var(--akzent); }
+.m-reiter:focus-visible, .m-knopf:focus-visible, .m-link:focus-visible { outline: 2px solid var(--akzent2); outline-offset: 2px; }
+.m-link { color: var(--akzent); font-weight: 600; }
+
+.m-inhalt { display: grid; gap: 16px; }
+.m-zeile { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.m-karte {
+  background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; padding: 16px 18px;
+}
+.m-karte h3 { margin: 0 0 8px; }
+.m-schritte { margin: 0 0 10px; padding-left: 1.4em; display: grid; gap: 6px; }
+
+/* Einladungen */
+.m-einladungen { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.m-einladung { display: grid; gap: 8px; justify-items: start; }
+.m-qr { width: min(260px, 100%); aspect-ratio: 1; background: #fff; border-radius: 8px; } /* QR bleibt schwarz auf weiß */
+.m-qr svg, .m-beamer-qr svg { display: block; width: 100%; height: 100%; }
+.m-adresse { font-family: var(--f-mono); font-size: 0.8rem; color: var(--text2); overflow-wrap: anywhere; margin: 0; }
+
+.m-beamer {
+  position: fixed; inset: 0; z-index: 2147482000; background: var(--bg); color: var(--text);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px;
+  box-sizing: border-box; text-align: center;
+}
+.m-beamer h2 { margin: 0; font-size: clamp(1.2rem, 3vw, 2.2rem); }
+.m-beamer-qr { width: min(78vh, 90vw); aspect-ratio: 1; background: #fff; border-radius: 8px; }
+.m-beamer-hinweis { font-size: clamp(1rem, 2vw, 1.5rem); margin: 0; }
+
+/* Lösungen */
+.m-loesungen { display: grid; gap: 10px; }
+.m-abschnitt { margin: 12px 0 0; font-size: 1.15rem; }
+.m-szenario { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; padding: 10px 16px; }
+.m-szenario > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.m-sz-titel { font-weight: 700; }
+.m-lage { color: var(--text2); margin: 8px 0; }
+.m-station { border-top: 1px solid var(--linie); padding: 12px 0 4px; break-inside: avoid-page; }
+.m-st-titel { margin: 0 0 2px; font-size: 1.02rem; }
+.m-meta { display: block; color: var(--text2); font-size: 0.82rem; margin: 0 0 6px; }
+.m-auftrag, .m-merksatz, .m-erklaerung, .m-daten, .m-frage-text { margin: 4px 0; }
+.m-merksatz { border-left: 3px solid var(--akzent); padding-left: 8px; }
+.m-daten { font-family: var(--f-mono); font-size: 0.9rem; color: var(--text2); }
+
+.m-tabelle { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 0.92rem; }
+.m-tabelle th, .m-tabelle td { border: 1px solid var(--linie); padding: 5px 8px; text-align: left; vertical-align: top; }
+.m-tabelle th { background: var(--flaeche2); }
+.m-ablenker td { color: var(--text2); font-style: italic; }
+.m-summe td { font-weight: 700; background: var(--flaeche2); }
+.m-umfang .m-tabelle td:nth-child(n+2):nth-child(-n+6), .m-umfang .m-tabelle th:nth-child(n+2):nth-child(-n+6) { text-align: right; }
+
+.m-kette { margin: 6px 0; padding-left: 1.6em; }
+.m-fragen { margin: 6px 0; padding-left: 1.6em; display: grid; gap: 10px; }
+.m-antworten { list-style: none; margin: 4px 0; padding: 0; display: grid; gap: 3px; }
+.m-marke {
+  display: inline-block; min-width: 4.5em; font-size: 0.78rem; font-weight: 700; text-align: center;
+  border-radius: 6px; padding: 1px 6px; border: 1px solid var(--linie);
+}
+.m-richtig { font-weight: 600; }
+.m-richtig .m-marke { color: var(--gut); border-color: var(--gut); }
+.m-falsch { color: var(--text2); }
+.m-falsch .m-marke { color: var(--text2); }
+
+@media print {
+  .m-nav, .m-nicht-drucken, .m-knopf { display: none !important; }
+  .m-master, .m-szenario, .m-karte { background: none; color: #000; border-color: #888; }
+  .m-szenario > summary { list-style: none; }
+  .m-hinweis, .m-meta, .m-lage, .m-falsch, .m-falsch .m-marke, .m-ablenker td { color: #333; }
+  .m-tabelle th, .m-summe td { background: none; }
+  .m-szenario { break-before: page; }
+  .m-szenario:first-of-type { break-before: auto; }
+}

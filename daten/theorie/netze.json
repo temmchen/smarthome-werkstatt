@@ -1,0 +1,1118 @@
+{
+  "id": "netze",
+  "feld": "netz",
+  "titel": {
+    "de": "Netzwerke",
+    "fr": "Réseaux"
+  },
+  "kurz": {
+    "de": "Netzgrößen, Satelliten, Topologien, Netzwerkgeräte, IP-Adressen, Sicherheit und strukturierte Verkabelung.",
+    "fr": "Grands réseaux, satellites, topologies, équipements réseau, adresses IP, sécurité et câblage structuré."
+  },
+  "fragen": [
+    {
+      "id": "net-001",
+      "stufe": 1,
+      "f": {
+        "de": "Welches Netz hat die kleinste Ausdehnung?",
+        "fr": "Quel réseau a la plus petite étendue ?"
+      },
+      "a": [
+        "LAN",
+        "PAN",
+        "MAN",
+        "WAN"
+      ],
+      "r": 1,
+      "e": {
+        "de": "Ein PAN (Personal Area Network) reicht nur wenige Meter um eine Person, z. B. Smartphone und Kopfhörer über Bluetooth.",
+        "fr": "Un PAN (Personal Area Network) ne couvre que quelques mètres autour d'une personne, p. ex. smartphone et oreillette via Bluetooth."
+      }
+    },
+    {
+      "id": "net-002",
+      "stufe": 1,
+      "f": {
+        "de": "Welches Beispiel ist ein typisches LAN?",
+        "fr": "Quel exemple est un LAN typique ?"
+      },
+      "a": [
+        {
+          "de": "Das Netz eines Einfamilienhauses mit Router, Switch und WLAN",
+          "fr": "Le réseau d'une maison individuelle avec routeur, switch et WLAN"
+        },
+        {
+          "de": "Das Stadtnetz eines Netzbetreibers",
+          "fr": "Le réseau urbain d'un exploitant de réseau"
+        },
+        {
+          "de": "Das Internet",
+          "fr": "L'internet"
+        },
+        {
+          "de": "Die Verbindung zwischen Smartwatch und Smartphone",
+          "fr": "La liaison entre la montre connectée et le smartphone"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Ein LAN (Local Area Network) deckt ein Gebäude oder Gelände ab.",
+        "fr": "Un LAN (Local Area Network) couvre un bâtiment ou un site."
+      }
+    },
+    {
+      "id": "net-003",
+      "stufe": 1,
+      "f": {
+        "de": "Was beschreibt ein MAN?",
+        "fr": "Que décrit un MAN ?"
+      },
+      "a": [
+        {
+          "de": "Ein Netz innerhalb eines Raumes",
+          "fr": "Un réseau à l'intérieur d'un local"
+        },
+        {
+          "de": "Ein Netz über eine Stadt oder Region, z. B. ein städtisches Glasfasernetz",
+          "fr": "Un réseau couvrant une ville ou une région, p. ex. un réseau urbain en fibre optique"
+        },
+        {
+          "de": "Ein weltweites Netz",
+          "fr": "Un réseau mondial"
+        },
+        {
+          "de": "Ein Netz nur aus Funkverbindungen",
+          "fr": "Un réseau constitué uniquement de liaisons radio"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Das MAN (Metropolitan Area Network) verbindet Standorte innerhalb einer Stadt oder Region.",
+        "fr": "Le MAN (Metropolitan Area Network) relie des sites au sein d'une ville ou d'une région."
+      }
+    },
+    {
+      "id": "net-004",
+      "stufe": 2,
+      "f": {
+        "de": "Ordne die Netzgrößen von klein nach groß.",
+        "fr": "Classe les tailles de réseau de la plus petite à la plus grande."
+      },
+      "a": [
+        "PAN – LAN – MAN – WAN – GAN",
+        "LAN – PAN – WAN – MAN – GAN",
+        "PAN – MAN – LAN – GAN – WAN",
+        "GAN – WAN – MAN – LAN – PAN"
+      ],
+      "r": 0,
+      "e": {
+        "de": "Personal, Local, Metropolitan, Wide und Global Area Network – das GAN umfasst die ganze Erde, oft mit Satelliten.",
+        "fr": "Personal, Local, Metropolitan, Wide et Global Area Network – le GAN couvre toute la Terre, souvent par satellite."
+      }
+    },
+    {
+      "id": "net-005",
+      "stufe": 2,
+      "f": {
+        "de": "Eine Firma verbindet ihre Standorte in Luxemburg, Brüssel und Paris. Welche Netzgröße liegt vor?",
+        "fr": "Une entreprise relie ses sites au Luxembourg, à Bruxelles et à Paris. De quel type de réseau s'agit-il ?"
+      },
+      "a": [
+        "LAN",
+        "PAN",
+        "WAN",
+        "MAN"
+      ],
+      "r": 2,
+      "e": {
+        "de": "Standorte in verschiedenen Ländern verbindet ein WAN (Wide Area Network).",
+        "fr": "Des sites dans différents pays sont reliés par un WAN (Wide Area Network)."
+      }
+    },
+    {
+      "id": "net-006",
+      "stufe": 1,
+      "f": {
+        "de": "In welcher Höhe etwa kreisen LEO-Satelliten?",
+        "fr": "À quelle altitude environ gravitent les satellites LEO ?"
+      },
+      "a": [
+        "Etwa 500 bis 2000 km",
+        "Etwa 35786 km",
+        "Etwa 20000 km",
+        "Etwa 50 km"
+      ],
+      "r": 0,
+      "e": {
+        "de": "LEO (Low Earth Orbit) liegt niedrig; die kurzen Wege ergeben eine geringe Laufzeit, man braucht aber viele Satelliten.",
+        "fr": "L'orbite LEO (Low Earth Orbit) est basse ; les courtes distances donnent un temps de propagation faible, mais il faut beaucoup de satellites."
+      }
+    },
+    {
+      "id": "net-007",
+      "stufe": 1,
+      "f": {
+        "de": "Wofür werden MEO-Satelliten typischerweise genutzt?",
+        "fr": "À quoi servent typiquement les satellites MEO ?"
+      },
+      "a": [
+        {
+          "de": "Fernsehen mit fest ausgerichteter Schüssel",
+          "fr": "La télévision avec parabole orientée de façon fixe"
+        },
+        {
+          "de": "Satellitennavigation wie GPS und Galileo",
+          "fr": "La navigation par satellite comme GPS et Galileo"
+        },
+        {
+          "de": "Bluetooth-Verbindungen",
+          "fr": "Les liaisons Bluetooth"
+        },
+        {
+          "de": "Mobilfunk-Kleinzellen in Gebäuden",
+          "fr": "Les petites cellules mobiles dans les bâtiments"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "MEO (Medium Earth Orbit, etwa 2000 bis 36000 km) wird vor allem für Navigationssatelliten genutzt.",
+        "fr": "Le MEO (Medium Earth Orbit, environ 2000 à 36000 km) est utilisé principalement pour les satellites de navigation."
+      }
+    },
+    {
+      "id": "net-008",
+      "stufe": 2,
+      "f": {
+        "de": "Warum kann eine Satellitenschüssel für GEO-Satelliten fest montiert werden?",
+        "fr": "Pourquoi une antenne parabolique pour satellite GEO peut-elle être montée de façon fixe ?"
+      },
+      "a": [
+        {
+          "de": "Weil der Satellit in 35786 km Höhe über dem Äquator in 24 h einmal um die Erde läuft und deshalb scheinbar stillsteht",
+          "fr": "Parce que le satellite, à 35 786 km d'altitude au-dessus de l'équateur, fait un tour de la Terre en 24 h et paraît donc immobile"
+        },
+        {
+          "de": "Weil GEO-Satelliten sehr niedrig fliegen",
+          "fr": "Parce que les satellites GEO volent très bas"
+        },
+        {
+          "de": "Weil das Signal überall gleich stark ist und die Richtung keine Rolle spielt",
+          "fr": "Parce que le signal est partout de la même intensité et que la direction n'a pas d'importance"
+        },
+        {
+          "de": "Weil der Satellit seine Antenne der Schüssel nachführt",
+          "fr": "Parce que le satellite oriente son antenne vers la parabole"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der geostationäre Satellit dreht sich synchron mit der Erde und bleibt von der Erde aus gesehen am gleichen Punkt.",
+        "fr": "Le satellite géostationnaire tourne en synchronisme avec la Terre et reste, vu depuis la Terre, au même point."
+      }
+    },
+    {
+      "id": "net-009",
+      "stufe": 3,
+      "f": {
+        "de": "GEO-Höhe 35786 km, Lichtgeschwindigkeit etwa 300000 km/s. Wie lange braucht ein Signal von der Bodenstation zum Satelliten und wieder zur Erde (mindestens)?",
+        "fr": "Altitude GEO 35 786 km, vitesse de la lumière environ 300 000 km/s. Combien de temps met au minimum un signal pour aller de la station au sol au satellite et revenir sur Terre ?"
+      },
+      "a": [
+        "Etwa 120 ms",
+        "Etwa 240 ms",
+        "Etwa 12 ms",
+        "Etwa 2,4 s"
+      ],
+      "r": 1,
+      "e": {
+        "de": "Eine Strecke: 35786 km / 300000 km/s ≈ 0,119 s ≈ 120 ms. Hoch und runter ≈ 240 ms; schräge Wege und Verarbeitung ergeben in der Praxis etwa 240–280 ms.",
+        "fr": "Un trajet : 35 786 km / 300 000 km/s ≈ 0,119 s ≈ 120 ms. Montée et descente ≈ 240 ms ; les trajets obliques et le traitement donnent en pratique environ 240–280 ms."
+      }
+    },
+    {
+      "id": "net-010",
+      "stufe": 2,
+      "f": {
+        "de": "Warum eignen sich LEO-Konstellationen besser für Videokonferenzen als GEO-Satelliten?",
+        "fr": "Pourquoi les constellations LEO conviennent-elles mieux à la visioconférence que les satellites GEO ?"
+      },
+      "a": [
+        {
+          "de": "Weil LEO-Satelliten mehr Sendeleistung haben",
+          "fr": "Parce que les satellites LEO ont une puissance d'émission plus élevée"
+        },
+        {
+          "de": "Weil die kurzen Wege eine viel kleinere Laufzeit ergeben",
+          "fr": "Parce que les trajets courts entraînent un temps de propagation beaucoup plus faible"
+        },
+        {
+          "de": "Weil LEO-Satelliten feststehen",
+          "fr": "Parce que les satellites LEO sont fixes"
+        },
+        {
+          "de": "Weil sie Glasfaser statt Funk verwenden",
+          "fr": "Parce qu'ils utilisent la fibre optique au lieu de la radio"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Bei wenigen hundert Kilometern Höhe liegt die Laufzeit im Bereich weniger Millisekunden statt mehrerer hundert.",
+        "fr": "À quelques centaines de kilomètres d'altitude, le temps de propagation est de l'ordre de quelques millisecondes au lieu de plusieurs centaines."
+      }
+    },
+    {
+      "id": "net-011",
+      "stufe": 1,
+      "f": {
+        "de": "Bei welcher Topologie sind alle Teilnehmer an einen zentralen Knoten angeschlossen?",
+        "fr": "Dans quelle topologie tous les participants sont-ils reliés à un nœud central ?"
+      },
+      "a": [
+        "Bus",
+        "Ring",
+        {
+          "de": "Stern",
+          "fr": "Étoile"
+        },
+        {
+          "de": "Masche",
+          "fr": "Maille"
+        }
+      ],
+      "r": 2,
+      "e": {
+        "de": "Beim Stern führt jede Leitung zum zentralen Switch; heutige Ethernet-Netze sind sternförmig aufgebaut.",
+        "fr": "En étoile, chaque ligne va au switch central ; les réseaux Ethernet actuels sont en topologie étoile."
+      }
+    },
+    {
+      "id": "net-012",
+      "stufe": 2,
+      "f": {
+        "de": "Was ist der Nachteil einer Sterntopologie?",
+        "fr": "Quel est l'inconvénient d'une topologie en étoile ?"
+      },
+      "a": [
+        {
+          "de": "Fällt eine Leitung aus, ist das ganze Netz gestört.",
+          "fr": "Si une ligne tombe en panne, tout le réseau est perturbé."
+        },
+        {
+          "de": "Fällt der zentrale Knoten aus, sind alle Teilnehmer getrennt.",
+          "fr": "Si le nœud central tombe en panne, tous les participants sont coupés."
+        },
+        {
+          "de": "Daten laufen immer im Kreis.",
+          "fr": "Les données circulent toujours en boucle."
+        },
+        {
+          "de": "Es können nur zwei Teilnehmer angeschlossen werden.",
+          "fr": "Seuls deux participants peuvent être raccordés."
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Der zentrale Knoten ist ein Einzelfehlerpunkt; der Ausfall einer einzelnen Leitung betrifft dagegen nur einen Teilnehmer.",
+        "fr": "Le nœud central est un point de défaillance unique ; en revanche, la panne d'une ligne individuelle ne touche qu'un seul participant."
+      }
+    },
+    {
+      "id": "net-013",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Topologie bietet die höchste Ausfallsicherheit, weil es mehrere Wege zwischen den Knoten gibt?",
+        "fr": "Quelle topologie offre la plus grande disponibilité, car il existe plusieurs chemins entre les nœuds ?"
+      },
+      "a": [
+        "Bus",
+        {
+          "de": "Stern",
+          "fr": "Étoile"
+        },
+        "Baum",
+        {
+          "de": "Masche (vermascht)",
+          "fr": "Maille (maillée)"
+        }
+      ],
+      "r": 3,
+      "e": {
+        "de": "Im vermaschten Netz gibt es Ersatzwege; fällt eine Verbindung aus, nehmen die Daten einen anderen Weg. Das Internet und Mesh-Funknetze arbeiten so.",
+        "fr": "Dans le réseau maillé, il y a des chemins de secours ; si une liaison tombe, les données prennent un autre chemin. C'est le principe d'Internet et des réseaux radio maillés."
+      }
+    },
+    {
+      "id": "net-014",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Topologie entsteht, wenn mehrere Sterne über übergeordnete Switches hierarchisch verbunden werden?",
+        "fr": "Quelle topologie obtient-on en reliant hiérarchiquement plusieurs étoiles via des switchs supérieurs ?"
+      },
+      "a": [
+        "Ring",
+        "Baum",
+        "Bus",
+        {
+          "de": "Masche",
+          "fr": "Maille"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Ein Baum ist eine Hierarchie von Sternen, z. B. Gebäudeswitch – Etagenswitch – Endgeräte.",
+        "fr": "Un arbre est une hiérarchie d'étoiles, p. ex. switch de bâtiment – switch d'étage – équipements terminaux."
+      }
+    },
+    {
+      "id": "net-015",
+      "stufe": 1,
+      "f": {
+        "de": "Welches Gerät verbindet das Heimnetz mit dem Internet und vergibt meist die IP-Adressen?",
+        "fr": "Quel appareil relie le réseau domestique à Internet et attribue le plus souvent les adresses IP ?"
+      },
+      "a": [
+        {
+          "de": "Switch",
+          "fr": "Switch"
+        },
+        {
+          "de": "Router",
+          "fr": "Routeur"
+        },
+        {
+          "de": "Repeater",
+          "fr": "Répéteur"
+        },
+        {
+          "de": "Patchfeld",
+          "fr": "Panneau de brassage"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Der Router verbindet verschiedene Netze, übersetzt per NAT und enthält meist den DHCP-Server.",
+        "fr": "Le routeur relie différents réseaux, traduit par NAT et contient en général le serveur DHCP."
+      }
+    },
+    {
+      "id": "net-016",
+      "stufe": 1,
+      "f": {
+        "de": "Wozu dient ein Access Point?",
+        "fr": "À quoi sert un point d'accès ?"
+      },
+      "a": [
+        {
+          "de": "Er verbindet Funkgeräte (WLAN) mit dem kabelgebundenen Netz.",
+          "fr": "Il relie les équipements radio (WLAN) au réseau câblé."
+        },
+        {
+          "de": "Er wandelt Glasfaser in Kupfer.",
+          "fr": "Il convertit la fibre optique en cuivre."
+        },
+        {
+          "de": "Er schützt das Netz vor Angriffen.",
+          "fr": "Il protège le réseau contre les attaques."
+        },
+        {
+          "de": "Er verteilt Strom an die Geräte.",
+          "fr": "Il distribue l'électricité aux équipements."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der Access Point ist die Brücke zwischen WLAN und LAN.",
+        "fr": "Le point d'accès est le pont entre le WLAN et le LAN."
+      }
+    },
+    {
+      "id": "net-017",
+      "stufe": 1,
+      "f": {
+        "de": "Welches Gerät schließt beim Kunden die Glasfaser ab (FTTH) und wandelt das optische Signal in Ethernet?",
+        "fr": "Quel équipement termine la fibre optique chez le client (FTTH) et convertit le signal optique en Ethernet ?"
+      },
+      "a": [
+        "ONT",
+        {
+          "de": "Switch",
+          "fr": "Switch"
+        },
+        {
+          "de": "Access Point",
+          "fr": "Point d'accès"
+        },
+        {
+          "de": "Firewall",
+          "fr": "Pare-feu"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Das ONT (Optical Network Terminal) ist der Abschluss des Glasfasernetzes im Haus; dahinter folgt der Router.",
+        "fr": "L'ONT (Optical Network Terminal) est la terminaison du réseau fibre dans la maison ; le routeur se trouve derrière."
+      }
+    },
+    {
+      "id": "net-018",
+      "stufe": 2,
+      "f": {
+        "de": "Wozu dient ein Medienkonverter?",
+        "fr": "À quoi sert un convertisseur de média ?"
+      },
+      "a": [
+        {
+          "de": "Er übersetzt KNX in DALI.",
+          "fr": "Il traduit KNX en DALI."
+        },
+        {
+          "de": "Er wandelt zwischen zwei Übertragungsmedien, z. B. Glasfaser und Kupfer-Ethernet, ohne die Daten zu verändern.",
+          "fr": "Il convertit entre deux médias de transmission, p. ex. fibre optique et Ethernet cuivre, sans modifier les données."
+        },
+        {
+          "de": "Er komprimiert Videodaten.",
+          "fr": "Il compresse les données vidéo."
+        },
+        {
+          "de": "Er vergibt IP-Adressen.",
+          "fr": "Il attribue des adresses IP."
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Der Medienkonverter arbeitet auf Schicht 1; er ändert nur das Medium, nicht das Protokoll.",
+        "fr": "Le convertisseur de média travaille à la couche 1 ; il ne change que le support de transmission, pas le protocole."
+      }
+    },
+    {
+      "id": "net-019",
+      "stufe": 2,
+      "f": {
+        "de": "Was ist der Unterschied zwischen einem WLAN-Repeater und einem Mesh-System?",
+        "fr": "Quelle est la différence entre un répéteur WLAN et un système maillé ?"
+      },
+      "a": [
+        {
+          "de": "Der Repeater wiederholt das Signal einer Basis; Mesh-Knoten bilden ein gemeinsames Netz, stimmen sich ab und leiten Geräte zum besten Knoten.",
+          "fr": "Le répéteur répète le signal d'une base ; les nœuds maillés forment un réseau commun, se coordonnent et dirigent les équipements vers le meilleur nœud."
+        },
+        {
+          "de": "Mesh arbeitet nur mit Kabel.",
+          "fr": "Le maillage fonctionne uniquement avec des câbles."
+        },
+        {
+          "de": "Der Repeater verdoppelt die Datenrate.",
+          "fr": "Le répéteur double le débit."
+        },
+        {
+          "de": "Es gibt keinen Unterschied.",
+          "fr": "Il n'y a aucune différence."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Ein einfacher Repeater halbiert oft die nutzbare Datenrate und bildet ein eigenes Netz; Mesh-Knoten verwalten das Netz gemeinsam mit einem Namen.",
+        "fr": "Un simple répéteur divise souvent par deux le débit utile et crée un réseau distinct ; les nœuds maillés gèrent le réseau ensemble sous un même nom."
+      }
+    },
+    {
+      "id": "net-020",
+      "stufe": 1,
+      "f": {
+        "de": "Welche Aufgabe hat eine Firewall?",
+        "fr": "Quel est le rôle d'un pare-feu ?"
+      },
+      "a": [
+        {
+          "de": "Sie filtert den Datenverkehr nach Regeln und blockiert unerlaubte Verbindungen.",
+          "fr": "Il filtre le trafic selon des règles et bloque les connexions non autorisées."
+        },
+        {
+          "de": "Sie verstärkt das WLAN-Signal.",
+          "fr": "Il amplifie le signal WLAN."
+        },
+        {
+          "de": "Sie wandelt Protokolle der Gebäudeautomation um.",
+          "fr": "Il convertit les protocoles de l'automatisation du bâtiment."
+        },
+        {
+          "de": "Sie schützt Leitungen vor Überspannung.",
+          "fr": "Il protège les lignes contre les surtensions."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die Firewall erlaubt oder sperrt Verbindungen nach Adressen, Ports und Richtung.",
+        "fr": "Le pare-feu autorise ou bloque les connexions en fonction des adresses, des ports et du sens."
+      }
+    },
+    {
+      "id": "net-021",
+      "stufe": 1,
+      "f": {
+        "de": "Wie viele Bit hat eine IPv4-Adresse?",
+        "fr": "Combien de bits compte une adresse IPv4 ?"
+      },
+      "a": [
+        "32",
+        "48",
+        "64",
+        "128"
+      ],
+      "r": 0,
+      "e": {
+        "de": "IPv4: 32 bit in vier Oktetten, z. B. 192.168.1.10. IPv6 hat 128 bit, die MAC-Adresse 48 bit.",
+        "fr": "IPv4 : 32 bits répartis en quatre octets, p. ex. 192.168.1.10. IPv6 compte 128 bits, l'adresse MAC 48 bits."
+      }
+    },
+    {
+      "id": "net-022",
+      "stufe": 2,
+      "f": {
+        "de": "Wozu dient die Subnetzmaske 255.255.255.0?",
+        "fr": "À quoi sert le masque de sous-réseau 255.255.255.0 ?"
+      },
+      "a": [
+        {
+          "de": "Sie legt fest, welcher Teil der IP-Adresse das Netz und welcher den Host bezeichnet.",
+          "fr": "Il définit quelle partie de l'adresse IP désigne le réseau et laquelle désigne l'hôte."
+        },
+        {
+          "de": "Sie verschlüsselt die IP-Adresse.",
+          "fr": "Il chiffre l'adresse IP."
+        },
+        {
+          "de": "Sie gibt die Adresse des DNS-Servers an.",
+          "fr": "Il indique l'adresse du serveur DNS."
+        },
+        {
+          "de": "Sie begrenzt die Datenrate.",
+          "fr": "Il limite le débit."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Bei 255.255.255.0 (/24) bilden die ersten drei Oktette das Netz, das letzte den Host.",
+        "fr": "Avec 255.255.255.0 (/24), les trois premiers octets forment le réseau, le dernier identifie l'hôte."
+      }
+    },
+    {
+      "id": "net-023",
+      "stufe": 3,
+      "f": {
+        "de": "Wie viele Geräte (Hosts) können in einem Netz /24 adressiert werden?",
+        "fr": "Combien d'équipements (hôtes) peuvent être adressés dans un réseau /24 ?"
+      },
+      "a": [
+        "256",
+        "254",
+        "255",
+        "24"
+      ],
+      "r": 1,
+      "e": {
+        "de": "8 Host-Bit ergeben 2⁸ = 256 Adressen; Netzadresse (.0) und Broadcast (.255) fallen weg: 256 − 2 = 254.",
+        "fr": "8 bits d'hôtes donnent 2⁸ = 256 adresses ; l'adresse réseau (.0) et le broadcast (.255) sont à exclure : 256 − 2 = 254."
+      }
+    },
+    {
+      "id": "net-024",
+      "stufe": 3,
+      "f": {
+        "de": "Netz 192.168.10.0/24. Welche Adresse ist die Broadcast-Adresse?",
+        "fr": "Réseau 192.168.10.0/24. Quelle adresse est l'adresse de diffusion ?"
+      },
+      "a": [
+        "192.168.10.0",
+        "192.168.10.1",
+        "192.168.10.255",
+        "192.168.10.254"
+      ],
+      "r": 2,
+      "e": {
+        "de": "Alle Host-Bit auf 1 ergeben die Broadcast-Adresse .255; .0 ist die Netzadresse, .1 und .254 sind normale Hosts.",
+        "fr": "Tous les bits d'hôte à 1 donnent l'adresse de diffusion .255 ; .0 est l'adresse de réseau, .1 et .254 sont des hôtes normaux."
+      }
+    },
+    {
+      "id": "net-025",
+      "stufe": 3,
+      "f": {
+        "de": "Router 192.168.1.1, Maske 255.255.255.0. Welche IP-Adresse kann ein KNX-IP-Interface im selben Netz erhalten?",
+        "fr": "Routeur 192.168.1.1, masque 255.255.255.0. Quelle adresse IP une interface KNX-IP dans le même réseau peut-elle recevoir ?"
+      },
+      "a": [
+        "192.168.2.50",
+        "192.168.1.50",
+        "192.168.1.255",
+        "192.168.1.1"
+      ],
+      "r": 1,
+      "e": {
+        "de": "Die Adresse muss im Netz 192.168.1.x liegen, darf nicht .0 oder .255 sein und nicht schon vom Router (.1) belegt sein.",
+        "fr": "L'adresse doit se trouver dans le réseau 192.168.1.x, ne pas être .0 ou .255 et ne pas déjà être attribuée au routeur (.1)."
+      }
+    },
+    {
+      "id": "net-026",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Adressen gehören zu den privaten IPv4-Bereichen? Mehrere Antworten sind richtig.",
+        "fr": "Quelles adresses appartiennent aux plages IPv4 privées ? Plusieurs réponses sont correctes."
+      },
+      "a": [
+        "10.0.0.5",
+        "172.16.4.2",
+        "192.168.0.20",
+        "8.8.8.8"
+      ],
+      "r": [
+        0,
+        1,
+        2
+      ],
+      "e": {
+        "de": "Private Bereiche: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16. 8.8.8.8 ist eine öffentliche Adresse.",
+        "fr": "Plages privées : 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16. 8.8.8.8 est une adresse publique."
+      }
+    },
+    {
+      "id": "net-027",
+      "stufe": 1,
+      "f": {
+        "de": "Was macht DHCP?",
+        "fr": "Que fait DHCP ?"
+      },
+      "a": [
+        {
+          "de": "Es vergibt Geräten automatisch IP-Adresse, Maske, Gateway und DNS-Server.",
+          "fr": "Il attribue automatiquement aux appareils l'adresse IP, le masque, la passerelle et le serveur DNS."
+        },
+        {
+          "de": "Es übersetzt Namen in IP-Adressen.",
+          "fr": "Il traduit les noms en adresses IP."
+        },
+        {
+          "de": "Es verschlüsselt das WLAN.",
+          "fr": "Il chiffre le WLAN."
+        },
+        {
+          "de": "Es verbindet zwei VLANs.",
+          "fr": "Il relie deux VLAN."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der DHCP-Server (meist im Router) verteilt die Netzwerkeinstellungen; Namen übersetzt DNS.",
+        "fr": "Le serveur DHCP (généralement dans le routeur) distribue les réglages réseau ; DNS traduit les noms."
+      }
+    },
+    {
+      "id": "net-028",
+      "stufe": 2,
+      "f": {
+        "de": "Warum bekommen Geräte der Gebäudeautomation (z. B. ein KNX-IP-Router) meist eine feste IP-Adresse oder eine DHCP-Reservierung?",
+        "fr": "Pourquoi les équipements d'automatisation du bâtiment (p. ex. un routeur KNX-IP) reçoivent-ils généralement une adresse IP fixe ou une réservation DHCP ?"
+      },
+      "a": [
+        {
+          "de": "Weil sie sonst schneller werden",
+          "fr": "Parce que sinon ils deviennent plus rapides"
+        },
+        {
+          "de": "Weil Visualisierung und Programmierung sie immer unter derselben Adresse finden müssen",
+          "fr": "Parce que la visualisation et la programmation doivent toujours les trouver à la même adresse"
+        },
+        {
+          "de": "Weil DHCP nur für Smartphones funktioniert",
+          "fr": "Parce que DHCP ne fonctionne que pour les smartphones"
+        },
+        {
+          "de": "Weil feste Adressen verschlüsselt sind",
+          "fr": "Parce que les adresses fixes sont chiffrées"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Wechselt die Adresse, finden Server, Visualisierung oder ETS das Gerät nicht mehr.",
+        "fr": "Si l'adresse change, les serveurs, la visualisation ou ETS ne trouvent plus l'équipement."
+      }
+    },
+    {
+      "id": "net-029",
+      "stufe": 2,
+      "f": {
+        "de": "Was leistet NAT im Heimrouter?",
+        "fr": "Que fait le NAT dans un routeur domestique ?"
+      },
+      "a": [
+        {
+          "de": "Es übersetzt die vielen privaten Adressen im Haus auf die eine öffentliche Adresse des Anschlusses.",
+          "fr": "Il traduit les nombreuses adresses privées de la maison en l'unique adresse publique du raccordement."
+        },
+        {
+          "de": "Es teilt das Netz in VLANs.",
+          "fr": "Il divise le réseau en VLAN."
+        },
+        {
+          "de": "Es wandelt IPv4 in MAC-Adressen um.",
+          "fr": "Il convertit IPv4 en adresses MAC."
+        },
+        {
+          "de": "Es vergibt Namen an Geräte.",
+          "fr": "Il attribue des noms aux appareils."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Network Address Translation: Von außen ist nur die öffentliche Adresse sichtbar; der Router merkt sich, welche Antwort zu welchem Gerät gehört.",
+        "fr": "Network Address Translation : de l'extérieur, seule l'adresse publique est visible ; le routeur mémorise quelle réponse revient à quel équipement."
+      }
+    },
+    {
+      "id": "net-030",
+      "stufe": 1,
+      "f": {
+        "de": "Was ist ein wichtiger Grund für IPv6?",
+        "fr": "Quelle est une raison importante de passer à IPv6 ?"
+      },
+      "a": [
+        {
+          "de": "IPv4-Adressen sind knapp; IPv6 bietet mit 128 bit einen sehr großen Adressraum.",
+          "fr": "Les adresses IPv4 se font rares ; IPv6 offre avec 128 bits un espace d'adressage très vaste."
+        },
+        {
+          "de": "IPv6 braucht keine Router mehr.",
+          "fr": "IPv6 n'a plus besoin de routeurs."
+        },
+        {
+          "de": "IPv6 funktioniert nur über Funk.",
+          "fr": "IPv6 fonctionne uniquement en radio."
+        },
+        {
+          "de": "IPv6 ersetzt die MAC-Adresse.",
+          "fr": "IPv6 remplace l'adresse MAC."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Mit 32 bit gibt es nur rund 4,3 Milliarden IPv4-Adressen; IPv6 schreibt 128 bit in acht Hexadezimal-Gruppen.",
+        "fr": "Avec 32 bits, il n'existe qu'environ 4,3 milliards d'adresses IPv4 ; IPv6 écrit 128 bits en huit groupes hexadécimaux."
+      }
+    },
+    {
+      "id": "net-031",
+      "stufe": 2,
+      "f": {
+        "de": "Was bewirkt ein VLAN?",
+        "fr": "Quel est l'effet d'un VLAN ?"
+      },
+      "a": [
+        {
+          "de": "Es teilt ein physisches Netz logisch in getrennte Netze, z. B. Büro, Gebäudeautomation und Gäste.",
+          "fr": "Il divise logiquement un réseau physique en réseaux séparés, p. ex. bureau, automatisation du bâtiment et invités."
+        },
+        {
+          "de": "Es verdoppelt die Datenrate eines Switches.",
+          "fr": "Il double le débit d'un switch."
+        },
+        {
+          "de": "Es verbindet Glasfaser mit Kupfer.",
+          "fr": "Il relie la fibre optique au cuivre."
+        },
+        {
+          "de": "Es ist ein besonders schnelles WLAN.",
+          "fr": "C'est un WLAN particulièrement rapide."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Geräte in verschiedenen VLANs sehen sich nicht direkt; Verkehr zwischen ihnen läuft über einen Router oder eine Firewall mit Regeln.",
+        "fr": "Les équipements situés dans des VLAN différents ne se voient pas directement ; le trafic entre eux passe par un routeur ou un pare-feu avec des règles."
+      }
+    },
+    {
+      "id": "net-032",
+      "stufe": 1,
+      "f": {
+        "de": "Welche Ebene steht an der Spitze der Automatisierungspyramide?",
+        "fr": "Quel niveau se trouve au sommet de la pyramide d'automatisation ?"
+      },
+      "a": [
+        {
+          "de": "Feldebene",
+          "fr": "Niveau terrain"
+        },
+        {
+          "de": "Automationsebene",
+          "fr": "Niveau automatisation"
+        },
+        {
+          "de": "Managementebene (Leitebene)",
+          "fr": "Niveau gestion (niveau de conduite)"
+        },
+        {
+          "de": "Sensorebene",
+          "fr": "Niveau capteurs"
+        }
+      ],
+      "r": 2,
+      "e": {
+        "de": "Oben stehen Bedienung, Auswertung und Leittechnik; darunter die Automationsebene mit DDC und SPS, unten die Feldebene mit Sensoren und Aktoren.",
+        "fr": "En haut se trouvent la conduite, l'analyse et la GTC ; en dessous le niveau automatisation avec DDC et API, en bas le niveau terrain avec capteurs et actionneurs."
+      }
+    },
+    {
+      "id": "net-033",
+      "stufe": 2,
+      "f": {
+        "de": "Was ist ein SCADA-System?",
+        "fr": "Qu'est-ce qu'un système SCADA ?"
+      },
+      "a": [
+        {
+          "de": "Ein Feldbus für Jalousien",
+          "fr": "Un bus de terrain pour stores à lamelles"
+        },
+        {
+          "de": "Ein System zum Überwachen, Bedienen und Aufzeichnen einer Anlage auf der Managementebene",
+          "fr": "Un système de surveillance, de commande et d'enregistrement d'une installation au niveau gestion"
+        },
+        {
+          "de": "Ein Sensor für Feuchte",
+          "fr": "Un capteur d'humidité"
+        },
+        {
+          "de": "Ein Stecker für Glasfaser",
+          "fr": "Un connecteur pour fibre optique"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "SCADA (Supervisory Control and Data Acquisition) zeigt Anlagenbilder, Alarme und Verläufe; in der Gebäudetechnik entspricht es der GLT.",
+        "fr": "SCADA (Supervisory Control and Data Acquisition) affiche les synoptiques d'installation, les alarmes et les courbes d'évolution ; dans le bâtiment, cela correspond à la GTC."
+      }
+    },
+    {
+      "id": "net-034",
+      "stufe": 2,
+      "f": {
+        "de": "Wie sollte ein Netz der Gebäudeautomation aus Sicht der IT-Sicherheit aufgebaut sein?",
+        "fr": "Comment un réseau d'automatisation du bâtiment doit-il être conçu du point de vue de la sécurité informatique ?"
+      },
+      "a": [
+        {
+          "de": "Alle Geräte im selben Netz wie das Gäste-WLAN, damit alles erreichbar ist",
+          "fr": "Tous les appareils dans le même réseau que le Wi-Fi invités, pour que tout soit accessible"
+        },
+        {
+          "de": "Getrennt in eigenem Netz bzw. VLAN, Übergänge nur über Firewall mit Regeln",
+          "fr": "Séparé dans un réseau ou un VLAN propre, avec des passerelles uniquement via un pare-feu à règles"
+        },
+        {
+          "de": "Direkt mit öffentlicher IP-Adresse am Internet",
+          "fr": "Directement avec une adresse IP publique sur Internet"
+        },
+        {
+          "de": "Ohne Passwort, damit der Service schnell arbeiten kann",
+          "fr": "Sans mot de passe, pour que le service puisse travailler rapidement"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Segmentierung begrenzt den Schaden: Ein gekapertes Gerät im Gästenetz erreicht die Steuerung der Anlage nicht.",
+        "fr": "La segmentation limite les dégâts : un équipement compromis sur le réseau invité n'atteint pas la commande de l'installation."
+      }
+    },
+    {
+      "id": "net-035",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Maßnahmen erhöhen die Sicherheit eines Smart-Home-Netzes? Mehrere Antworten sind richtig.",
+        "fr": "Quelles mesures augmentent la sécurité d'un réseau domotique ? Plusieurs réponses sont correctes."
+      },
+      "a": [
+        {
+          "de": "Standardpasswörter bei der Inbetriebnahme ändern",
+          "fr": "Modifier les mots de passe par défaut à la mise en service"
+        },
+        {
+          "de": "Firmware-Updates regelmäßig einspielen",
+          "fr": "Installer régulièrement les mises à jour de firmware"
+        },
+        {
+          "de": "Fernwartung über VPN statt über offene Ports",
+          "fr": "Téléassistance via VPN au lieu de ports ouverts"
+        },
+        {
+          "de": "Port-Weiterleitung auf die Visualisierung für bequemen Zugriff",
+          "fr": "Transfert de port vers la visualisation pour un accès confortable"
+        }
+      ],
+      "r": [
+        0,
+        1,
+        2
+      ],
+      "e": {
+        "de": "Offene Ports machen Geräte im Internet auffindbar; ein VPN baut einen verschlüsselten Tunnel nur für Berechtigte auf.",
+        "fr": "Les ports ouverts rendent les équipements visibles sur Internet ; un VPN établit un tunnel chiffré réservé aux personnes autorisées."
+      }
+    },
+    {
+      "id": "net-036",
+      "stufe": 3,
+      "f": {
+        "de": "Ein Elektriker soll eine Anlage aus der Ferne warten. Welche Lösung ist richtig?",
+        "fr": "Un électricien doit assurer la maintenance d'une installation à distance. Quelle solution est correcte ?"
+      },
+      "a": [
+        {
+          "de": "Port-Weiterleitung des KNX-IP-Interfaces ins Internet",
+          "fr": "Transfert de port de l'interface KNX-IP vers Internet"
+        },
+        {
+          "de": "VPN-Zugang zum Netz der Gebäudeautomation mit eigenem Benutzer und starkem Passwort",
+          "fr": "Accès VPN au réseau de l'automatisation du bâtiment avec un utilisateur propre et un mot de passe fort"
+        },
+        {
+          "de": "Das Passwort des Kunden per Kurznachricht schicken lassen",
+          "fr": "Se faire envoyer le mot de passe du client par SMS"
+        },
+        {
+          "de": "Die Firewall dauerhaft ausschalten",
+          "fr": "Désactiver le pare-feu de façon permanente"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Ein VPN verschlüsselt den Zugang und lässt sich je Benutzer sperren; offen ins Internet gestellte Bus-Schnittstellen sind ein bekanntes Einfallstor.",
+        "fr": "Un VPN chiffre l'accès et peut être bloqué par utilisateur ; les interfaces de bus exposées directement sur Internet sont une porte d'entrée connue."
+      }
+    },
+    {
+      "id": "net-037",
+      "stufe": 1,
+      "f": {
+        "de": "Was verbindet die Tertiärverkabelung?",
+        "fr": "Que relie le câblage tertiaire ?"
+      },
+      "a": [
+        {
+          "de": "Verschiedene Gebäude eines Geländes",
+          "fr": "Différents bâtiments d'un site"
+        },
+        {
+          "de": "Die Etagen eines Gebäudes",
+          "fr": "Les étages d'un bâtiment"
+        },
+        {
+          "de": "Den Etagenverteiler mit der Anschlussdose am Arbeitsplatz",
+          "fr": "Le répartiteur d'étage à la prise de raccordement du poste de travail"
+        },
+        {
+          "de": "Den Router mit dem Internet",
+          "fr": "Le routeur avec Internet"
+        }
+      ],
+      "r": 2,
+      "e": {
+        "de": "Primär: Gelände (zwischen Gebäuden), sekundär: Gebäude (zwischen Etagen), tertiär: Etage bis zur Anschlussdose.",
+        "fr": "Primaire : le site (entre bâtiments), secondaire : le bâtiment (entre étages), tertiaire : de l'étage jusqu'à la prise de raccordement."
+      }
+    },
+    {
+      "id": "net-038",
+      "stufe": 2,
+      "f": {
+        "de": "Welches Medium wird für die Primärverkabelung zwischen Gebäuden bevorzugt?",
+        "fr": "Quel support est privilégié pour le câblage primaire entre bâtiments ?"
+      },
+      "a": [
+        {
+          "de": "Glasfaser",
+          "fr": "Fibre optique"
+        },
+        {
+          "de": "Ungeschirmtes Cat-5e-Kabel",
+          "fr": "Câble Cat 5e non blindé"
+        },
+        {
+          "de": "Koaxialkabel 75 Ω",
+          "fr": "Câble coaxial 75 Ω"
+        },
+        {
+          "de": "KNX-Leitung",
+          "fr": "Ligne KNX"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Zwischen Gebäuden sind die Strecken lang und es gibt Potentialunterschiede; Glasfaser überbrückt beides und trennt galvanisch.",
+        "fr": "Entre les bâtiments, les distances sont longues et il y a des différences de potentiel ; la fibre optique surmonte les deux problèmes et assure l'isolement galvanique."
+      }
+    },
+    {
+      "id": "net-039",
+      "stufe": 2,
+      "f": {
+        "de": "Wie teilt sich die maximale Kanallänge von 100 m bei Twisted-Pair-Kupfer auf?",
+        "fr": "Comment se répartit la longueur maximale de canal de 100 m en paire torsadée cuivre ?"
+      },
+      "a": [
+        {
+          "de": "90 m fest verlegtes Installationskabel plus zusammen 10 m Patchkabel",
+          "fr": "90 m de câble d'installation posé à demeure plus 10 m de cordons de raccordement au total"
+        },
+        {
+          "de": "50 m Installationskabel plus 50 m Patchkabel",
+          "fr": "50 m de câble d'installation plus 50 m de cordons de raccordement"
+        },
+        {
+          "de": "100 m Installationskabel plus beliebig lange Patchkabel",
+          "fr": "100 m de câble d'installation plus des cordons de raccordement de longueur quelconque"
+        },
+        {
+          "de": "80 m Installationskabel plus 20 m Patchkabel",
+          "fr": "80 m de câble d'installation plus 20 m de cordons de raccordement"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die feste Installationsstrecke ist auf 90 m begrenzt; für Patchkabel an beiden Enden bleiben 10 m.",
+        "fr": "La liaison posée à demeure est limitée à 90 m ; il reste 10 m pour les cordons de raccordement aux deux extrémités."
+      }
+    },
+    {
+      "id": "net-040",
+      "stufe": 3,
+      "f": {
+        "de": "Ein Etagenverteiler soll Räume in 95 m Kabelweg versorgen. Was ist die normgerechte Lösung?",
+        "fr": "Un répartiteur d'étage doit desservir des locaux situés à 95 m de câble. Quelle est la solution conforme à la norme ?"
+      },
+      "a": [
+        {
+          "de": "Längeres Patchkabel verwenden",
+          "fr": "Utiliser un cordon de raccordement plus long"
+        },
+        {
+          "de": "Einen weiteren Verteiler näher an den Räumen setzen oder eine Glasfaserstrecke mit Switch einplanen",
+          "fr": "Placer un répartiteur supplémentaire plus près des locaux ou prévoir une liaison fibre optique avec switch"
+        },
+        {
+          "de": "Kabel einfach verlegen, 5 m machen nichts",
+          "fr": "Poser simplement le câble, 5 m ne changent rien"
+        },
+        {
+          "de": "Zwei Kabel parallel verlegen",
+          "fr": "Poser deux câbles en parallèle"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Die Installationsstrecke darf 90 m nicht überschreiten; ein näher gelegener Verteiler oder eine LWL-Zuleitung zu einem Unterverteiler hält die Grenze ein.",
+        "fr": "La liaison d'installation ne doit pas dépasser 90 m ; un répartiteur plus proche ou une liaison en fibre optique vers un sous-répartiteur permet de respecter cette limite."
+      }
+    }
+  ]
+}

@@ -1,0 +1,2019 @@
+{
+  "id": "b4-hotel",
+  "welt": "building",
+  "nr": 4,
+  "titel": {
+    "de": "Hotel mit 60 Zimmern",
+    "fr": "Hôtel avec 60 chambres"
+  },
+  "kurz": {
+    "de": "Zimmersteuerung mit Kartenschalter und Fan-Coil, Kopplung ans Buchungssystem, M-Bus-Zähler, Küche, Wellness und getrennte Netze.",
+    "fr": "Commande des chambres avec interrupteur à carte et ventilo-convecteur, couplage au système de réservation, compteurs M-Bus, cuisine, espace wellness et réseaux séparés."
+  },
+  "lage": {
+    "de": "Ein Stadthotel mit 60 Zimmern auf vier Etagen, Restaurant mit Großküche und Wellnessbereich wird modernisiert. Jedes Zimmer erhält eine KNX-Zimmersteuerung mit Kartenschalter und Fensterkontakt sowie einen Gebläsekonvektor (Fan-Coil) mit drei Lüfterstufen und getrennten Ventilen für Heizen und Kühlen; über ein Gateway kennt die Zimmersteuerung den Belegungsstand aus dem Buchungssystem. Wärme- und Wasserzähler werden über M-Bus ausgelesen, Küche und Sauna sind abgesichert, Brandschutztüren werden über die Brandmeldeanlage freigegeben. Das Gäste-WLAN läuft getrennt vom Technik-Netz, alle Anlagen melden über BACnet an die GLT.",
+    "fr": "Un hôtel urbain de 60 chambres sur quatre étages, avec restaurant, cuisine professionnelle et espace wellness, est modernisé. Chaque chambre reçoit une commande de chambre KNX avec interrupteur à carte et contact de fenêtre, ainsi qu'un ventilo-convecteur (fan-coil) à trois vitesses et des vannes séparées pour le chauffage et le refroidissement ; via une passerelle, la commande de chambre connaît l'état d'occupation enregistré dans le système de réservation. Les compteurs de chaleur et d'eau sont relevés via M-Bus, la cuisine et le sauna sont sécurisés, les portes coupe-feu sont libérées par l'installation de détection incendie. Le Wi-Fi clients fonctionne séparément du réseau technique, toutes les installations remontent via BACnet à la GTB."
+  },
+  "eckdaten": [
+    {
+      "k": {
+        "de": "Zimmer",
+        "fr": "Chambres"
+      },
+      "v": {
+        "de": "60 auf 4 Etagen",
+        "fr": "60 sur 4 étages"
+      }
+    },
+    {
+      "k": {
+        "de": "Zimmerklima",
+        "fr": "Climatisation des chambres"
+      },
+      "v": {
+        "de": "Fan-Coil, 4-Leiter, 3 Stufen",
+        "fr": "Ventilo-convecteur, 4 tubes, 3 vitesses"
+      }
+    },
+    {
+      "k": {
+        "de": "Raumautomation",
+        "fr": "Automatisation des locaux"
+      },
+      "v": "KNX TP"
+    },
+    {
+      "k": {
+        "de": "Zählerbus",
+        "fr": "Bus de compteurs"
+      },
+      "v": "M-Bus"
+    },
+    {
+      "k": {
+        "de": "Gebäudeleittechnik",
+        "fr": "Gestion technique du bâtiment"
+      },
+      "v": "BACnet/IP"
+    },
+    {
+      "k": {
+        "de": "Sauna",
+        "fr": "Sauna"
+      },
+      "v": {
+        "de": "90 °C, Ofen 9 kW",
+        "fr": "90 °C, poêle 9 kW"
+      }
+    },
+    {
+      "k": {
+        "de": "Netz",
+        "fr": "Réseau"
+      },
+      "v": {
+        "de": "Gäste-WLAN und Technik-Netz in getrennten VLANs",
+        "fr": "Wi-Fi clients et réseau technique dans des VLAN séparés"
+      }
+    }
+  ],
+  "stationen": [
+    {
+      "id": "s1",
+      "art": "zuordnen",
+      "feld": "sensorik",
+      "titel": {
+        "de": "Geräte im Hotel nach ihrer Rolle",
+        "fr": "Les équipements de l'hôtel selon leur rôle"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Gerät des Hotels seiner Rolle zu: Sensor, Aktor, Regel- oder Steuergerät oder Netzwerkgerät.",
+        "fr": "Associe chaque équipement de l'hôtel à son rôle : capteur, actionneur, régulateur ou unité de commande, ou équipement réseau."
+      },
+      "hinweis": {
+        "de": "Ein Gateway übersetzt nur zwischen zwei Systemen; es misst nichts und regelt nichts und gehört deshalb zu den Netzwerkgeräten.",
+        "fr": "Une passerelle ne fait que traduire entre deux systèmes ; elle ne mesure rien et ne régule rien, c'est pourquoi elle fait partie des équipements réseau."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "sensor",
+          "t": {
+            "de": "Sensor",
+            "fr": "Capteur"
+          }
+        },
+        {
+          "id": "aktor",
+          "t": {
+            "de": "Aktor",
+            "fr": "Actionneur"
+          }
+        },
+        {
+          "id": "regler",
+          "t": {
+            "de": "Regel- oder Steuergerät",
+            "fr": "Régulateur ou unité de commande"
+          }
+        },
+        {
+          "id": "netz",
+          "t": {
+            "de": "Netzwerkgerät",
+            "fr": "Équipement réseau"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Kartenschalter am Zimmereingang",
+            "fr": "Interrupteur à carte à l'entrée de la chambre"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Er erfasst, ob eine Zimmerkarte steckt, und meldet so die Anwesenheit des Gastes.",
+            "fr": "Il détecte si une carte de chambre est insérée et signale ainsi la présence du client."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Fensterkontakt an der Balkontür",
+            "fr": "Contact de fenêtre sur la porte-fenêtre du balcon"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Er meldet, ob die Balkontür offen oder geschlossen ist.",
+            "fr": "Il signale si la porte-fenêtre du balcon est ouverte ou fermée."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Methan-Gassensor in der Küche",
+            "fr": "Détecteur de méthane dans la cuisine"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Er misst die Gaskonzentration in der Raumluft in Prozent der unteren Explosionsgrenze.",
+            "fr": "Il mesure la concentration de gaz dans l'air ambiant en pourcentage de la limite inférieure d'explosivité."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Temperaturfühler über dem Saunaofen",
+            "fr": "Sonde de température au-dessus du poêle du sauna"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Er misst die Kabinentemperatur für die Saunasteuerung.",
+            "fr": "Elle mesure la température de la cabine pour la commande du sauna."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Präsenzmelder an der Flurdecke",
+            "fr": "Détecteur de présence au plafond du couloir"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Er erfasst Bewegung im Hotelflur und meldet sie an den Bus.",
+            "fr": "Il détecte le mouvement dans le couloir de l'hôtel et le signale sur le bus."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Ventilator des Fan-Coils mit 3 Stufen",
+            "fr": "Ventilateur à 3 vitesses du ventilo-convecteur"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Der Ventilator wälzt die Raumluft über den Wärmeübertrager um und greift so in das Raumklima ein.",
+            "fr": "Le ventilateur fait circuler l'air de la pièce à travers l'échangeur de chaleur et agit ainsi sur le climat de la pièce."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Stellantrieb am Kühlventil des Fan-Coils",
+            "fr": "Servomoteur de la vanne d'eau glacée du ventilo-convecteur"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Er öffnet und schließt das Kaltwasserventil und stellt damit die Kühlleistung.",
+            "fr": "Il ouvre et ferme la vanne d'eau froide et règle ainsi la puissance frigorifique."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Gas-Magnetventil der Küche",
+            "fr": "Électrovanne gaz de la cuisine"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Es sperrt die Gaszufuhr, wenn die Gaswarnanlage auslöst oder die Abluft ausfällt.",
+            "fr": "Elle coupe l'arrivée de gaz lorsque l'installation de détection de gaz se déclenche ou que l'extraction d'air tombe en panne."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Haftmagnet der Brandschutztür",
+            "fr": "Ventouse électromagnétique de la porte coupe-feu"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Er hält die Tür offen und lässt sie los, sobald er stromlos geschaltet wird.",
+            "fr": "Elle maintient la porte ouverte et la relâche dès qu'elle est mise hors tension."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Fan-Coil-Regler im Zimmer (KNX)",
+            "fr": "Régulateur de ventilo-convecteur dans la chambre (KNX)"
+          },
+          "ziel": "regler",
+          "warum": {
+            "de": "Er vergleicht Soll- und Isttemperatur und steuert Ventile und Lüfterstufe an.",
+            "fr": "Il compare la température de consigne et la température réelle et commande les vannes et la vitesse du ventilateur."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Saunasteuerung mit Zeitbegrenzung",
+            "fr": "Commande de sauna avec limitation de temps"
+          },
+          "ziel": "regler",
+          "warum": {
+            "de": "Sie hält die Kabinentemperatur und schaltet den Ofen nach Ablauf der Heizzeit ab.",
+            "fr": "Elle maintient la température de la cabine et arrête le poêle à l'expiration du temps de chauffe."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Brandmelderzentrale (BMZ)",
+            "fr": "Centrale de détection incendie (CDI)"
+          },
+          "ziel": "regler",
+          "warum": {
+            "de": "Sie wertet die Melder aus und steuert Alarm, Türfeststeller und Lüftungsabschaltung an.",
+            "fr": "Elle évalue les détecteurs et commande l'alarme, les dispositifs de maintien des portes et l'arrêt de la ventilation."
+          }
+        },
+        {
+          "id": "k13",
+          "t": {
+            "de": "Gateway Buchungssystem – KNX",
+            "fr": "Passerelle système de réservation – KNX"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Es übersetzt Meldungen des Buchungssystems in KNX-Telegramme und koppelt zwei Systeme.",
+            "fr": "Elle traduit les messages du système de réservation en télégrammes KNX et couple deux systèmes."
+          }
+        },
+        {
+          "id": "k14",
+          "t": {
+            "de": "Firewall zwischen Gäste-WLAN und Technik-Netz",
+            "fr": "Pare-feu entre le Wi-Fi clients et le réseau technique"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Sie verhindert, dass Gästegeräte auf die Gebäudetechnik zugreifen.",
+            "fr": "Il empêche les appareils des clients d'accéder à la technique du bâtiment."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "art": "zuordnen",
+      "feld": "gewerke",
+      "titel": {
+        "de": "Die Gewerke im Hotel",
+        "fr": "Les lots techniques à l'hôtel"
+      },
+      "auftrag": {
+        "de": "Ordne jede Funktion des Hotels dem passenden Gewerk zu.",
+        "fr": "Associe chaque fonction de l'hôtel au lot technique correspondant."
+      },
+      "hinweis": {
+        "de": "Im Hotel ist der Kartenschalter der zentrale Auslöser: Er wirkt zugleich auf Licht, Klima und Energieverbrauch.",
+        "fr": "À l'hôtel, l'interrupteur à carte est le déclencheur central : il agit à la fois sur l'éclairage, la climatisation et la consommation d'énergie."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "licht",
+          "t": {
+            "de": "Beleuchtung",
+            "fr": "Éclairage"
+          }
+        },
+        {
+          "id": "klima",
+          "t": {
+            "de": "Klima",
+            "fr": "Climatisation"
+          }
+        },
+        {
+          "id": "lueftung",
+          "t": {
+            "de": "Lüftung",
+            "fr": "Ventilation"
+          }
+        },
+        {
+          "id": "wasser",
+          "t": {
+            "de": "Sanitär/Wasser",
+            "fr": "Sanitaire/eau"
+          }
+        },
+        {
+          "id": "energie",
+          "t": {
+            "de": "Energie",
+            "fr": "Énergie"
+          }
+        },
+        {
+          "id": "sicherheit",
+          "t": {
+            "de": "Sicherheit",
+            "fr": "Sécurité"
+          }
+        },
+        {
+          "id": "netz",
+          "t": {
+            "de": "Netzwerk",
+            "fr": "Réseau"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Flurbeleuchtung mit Präsenz und Grundhelligkeit 10 %",
+            "fr": "Éclairage du couloir avec détection de présence et luminosité de base 10 %"
+          },
+          "ziel": "licht",
+          "warum": {
+            "de": "Die Steuerung der Flurleuchten gehört zur Beleuchtung.",
+            "fr": "La commande des luminaires de couloir relève de l'éclairage."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Zimmerlicht geht 30 s nach dem Ziehen der Karte aus",
+            "fr": "L'éclairage de la chambre s'éteint 30 s après le retrait de la carte"
+          },
+          "ziel": "licht",
+          "warum": {
+            "de": "Das verzögerte Abschalten der Zimmerleuchten ist eine Funktion der Beleuchtung.",
+            "fr": "L'extinction différée des luminaires de chambre est une fonction de l'éclairage."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Fan-Coil mit 3 Lüfterstufen heizt und kühlt",
+            "fr": "Ventilo-convecteur à 3 vitesses qui chauffe et refroidit"
+          },
+          "ziel": "klima",
+          "warum": {
+            "de": "Der Gebläsekonvektor temperiert das Zimmer im Sommer und Winter und gehört zum Gewerk Klima.",
+            "fr": "Le ventilo-convecteur tempère la chambre en été comme en hiver et fait partie du lot climatisation."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Klima aus bei offener Balkontür",
+            "fr": "Climatisation désactivée lorsque la porte-fenêtre du balcon est ouverte"
+          },
+          "ziel": "klima",
+          "warum": {
+            "de": "Die Fensterkontakt-Abschaltung verhindert, dass gegen die offene Tür geheizt oder gekühlt wird.",
+            "fr": "La coupure par contact de fenêtre évite de chauffer ou de refroidir alors que la porte est ouverte."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Abluft der Großküche über die Hauben",
+            "fr": "Extraction d'air de la cuisine professionnelle par les hottes"
+          },
+          "ziel": "lueftung",
+          "warum": {
+            "de": "Die Küchenabluft führt Dampf, Fett und Gerüche ab und gehört zur Lüftung.",
+            "fr": "L'air extrait de la cuisine évacue vapeur, graisses et odeurs et relève de la ventilation."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Zuluft mit Wärmerückgewinnung für den Wellnessbereich",
+            "fr": "Air neuf avec récupération de chaleur pour l'espace wellness"
+          },
+          "ziel": "lueftung",
+          "warum": {
+            "de": "Die Frischluftversorgung mit Wärmerückgewinnung ist Aufgabe der Lüftungsanlage.",
+            "fr": "L'apport d'air frais avec récupération de chaleur est la tâche de l'installation de ventilation."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Warmwasserzirkulation mit mindestens 55 °C",
+            "fr": "Circulation d'eau chaude sanitaire à au moins 55 °C"
+          },
+          "ziel": "wasser",
+          "warum": {
+            "de": "Die Temperaturhaltung im Trinkwarmwasser dient dem Legionellenschutz und gehört zur Sanitärtechnik.",
+            "fr": "Le maintien en température de l'eau chaude sanitaire sert à la protection contre les légionelles et relève des installations sanitaires."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Wärmezähler je Etage über M-Bus",
+            "fr": "Compteur de chaleur par étage via M-Bus"
+          },
+          "ziel": "energie",
+          "warum": {
+            "de": "Die Erfassung der verbrauchten Wärme dient dem Energiemanagement.",
+            "fr": "La mesure de la chaleur consommée sert à la gestion de l'énergie."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Lastbegrenzung: Sauna und Küche nicht gleichzeitig auf Volllast",
+            "fr": "Délestage : sauna et cuisine pas simultanément à pleine charge"
+          },
+          "ziel": "energie",
+          "warum": {
+            "de": "Das Lastmanagement begrenzt die Leistungsspitze des Hotels und gehört zum Gewerk Energie.",
+            "fr": "La gestion de charge limite la pointe de puissance de l'hôtel et fait partie du lot énergie."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Gaswarnanlage in der Küche",
+            "fr": "Installation de détection de gaz dans la cuisine"
+          },
+          "ziel": "sicherheit",
+          "warum": {
+            "de": "Sie erkennt austretendes Gas und schützt vor Explosion; das ist Sicherheitstechnik.",
+            "fr": "Elle détecte les fuites de gaz et protège contre les explosions ; c'est de la technique de sécurité."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Feststellanlage an den Brandschutztüren der Flure",
+            "fr": "Dispositifs de maintien des portes coupe-feu des couloirs"
+          },
+          "ziel": "sicherheit",
+          "warum": {
+            "de": "Sie schließt die Türen im Brandfall und hält den Rauch aus den Fluchtwegen.",
+            "fr": "Ils ferment les portes en cas d'incendie et empêchent la fumée d'envahir les voies d'évacuation."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Gäste-WLAN in allen Zimmern",
+            "fr": "Wi-Fi invités dans toutes les chambres"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Die Funkanbindung der Gästegeräte ist eine Aufgabe der Netzwerktechnik.",
+            "fr": "La connexion radio des appareils des clients relève de la technique réseau."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "art": "plan",
+      "feld": "aktorik",
+      "titel": {
+        "de": "Ein Hotelzimmer wird ausgestattet",
+        "fr": "Une chambre d'hôtel est équipée"
+      },
+      "auftrag": {
+        "de": "Lege jedes Gerät auf den richtigen Platz im Grundriss des Hotelzimmers mit Flur. Eine Karte gehört nicht in diesen Plan.",
+        "fr": "Place chaque appareil au bon endroit sur le plan de la chambre d'hôtel avec couloir. Une carte ne fait pas partie de ce plan."
+      },
+      "hinweis": {
+        "de": "Der Fan-Coil sitzt meist in der Abhangdecke über dem Vorraum: Dort stört sein Geräusch am wenigsten und er bläst über den Eingangsbereich ins Zimmer.",
+        "fr": "Le ventilo-convecteur se trouve généralement dans le faux-plafond au-dessus du vestibule : c'est là que son bruit gêne le moins, et il souffle depuis l'entrée vers la chambre."
+      },
+      "plan": {
+        "b": 1000,
+        "h": 600,
+        "raeume": [
+          {
+            "x": 20,
+            "y": 20,
+            "w": 360,
+            "h": 190,
+            "t": {
+              "de": "Bad",
+              "fr": "Salle de bains"
+            },
+            "art": "raum"
+          },
+          {
+            "x": 20,
+            "y": 230,
+            "w": 360,
+            "h": 190,
+            "t": {
+              "de": "Vorraum",
+              "fr": "Vestibule"
+            },
+            "art": "raum"
+          },
+          {
+            "x": 400,
+            "y": 20,
+            "w": 420,
+            "h": 400,
+            "t": {
+              "de": "Zimmer",
+              "fr": "Chambre"
+            },
+            "art": "raum"
+          },
+          {
+            "x": 840,
+            "y": 20,
+            "w": 140,
+            "h": 400,
+            "t": {
+              "de": "Balkon",
+              "fr": "Balcon"
+            },
+            "art": "aussen"
+          },
+          {
+            "x": 20,
+            "y": 440,
+            "w": 960,
+            "h": 140,
+            "t": {
+              "de": "Hotelflur",
+              "fr": "Couloir de l'hôtel"
+            },
+            "art": "raum"
+          },
+          {
+            "x": 25,
+            "y": 25,
+            "w": 60,
+            "h": 100,
+            "t": {
+              "de": "Schacht",
+              "fr": "Gaine"
+            },
+            "art": "technik"
+          }
+        ],
+        "linien": [
+          {
+            "p": [
+              [
+                55,
+                125
+              ],
+              [
+                55,
+                250
+              ],
+              [
+                200,
+                250
+              ]
+            ],
+            "art": "rohr",
+            "t": {
+              "de": "4-Leiter",
+              "fr": "4 tubes"
+            }
+          },
+          {
+            "p": [
+              [
+                40,
+                560
+              ],
+              [
+                960,
+                560
+              ]
+            ],
+            "art": "bus",
+            "t": "KNX TP"
+          }
+        ],
+        "texte": [
+          {
+            "x": 500,
+            "y": 592,
+            "t": {
+              "de": "Hotelzimmer, Grundriss",
+              "fr": "Chambre d'hôtel, plan"
+            }
+          }
+        ],
+        "plaetze": [
+          {
+            "id": "p1",
+            "x": 175,
+            "y": 70,
+            "t": {
+              "de": "Installationsschacht",
+              "fr": "Gaine technique"
+            }
+          },
+          {
+            "id": "p2",
+            "x": 200,
+            "y": 170,
+            "t": {
+              "de": "Baddecke",
+              "fr": "Faux-plafond de la salle de bains"
+            }
+          },
+          {
+            "id": "p3",
+            "x": 110,
+            "y": 300,
+            "t": {
+              "de": "innen neben der Tür",
+              "fr": "à l'intérieur, à côté de la porte"
+            }
+          },
+          {
+            "id": "p4",
+            "x": 290,
+            "y": 380,
+            "t": {
+              "de": "Wand, 30 cm über Boden",
+              "fr": "Mur, 30 cm au-dessus du sol"
+            }
+          },
+          {
+            "id": "p5",
+            "x": 290,
+            "y": 270,
+            "t": {
+              "de": "Abhangdecke Vorraum",
+              "fr": "Faux-plafond du vestibule"
+            }
+          },
+          {
+            "id": "p6",
+            "x": 500,
+            "y": 330,
+            "t": {
+              "de": "Wand am Schreibtisch",
+              "fr": "Mur près du bureau"
+            }
+          },
+          {
+            "id": "p7",
+            "x": 610,
+            "y": 120,
+            "t": {
+              "de": "Zimmerdecke, Mitte",
+              "fr": "Plafond de la pièce, au centre"
+            }
+          },
+          {
+            "id": "p8",
+            "x": 830,
+            "y": 250,
+            "t": {
+              "de": "Balkontür, Rahmen",
+              "fr": "Porte-fenêtre du balcon, cadre"
+            }
+          },
+          {
+            "id": "p9",
+            "x": 300,
+            "y": 510,
+            "t": {
+              "de": "Flurdecke",
+              "fr": "Plafond du couloir"
+            }
+          },
+          {
+            "id": "p10",
+            "x": 760,
+            "y": 510,
+            "t": {
+              "de": "Flurwand hinter Tür",
+              "fr": "Mur du couloir derrière la porte"
+            }
+          }
+        ]
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Wasserzähler M-Bus",
+            "fr": "Compteur d'eau M-Bus"
+          },
+          "platz": "p1",
+          "warum": {
+            "de": "Die Zähler für Kalt- und Warmwasser sitzen im Installationsschacht, wo sie ohne Betreten des Zimmers abgelesen und gewartet werden können.",
+            "fr": "Les compteurs d'eau froide et d'eau chaude se trouvent dans la gaine technique, où ils peuvent être relevés et entretenus sans entrer dans la chambre."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Abluftventilator Bad",
+            "fr": "Extracteur d'air de la salle de bains"
+          },
+          "platz": "p2",
+          "warum": {
+            "de": "Der Lüfter saugt an der Baddecke die feuchte Luft ab.",
+            "fr": "Le ventilateur aspire l'air humide au plafond de la salle de bains."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Kartenschalter",
+            "fr": "Interrupteur à carte"
+          },
+          "platz": "p3",
+          "warum": {
+            "de": "Der Gast steckt die Karte direkt nach dem Eintreten innen neben der Tür ein.",
+            "fr": "Le client insère la carte dès son entrée, à l'intérieur à côté de la porte."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "LED-Orientierungslicht",
+            "fr": "Éclairage d'orientation LED"
+          },
+          "platz": "p4",
+          "warum": {
+            "de": "Knapp über dem Boden leuchtet es nachts den Weg zum Bad aus, ohne zu blenden.",
+            "fr": "Placé juste au-dessus du sol, il éclaire la nuit le chemin vers la salle de bains sans éblouir."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Fan-Coil (3 Stufen)",
+            "fr": "Ventilo-convecteur (3 vitesses)"
+          },
+          "platz": "p5",
+          "warum": {
+            "de": "Das Gerät liegt in der Abhangdecke des Vorraums, wo die Wasserleitungen aus dem Schacht kurz bleiben.",
+            "fr": "L'appareil se trouve dans le faux-plafond du vestibule, où les conduites d'eau venant de la gaine restent courtes."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Raumbediengerät",
+            "fr": "Unité d'ambiance"
+          },
+          "platz": "p6",
+          "warum": {
+            "de": "Am Schreibtisch kann der Gast Temperatur und Lüfterstufe bequem einstellen, und der Fühler misst die Luft im Aufenthaltsbereich.",
+            "fr": "Près du bureau, le client règle commodément la température et la vitesse du ventilateur, et la sonde mesure l'air dans la zone de séjour."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Rauchmelder der BMA",
+            "fr": "Détecteur de fumée de la détection incendie"
+          },
+          "platz": "p7",
+          "warum": {
+            "de": "In der Mitte der Zimmerdecke erkennt der Melder Rauch am schnellsten.",
+            "fr": "Au centre du plafond, le détecteur repère la fumée le plus rapidement."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Fensterkontakt",
+            "fr": "Contact de fenêtre"
+          },
+          "platz": "p8",
+          "warum": {
+            "de": "Am Rahmen der Balkontür meldet er das Öffnen, damit der Fan-Coil abschaltet.",
+            "fr": "Sur le cadre de la porte-fenêtre, il signale l'ouverture afin que le ventilo-convecteur s'arrête."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Präsenzmelder Flur",
+            "fr": "Détecteur de présence du couloir"
+          },
+          "platz": "p9",
+          "warum": {
+            "de": "An der Flurdecke schaltet er die Flurbeleuchtung bei Bewegung von der Grundhelligkeit auf volle Helligkeit.",
+            "fr": "Au plafond du couloir, il fait passer l'éclairage du couloir de la luminosité de base à la pleine luminosité en cas de mouvement."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Haftmagnet Türfeststeller",
+            "fr": "Ventouse de maintien de porte"
+          },
+          "platz": "p10",
+          "warum": {
+            "de": "Der Haftmagnet sitzt an der Wand hinter der offenen Brandschutztür und lässt sie im Alarmfall los.",
+            "fr": "La ventouse est fixée au mur derrière la porte coupe-feu ouverte et la relâche en cas d'alarme."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Heizkörperthermostat",
+            "fr": "Robinet thermostatique de radiateur"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Das Zimmer wird über den Fan-Coil beheizt und gekühlt; einen Heizkörper gibt es nicht.",
+            "fr": "La chambre est chauffée et refroidie par le ventilo-convecteur ; il n'y a pas de radiateur."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Steuern oder Regeln im Hotel?",
+        "fr": "Commande ou régulation à l'hôtel ?"
+      },
+      "auftrag": {
+        "de": "Entscheide für jeden Vorgang im Hotel, ob gesteuert oder geregelt wird.",
+        "fr": "Pour chaque opération à l'hôtel, décide s'il s'agit d'une commande ou d'une régulation."
+      },
+      "hinweis": {
+        "de": "Kartenschalter, Fensterkontakt und Buchungssystem steuern nur die Betriebsart; die eigentliche Temperatur hält der Regelkreis des Fan-Coils.",
+        "fr": "L'interrupteur à carte, le contact de fenêtre et le système de réservation ne commandent que le mode de fonctionnement ; c'est la boucle de régulation du ventilo-convecteur qui maintient la température."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "steuern",
+          "t": {
+            "de": "Steuern",
+            "fr": "Commande"
+          }
+        },
+        {
+          "id": "regeln",
+          "t": {
+            "de": "Regeln",
+            "fr": "Régulation"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Der Fan-Coil hält das Zimmer auf 22 °C",
+            "fr": "Le ventilo-convecteur maintient la chambre à 22 °C"
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Fühler misst die Raumtemperatur, der Regler vergleicht sie mit dem Sollwert und verstellt Ventil und Lüfterstufe.",
+            "fr": "La sonde mesure la température ambiante, le régulateur la compare à la valeur de consigne et ajuste la vanne et la vitesse du ventilateur."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Ohne Karte gehen Licht aus und Fan-Coil in Standby",
+            "fr": "Sans carte, l'éclairage s'éteint et le ventilo-convecteur passe en veille"
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Das Ziehen der Karte löst einen festen Befehl aus, ohne dass eine Größe zurückgeführt wird.",
+            "fr": "Le retrait de la carte déclenche un ordre fixe, sans qu'aucune grandeur ne soit renvoyée."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Offene Balkontür schließt die Ventile und stoppt den Lüfter",
+            "fr": "La porte-fenêtre ouverte ferme les vannes et arrête le ventilateur"
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Fensterkontakt löst eine Abschaltung aus; es wird keine Größe auf einen Sollwert gebracht.",
+            "fr": "Le contact de fenêtre déclenche une mise à l'arrêt ; aucune grandeur n'est ramenée à une valeur de consigne."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Der Check-in schaltet das Zimmer auf Komfortbetrieb",
+            "fr": "Le check-in passe la chambre en mode confort"
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Meldung des Buchungssystems ändert nur die Betriebsart, ohne Rückmeldung einer Messgröße.",
+            "fr": "Le message du système de réservation ne change que le mode de fonctionnement, sans retour d'une grandeur mesurée."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Das Flurlicht geht bei Präsenz für 3 min auf 100 %",
+            "fr": "En cas de présence, l'éclairage du couloir passe à 100 % pendant 3 min"
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Präsenzmelder löst einen Schaltbefehl aus; das Licht wirkt nicht auf die Bewegung zurück.",
+            "fr": "Le détecteur de présence déclenche un ordre de commutation ; l'éclairage n'agit pas sur le mouvement."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Der Saunaofen hält die Kabine auf 90 °C",
+            "fr": "Le poêle de sauna maintient la cabine à 90 °C"
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Fühler meldet die Kabinentemperatur zurück, nach der der Ofen ein- und ausgeschaltet wird; das ist eine Zweipunktregelung.",
+            "fr": "La sonde renvoie la température de la cabine, d'après laquelle le poêle est mis en marche et à l'arrêt ; c'est une régulation tout ou rien."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Der Warmwasserspeicher wird auf 60 °C gehalten",
+            "fr": "Le ballon d'eau chaude est maintenu à 60 °C"
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Speicherfühler führt die Temperatur zurück, die die Ladung verändert.",
+            "fr": "La sonde du ballon renvoie la température, que la charge du ballon modifie."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Bei 40 % UEG Gas schließt das Gas-Magnetventil",
+            "fr": "À 40 % de la LIE, l'électrovanne gaz se ferme"
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Gaswarnanlage löst bei Grenzwertüberschreitung eine feste Abschaltung aus.",
+            "fr": "L'installation de détection de gaz déclenche une coupure fixe en cas de dépassement du seuil."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Ein Zeitprogramm gibt die Küchenabluft von 6 bis 23 Uhr frei",
+            "fr": "Un programme horaire autorise l'extraction d'air de la cuisine de 6 h à 23 h"
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Uhrzeit bestimmt den Betrieb, eine Messgröße wird nicht zurückgeführt.",
+            "fr": "L'heure détermine le fonctionnement, aucune grandeur mesurée n'est renvoyée."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Das Lüftungsgerät hält die Zuluft im Wellness auf 20 °C",
+            "fr": "Le groupe de ventilation maintient l'air insufflé de l'espace wellness à 20 °C"
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Ein Zuluftfühler misst die Temperatur hinter dem Lufterhitzer und meldet sie an den Regler zurück.",
+            "fr": "Une sonde d'air insufflé mesure la température en aval de la batterie de chauffage et la renvoie au régulateur."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Bei Brandalarm lassen die Haftmagnete die Türen los",
+            "fr": "En cas d'alarme incendie, les ventouses libèrent les portes"
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die BMZ schaltet die Magnete stromlos; das ist ein fester Steuerbefehl im Alarmfall.",
+            "fr": "La centrale de détection incendie met les ventouses hors tension ; c'est un ordre de commande fixe en cas d'alarme."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "art": "plan",
+      "feld": "regelung",
+      "titel": {
+        "de": "Regelkreis Zimmertemperatur mit Fan-Coil",
+        "fr": "Boucle de régulation de la température de la chambre avec ventilo-convecteur"
+      },
+      "auftrag": {
+        "de": "Baue den Regelkreis der Zimmertemperatur im Heizbetrieb auf: Lege jede Karte auf den passenden Platz. Eine Karte gehört nicht in diesen Regelkreis.",
+        "fr": "Construis la boucle de régulation de la température de la chambre en mode chauffage : place chaque carte au bon endroit. Une carte n'appartient pas à cette boucle de régulation."
+      },
+      "hinweis": {
+        "de": "Viele Fan-Coil-Regler haben zwei Stellgrößen: Zuerst öffnet das Ventil, bei großer Regeldifferenz schaltet zusätzlich die Lüfterstufe hoch.",
+        "fr": "Beaucoup de régulateurs de ventilo-convecteur ont deux grandeurs réglantes : la vanne s'ouvre d'abord, puis, en cas de grand écart de réglage, la vitesse du ventilateur augmente en plus."
+      },
+      "plan": {
+        "vorlage": "regelkreis"
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Sollwert 22 °C vom Gast",
+            "fr": "Consigne 22 °C réglée par le client"
+          },
+          "platz": "w",
+          "warum": {
+            "de": "Die am Bediengerät eingestellte Wunschtemperatur ist die Führungsgröße.",
+            "fr": "La température souhaitée, réglée sur l'unité d'ambiance, est la consigne."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "22 °C minus Istwert",
+            "fr": "22 °C moins la valeur réelle"
+          },
+          "platz": "e",
+          "warum": {
+            "de": "Die Regeldifferenz e = w − x ist der Unterschied zwischen Wunsch- und gemessener Zimmertemperatur.",
+            "fr": "L'écart de réglage e = w − x est la différence entre la température souhaitée et la température mesurée de la chambre."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "PI-Regler, Fan-Coil-Regler",
+            "fr": "Régulateur PI du ventilo-convecteur"
+          },
+          "platz": "regler",
+          "warum": {
+            "de": "Der Regler berechnet aus der Regeldifferenz die Ansteuerung von Ventil und Lüfter.",
+            "fr": "Le régulateur calcule à partir de l'écart de réglage la commande de la vanne et du ventilateur."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Ventilstellsignal 0–10 V",
+            "fr": "Signal de commande de vanne 0–10 V"
+          },
+          "platz": "y",
+          "warum": {
+            "de": "Das Ausgangssignal des Reglers ist die Stellgröße für den Ventilantrieb.",
+            "fr": "Le signal de sortie du régulateur est la grandeur réglante pour le servomoteur de la vanne."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Heizventil mit Antrieb",
+            "fr": "Vanne de chauffage avec servomoteur"
+          },
+          "platz": "stellglied",
+          "warum": {
+            "de": "Das Ventil verändert den Heizwasserdurchfluss durch den Wärmeübertrager des Fan-Coils.",
+            "fr": "La vanne modifie le débit d'eau de chauffage à travers l'échangeur de chaleur du ventilo-convecteur."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Hotelzimmer mit Fan-Coil",
+            "fr": "Chambre d'hôtel avec ventilo-convecteur"
+          },
+          "platz": "strecke",
+          "warum": {
+            "de": "Zimmer und Gerät bilden die Regelstrecke, deren Temperatur verändert wird.",
+            "fr": "La chambre et l'appareil forment le système réglé dont la température est modifiée."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Wärmeverlust der Fassade",
+            "fr": "Perte de chaleur de la façade"
+          },
+          "platz": "z",
+          "warum": {
+            "de": "Kalte Außenluft entzieht dem Zimmer über Fenster und Wände Wärme und stört die Regelgröße.",
+            "fr": "L'air extérieur froid retire de la chaleur à la chambre par les fenêtres et les murs et perturbe la grandeur réglée."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Zimmertemperatur",
+            "fr": "Température de la chambre"
+          },
+          "platz": "x",
+          "warum": {
+            "de": "Die tatsächliche Raumtemperatur ist die Regelgröße.",
+            "fr": "La température ambiante réelle est la grandeur réglée."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Fühler im Bediengerät",
+            "fr": "Sonde dans l'unité d'ambiance"
+          },
+          "platz": "messglied",
+          "warum": {
+            "de": "Der Temperaturfühler misst den Istwert und führt ihn auf den Regler zurück.",
+            "fr": "La sonde de température mesure la valeur réelle et la renvoie au régulateur."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Wasserzähler M-Bus",
+            "fr": "Compteur d'eau M-Bus"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Der Zähler erfasst nur den Wasserverbrauch für die Abrechnung und gehört nicht zum Regelkreis.",
+            "fr": "Le compteur ne mesure que la consommation d'eau pour la facturation et ne fait pas partie de la boucle de régulation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Größen von Sauna und Zimmerkühlung",
+        "fr": "Grandeurs du sauna et du refroidissement de la chambre"
+      },
+      "auftrag": {
+        "de": "Ordne die Größen der Saunaregelung und der Kühlung eines Hotelzimmers zu: Störgröße z, Führungsgröße w, Regelgröße x oder Stellgröße y. Eine Karte ist keine Regelkreisgröße.",
+        "fr": "Associe les grandeurs de la régulation du sauna et du refroidissement d'une chambre d'hôtel : grandeur perturbatrice z, consigne w, grandeur réglée x ou grandeur réglante y. Une carte n'est pas une grandeur de la boucle de régulation."
+      },
+      "hinweis": {
+        "de": "Bei der Sauna ist das Schütz des Ofens das Stellglied; seine Stellgröße kennt nur EIN und AUS.",
+        "fr": "Pour le sauna, le contacteur du poêle est l'organe de réglage ; sa grandeur réglante ne connaît que MARCHE et ARRÊT."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "z",
+          "t": {
+            "de": "Störgröße z",
+            "fr": "Grandeur perturbatrice z"
+          }
+        },
+        {
+          "id": "w",
+          "t": {
+            "de": "Führungsgröße w",
+            "fr": "Consigne w"
+          }
+        },
+        {
+          "id": "x",
+          "t": {
+            "de": "Regelgröße x",
+            "fr": "Grandeur réglée x"
+          }
+        },
+        {
+          "id": "y",
+          "t": {
+            "de": "Stellgröße y",
+            "fr": "Grandeur réglante y"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Häufiges Öffnen der Saunatür",
+            "fr": "Ouverture fréquente de la porte du sauna"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Durch die offene Tür entweicht heiße Luft, und die Kabinentemperatur sinkt von außen.",
+            "fr": "De l'air chaud s'échappe par la porte ouverte et la température de la cabine baisse sous l'effet d'une action extérieure."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Eingestellte Saunatemperatur 90 °C",
+            "fr": "Température réglée du sauna 90 °C"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Der vorgegebene Wert der Kabinentemperatur ist die Führungsgröße.",
+            "fr": "La valeur prédéfinie de la température de la cabine est la consigne."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Lufttemperatur unter der Kabinendecke",
+            "fr": "Température de l'air sous le plafond de la cabine"
+          },
+          "ziel": "x",
+          "warum": {
+            "de": "Sie wird vom Fühler über dem Ofen gemessen und ist die Regelgröße.",
+            "fr": "Elle est mesurée par la sonde au-dessus du poêle et constitue la grandeur réglée."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Schaltbefehl EIN oder AUS an das Ofenschütz",
+            "fr": "Ordre MARCHE ou ARRÊT au contacteur du poêle"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Beim Zweipunktregler ist das Schaltsignal die Stellgröße.",
+            "fr": "Pour le régulateur tout ou rien, le signal de commutation est la grandeur réglante."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Sonne durch die Balkontür am Nachmittag",
+            "fr": "Soleil par la porte-fenêtre l'après-midi"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Die Sonneneinstrahlung erwärmt das Zimmer von außen und ist eine Störgröße der Kühlung.",
+            "fr": "Le rayonnement solaire réchauffe la pièce depuis l'extérieur et constitue une grandeur perturbatrice du refroidissement."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Abwärme von Fernseher und Minibar",
+            "fr": "Chaleur dégagée par le téléviseur et le minibar"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Die inneren Wärmequellen erhöhen die Raumtemperatur, ohne vom Regler beeinflusst zu werden.",
+            "fr": "Les sources de chaleur internes augmentent la température de la pièce sans être influencées par le régulateur."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Sollwert 24 °C im Kühlbetrieb",
+            "fr": "Consigne 24 °C en mode refroidissement"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Die vom Gast gewünschte Temperatur ist die Führungsgröße der Kühlung.",
+            "fr": "La température souhaitée par le client est la consigne du refroidissement."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Raumtemperatur im Zimmer",
+            "fr": "Température ambiante de la chambre"
+          },
+          "ziel": "x",
+          "warum": {
+            "de": "Die gemessene Zimmertemperatur ist die Regelgröße.",
+            "fr": "La température mesurée de la chambre est la grandeur réglée."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Öffnung des Kühlventils und Lüfterstufe",
+            "fr": "Ouverture de la vanne d'eau glacée et vitesse du ventilateur"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Beide Ausgänge des Fan-Coil-Reglers verändern die Kühlleistung und sind Stellgrößen.",
+            "fr": "Les deux sorties du régulateur de ventilo-convecteur modifient la puissance frigorifique et sont des grandeurs réglantes."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Zimmernummer im Buchungssystem",
+            "fr": "Numéro de chambre dans le système de réservation"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Die Zimmernummer dient nur der Zuordnung und ist keine Größe eines Regelkreises.",
+            "fr": "Le numéro de chambre sert uniquement à l'affectation et n'est pas une grandeur d'une boucle de régulation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "art": "zuordnen",
+      "feld": "osi",
+      "titel": {
+        "de": "Das Hotelnetz im ISO/OSI-Modell",
+        "fr": "Le réseau de l'hôtel dans le modèle ISO/OSI"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Gerät, Protokoll, jede Adresse und Leitung des Hotels der ISO/OSI-Schicht zu, auf der es hauptsächlich arbeitet.",
+        "fr": "Associe chaque équipement, protocole, adresse et ligne de l'hôtel à la couche ISO/OSI sur laquelle il travaille principalement."
+      },
+      "hinweis": {
+        "de": "Gäste-WLAN und Technik-Netz können dieselben Switches nutzen: Die Trennung geschieht auf Schicht 2 durch VLANs und auf Schicht 3 durch Router und Firewall.",
+        "fr": "Le Wi-Fi clients et le réseau technique peuvent utiliser les mêmes switchs : la séparation se fait en couche 2 par des VLAN et en couche 3 par un routeur et un pare-feu."
+      },
+      "layout": "stapel",
+      "ziele": [
+        {
+          "id": "s7",
+          "t": {
+            "de": "Schicht 7 – Anwendung",
+            "fr": "Couche 7 – application"
+          }
+        },
+        {
+          "id": "s6",
+          "t": {
+            "de": "Schicht 6 – Darstellung",
+            "fr": "Couche 6 – présentation"
+          }
+        },
+        {
+          "id": "s5",
+          "t": {
+            "de": "Schicht 5 – Sitzung",
+            "fr": "Couche 5 – session"
+          }
+        },
+        {
+          "id": "s4",
+          "t": {
+            "de": "Schicht 4 – Transport",
+            "fr": "Couche 4 – transport"
+          }
+        },
+        {
+          "id": "s3",
+          "t": {
+            "de": "Schicht 3 – Vermittlung",
+            "fr": "Couche 3 – réseau"
+          }
+        },
+        {
+          "id": "s2",
+          "t": {
+            "de": "Schicht 2 – Sicherung",
+            "fr": "Couche 2 – liaison de données"
+          }
+        },
+        {
+          "id": "s1",
+          "t": {
+            "de": "Schicht 1 – Bitübertragung",
+            "fr": "Couche 1 – physique"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Check-in-Meldung des Buchungssystems",
+            "fr": "Message de check-in du système de réservation"
+          },
+          "ziel": "s7",
+          "warum": {
+            "de": "Die Meldung ist der Inhalt, den die Anwendungen austauschen, also Schicht 7.",
+            "fr": "Le message est le contenu que les applications échangent, donc la couche 7."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Anmeldeseite des Gäste-WLAN im Browser",
+            "fr": "Page de connexion du Wi-Fi clients dans le navigateur"
+          },
+          "ziel": "s7",
+          "warum": {
+            "de": "Die Webseite ist eine Anwendung, die der Gast direkt bedient.",
+            "fr": "Le site web est une application utilisée directement par le client."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "TLS-Verschlüsselung der Gateway-Verbindung",
+            "fr": "Chiffrement TLS de la liaison passerelle"
+          },
+          "ziel": "s6",
+          "warum": {
+            "de": "Ver- und Entschlüsselung ordnet das OSI-Modell der Darstellungsschicht zu.",
+            "fr": "Le chiffrement et le déchiffrement relèvent de la couche présentation du modèle OSI."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Zeichensatz UTF-8 für Umlaute im Gastnamen",
+            "fr": "Jeu de caractères UTF-8 pour les trémas dans le nom du client"
+          },
+          "ziel": "s6",
+          "warum": {
+            "de": "Die Zeichencodierung legt fest, wie Daten dargestellt werden, und gehört zu Schicht 6.",
+            "fr": "L'encodage des caractères définit la manière dont les données sont représentées et appartient à la couche 6."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Sitzung des Rezeptionsrechners am Buchungsserver",
+            "fr": "Session de l'ordinateur de réception sur le serveur de réservation"
+          },
+          "ziel": "s5",
+          "warum": {
+            "de": "Aufbau, Aufrechterhaltung und Abbau des Dialogs sind Aufgabe der Sitzungsschicht.",
+            "fr": "L'établissement, le maintien et la fermeture du dialogue sont des tâches de la couche session."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "TCP-Verbindung zum Gateway mit Quittung",
+            "fr": "Connexion TCP vers la passerelle avec acquittement"
+          },
+          "ziel": "s4",
+          "warum": {
+            "de": "TCP sichert die vollständige, geordnete Übertragung und gehört zur Transportschicht.",
+            "fr": "TCP garantit la transmission complète et ordonnée et appartient à la couche transport."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Gäste-Subnetz 172.16.0.0/22",
+            "fr": "Sous-réseau invités 172.16.0.0/22"
+          },
+          "ziel": "s3",
+          "warum": {
+            "de": "IP-Netze und Subnetzmasken gehören zur Vermittlungsschicht.",
+            "fr": "Les réseaux IP et les masques de sous-réseau appartiennent à la couche réseau."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Router zwischen Technik-Netz und Verwaltungsnetz",
+            "fr": "Routeur entre le réseau technique et le réseau administratif"
+          },
+          "ziel": "s3",
+          "warum": {
+            "de": "Der Router verbindet IP-Netze und arbeitet auf Schicht 3.",
+            "fr": "Le routeur relie des réseaux IP et travaille à la couche 3."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "VLAN-Kennung 30 für das Gäste-WLAN",
+            "fr": "Identifiant VLAN 30 pour le Wi-Fi clients"
+          },
+          "ziel": "s2",
+          "warum": {
+            "de": "Das VLAN-Tag steht im Ethernet-Rahmen und gehört zur Sicherungsschicht.",
+            "fr": "L'étiquette VLAN se trouve dans la trame Ethernet et appartient à la couche liaison de données."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "MAC-Adresse des Fernsehers im Zimmer",
+            "fr": "Adresse MAC du téléviseur dans la chambre"
+          },
+          "ziel": "s2",
+          "warum": {
+            "de": "Die MAC-Adresse ist die Hardware-Adresse der Sicherungsschicht.",
+            "fr": "L'adresse MAC est l'adresse matérielle de la couche liaison de données."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "M-Bus-Zweidrahtleitung zum Wärmezähler",
+            "fr": "Ligne M-Bus à deux fils vers le compteur de chaleur"
+          },
+          "ziel": "s1",
+          "warum": {
+            "de": "Die Leitung überträgt die Bits als Spannungs- und Strompegel und gehört zur Bitübertragungsschicht.",
+            "fr": "La ligne transmet les bits sous forme de niveaux de tension et de courant et appartient à la couche physique."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Cat-6A-Leitung zum Access Point im Flur",
+            "fr": "Câble Cat 6A vers le point d'accès du couloir"
+          },
+          "ziel": "s1",
+          "warum": {
+            "de": "Das Kabel ist Übertragungsmedium der Schicht 1.",
+            "fr": "Le câble est le support de transmission de la couche 1."
+          }
+        },
+        {
+          "id": "k13",
+          "t": {
+            "de": "Funk im 5-GHz-Band",
+            "fr": "Radio dans la bande 5 GHz"
+          },
+          "ziel": "s1",
+          "warum": {
+            "de": "Frequenzband und Funkübertragung sind das physikalische Medium der Schicht 1.",
+            "fr": "La bande de fréquences et la transmission radio constituent le support physique de la couche 1."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "art": "zuordnen",
+      "feld": "bus",
+      "titel": {
+        "de": "Welches System für welche Aufgabe im Hotel?",
+        "fr": "Quel système pour quelle tâche dans l'hôtel ?"
+      },
+      "auftrag": {
+        "de": "Ordne jeder Aufgabe im Hotel das passende Bussystem oder die passende Übertragung zu.",
+        "fr": "Associe à chaque tâche de l'hôtel le système de bus ou le mode de transmission adapté."
+      },
+      "hinweis": {
+        "de": "M-Bus ist für Zähler gemacht: Die Zweidrahtleitung versorgt die Zähler-Schnittstellen mit und erlaubt bis zu 250 Primäradressen je Strang.",
+        "fr": "Le M-Bus est conçu pour les compteurs : la ligne bifilaire alimente aussi les interfaces des compteurs et permet jusqu'à 250 adresses primaires par segment."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "knx",
+          "t": "KNX TP"
+        },
+        {
+          "id": "mbus",
+          "t": "M-Bus"
+        },
+        {
+          "id": "bacnet",
+          "t": "BACnet/IP"
+        },
+        {
+          "id": "dali",
+          "t": "DALI-2"
+        },
+        {
+          "id": "wlan",
+          "t": {
+            "de": "WLAN",
+            "fr": "WLAN"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Kartenschalter, Fensterkontakt und Fan-Coil-Aktor im Zimmer",
+            "fr": "Interrupteur à carte, contact de fenêtre et actionneur de ventilo-convecteur dans la chambre"
+          },
+          "ziel": "knx",
+          "warum": {
+            "de": "KNX verbindet die Geräte der Zimmersteuerung über eine Busleitung.",
+            "fr": "KNX relie les appareils de la commande des chambres via une ligne de bus."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Taster und Lichtszenen im Zimmer",
+            "fr": "Boutons-poussoirs et scènes d'éclairage dans la chambre"
+          },
+          "ziel": "knx",
+          "warum": {
+            "de": "Die Raumautomation des Zimmers läuft über KNX-Gruppenadressen.",
+            "fr": "L'automatisation de la chambre fonctionne avec des adresses de groupe KNX."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Wärmezähler der Etagen fernauslesen",
+            "fr": "Télérelève des compteurs de chaleur des étages"
+          },
+          "ziel": "mbus",
+          "warum": {
+            "de": "Der Zählerbus M-Bus ist genau für das Auslesen von Wärme- und Wasserzählern gemacht.",
+            "fr": "Le bus de compteurs M-Bus est précisément conçu pour le relevé des compteurs de chaleur et d'eau."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Kalt- und Warmwasserzähler jedes Zimmers",
+            "fr": "Compteurs d'eau froide et d'eau chaude de chaque chambre"
+          },
+          "ziel": "mbus",
+          "warum": {
+            "de": "Viele Zähler an einer Zweidrahtleitung werden über M-Bus zentral abgefragt.",
+            "fr": "De nombreux compteurs sur une ligne bifilaire sont interrogés de façon centralisée via M-Bus."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Kältezentrale und Küchenlüftung an die GLT",
+            "fr": "Centrale de froid et ventilation des cuisines vers la GTB"
+          },
+          "ziel": "bacnet",
+          "warum": {
+            "de": "BACnet/IP verbindet die Automationsstationen der HLK-Anlagen herstellerneutral mit der GLT.",
+            "fr": "BACnet/IP relie les stations d'automatisation des installations CVC à la GTB, indépendamment du fabricant."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Trendaufzeichnung des Energieverbrauchs von Sauna und Küche",
+            "fr": "Enregistrement des tendances de consommation d'énergie du sauna et de la cuisine"
+          },
+          "ziel": "bacnet",
+          "warum": {
+            "de": "BACnet bringt mit dem Trend-Log-Objekt die Aufzeichnung von Verläufen mit.",
+            "fr": "BACnet permet l'enregistrement de courbes d'évolution grâce à l'objet Trend Log."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Flurleuchten einzeln adressieren und dimmen",
+            "fr": "Adresser et varier individuellement les luminaires du couloir"
+          },
+          "ziel": "dali",
+          "warum": {
+            "de": "DALI-2 spricht jeden LED-Treiber einzeln an und erlaubt die Grundhelligkeit im Flur.",
+            "fr": "DALI-2 adresse chaque driver LED individuellement et permet la luminosité de base dans le couloir."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Lichtstimmungen im Restaurant",
+            "fr": "Ambiances lumineuses du restaurant"
+          },
+          "ziel": "dali",
+          "warum": {
+            "de": "DALI-Szenen speichern Dimmwerte in den Treibern und rufen sie auf einen Befehl ab.",
+            "fr": "Les scènes DALI stockent les valeurs de gradation dans les drivers et les rappellent sur commande."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Smartphones und Laptops der Gäste",
+            "fr": "Smartphones et ordinateurs portables des clients"
+          },
+          "ziel": "wlan",
+          "warum": {
+            "de": "Mobile Gästegeräte werden über WLAN im eigenen Gäste-VLAN angebunden.",
+            "fr": "Les appareils mobiles des clients sont connectés en WLAN dans un VLAN clients dédié."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Tablets des Housekeepings auf den Etagen",
+            "fr": "Tablettes du personnel d'étage"
+          },
+          "ziel": "wlan",
+          "warum": {
+            "de": "Das Personal ist mobil unterwegs und braucht eine kabellose Anbindung.",
+            "fr": "Le personnel se déplace et a besoin d'une connexion sans fil."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "art": "reihenfolge",
+      "feld": "netz",
+      "titel": {
+        "de": "Vom Check-in zum warmen Zimmer",
+        "fr": "Du check-in à la chambre tempérée"
+      },
+      "auftrag": {
+        "de": "Bringe die Stationen des Datenwegs in die richtige Reihenfolge, wenn ein Gast an der Rezeption eincheckt.",
+        "fr": "Place les étapes du parcours des données dans le bon ordre lorsqu'un client s'enregistre à la réception."
+      },
+      "glieder": [
+        {
+          "id": "g1",
+          "t": {
+            "de": "Check-in an der Rezeption",
+            "fr": "Check-in à la réception"
+          }
+        },
+        {
+          "id": "g2",
+          "t": {
+            "de": "Buchungsserver",
+            "fr": "Serveur de réservation"
+          }
+        },
+        {
+          "id": "g3",
+          "t": {
+            "de": "Gateway Buchung/KNX",
+            "fr": "Passerelle réservation/KNX"
+          }
+        },
+        {
+          "id": "g4",
+          "t": {
+            "de": "KNX-IP-Router der Etage",
+            "fr": "Routeur KNX-IP d'étage"
+          }
+        },
+        {
+          "id": "g5",
+          "t": {
+            "de": "KNX-Linie der Etage",
+            "fr": "Ligne KNX d'étage"
+          }
+        },
+        {
+          "id": "g6",
+          "t": {
+            "de": "Fan-Coil-Regler im Zimmer",
+            "fr": "Régulateur de chambre (ventilo-convecteur)"
+          }
+        },
+        {
+          "id": "g7",
+          "t": {
+            "de": "Fan-Coil auf Komfort",
+            "fr": "Ventilo-convecteur en mode confort"
+          }
+        }
+      ],
+      "warum": {
+        "de": "Die Buchung gelangt über das IP-Netz zum Gateway, das sie in KNX-Telegramme übersetzt; der KNX-IP-Router der Etage leitet sie auf die Linie, wo der Zimmerregler die Betriebsart auf Komfort setzt. So ist das Zimmer temperiert, wenn der Gast ankommt.",
+        "fr": "La réservation arrive par le réseau IP à la passerelle, qui la traduit en télégrammes KNX ; le routeur KNX-IP de l'étage la transmet sur la ligne, où le régulateur de chambre passe en mode confort. La chambre est ainsi tempérée à l'arrivée du client."
+      }
+    },
+    {
+      "id": "s10",
+      "art": "mc",
+      "feld": "signale",
+      "titel": {
+        "de": "Rechnen und Entscheiden im Hotel",
+        "fr": "Calculer et décider dans un hôtel"
+      },
+      "auftrag": {
+        "de": "Beantworte jede Frage. Rechne mit den angegebenen Daten und prüfe dein Ergebnis auf Plausibilität.",
+        "fr": "Réponds à chaque question. Calcule avec les données indiquées et vérifie la plausibilité de ton résultat."
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "daten": {
+            "de": "60 Zimmer mit je einem Wärme-, Kälte-, Kaltwasser- und Warmwasserzähler, dazu 6 Hauptzähler; ein M-Bus-Strang bietet die Primäradressen 1 bis 250",
+            "fr": "60 chambres avec chacune un compteur de chaleur, de froid, d'eau froide et d'eau chaude, plus 6 compteurs principaux ; un segment M-Bus offre les adresses primaires 1 à 250"
+          },
+          "f": {
+            "de": "Reichen die Primäradressen eines Strangs aus?",
+            "fr": "Les adresses primaires d'un segment suffisent-elles ?"
+          },
+          "a": [
+            {
+              "de": "Ja, 246 Zähler passen in 250 Adressen",
+              "fr": "Oui, 246 compteurs rentrent dans 250 adresses"
+            },
+            {
+              "de": "Nein, es sind 306 Zähler",
+              "fr": "Non, il y a 306 compteurs"
+            },
+            {
+              "de": "Nein, ein Strang erlaubt nur 64 Zähler",
+              "fr": "Non, un segment ne permet que 64 compteurs"
+            },
+            {
+              "de": "Ja, denn es sind nur 66 Zähler",
+              "fr": "Oui, car il n'y a que 66 compteurs"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "60 · 4 = 240 Zimmerzähler, dazu 6 Hauptzähler, also 246 Zähler; das passt in die 250 Primäradressen, lässt aber kaum Reserve. 64 ist die Grenze von DALI, nicht von M-Bus.",
+            "fr": "60 · 4 = 240 compteurs de chambre, plus 6 compteurs principaux, soit 246 compteurs ; cela rentre dans les 250 adresses primaires, mais laisse peu de marge. 64 est la limite de DALI, pas de M-Bus."
+          }
+        },
+        {
+          "id": "f2",
+          "daten": {
+            "de": "Gassensor in der Küche 0–100 % UEG, Ausgang 4–20 mA; Voralarm bei 20 % UEG, Hauptalarm mit Gasabschaltung bei 40 % UEG",
+            "fr": "Détecteur de gaz en cuisine 0–100 % LIE, sortie 4–20 mA ; préalarme à 20 % LIE, alarme principale avec coupure du gaz à 40 % LIE"
+          },
+          "f": {
+            "de": "Bei welchem Strom muss die Auswertung den Hauptalarm auslösen?",
+            "fr": "À quel courant l'évaluation doit-elle déclencher l'alarme principale ?"
+          },
+          "a": [
+            "10,4 mA",
+            "8,0 mA",
+            "6,4 mA",
+            "12,0 mA"
+          ],
+          "r": 0,
+          "e": {
+            "de": "I = 4 mA + 0,40 · 16 mA = 4 mA + 6,4 mA = 10,4 mA. 6,4 mA erhält, wer den Nullpunkt 4 mA vergisst, 8,0 mA, wer mit 0,4 · 20 mA rechnet.",
+            "fr": "I = 4 mA + 0,40 · 16 mA = 4 mA + 6,4 mA = 10,4 mA. 6,4 mA s'obtient en oubliant le point zéro à 4 mA, 8,0 mA en calculant avec 0,4 · 20 mA."
+          }
+        },
+        {
+          "id": "f3",
+          "daten": {
+            "de": "Saunafühler 0–150 °C, Ausgang 0–10 V an AI1 einer LOGO! (Rohwert 0…1000)",
+            "fr": "Sonde de sauna 0–150 °C, sortie 0–10 V sur AI1 d'une LOGO! (valeur brute 0…1000)"
+          },
+          "f": {
+            "de": "Welcher Rohwert entspricht der Saunatemperatur 90 °C?",
+            "fr": "Quelle valeur brute correspond à la température de sauna de 90 °C ?"
+          },
+          "a": [
+            "600",
+            "900",
+            "90",
+            "400"
+          ],
+          "r": 0,
+          "e": {
+            "de": "90 °C / 150 °C = 0,6; 0,6 · 10 V = 6 V, das ergibt den Rohwert 0,6 · 1000 = 600. 900 entsteht, wenn man irrtümlich einen Messbereich bis 100 °C annimmt.",
+            "fr": "90 °C / 150 °C = 0,6 ; 0,6 · 10 V = 6 V, ce qui donne la valeur brute 0,6 · 1000 = 600. 900 s'obtient en supposant à tort une plage de mesure jusqu'à 100 °C."
+          }
+        },
+        {
+          "id": "f4",
+          "daten": {
+            "de": "Rücklauftemperatur der Fan-Coils 0–100 °C an einem 12-Bit-Analog-Digital-Umsetzer",
+            "fr": "Température de retour des ventilo-convecteurs 0–100 °C sur un convertisseur analogique-numérique 12 bits"
+          },
+          "f": {
+            "de": "Wie groß ist ein Digitalschritt?",
+            "fr": "Quelle est la valeur d'un pas numérique ?"
+          },
+          "a": [
+            "0,024 K",
+            "0,39 K",
+            "0,098 K",
+            "8,3 K"
+          ],
+          "r": 0,
+          "e": {
+            "de": "12 Bit ergeben 2¹² = 4096 Stufen; 100 K / 4096 = 0,0244 K. 0,39 K gilt für 8 Bit (100/256), 0,098 K für 10 Bit (100/1024), 8,3 K entsteht beim falschen Teilen durch 12.",
+            "fr": "12 bits donnent 2¹² = 4096 niveaux ; 100 K / 4096 = 0,0244 K. 0,39 K vaut pour 8 bits (100/256), 0,098 K pour 10 bits (100/1024), 8,3 K résulte d'une division erronée par 12."
+          }
+        },
+        {
+          "id": "f5",
+          "daten": {
+            "de": "60 Fan-Coil-Ventilatoren zu je 40 W; dank Kartenschalter laufen sie an 300 Belegungstagen je 10 h weniger",
+            "fr": "60 ventilateurs de ventilo-convecteurs de 40 W chacun ; grâce à l'interrupteur à carte, ils fonctionnent 10 h de moins par jour sur 300 jours d'occupation"
+          },
+          "f": {
+            "de": "Wie viel elektrische Energie spart der Kartenschalter im Jahr bei den Ventilatoren?",
+            "fr": "Quelle quantité d'énergie électrique l'interrupteur à carte économise-t-il par an sur les ventilateurs ?"
+          },
+          "a": [
+            "7200 kWh",
+            "8760 kWh",
+            "720 kWh",
+            "72 000 kWh"
+          ],
+          "r": 0,
+          "e": {
+            "de": "60 · 40 W = 2,4 kW; 2,4 kW · 10 h = 24 kWh je Tag; 24 kWh · 300 = 7200 kWh. 8760 kWh erhält, wer mit 365 statt 300 Tagen rechnet.",
+            "fr": "60 · 40 W = 2,4 kW ; 2,4 kW · 10 h = 24 kWh par jour ; 24 kWh · 300 = 7200 kWh. 8760 kWh s'obtient en calculant avec 365 jours au lieu de 300."
+          }
+        },
+        {
+          "id": "f6",
+          "daten": {
+            "de": "Saunaofen 9 kW, geschaltet über ein Schütz, das nur EIN oder AUS kennt; Kabine träge, Sollwert 90 °C",
+            "fr": "Poêle de sauna 9 kW, commandé par un contacteur qui ne connaît que MARCHE ou ARRÊT ; cabine à forte inertie, consigne 90 °C"
+          },
+          "f": {
+            "de": "Welcher Regler passt zur Sauna?",
+            "fr": "Quel régulateur convient pour le sauna ?"
+          },
+          "a": [
+            {
+              "de": "Zweipunktregler mit Hysterese, z. B. EIN bei 87 °C, AUS bei 90 °C",
+              "fr": "Régulateur tout ou rien avec hystérésis, p. ex. MARCHE à 87 °C, ARRÊT à 90 °C"
+            },
+            {
+              "de": "PID-Regler mit stetigem Ausgang 0–10 V",
+              "fr": "Régulateur PID avec sortie continue 0–10 V"
+            },
+            {
+              "de": "Zweipunktregler ohne Hysterese",
+              "fr": "Régulateur tout ou rien sans hystérésis"
+            },
+            {
+              "de": "P-Regler mit Ventil",
+              "fr": "Régulateur P avec vanne"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Ein Schütz kann nur schalten, also ist ein Zweipunktregler richtig; die Hysterese verhindert, dass das Schütz ständig taktet und verschleißt, und die träge Kabine glättet die Schwankung.",
+            "fr": "Un contacteur ne peut que commuter, donc un régulateur tout ou rien convient ; l'hystérésis évite que le contacteur commute sans cesse et s'use, et l'inertie de la cabine lisse les fluctuations."
+          }
+        },
+        {
+          "id": "f7",
+          "daten": {
+            "de": "WLAN-Access-Point an der Flurdecke, 45 m Leitungsweg vom Etagenverteiler, keine Steckdose an der Decke",
+            "fr": "Point d'accès WLAN au plafond du couloir, 45 m de chemin de câble depuis le répartiteur d'étage, pas de prise au plafond"
+          },
+          "f": {
+            "de": "Welche Leitung ist richtig?",
+            "fr": "Quel câblage est correct ?"
+          },
+          "a": [
+            {
+              "de": "Cat 6A mit PoE",
+              "fr": "Cat 6A avec PoE"
+            },
+            {
+              "de": "Glasfaser OM4 bis zum Access Point",
+              "fr": "Fibre optique OM4 jusqu'au point d'accès"
+            },
+            {
+              "de": "Funkverbindung zum nächsten Access Point ohne Kabel",
+              "fr": "Liaison radio vers le point d'accès le plus proche sans câble"
+            },
+            "M-Bus"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Bei 45 m reicht Kupfer bequem, und PoE versorgt den Access Point über dieselbe Leitung; Glasfaser überträgt keine Energie, und auch ein Funk-Access-Point braucht Strom.",
+            "fr": "À 45 m, le cuivre suffit largement, et le PoE alimente le point d'accès par le même câble ; la fibre optique ne transporte pas d'énergie, et un point d'accès relié par radio a lui aussi besoin d'alimentation."
+          }
+        }
+      ]
+    }
+  ]
+}

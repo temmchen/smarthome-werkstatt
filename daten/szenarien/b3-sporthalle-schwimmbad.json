@@ -1,0 +1,2165 @@
+{
+  "id": "b3-sporthalle-schwimmbad",
+  "welt": "building",
+  "nr": 3,
+  "titel": {
+    "de": "Sporthalle mit Schwimmbad",
+    "fr": "Hall sportif avec piscine"
+  },
+  "kurz": {
+    "de": "Dreifeldhalle mit DALI-Lichtstufen und Schwimmhalle mit Wasseraufbereitung, Entfeuchtung und Legionellenschutz.",
+    "fr": "Hall triple avec paliers d'éclairage DALI et halle de natation avec traitement de l'eau, déshumidification et protection contre les légionelles."
+  },
+  "lage": {
+    "de": "Eine Gemeinde baut ein Sportzentrum mit einer Dreifeldhalle und einer Schwimmhalle mit 25-m-Becken. In der Halle werden Licht in Schaltstufen für Training und Wettkampf, eine Deckenstrahlheizung, eine CO₂-geführte Lüftung, Trennvorhänge und eine Anzeigetafel automatisiert. In der Schwimmhalle regelt die Wasseraufbereitung Temperatur, freies Chlor und pH-Wert, überwacht Redoxspannung und Schwallwasserbehälter und spült die Filter zurück; die Hallenluft wird mit Wärmerückgewinnung entfeuchtet und etwa 2 K über der Wassertemperatur gehalten. Duschen mit Legionellenschaltung, ein Drehkreuz am Eingang und eine GLT über BACnet/IP vervollständigen die Anlage.",
+    "fr": "Une commune construit un centre sportif avec un hall triple et une halle de natation avec bassin de 25 m. Dans le hall, on automatise l'éclairage par paliers pour l'entraînement et la compétition, un chauffage rayonnant au plafond, une ventilation pilotée par le CO₂, des rideaux de séparation et un tableau d'affichage. Dans la halle de natation, le traitement de l'eau régule la température, le chlore libre et le pH, surveille le potentiel redox et le bac tampon et effectue le lavage à contre-courant des filtres ; l'air de la halle est déshumidifié avec récupération de chaleur et maintenu à environ 2 K au-dessus de la température de l'eau. Des douches avec désinfection anti-légionelles, un tourniquet à l'entrée et une GTB via BACnet/IP complètent l'installation."
+  },
+  "eckdaten": [
+    {
+      "k": {
+        "de": "Sporthalle",
+        "fr": "Hall sportif"
+      },
+      "v": {
+        "de": "Dreifeldhalle 45 m × 27 m",
+        "fr": "Hall triple 45 m × 27 m"
+      }
+    },
+    {
+      "k": {
+        "de": "Becken",
+        "fr": "Bassin"
+      },
+      "v": {
+        "de": "25 m × 12,5 m, Tiefe 1,8 m",
+        "fr": "25 m × 12,5 m, profondeur 1,8 m"
+      }
+    },
+    {
+      "k": {
+        "de": "Wassertemperatur",
+        "fr": "Température de l'eau"
+      },
+      "v": "28 °C"
+    },
+    {
+      "k": {
+        "de": "Hallenluft Schwimmhalle",
+        "fr": "Air de la halle de natation"
+      },
+      "v": {
+        "de": "30 °C, rund 55 % r. F.",
+        "fr": "30 °C, environ 55 % HR"
+      }
+    },
+    {
+      "k": {
+        "de": "Freies Chlor",
+        "fr": "Chlore libre"
+      },
+      "v": "0,3–0,6 mg/l"
+    },
+    {
+      "k": {
+        "de": "pH-Wert",
+        "fr": "pH"
+      },
+      "v": "6,5–7,6"
+    },
+    {
+      "k": {
+        "de": "Gebäudeleittechnik",
+        "fr": "Gestion technique du bâtiment"
+      },
+      "v": "BACnet/IP"
+    }
+  ],
+  "stationen": [
+    {
+      "id": "s1",
+      "art": "zuordnen",
+      "feld": "sensorik",
+      "titel": {
+        "de": "Geräte im Sportzentrum nach ihrer Rolle",
+        "fr": "Classer les équipements du centre sportif selon leur rôle"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Gerät von Sporthalle und Schwimmbad seiner Rolle zu: Sensor, Aktor, Regel- oder Steuergerät oder Netzwerkgerät.",
+        "fr": "Associe chaque équipement du hall sportif et de la piscine à son rôle : capteur, actionneur, régulateur ou unité de commande, ou équipement réseau."
+      },
+      "hinweis": {
+        "de": "Auch in der Wasseraufbereitung gilt die Wirkkette: Messzelle (Sensor) → Mess- und Regelgerät (Regler) → Dosierpumpe (Aktor).",
+        "fr": "Dans le traitement de l'eau aussi, la chaîne d'action s'applique : cellule de mesure (capteur) → appareil de mesure et de régulation (régulateur) → pompe doseuse (actionneur)."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "sensor",
+          "t": {
+            "de": "Sensor",
+            "fr": "Capteur"
+          }
+        },
+        {
+          "id": "aktor",
+          "t": {
+            "de": "Aktor",
+            "fr": "Actionneur"
+          }
+        },
+        {
+          "id": "regler",
+          "t": {
+            "de": "Regel- oder Steuergerät",
+            "fr": "Régulateur ou unité de commande"
+          }
+        },
+        {
+          "id": "netz",
+          "t": {
+            "de": "Netzwerkgerät",
+            "fr": "Équipement réseau"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Amperometrische Chlor-Messzelle im Messwasser",
+            "fr": "Cellule de mesure ampérométrique du chlore dans l'eau de mesure"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Sie misst den Gehalt an freiem Chlor im Beckenwasser und gibt ihn als Signal aus.",
+            "fr": "Elle mesure la teneur en chlore libre dans l'eau du bassin et délivre un signal."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "pH-Elektrode in der Messwasserleitung",
+            "fr": "Sonde pH dans la conduite d'eau de mesure"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Sie erfasst den pH-Wert des Beckenwassers über eine Spannung an der Glasmembran.",
+            "fr": "Elle relève la valeur pH de l'eau du bassin via une tension au niveau de la membrane de verre."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Hydrostatische Füllstandssonde 4–20 mA im Schwallwasserbehälter",
+            "fr": "Sonde de niveau hydrostatique 4–20 mA dans le bac tampon"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Sie misst den Wasserdruck am Behälterboden und rechnet ihn in die Füllhöhe um.",
+            "fr": "Elle mesure la pression de l'eau au fond du bac et la convertit en hauteur de remplissage."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Feuchtefühler in der Abluft der Schwimmhalle",
+            "fr": "Sonde d'humidité dans l'air extrait de la halle de natation"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Er misst die Luftfeuchte, nach der das Lüftungsgerät entfeuchtet.",
+            "fr": "Elle mesure l'humidité de l'air, d'après laquelle le groupe de ventilation déshumidifie."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "CO₂-Fühler in der Abluft der Dreifeldhalle",
+            "fr": "Sonde CO₂ dans l'air extrait du hall sportif"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Er misst die Luftqualität der Sporthalle als Maß für den Frischluftbedarf.",
+            "fr": "Elle mesure la qualité de l'air du hall sportif comme indicateur du besoin d'air frais."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Dosierpumpe für Natriumhypochlorit",
+            "fr": "Pompe doseuse d'hypochlorite de sodium"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Sie fördert das Desinfektionsmittel ins Reinwasser und greift damit in den Chlorgehalt ein.",
+            "fr": "Elle injecte le désinfectant dans l'eau traitée et agit ainsi sur la teneur en chlore."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Motor des Trennvorhangs",
+            "fr": "Moteur du rideau de séparation"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Er fährt den Vorhang herunter oder hoch und teilt so die Halle.",
+            "fr": "Il descend ou remonte le rideau et sépare ainsi la salle."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Magnetventil der Frischwassernachspeisung",
+            "fr": "Électrovanne de l'appoint en eau potable"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Es öffnet den Trinkwasserzulauf, wenn der Schwallwasserbehälter zu leer ist.",
+            "fr": "Elle ouvre l'arrivée d'eau potable lorsque le niveau du bac tampon est trop bas."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Klappenantrieb der Außenluftklappe am Entfeuchtungsgerät",
+            "fr": "Servomoteur du volet d'air extérieur du déshumidificateur"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Er verstellt den Anteil trockener Außenluft und damit die Entfeuchtungsleistung.",
+            "fr": "Il règle la part d'air extérieur sec et donc la puissance de déshumidification."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Mess- und Regelgerät der Wasseraufbereitung",
+            "fr": "Appareil de mesure et de régulation du traitement de l'eau"
+          },
+          "ziel": "regler",
+          "warum": {
+            "de": "Es vergleicht die Messwerte für Chlor und pH mit den Sollwerten und steuert die Dosierpumpen an.",
+            "fr": "Il compare les valeurs mesurées de chlore et de pH aux valeurs de consigne et commande les pompes doseuses."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "DDC-Automationsstation der Lüftungszentrale",
+            "fr": "Station d'automatisation DDC de la centrale de ventilation"
+          },
+          "ziel": "regler",
+          "warum": {
+            "de": "Sie regelt Temperatur, Feuchte und Luftmenge der Lüftungsgeräte und arbeitet autark.",
+            "fr": "Elle régule la température, l'hygrométrie et le débit d'air des groupes de ventilation et fonctionne de manière autonome."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Zutrittscontroller am Drehkreuz",
+            "fr": "Contrôleur d'accès du tourniquet"
+          },
+          "ziel": "regler",
+          "warum": {
+            "de": "Er prüft das Eintrittsmedium und gibt danach genau eine Drehung frei.",
+            "fr": "Il vérifie le support d'accès puis libère un seul passage."
+          }
+        },
+        {
+          "id": "k13",
+          "t": {
+            "de": "Managed Switch im Technikraum",
+            "fr": "Switch managé du local technique"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Er verbindet DDC, Messgerät und GLT im IP-Netz und leitet nur Datenrahmen weiter.",
+            "fr": "Il relie la DDC, l'appareil de mesure et la GTB sur le réseau IP et ne transmet que les trames de données."
+          }
+        },
+        {
+          "id": "k14",
+          "t": {
+            "de": "Firewall für die Fernwartung",
+            "fr": "Pare-feu pour la maintenance à distance"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Sie schützt das Automationsnetz und lässt nur die freigegebene Fernwartungsverbindung durch.",
+            "fr": "Il protège le réseau d'automatisation et ne laisse passer que la connexion de maintenance à distance autorisée."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "art": "zuordnen",
+      "feld": "gewerke",
+      "titel": {
+        "de": "Die Gewerke im Sportzentrum",
+        "fr": "Les lots techniques du centre sportif"
+      },
+      "auftrag": {
+        "de": "Ordne jede Funktion von Sporthalle und Schwimmbad dem passenden Gewerk zu.",
+        "fr": "Associe chaque fonction du hall sportif et de la piscine au lot technique correspondant."
+      },
+      "hinweis": {
+        "de": "Im Schwimmbad hängen die Gewerke eng zusammen: Wird die Hallenluft zu kalt, verdunstet mehr Beckenwasser, die Entfeuchtung muss mehr leisten und das Becken kühlt aus.",
+        "fr": "Dans la piscine, les lots techniques sont étroitement liés : si l'air de la halle est trop froid, l'eau du bassin s'évapore davantage, la déshumidification doit fournir plus et le bassin se refroidit."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "licht",
+          "t": {
+            "de": "Beleuchtung",
+            "fr": "Éclairage"
+          }
+        },
+        {
+          "id": "heizung",
+          "t": {
+            "de": "Heizung",
+            "fr": "Chauffage"
+          }
+        },
+        {
+          "id": "lueftung",
+          "t": {
+            "de": "Lüftung",
+            "fr": "Ventilation"
+          }
+        },
+        {
+          "id": "wasser",
+          "t": {
+            "de": "Sanitär/Wasser",
+            "fr": "Sanitaire/eau"
+          }
+        },
+        {
+          "id": "sicherheit",
+          "t": {
+            "de": "Sicherheit",
+            "fr": "Sécurité"
+          }
+        },
+        {
+          "id": "energie",
+          "t": {
+            "de": "Energie",
+            "fr": "Énergie"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Hallenlicht in den Stufen Training und Wettkampf",
+            "fr": "Éclairage du hall en paliers entraînement et compétition"
+          },
+          "ziel": "licht",
+          "warum": {
+            "de": "Die Lichtstufen der Dreifeldhalle sind Szenen der Beleuchtung.",
+            "fr": "Les paliers d'éclairage du hall triple sont des scènes d'éclairage."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Unterwasserscheinwerfer mit 12 V Schutzkleinspannung",
+            "fr": "Projecteurs immergés en TBTS 12 V"
+          },
+          "ziel": "licht",
+          "warum": {
+            "de": "Die Unterwasserscheinwerfer beleuchten das Becken und gehören zur Beleuchtung.",
+            "fr": "Les projecteurs immergés éclairent le bassin et font partie de l'éclairage."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Deckenstrahlheizung der Dreifeldhalle",
+            "fr": "Chauffage rayonnant au plafond du hall triple"
+          },
+          "ziel": "heizung",
+          "warum": {
+            "de": "Die Strahlplatten erwärmen Personen und Hallenboden durch Wärmestrahlung und sind Teil der Heizung.",
+            "fr": "Les panneaux rayonnants réchauffent les personnes et le sol de la salle par rayonnement thermique et font partie du chauffage."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Entfeuchtung der Schwimmhalle mit Wärmerückgewinnung",
+            "fr": "Déshumidification de la halle de natation avec récupération de chaleur"
+          },
+          "ziel": "lueftung",
+          "warum": {
+            "de": "Das Lüftungsgerät führt feuchte Hallenluft ab und gewinnt ihre Wärme zurück.",
+            "fr": "Le groupe de ventilation extrait l'air humide de la halle et récupère sa chaleur."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "CO₂-geführte Lüftung der Dreifeldhalle",
+            "fr": "Ventilation du hall triple pilotée par le CO₂"
+          },
+          "ziel": "lueftung",
+          "warum": {
+            "de": "Die bedarfsgerechte Frischluftzufuhr nach CO₂ ist Aufgabe der Lüftung.",
+            "fr": "L'apport d'air frais adapté aux besoins selon le CO₂ relève de la ventilation."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Regelung von freiem Chlor und pH-Wert",
+            "fr": "Régulation du chlore libre et du pH"
+          },
+          "ziel": "wasser",
+          "warum": {
+            "de": "Die Wasseraufbereitung hält das Beckenwasser hygienisch einwandfrei und gehört zum Gewerk Wasser.",
+            "fr": "Le traitement de l'eau maintient l'eau du bassin hygiéniquement irréprochable et fait partie du lot sanitaire/eau."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Filterrückspülung jeden Montag früh",
+            "fr": "Lavage à contre-courant des filtres chaque lundi matin"
+          },
+          "ziel": "wasser",
+          "warum": {
+            "de": "Das Rückspülen reinigt die Filter der Beckenwasseraufbereitung.",
+            "fr": "Le lavage à contre-courant nettoie les filtres du traitement de l'eau du bassin."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Legionellenschaltung für die Duschen",
+            "fr": "Désinfection anti-légionelles des douches"
+          },
+          "ziel": "wasser",
+          "warum": {
+            "de": "Die thermische Desinfektion des Trinkwarmwassers ist eine Aufgabe der Sanitärtechnik.",
+            "fr": "La désinfection thermique de l'eau chaude sanitaire est une tâche des installations sanitaires."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Drehkreuz mit Chipkarte am Eingang",
+            "fr": "Tourniquet à carte à puce à l'entrée"
+          },
+          "ziel": "sicherheit",
+          "warum": {
+            "de": "Die Zutrittskontrolle regelt, wer die Anlage betreten darf.",
+            "fr": "Le contrôle d'accès détermine qui a le droit d'entrer dans l'installation."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Notruftaster an der Beckenaufsicht",
+            "fr": "Bouton d'appel d'urgence au poste de surveillance du bassin"
+          },
+          "ziel": "sicherheit",
+          "warum": {
+            "de": "Der Notruf dient der Rettung von Personen und gehört zur Sicherheitstechnik.",
+            "fr": "L'appel d'urgence sert au sauvetage des personnes et fait partie de la technique de sécurité."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Wärmemengenzähler für die Beckenwassererwärmung",
+            "fr": "Compteur de chaleur pour le chauffage de l'eau du bassin"
+          },
+          "ziel": "energie",
+          "warum": {
+            "de": "Die Erfassung der Wärmemenge dient dem Energiemanagement und der Kostenzuordnung.",
+            "fr": "La mesure de la quantité de chaleur sert à la gestion énergétique et à l'imputation des coûts."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Monatlicher Energiebericht für die Gemeinde",
+            "fr": "Rapport énergétique mensuel pour la commune"
+          },
+          "ziel": "energie",
+          "warum": {
+            "de": "Die Auswertung der Verbräuche ist eine Funktion des Gewerks Energie.",
+            "fr": "L'analyse des consommations est une fonction du lot énergie."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "art": "plan",
+      "feld": "aktorik",
+      "titel": {
+        "de": "Das Schema der Wasseraufbereitung",
+        "fr": "Le schéma du traitement de l'eau"
+      },
+      "auftrag": {
+        "de": "Lege jedes Gerät auf den richtigen Platz im Schema der Beckenwasseraufbereitung. Die Impfstellen im Reinwasser sind gleichwertig. Eine Karte gehört nicht in dieses Schema.",
+        "fr": "Place chaque appareil au bon endroit dans le schéma du traitement de l'eau du bassin. Les points d'injection dans l'eau traitée sont équivalents. Une carte n'appartient pas à ce schéma."
+      },
+      "hinweis": {
+        "de": "Der Kreislauf: Becken → Überlaufrinne → Schwallwasserbehälter → Pumpe → Flockung → Filter → Erwärmung → Desinfektion und pH-Korrektur → Becken.",
+        "fr": "Le circuit : bassin → goulotte de débordement → bac tampon → pompe → floculation → filtre → chauffage → désinfection et correction du pH → bassin."
+      },
+      "plan": {
+        "b": 1000,
+        "h": 600,
+        "raeume": [
+          {
+            "x": 20,
+            "y": 20,
+            "w": 310,
+            "h": 170,
+            "t": {
+              "de": "Schwimmbecken 25 m",
+              "fr": "Bassin de 25 m"
+            },
+            "art": "wasser"
+          },
+          {
+            "x": 520,
+            "y": 20,
+            "w": 180,
+            "h": 170,
+            "t": {
+              "de": "Schwallwasserbehälter",
+              "fr": "Bac tampon"
+            },
+            "art": "geraet"
+          },
+          {
+            "x": 650,
+            "y": 500,
+            "w": 140,
+            "h": 80,
+            "t": {
+              "de": "Mehrschichtfilter",
+              "fr": "Filtre multicouche"
+            },
+            "art": "geraet"
+          },
+          {
+            "x": 420,
+            "y": 500,
+            "w": 120,
+            "h": 80,
+            "t": {
+              "de": "Wärmeübertrager",
+              "fr": "Échangeur de chaleur"
+            },
+            "art": "geraet"
+          }
+        ],
+        "linien": [
+          {
+            "p": [
+              [
+                330,
+                60
+              ],
+              [
+                520,
+                60
+              ]
+            ],
+            "art": "rohr",
+            "t": {
+              "de": "Rohwasser",
+              "fr": "Eau brute"
+            }
+          },
+          {
+            "p": [
+              [
+                980,
+                60
+              ],
+              [
+                700,
+                60
+              ]
+            ],
+            "art": "rohr",
+            "t": {
+              "de": "Trinkwasser",
+              "fr": "Eau potable"
+            }
+          },
+          {
+            "p": [
+              [
+                700,
+                160
+              ],
+              [
+                960,
+                160
+              ],
+              [
+                960,
+                540
+              ],
+              [
+                40,
+                540
+              ],
+              [
+                40,
+                190
+              ]
+            ],
+            "art": "rohr",
+            "t": {
+              "de": "Umwälzung",
+              "fr": "Recirculation"
+            }
+          },
+          {
+            "p": [
+              [
+                480,
+                330
+              ],
+              [
+                480,
+                500
+              ]
+            ],
+            "art": "rohr",
+            "t": {
+              "de": "Heizwasser",
+              "fr": "Eau de chauffage"
+            }
+          },
+          {
+            "p": [
+              [
+                120,
+                190
+              ],
+              [
+                120,
+                272
+              ]
+            ],
+            "art": "rohr",
+            "t": {
+              "de": "Messwasser",
+              "fr": "Eau de mesure"
+            }
+          }
+        ],
+        "texte": [
+          {
+            "x": 500,
+            "y": 592,
+            "t": {
+              "de": "Beckenwasseraufbereitung (vereinfacht)",
+              "fr": "Traitement de l'eau de bassin (simplifié)"
+            }
+          }
+        ],
+        "plaetze": [
+          {
+            "id": "p1",
+            "x": 610,
+            "y": 100,
+            "t": {
+              "de": "im Behälter",
+              "fr": "dans le bac"
+            }
+          },
+          {
+            "id": "p2",
+            "x": 870,
+            "y": 60,
+            "t": {
+              "de": "Trinkwasserzulauf",
+              "fr": "Alimentation en eau potable"
+            }
+          },
+          {
+            "id": "p3",
+            "x": 870,
+            "y": 200,
+            "t": {
+              "de": "nach dem Behälter",
+              "fr": "après le bac"
+            }
+          },
+          {
+            "id": "p4",
+            "x": 880,
+            "y": 330,
+            "t": {
+              "de": "vor dem Filter",
+              "fr": "avant le filtre"
+            }
+          },
+          {
+            "id": "p5",
+            "x": 720,
+            "y": 430,
+            "t": {
+              "de": "am Filtergehäuse",
+              "fr": "sur le corps du filtre"
+            }
+          },
+          {
+            "id": "p6",
+            "x": 425,
+            "y": 60,
+            "t": {
+              "de": "Überlaufleitung",
+              "fr": "conduite de débordement"
+            }
+          },
+          {
+            "id": "p7",
+            "x": 480,
+            "y": 430,
+            "t": {
+              "de": "Heizwasserseite",
+              "fr": "côté eau de chauffage"
+            }
+          },
+          {
+            "id": "p8",
+            "x": 120,
+            "y": 300,
+            "t": {
+              "de": "Messwasserleitung",
+              "fr": "conduite d'eau de mesure"
+            }
+          },
+          {
+            "id": "p9",
+            "x": 300,
+            "y": 430,
+            "t": {
+              "de": "Reinwasser, Impfstelle",
+              "fr": "eau traitée, point d'injection"
+            }
+          },
+          {
+            "id": "p10",
+            "x": 300,
+            "y": 360,
+            "t": {
+              "de": "Reinwasser, Impfstelle",
+              "fr": "eau traitée, point d'injection"
+            }
+          }
+        ]
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Füllstandssonde 4–20 mA",
+            "fr": "Sonde de niveau 4–20 mA"
+          },
+          "platz": "p1",
+          "warum": {
+            "de": "Die Sonde hängt im Schwallwasserbehälter und misst, wie viel Wasser für Umwälzung und Rückspülung bereitsteht.",
+            "fr": "La sonde est immergée dans le bac tampon et mesure la quantité d'eau disponible pour la recirculation et le lavage à contre-courant."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Magnetventil Nachspeisung",
+            "fr": "Électrovanne d'appoint"
+          },
+          "platz": "p2",
+          "warum": {
+            "de": "Das Ventil sitzt im Trinkwasserzulauf und ergänzt verdunstetes und verspritztes Wasser.",
+            "fr": "La vanne est située sur l'arrivée d'eau potable et compense l'eau évaporée et projetée hors du bassin."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Umwälzpumpe mit FU",
+            "fr": "Pompe de circulation à vitesse variable"
+          },
+          "platz": "p3",
+          "warum": {
+            "de": "Die Pumpe saugt aus dem Schwallwasserbehälter an und drückt das Wasser durch Filter und Wärmeübertrager.",
+            "fr": "La pompe aspire dans le bac tampon et refoule l'eau à travers le filtre et l'échangeur de chaleur."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Dosierpumpe Flockung",
+            "fr": "Pompe doseuse de floculant"
+          },
+          "platz": "p4",
+          "warum": {
+            "de": "Das Flockungsmittel wird vor dem Filter zugegeben, damit feine Schmutzteilchen zu filterbaren Flocken werden.",
+            "fr": "Le floculant est introduit avant le filtre afin que les fines particules de saleté se transforment en flocons filtrables."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Differenzdrucksensor",
+            "fr": "Capteur de pression différentielle"
+          },
+          "platz": "p5",
+          "warum": {
+            "de": "Steigt der Druckverlust über dem Filter, ist er verschmutzt; der Differenzdruck löst die Rückspülung aus.",
+            "fr": "Si la perte de charge à travers le filtre augmente, celui-ci est encrassé ; la pression différentielle déclenche le lavage à contre-courant."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Temperaturfühler Rohwasser",
+            "fr": "Sonde de température d'eau brute"
+          },
+          "platz": "p6",
+          "warum": {
+            "de": "Im Rohwasser aus der Überlaufrinne wird die tatsächliche Beckenwassertemperatur gemessen.",
+            "fr": "Dans l'eau brute provenant de la goulotte de débordement, on mesure la température réelle de l'eau du bassin."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Regelventil Heizwasser",
+            "fr": "Vanne de régulation eau de chauffage"
+          },
+          "platz": "p7",
+          "warum": {
+            "de": "Das Ventil auf der Heizwasserseite des Wärmeübertragers stellt die Wärmezufuhr zum Beckenwasser.",
+            "fr": "La vanne côté eau de chauffage de l'échangeur dose l'apport de chaleur à l'eau du bassin."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Messzelle Chlor/pH/Redox",
+            "fr": "Cellule de mesure chlore/pH/redox"
+          },
+          "platz": "p8",
+          "warum": {
+            "de": "Die Messzelle wird von einem kleinen Teilstrom Beckenwasser durchflossen, dem Messwasser.",
+            "fr": "La cellule de mesure est traversée par un petit débit partiel d'eau du bassin, appelé eau de mesure."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Dosierpumpe Chlor",
+            "fr": "Pompe doseuse de chlore"
+          },
+          "platz": [
+            "p9",
+            "p10"
+          ],
+          "warum": {
+            "de": "Das Desinfektionsmittel wird ins gefilterte und erwärmte Reinwasser kurz vor dem Becken geimpft.",
+            "fr": "Le désinfectant est injecté dans l'eau traitée, filtrée et chauffée, juste avant le bassin."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Dosierpumpe pH-Senker",
+            "fr": "Pompe doseuse de correcteur pH-"
+          },
+          "platz": [
+            "p9",
+            "p10"
+          ],
+          "warum": {
+            "de": "Der pH-Wert wird ebenfalls im Reinwasser korrigiert, damit das Chlor im Becken gut wirkt.",
+            "fr": "Le pH est lui aussi corrigé dans l'eau traitée, afin que le chlore agisse bien dans le bassin."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Kartenleser Drehkreuz",
+            "fr": "Lecteur de cartes du tourniquet"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Der Kartenleser gehört zur Zutrittskontrolle am Eingang und hat in der Wasseraufbereitung keinen Platz.",
+            "fr": "Le lecteur de cartes fait partie du contrôle d'accès à l'entrée et n'a pas sa place dans le traitement d'eau."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Steuern oder Regeln im Sportzentrum?",
+        "fr": "Commande ou régulation au centre sportif ?"
+      },
+      "auftrag": {
+        "de": "Entscheide für jeden Vorgang in Sporthalle und Schwimmbad, ob gesteuert oder geregelt wird.",
+        "fr": "Pour chaque opération dans le hall sportif et la piscine, décide s'il y a commande ou régulation."
+      },
+      "hinweis": {
+        "de": "Auch eine Zweipunktregelung ist eine Regelung, wenn die beeinflusste Größe gemessen und zurückgeführt wird, zum Beispiel der Füllstand im Schwallwasserbehälter.",
+        "fr": "Une régulation tout ou rien est aussi une régulation si la grandeur influencée est mesurée et renvoyée au régulateur, par exemple le niveau dans le bac tampon."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "steuern",
+          "t": {
+            "de": "Steuern",
+            "fr": "Commande"
+          }
+        },
+        {
+          "id": "regeln",
+          "t": {
+            "de": "Regeln",
+            "fr": "Régulation"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Die Chlordosierung hält 0,5 mg/l freies Chlor im Becken",
+            "fr": "Le dosage de chlore maintient 0,5 mg/l de chlore libre dans le bassin"
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Die Messzelle misst das freie Chlor, das die Dosierpumpe verändert, und meldet es an den Regler zurück.",
+            "fr": "La cellule de mesure mesure le chlore libre, que la pompe doseuse modifie, et renvoie la valeur au régulateur."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Der pH-Senker hält den pH-Wert bei 7,1",
+            "fr": "Le correcteur pH- maintient le pH à 7,1"
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Die pH-Elektrode führt den Istwert auf den Regler zurück, der die Dosierung nachstellt.",
+            "fr": "L'électrode pH renvoie la valeur réelle au régulateur, qui ajuste le dosage."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Das Heizwasserventil hält das Beckenwasser auf 28 °C",
+            "fr": "La vanne d'eau de chauffage maintient l'eau du bassin à 28 °C"
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Fühler im Rohwasser meldet die Wassertemperatur zurück, die über das Ventil beeinflusst wird.",
+            "fr": "La sonde dans l'eau brute renvoie la température de l'eau, sur laquelle la vanne agit."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Die Entfeuchtung hält die Hallenluft bei rund 55 % r. F.",
+            "fr": "La déshumidification maintient l'air de la halle à environ 55 % HR"
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Feuchtefühler in der Abluft misst genau die Größe, die das Lüftungsgerät verändert.",
+            "fr": "La sonde d'humidité dans l'air extrait mesure précisément la grandeur que modifie le groupe de ventilation."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Die Hallenluft folgt der Wassertemperatur mit 2 K Abstand",
+            "fr": "L'air de la halle suit la température de l'eau avec un écart de 2 K"
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Sollwert gleitet mit der Wassertemperatur, die Lufttemperatur selbst wird aber gemessen und nachgeregelt.",
+            "fr": "La consigne glisse avec la température de l'eau, mais la température de l'air elle-même est mesurée et régulée."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Die Nachspeisung öffnet bei 40 % Füllstand und schließt bei 60 %",
+            "fr": "L'appoint d'eau s'ouvre à 40 % de niveau et se ferme à 60 %"
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Füllstand wird gemessen und durch das Ventil verändert; das ist eine Zweipunktregelung mit Hysterese.",
+            "fr": "Le niveau est mesuré et modifié par la vanne ; c'est une régulation tout ou rien avec hystérésis."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Der Taster „Wettkampf“ ruft die DALI-Szene 500 lx auf",
+            "fr": "Le bouton-poussoir « compétition » appelle la scène DALI 500 lx"
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Szene setzt feste Dimmwerte, ohne die Beleuchtungsstärke zu messen und nachzuführen.",
+            "fr": "La scène applique des valeurs de gradation fixes, sans mesurer ni suivre l'éclairement."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Die Trennvorhänge fahren auf Tastendruck herunter",
+            "fr": "Les rideaux de séparation descendent sur appui d'un bouton-poussoir"
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Tastendruck löst einen Fahrbefehl aus, eine Größe wird nicht nachgeführt.",
+            "fr": "L'appui sur le bouton-poussoir déclenche un ordre de manœuvre, aucune grandeur n'est suivie."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Ein Zeitprogramm startet jeden Montag um 6:00 Uhr die Filterrückspülung",
+            "fr": "Un programme horaire lance le lavage à contre-courant des filtres chaque lundi à 6 h 00"
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Uhrzeit löst einen festen Ablauf aus, ohne Rückführung einer Messgröße.",
+            "fr": "L'heure déclenche une séquence fixe, sans retour d'une grandeur mesurée."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Ein Zeitprogramm startet sonntags die Legionellenschaltung",
+            "fr": "Un programme horaire lance la désinfection anti-légionelles le dimanche"
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Das Zeitprogramm gibt nur den Start der Desinfektion vor; es ist eine Steuerung, auch wenn die Speichertemperatur danach geregelt wird.",
+            "fr": "Le programme horaire fixe seulement le lancement de la désinfection ; c'est une commande, même si la température du ballon est ensuite régulée."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Das Drehkreuz gibt nach gültigem Chip eine Drehung frei",
+            "fr": "Le tourniquet libère un passage après lecture d'un badge valide"
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Zutrittscontroller gibt einen einmaligen Befehl ohne Regelgröße aus.",
+            "fr": "Le contrôleur d'accès délivre un ordre unique sans grandeur réglée."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "art": "plan",
+      "feld": "regelung",
+      "titel": {
+        "de": "Regelkreis freies Chlor im Becken",
+        "fr": "Boucle de régulation du chlore libre dans le bassin"
+      },
+      "auftrag": {
+        "de": "Baue den Regelkreis für das freie Chlor im Schwimmbecken auf: Lege jede Karte auf den passenden Platz. Eine Karte gehört nicht in diesen Regelkreis.",
+        "fr": "Construis la boucle de régulation du chlore libre dans le bassin : place chaque carte au bon endroit. Une carte n'appartient pas à cette boucle de régulation."
+      },
+      "hinweis": {
+        "de": "Die Strecke hat eine große Totzeit: Bis dosiertes Chlor über Becken und Messwasser wieder an der Messzelle ankommt, vergehen Minuten. Deshalb wird ruhig und ohne D-Anteil geregelt.",
+        "fr": "Le système réglé présente un temps mort important : il faut plusieurs minutes pour que le chlore dosé traverse le bassin et le circuit d'eau de mesure et revienne à la cellule de mesure. On régule donc calmement et sans action D."
+      },
+      "plan": {
+        "vorlage": "regelkreis"
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Sollwert 0,5 mg/l",
+            "fr": "Valeur de consigne 0,5 mg/l"
+          },
+          "platz": "w",
+          "warum": {
+            "de": "Der vorgegebene Gehalt an freiem Chlor im zulässigen Bereich 0,3–0,6 mg/l ist die Führungsgröße.",
+            "fr": "La teneur en chlore libre imposée dans la plage admissible 0,3–0,6 mg/l est la consigne."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "0,5 mg/l minus Istwert",
+            "fr": "0,5 mg/l moins la valeur réelle"
+          },
+          "platz": "e",
+          "warum": {
+            "de": "Die Regeldifferenz e = w − x ist der Unterschied zwischen Sollwert und gemessenem Chlorgehalt.",
+            "fr": "L'écart de réglage e = w − x est la différence entre la valeur de consigne et la teneur en chlore mesurée."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "PI-Regler im Messgerät",
+            "fr": "Régulateur PI dans l'appareil de mesure"
+          },
+          "platz": "regler",
+          "warum": {
+            "de": "Das Mess- und Regelgerät berechnet aus der Regeldifferenz die Dosierleistung.",
+            "fr": "L'appareil de mesure et de régulation calcule le débit de dosage à partir de l'écart de réglage."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Hubfrequenz der Pumpe",
+            "fr": "Cadence de la pompe doseuse"
+          },
+          "platz": "y",
+          "warum": {
+            "de": "Die vom Regler vorgegebene Hubfrequenz bestimmt die dosierte Menge und ist die Stellgröße.",
+            "fr": "La cadence imposée par le régulateur détermine la quantité dosée et constitue la grandeur réglante."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Dosierpumpe Hypochlorit",
+            "fr": "Pompe doseuse d'hypochlorite"
+          },
+          "platz": "stellglied",
+          "warum": {
+            "de": "Die Pumpe fördert das Desinfektionsmittel ins Reinwasser und greift so in die Strecke ein.",
+            "fr": "La pompe injecte le désinfectant dans l'eau traitée et agit ainsi sur le système réglé."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Beckenwasser im Kreislauf",
+            "fr": "Eau du bassin en circulation"
+          },
+          "platz": "strecke",
+          "warum": {
+            "de": "Das umgewälzte Beckenwasser ist der Prozess, dessen Chlorgehalt verändert wird.",
+            "fr": "L'eau du bassin en recirculation est le processus dont la teneur en chlore est modifiée."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Badegäste (Chlorzehrung)",
+            "fr": "Baigneurs (consommation de chlore)"
+          },
+          "platz": "z",
+          "warum": {
+            "de": "Schweiß, Hautschuppen und Kosmetik der Badegäste verbrauchen Chlor und senken die Regelgröße von außen.",
+            "fr": "La sueur, les squames et les cosmétiques des baigneurs consomment du chlore et font baisser la grandeur réglée de l'extérieur."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "freies Chlor im Wasser",
+            "fr": "Chlore libre dans l'eau"
+          },
+          "platz": "x",
+          "warum": {
+            "de": "Der tatsächliche Gehalt an freiem Chlor ist die Regelgröße.",
+            "fr": "La teneur réelle en chlore libre est la grandeur réglée."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Amperometrische Messzelle",
+            "fr": "Cellule de mesure ampérométrique"
+          },
+          "platz": "messglied",
+          "warum": {
+            "de": "Die Messzelle erfasst den Istwert im Messwasser und meldet ihn an den Regler zurück.",
+            "fr": "La cellule de mesure détecte la valeur réelle dans l'eau de mesure et la renvoie au régulateur."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Dosierpumpe Flockung",
+            "fr": "Pompe doseuse de floculant"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Das Flockungsmittel unterstützt die Filtration und gehört nicht zum Regelkreis des freien Chlors.",
+            "fr": "Le floculant facilite la filtration et ne fait pas partie de la boucle de régulation du chlore libre."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Größen der Schwimmhallenlüftung",
+        "fr": "Grandeurs de la ventilation de la halle de natation"
+      },
+      "auftrag": {
+        "de": "Ordne die Größen der Entfeuchtung und der Lufttemperaturregelung in der Schwimmhalle zu: Störgröße z, Führungsgröße w, Regelgröße x oder Stellgröße y. Eine Karte ist keine Regelkreisgröße.",
+        "fr": "Associe les grandeurs de la déshumidification et de la régulation de la température d'air de la halle de natation : grandeur perturbatrice z, consigne w, grandeur réglée x ou grandeur réglante y. Une carte n'est pas une grandeur de la boucle de régulation."
+      },
+      "hinweis": {
+        "de": "Ist die Hallenluft etwa 2 K wärmer als das Wasser, verdunstet weniger Beckenwasser; das spart Entfeuchtungs- und Heizenergie und ist angenehm für nasse Badegäste.",
+        "fr": "Si l'air de la halle est environ 2 K plus chaud que l'eau, l'eau du bassin s'évapore moins ; cela économise de l'énergie de déshumidification et de chauffage et reste agréable pour les baigneurs mouillés."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "z",
+          "t": {
+            "de": "Störgröße z",
+            "fr": "Grandeur perturbatrice z"
+          }
+        },
+        {
+          "id": "w",
+          "t": {
+            "de": "Führungsgröße w",
+            "fr": "Consigne w"
+          }
+        },
+        {
+          "id": "x",
+          "t": {
+            "de": "Regelgröße x",
+            "fr": "Grandeur réglée x"
+          }
+        },
+        {
+          "id": "y",
+          "t": {
+            "de": "Stellgröße y",
+            "fr": "Grandeur réglante y"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Verdunstung aus dem Becken",
+            "fr": "Évaporation du bassin"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Das verdunstende Wasser erhöht die Luftfeuchte von außen und ist die Hauptstörgröße der Entfeuchtung.",
+            "fr": "L'eau qui s'évapore augmente l'humidité de l'air sans action du régulateur et constitue la principale grandeur perturbatrice de la déshumidification."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Viele Badegäste am Wochenende",
+            "fr": "Beaucoup de baigneurs le week-end"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Bewegtes Wasser und nasse Körper erhöhen die Verdunstung zusätzlich.",
+            "fr": "L'eau en mouvement et les corps mouillés augmentent encore l'évaporation."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Sollwert 55 % relative Feuchte",
+            "fr": "Valeur de consigne 55 % d'humidité relative"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Die vorgegebene Hallenluftfeuchte ist die Führungsgröße der Entfeuchtung.",
+            "fr": "L'humidité prescrite de l'air de la halle est la consigne de la déshumidification."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Feuchte der Hallenabluft",
+            "fr": "Humidité de l'air extrait de la halle"
+          },
+          "ziel": "x",
+          "warum": {
+            "de": "Die in der Abluft gemessene Feuchte steht für den Zustand der Hallenluft und ist die Regelgröße.",
+            "fr": "L'humidité mesurée dans l'air extrait représente l'état de l'air de la halle et constitue la grandeur réglée."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Stellung der Außenluftklappe in %",
+            "fr": "Position du volet d'air extérieur en %"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Der Regler verstellt den Anteil trockener Außenluft; die Klappenstellung ist die Stellgröße.",
+            "fr": "Le régulateur ajuste la part d'air extérieur sec ; la position du volet est la grandeur réglante."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Sollwert Wassertemperatur plus 2 K, also 30 °C",
+            "fr": "Consigne température de l'eau plus 2 K, soit 30 °C"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Der gleitende Sollwert der Hallenluft ist die Führungsgröße der Temperaturregelung.",
+            "fr": "La consigne glissante de l'air de la halle est la consigne de la régulation de température."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Lufttemperatur in der Schwimmhalle",
+            "fr": "Température de l'air dans la halle de natation"
+          },
+          "ziel": "x",
+          "warum": {
+            "de": "Die gemessene Hallentemperatur ist die Regelgröße.",
+            "fr": "La température mesurée de la halle est la grandeur réglée."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Öffnung des Heizventils am Lufterhitzer",
+            "fr": "Ouverture de la vanne de la batterie de chauffage"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Die Ventilöffnung bestimmt die Wärmezufuhr zur Zuluft und ist die Stellgröße.",
+            "fr": "L'ouverture de la vanne détermine l'apport de chaleur à l'air insufflé et est la grandeur réglante."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Sonneneinstrahlung durch die Glasfassade",
+            "fr": "Rayonnement solaire à travers la façade vitrée"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Die Sonne erwärmt die Halle von außen, ohne dass der Regler sie beeinflusst.",
+            "fr": "Le soleil réchauffe la halle de l'extérieur, sans que le régulateur puisse l'influencer."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Spielstand auf der Anzeigetafel",
+            "fr": "Score affiché sur le tableau d'affichage"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Die Anzeige in der Sporthalle hat mit dem Raumklima der Schwimmhalle nichts zu tun.",
+            "fr": "L'affichage du hall sportif n'a rien à voir avec le climat de la halle de natation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "art": "zuordnen",
+      "feld": "osi",
+      "titel": {
+        "de": "Das Netz des Sportzentrums im ISO/OSI-Modell",
+        "fr": "Le réseau du centre sportif dans le modèle ISO/OSI"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Gerät, Protokoll, jede Adresse und Leitung des Sportzentrums der ISO/OSI-Schicht zu, auf der es hauptsächlich arbeitet.",
+        "fr": "Associe chaque appareil, protocole, adresse et ligne du centre sportif à la couche ISO/OSI sur laquelle il travaille principalement."
+      },
+      "hinweis": {
+        "de": "Modbus RTU nutzt nur die Schichten 1, 2 und 7; Modbus TCP setzt dieselbe Anwendung auf TCP/IP auf.",
+        "fr": "Modbus RTU n'utilise que les couches 1, 2 et 7 ; Modbus TCP place la même application sur TCP/IP."
+      },
+      "layout": "stapel",
+      "ziele": [
+        {
+          "id": "s7",
+          "t": {
+            "de": "Schicht 7 – Anwendung",
+            "fr": "Couche 7 – application"
+          }
+        },
+        {
+          "id": "s6",
+          "t": {
+            "de": "Schicht 6 – Darstellung",
+            "fr": "Couche 6 – présentation"
+          }
+        },
+        {
+          "id": "s5",
+          "t": {
+            "de": "Schicht 5 – Sitzung",
+            "fr": "Couche 5 – session"
+          }
+        },
+        {
+          "id": "s4",
+          "t": {
+            "de": "Schicht 4 – Transport",
+            "fr": "Couche 4 – transport"
+          }
+        },
+        {
+          "id": "s3",
+          "t": {
+            "de": "Schicht 3 – Vermittlung",
+            "fr": "Couche 3 – réseau"
+          }
+        },
+        {
+          "id": "s2",
+          "t": {
+            "de": "Schicht 2 – Sicherung",
+            "fr": "Couche 2 – liaison de données"
+          }
+        },
+        {
+          "id": "s1",
+          "t": {
+            "de": "Schicht 1 – Bitübertragung",
+            "fr": "Couche 1 – physique"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "GLT-Anlagenbild der Wasseraufbereitung",
+            "fr": "Synoptique GTB du traitement de l'eau"
+          },
+          "ziel": "s7",
+          "warum": {
+            "de": "Die Bedienoberfläche ist die Anwendung, mit der das Personal die Anlage überwacht.",
+            "fr": "L'interface opérateur est l'application avec laquelle le personnel surveille l'installation."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Modbus-Funktionscode 03 „Register lesen“",
+            "fr": "Code fonction Modbus 03 « lire les registres »"
+          },
+          "ziel": "s7",
+          "warum": {
+            "de": "Funktionscodes legen fest, was der Master vom Gerät will, und gehören zur Anwendungsschicht von Modbus.",
+            "fr": "Les codes fonction déterminent ce que le maître demande à l'appareil et appartiennent à la couche application de Modbus."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Chlormesswert als Gleitkommazahl codiert",
+            "fr": "Valeur de mesure de chlore codée en nombre à virgule flottante"
+          },
+          "ziel": "s6",
+          "warum": {
+            "de": "Das vereinbarte Datenformat sorgt dafür, dass beide Seiten den Wert gleich deuten; das ist Darstellung.",
+            "fr": "Le format de données convenu garantit que les deux côtés interprètent la valeur de la même manière ; c'est de la présentation."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Zeichensatz UTF-8 der Texte auf der Anzeigetafel",
+            "fr": "Jeu de caractères UTF-8 des textes du tableau d'affichage"
+          },
+          "ziel": "s6",
+          "warum": {
+            "de": "Die Zeichencodierung ist eine Aufgabe der Darstellungsschicht.",
+            "fr": "L'encodage des caractères est une tâche de la couche présentation."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Fernwartungssitzung aufbauen, halten und beenden",
+            "fr": "Établir, maintenir et terminer une session de télémaintenance"
+          },
+          "ziel": "s5",
+          "warum": {
+            "de": "Die Verwaltung des Dialogs über die Zeit ist Aufgabe der Sitzungsschicht.",
+            "fr": "La gestion du dialogue dans le temps est une tâche de la couche session."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Modbus TCP auf Port 502",
+            "fr": "Modbus TCP sur le port 502"
+          },
+          "ziel": "s4",
+          "warum": {
+            "de": "TCP und der Port gehören zur Transportschicht.",
+            "fr": "TCP et le port appartiennent à la couche transport."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "IP-Adresse 192.168.20.31 des Chlormessgeräts",
+            "fr": "Adresse IP 192.168.20.31 de l'appareil de mesure de chlore"
+          },
+          "ziel": "s3",
+          "warum": {
+            "de": "Die IP-Adresse dient der Wegefindung und gehört zur Vermittlungsschicht.",
+            "fr": "L'adresse IP sert au routage et appartient à la couche réseau."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Router zwischen Technik- und Kassennetz",
+            "fr": "Routeur entre le réseau technique et le réseau de caisse"
+          },
+          "ziel": "s3",
+          "warum": {
+            "de": "Der Router verbindet zwei IP-Netze anhand der IP-Adressen und arbeitet auf Schicht 3.",
+            "fr": "Le routeur relie deux réseaux IP sur la base des adresses IP et fonctionne à la couche 3."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "MAC-Adresse des Drehkreuz-Controllers",
+            "fr": "Adresse MAC du contrôleur du tourniquet"
+          },
+          "ziel": "s2",
+          "warum": {
+            "de": "Die MAC-Adresse ist die Hardware-Adresse der Sicherungsschicht.",
+            "fr": "L'adresse MAC est l'adresse matérielle de la couche liaison de données."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Switch im Technikraum",
+            "fr": "Switch du local technique"
+          },
+          "ziel": "s2",
+          "warum": {
+            "de": "Der Switch leitet Rahmen anhand der MAC-Adressen weiter und arbeitet auf Schicht 2.",
+            "fr": "Le switch transmet les trames sur la base des adresses MAC et fonctionne à la couche 2."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "CRC-Prüfsumme im Modbus-RTU-Rahmen",
+            "fr": "Somme de contrôle CRC dans la trame Modbus-RTU"
+          },
+          "ziel": "s2",
+          "warum": {
+            "de": "Die Fehlererkennung im Rahmen ist Aufgabe der Sicherungsschicht.",
+            "fr": "La détection d'erreurs dans la trame relève de la couche liaison de données."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "RS-485-Zweidrahtleitung für Modbus RTU",
+            "fr": "Ligne RS-485 deux fils pour Modbus RTU"
+          },
+          "ziel": "s1",
+          "warum": {
+            "de": "Leitung und Pegel der RS-485-Schnittstelle bilden die Bitübertragungsschicht.",
+            "fr": "La ligne et les niveaux de la liaison RS-485 constituent la couche physique."
+          }
+        },
+        {
+          "id": "k13",
+          "t": {
+            "de": "Cat-6A-Leitung zum Kassenbereich",
+            "fr": "Câble Cat 6A vers la zone des caisses"
+          },
+          "ziel": "s1",
+          "warum": {
+            "de": "Das Kabel ist reines Übertragungsmedium der Schicht 1.",
+            "fr": "Le câble est un simple support de transmission de la couche 1."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "art": "zuordnen",
+      "feld": "bus",
+      "titel": {
+        "de": "Welches System für welche Aufgabe im Sportzentrum?",
+        "fr": "Quel système pour quelle fonction dans le centre sportif ?"
+      },
+      "auftrag": {
+        "de": "Ordne jeder Aufgabe in Sporthalle und Schwimmbad das passende Bussystem oder die passende Übertragung zu.",
+        "fr": "Associe à chaque tâche du hall sportif et de la piscine le système de bus ou le mode de transmission adapté."
+      },
+      "hinweis": {
+        "de": "Für einzelne Messwerte zwischen zwei Geräten ist das Normsignal 4–20 mA robust und einfach; für viele Werte eines Geräts lohnt sich ein Bus.",
+        "fr": "Pour une seule valeur mesurée entre deux appareils, le signal normalisé 4–20 mA est robuste et simple ; pour de nombreuses valeurs d'un appareil, un bus est plus intéressant."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "dali",
+          "t": "DALI-2"
+        },
+        {
+          "id": "knx",
+          "t": "KNX TP"
+        },
+        {
+          "id": "bacnet",
+          "t": "BACnet/IP"
+        },
+        {
+          "id": "modbus",
+          "t": {
+            "de": "Modbus RTU",
+            "fr": "Modbus RTU"
+          }
+        },
+        {
+          "id": "analog",
+          "t": {
+            "de": "4–20 mA analog",
+            "fr": "4–20 mA analogique"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "72 Hallenstrahler in Gruppen für Training und Wettkampf",
+            "fr": "72 projecteurs de hall en groupes pour l'entraînement et la compétition"
+          },
+          "ziel": "dali",
+          "warum": {
+            "de": "DALI-2 adressiert die LED-Treiber einzeln und ruft die Lichtstufen als Szenen ab.",
+            "fr": "DALI-2 adresse les drivers LED un par un et rappelle les niveaux d'éclairage sous forme de scènes."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Taster für Licht, Trennvorhänge und Oberlichter",
+            "fr": "Boutons-poussoirs pour l'éclairage, les rideaux de séparation et les lanterneaux"
+          },
+          "ziel": "knx",
+          "warum": {
+            "de": "KNX verbindet Bedienstellen und Aktoren der Halle über eine gemeinsame Busleitung.",
+            "fr": "KNX relie les points de commande et les actionneurs du hall par une ligne de bus commune."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Wetterstation schließt die Oberlichter bei Regen",
+            "fr": "La station météo ferme les lanterneaux en cas de pluie"
+          },
+          "ziel": "knx",
+          "warum": {
+            "de": "Wetterstation und Fensterantriebe tauschen ihre Telegramme direkt über KNX aus.",
+            "fr": "La station météo et les moteurs de fenêtres échangent leurs télégrammes directement via KNX."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Füllstand des Schwallwasserbehälters an die DDC",
+            "fr": "Niveau du bac tampon vers la DDC"
+          },
+          "ziel": "analog",
+          "warum": {
+            "de": "Die Sonde liefert einen einzelnen Messwert, der als 4–20 mA mit Drahtbrucherkennung übertragen wird.",
+            "fr": "La sonde délivre une seule valeur mesurée, transmise en 4–20 mA avec détection de rupture de fil."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Messwert freies Chlor an die Automationsstation",
+            "fr": "Valeur de chlore libre vers la station d'automatisation"
+          },
+          "ziel": "analog",
+          "warum": {
+            "de": "Der Messumformer gibt den Chlorwert als Normsignal 4–20 mA aus; 0 mA zeigt sofort einen Leitungsfehler.",
+            "fr": "Le transmetteur délivre la valeur de chlore en signal normalisé 4–20 mA ; 0 mA indique immédiatement un défaut de ligne."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Drehzahl, Strom und Störungen des Pumpen-Frequenzumrichters",
+            "fr": "Vitesse, courant et défauts du variateur de fréquence de la pompe"
+          },
+          "ziel": "modbus",
+          "warum": {
+            "de": "Viele Werte eines Antriebs werden als Register über Modbus RTU abgefragt.",
+            "fr": "Les nombreuses valeurs d'un entraînement sont interrogées sous forme de registres via Modbus RTU."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Stromzähler der Unterverteilung Schwimmhalle",
+            "fr": "Compteur électrique du tableau divisionnaire de la halle de natation"
+          },
+          "ziel": "modbus",
+          "warum": {
+            "de": "Zähler stellen Energie und Leistung als Modbus-Register bereit.",
+            "fr": "Les compteurs mettent l'énergie et la puissance à disposition sous forme de registres Modbus."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Lüftungs- und Wasser-DDC an die Gebäudeleittechnik",
+            "fr": "DDC de ventilation et de traitement de l'eau vers la GTB"
+          },
+          "ziel": "bacnet",
+          "warum": {
+            "de": "BACnet/IP ist der herstellerneutrale Standard zwischen Automationsstationen und GLT.",
+            "fr": "BACnet/IP est la norme indépendante des fabricants entre stations d'automatisation et GTB."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Belegungszeitprogramme der Halle zentral pflegen",
+            "fr": "Gérer de manière centralisée les programmes horaires d'occupation du hall"
+          },
+          "ziel": "bacnet",
+          "warum": {
+            "de": "BACnet-Schedule-Objekte erlauben, Zeitprogramme von der GLT aus in allen Stationen zu setzen.",
+            "fr": "Les objets Schedule BACnet permettent de définir les programmes horaires depuis la GTB dans toutes les stations."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "art": "zuordnen",
+      "feld": "netz",
+      "titel": {
+        "de": "Die drei Ebenen im Sportzentrum",
+        "fr": "Les trois niveaux au centre sportif"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Gerät und jede Funktion des Sportzentrums der richtigen Ebene der Gebäudeautomation zu.",
+        "fr": "Associe chaque appareil et chaque fonction du centre sportif au bon niveau de l'automatisation du bâtiment."
+      },
+      "hinweis": {
+        "de": "Fällt die Managementebene aus, laufen Wasseraufbereitung und Lüftung weiter, weil die Automationsebene autark arbeitet.",
+        "fr": "Si le niveau gestion tombe en panne, le traitement de l'eau et la ventilation continuent de fonctionner, car le niveau automatisation travaille de manière autonome."
+      },
+      "layout": "stapel",
+      "ziele": [
+        {
+          "id": "management",
+          "t": {
+            "de": "Managementebene",
+            "fr": "Niveau gestion"
+          }
+        },
+        {
+          "id": "automation",
+          "t": {
+            "de": "Automationsebene",
+            "fr": "Niveau automatisation"
+          }
+        },
+        {
+          "id": "feld",
+          "t": {
+            "de": "Feldebene",
+            "fr": "Niveau terrain"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "GLT-Leitstand mit Alarmliste",
+            "fr": "Poste de conduite GTB avec liste d'alarmes"
+          },
+          "ziel": "management",
+          "warum": {
+            "de": "Bedienung, Visualisierung und Alarmverwaltung gehören zur Managementebene.",
+            "fr": "L'exploitation, la visualisation et la gestion des alarmes relèvent du niveau gestion."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Monatlicher Energiebericht für die Gemeinde",
+            "fr": "Rapport énergétique mensuel pour la commune"
+          },
+          "ziel": "management",
+          "warum": {
+            "de": "Auswertung und Berichtswesen sind Aufgaben der Managementebene.",
+            "fr": "L'analyse et l'établissement de rapports sont des tâches du niveau gestion."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Archiv der Chlor- und pH-Werte für das Betriebstagebuch",
+            "fr": "Archive des valeurs de chlore et de pH pour le journal d'exploitation"
+          },
+          "ziel": "management",
+          "warum": {
+            "de": "Trendarchive und Dokumentation laufen auf dem Leitrechner der Managementebene.",
+            "fr": "Les archives de tendances et la documentation se trouvent sur le serveur du niveau gestion."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Belegungsplan der Halle bearbeiten",
+            "fr": "Modifier le plan d'occupation du hall"
+          },
+          "ziel": "management",
+          "warum": {
+            "de": "Zeitprogramme werden auf der Managementebene gepflegt und an die Stationen weitergegeben.",
+            "fr": "Les programmes horaires sont gérés au niveau gestion et transmis aux stations."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "DDC des Schwimmhallen-Lüftungsgeräts",
+            "fr": "DDC du groupe de ventilation de la halle de natation"
+          },
+          "ziel": "automation",
+          "warum": {
+            "de": "Die DDC verarbeitet Fühlerwerte und regelt das Gerät autark auf der Automationsebene.",
+            "fr": "La DDC traite les valeurs des sondes et régule l'équipement de manière autonome au niveau automatisation."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Mess- und Regelgerät der Wasseraufbereitung",
+            "fr": "Appareil de mesure et de régulation du traitement de l'eau"
+          },
+          "ziel": "automation",
+          "warum": {
+            "de": "Es führt die Regelalgorithmen für Chlor und pH aus und gehört zur Automationsebene.",
+            "fr": "Il exécute les algorithmes de régulation du chlore et du pH et appartient au niveau automatisation."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "DALI-Gateway mit den Lichtszenen der Halle",
+            "fr": "Passerelle DALI avec les scènes d'éclairage du hall"
+          },
+          "ziel": "automation",
+          "warum": {
+            "de": "Das Gateway führt die Logik der Lichtstufen aus und steuert die Treiber an.",
+            "fr": "La passerelle exécute la logique des niveaux d'éclairage et commande les drivers."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Chlor-Messzelle",
+            "fr": "Cellule de mesure du chlore"
+          },
+          "ziel": "feld",
+          "warum": {
+            "de": "Messzellen erfassen den Prozess direkt und gehören zur Feldebene.",
+            "fr": "Les cellules de mesure saisissent directement le processus et appartiennent au niveau terrain."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Dosierpumpe pH-Senker",
+            "fr": "Pompe doseuse de correcteur pH-"
+          },
+          "ziel": "feld",
+          "warum": {
+            "de": "Die Pumpe greift als Aktor direkt in den Prozess ein.",
+            "fr": "La pompe intervient directement dans le processus en tant qu'actionneur."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Füllstandssonde im Schwallwasserbehälter",
+            "fr": "Sonde de niveau dans le bac tampon"
+          },
+          "ziel": "feld",
+          "warum": {
+            "de": "Sensoren am Prozess gehören zur Feldebene.",
+            "fr": "Les capteurs sur le processus appartiennent au niveau terrain."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Antrieb des Trennvorhangs",
+            "fr": "Moteur du rideau de séparation"
+          },
+          "ziel": "feld",
+          "warum": {
+            "de": "Der Motor ist ein Aktor und sitzt auf der Feldebene.",
+            "fr": "Le moteur est un actionneur et se situe au niveau terrain."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Stellantrieb am Ventil der Deckenstrahlheizung",
+            "fr": "Servomoteur de la vanne du chauffage rayonnant au plafond"
+          },
+          "ziel": "feld",
+          "warum": {
+            "de": "Stellantriebe greifen direkt in den Prozess ein und gehören zur Feldebene.",
+            "fr": "Les servomoteurs agissent directement sur le processus et appartiennent au niveau terrain."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "art": "mc",
+      "feld": "signale",
+      "titel": {
+        "de": "Rechnen und Entscheiden im Sportzentrum",
+        "fr": "Calculer et décider au centre sportif"
+      },
+      "auftrag": {
+        "de": "Beantworte jede Frage. Rechne mit den angegebenen Daten und prüfe dein Ergebnis auf Plausibilität.",
+        "fr": "Réponds à chaque question. Calcule avec les données indiquées et vérifie la plausibilité de ton résultat."
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "daten": {
+            "de": "Füllstandssonde im Schwallwasserbehälter 0–2,5 m, Ausgang 4–20 mA, gemessen 8,8 mA",
+            "fr": "Sonde de niveau dans le bac tampon 0–2,5 m, sortie 4–20 mA, valeur mesurée 8,8 mA"
+          },
+          "f": {
+            "de": "Wie hoch steht das Wasser im Behälter?",
+            "fr": "À quelle hauteur l'eau se trouve-t-elle dans le bac ?"
+          },
+          "a": [
+            "0,75 m",
+            "1,10 m",
+            "1,38 m",
+            "1,75 m"
+          ],
+          "r": 0,
+          "e": {
+            "de": "(8,8 mA − 4 mA) / 16 mA = 0,3; 0,3 · 2,5 m = 0,75 m. 1,10 m erhält, wer den Nullpunkt vergisst (8,8/20 · 2,5 m).",
+            "fr": "(8,8 mA − 4 mA) / 16 mA = 0,3 ; 0,3 · 2,5 m = 0,75 m. 1,10 m s'obtient en oubliant le point zéro (8,8/20 · 2,5 m)."
+          }
+        },
+        {
+          "id": "f2",
+          "daten": {
+            "de": "pH-Messumformer 0–14, Ausgang 0–10 V an AI1 einer LOGO! (Rohwert 0…1000); angezeigt wird der Rohwert 507",
+            "fr": "Transmetteur pH 0–14, sortie 0–10 V sur AI1 d'une LOGO! (valeur brute 0…1000) ; la valeur brute affichée est 507"
+          },
+          "f": {
+            "de": "Welcher pH-Wert liegt vor?",
+            "fr": "Quel est le pH ?"
+          },
+          "a": [
+            "pH 7,1",
+            "pH 5,1",
+            "pH 0,5",
+            "pH 6,9"
+          ],
+          "r": 0,
+          "e": {
+            "de": "507 / 1000 = 0,507; 0,507 · 14 = 7,1. pH 5,1 erhält, wer den Rohwert nur durch 100 teilt, pH 6,9, wer die Kennlinie verkehrt herum liest.",
+            "fr": "507 / 1000 = 0,507 ; 0,507 · 14 = 7,1. pH 5,1 s'obtient en divisant la valeur brute par 100 seulement, pH 6,9 en lisant la caractéristique à l'envers."
+          }
+        },
+        {
+          "id": "f3",
+          "daten": {
+            "de": "Becken 25 m × 12,5 m × 1,8 m; Wasser speichert 1,16 kWh je m³ und Kelvin",
+            "fr": "Bassin 25 m × 12,5 m × 1,8 m ; l'eau emmagasine 1,16 kWh par m³ et kelvin"
+          },
+          "f": {
+            "de": "Wie viel Wärme braucht es, um das Becken um 1 K zu erwärmen?",
+            "fr": "Quelle quantité de chaleur faut-il pour réchauffer le bassin de 1 K ?"
+          },
+          "a": [
+            "653 kWh",
+            "363 kWh",
+            "563 kWh",
+            "2357 kWh"
+          ],
+          "r": 0,
+          "e": {
+            "de": "V = 25 m · 12,5 m · 1,8 m = 562,5 m³; Q = 562,5 m³ · 1,16 kWh/(m³·K) · 1 K = 652,5 kWh, also rund 653 kWh. 363 kWh entsteht ohne die Tiefe, 563 kWh, wer nur das Volumen nimmt, 2357 kWh, wer 4,19 (Wärmekapazität in kJ/(kg·K)) statt 1,16 kWh/(m³·K) einsetzt.",
+            "fr": "V = 25 m · 12,5 m · 1,8 m = 562,5 m³ ; Q = 562,5 m³ · 1,16 kWh/(m³·K) · 1 K = 652,5 kWh, soit environ 653 kWh. 363 kWh s'obtient sans la profondeur, 563 kWh en ne prenant que le volume, 2357 kWh en utilisant 4,19 (capacité thermique en kJ/(kg·K)) au lieu de 1,16 kWh/(m³·K)."
+          }
+        },
+        {
+          "id": "f4",
+          "daten": {
+            "de": "Dreifeldhalle mit 72 LED-Hallenstrahlern, je DALI-Linie höchstens 64 Betriebsgeräte",
+            "fr": "Hall triple avec 72 projecteurs LED, au plus 64 appareillages de commande par ligne DALI"
+          },
+          "f": {
+            "de": "Wie viele DALI-Linien sind mindestens nötig?",
+            "fr": "Combien de lignes DALI sont nécessaires au minimum ?"
+          },
+          "a": [
+            "2",
+            "1",
+            "5",
+            "72"
+          ],
+          "r": 0,
+          "e": {
+            "de": "72 / 64 = 1,125; aufgerundet werden 2 Linien gebraucht. 5 entsteht, wenn man durch die 16 Gruppen teilt.",
+            "fr": "72 / 64 = 1,125 ; en arrondissant vers le haut, il faut 2 lignes. 5 s'obtient en divisant par les 16 groupes."
+          }
+        },
+        {
+          "id": "f5",
+          "daten": {
+            "de": "Regelkreis freies Chlor: große Totzeit durch Umwälzung und Messwasserweg, leicht schwankendes Messsignal, Dosierpumpe mit stetig verstellbarer Hubfrequenz",
+            "fr": "Boucle de régulation du chlore libre : temps mort important dû à la recirculation et au trajet de l'eau de mesure, signal de mesure légèrement fluctuant, pompe doseuse à cadence réglable en continu"
+          },
+          "f": {
+            "de": "Welcher Regler ist geeignet?",
+            "fr": "Quel régulateur convient ?"
+          },
+          "a": [
+            {
+              "de": "PI-Regler mit vorsichtiger Einstellung",
+              "fr": "Régulateur PI avec réglage prudent"
+            },
+            {
+              "de": "PID-Regler mit großem D-Anteil",
+              "fr": "Régulateur PID avec forte action D"
+            },
+            {
+              "de": "Zweipunktregler ohne Hysterese",
+              "fr": "Régulateur tout ou rien sans hystérésis"
+            },
+            {
+              "de": "Reine Steuerung nach Uhrzeit",
+              "fr": "Commande pure selon horloge"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Der PI-Regler hält den Sollwert ohne bleibende Abweichung; ein D-Anteil würde das unruhige Messsignal verstärken, ein Zweipunktregler ohne Hysterese ließe die Pumpe takten, und eine Zeitsteuerung kennt die Chlorzehrung der Badegäste nicht.",
+            "fr": "Le régulateur PI maintient la consigne sans écart permanent ; une action D amplifierait le signal de mesure instable, un régulateur tout ou rien sans hystérésis ferait battre la pompe en marche/arrêt, et une commande horaire ignore la consommation de chlore due aux baigneurs."
+          }
+        },
+        {
+          "id": "f6",
+          "daten": {
+            "de": "Unterwasserscheinwerfer im Becken, also im Bereich 0",
+            "fr": "Projecteurs immergés dans le bassin, donc dans le volume 0"
+          },
+          "f": {
+            "de": "Wie müssen die Scheinwerfer versorgt werden?",
+            "fr": "Comment les projecteurs doivent-ils être alimentés ?"
+          },
+          "a": [
+            {
+              "de": "Schutzkleinspannung 12 V AC über einen Sicherheitstransformator außerhalb der Bereiche 0, 1 und 2",
+              "fr": "Très basse tension de sécurité 12 V AC via un transformateur de sécurité situé en dehors des volumes 0, 1 et 2"
+            },
+            {
+              "de": "230 V mit Fehlerstrom-Schutzschalter 30 mA",
+              "fr": "230 V avec disjoncteur différentiel 30 mA"
+            },
+            {
+              "de": "24 V AC mit dem Transformator am Beckenrand",
+              "fr": "24 V AC avec le transformateur en bord de bassin"
+            },
+            {
+              "de": "PELV 50 V AC über einen Steuertransformator",
+              "fr": "PELV 50 V AC via un transformateur de commande"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Im Bereich 0 ist nur Schutzkleinspannung SELV bis 12 V AC oder 30 V DC zulässig, und die Stromquelle muss außerhalb der Bereiche 0, 1 und 2 stehen.",
+            "fr": "Dans le volume 0, seule la très basse tension de sécurité (TBTS, SELV) jusqu'à 12 V AC ou 30 V DC est admise, et la source doit se trouver en dehors des volumes 0, 1 et 2."
+          }
+        },
+        {
+          "id": "f7",
+          "daten": {
+            "de": "Drehkreuz-Controller im Eingang, 60 m Leitungsweg vom Switch, keine Steckdose vor Ort",
+            "fr": "Contrôleur du tourniquet à l'entrée, 60 m de câble depuis le switch, pas de prise sur place"
+          },
+          "f": {
+            "de": "Welche Anbindung ist richtig?",
+            "fr": "Quelle connexion est correcte ?"
+          },
+          "a": [
+            {
+              "de": "Cat 6A mit PoE",
+              "fr": "Cat 6A avec PoE"
+            },
+            {
+              "de": "Glasfaser OM4",
+              "fr": "Fibre optique OM4"
+            },
+            {
+              "de": "WLAN mit Akku im Drehkreuz",
+              "fr": "WLAN avec batterie dans le tourniquet"
+            },
+            "KNX TP"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Bei 60 m reicht Kupfer sicher aus, und PoE liefert Daten und Energie über dieselbe Leitung; Glasfaser kann keine Energie übertragen, und ein sicherheitsrelevanter Zutritt soll nicht vom Funk abhängen.",
+            "fr": "À 60 m, le cuivre suffit largement, et le PoE fournit données et énergie par le même câble ; la fibre optique ne transmet pas d'énergie, et un accès lié à la sécurité ne doit pas dépendre de la radio."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,750 @@
+{
+  "id": "energie",
+  "feld": "energie",
+  "titel": {
+    "de": "Gebäudeautomation und Energie",
+    "fr": "Automatisation du bâtiment et énergie"
+  },
+  "kurz": {
+    "de": "GA, GLT und DDC, Energiefunktionen, Effizienzklassen, Lastmanagement, Amortisation, Projektablauf und Sektorkopplung im Haus.",
+    "fr": "Automatisation du bâtiment, GTC et DDC, fonctions énergétiques, classes d'efficacité, gestion de charge, amortissement, déroulement du projet et couplage des secteurs dans la maison."
+  },
+  "fragen": [
+    {
+      "id": "ene-001",
+      "stufe": 1,
+      "f": {
+        "de": "Wofür steht die Abkürzung GLT?",
+        "fr": "Que signifie l'abréviation GTC (en allemand GLT) ?"
+      },
+      "a": [
+        {
+          "de": "Gebäudeleittechnik",
+          "fr": "Gestion technique centralisée"
+        },
+        {
+          "de": "Gebäudelasttrennung",
+          "fr": "Gestion thermique des circuits"
+        },
+        {
+          "de": "Gruppenleitungstechnik",
+          "fr": "Groupement technique de commande"
+        },
+        {
+          "de": "Grundlastteiler",
+          "fr": "Générateur de tension de commande"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die GLT ist die Managementebene: Bedienen, Beobachten, Alarmieren und Auswerten der ganzen Anlage.",
+        "fr": "La GTC est le niveau gestion : conduite, surveillance, alarmes et exploitation des données de toute l'installation."
+      }
+    },
+    {
+      "id": "ene-002",
+      "stufe": 2,
+      "f": {
+        "de": "Wie verhalten sich TGA und GA zueinander?",
+        "fr": "Quelle est la relation entre les équipements techniques du bâtiment (TGA) et l'automatisation du bâtiment (GA) ?"
+      },
+      "a": [
+        {
+          "de": "Die TGA umfasst alle technischen Anlagen eines Gebäudes; die GA steuert, regelt und überwacht sie.",
+          "fr": "Les équipements techniques regroupent toutes les installations techniques d'un bâtiment ; l'automatisation du bâtiment les commande, les régule et les surveille."
+        },
+        {
+          "de": "Beide Begriffe bedeuten dasselbe.",
+          "fr": "Les deux termes désignent la même chose."
+        },
+        {
+          "de": "Die GA ist ein Teil der Heizung.",
+          "fr": "L'automatisation du bâtiment est une partie du chauffage."
+        },
+        {
+          "de": "Die TGA ist die Software der GA.",
+          "fr": "Les équipements techniques sont le logiciel de l'automatisation du bâtiment."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Technische Gebäudeausrüstung: Heizung, Lüftung, Klima, Elektro, Sanitär; die Gebäudeautomation verknüpft und optimiert sie.",
+        "fr": "Équipements techniques du bâtiment : chauffage, ventilation, climatisation, électricité, plomberie ; l'automatisation du bâtiment les relie et les optimise."
+      }
+    },
+    {
+      "id": "ene-003",
+      "stufe": 1,
+      "f": {
+        "de": "Welche drei Ebenen hat das Ebenenmodell der Gebäudeautomation?",
+        "fr": "Quels sont les trois niveaux du modèle à niveaux de l'automatisation du bâtiment ?"
+      },
+      "a": [
+        {
+          "de": "Feldebene, Automationsebene, Managementebene",
+          "fr": "Niveau terrain, niveau automatisation, niveau gestion"
+        },
+        {
+          "de": "Kellerebene, Erdgeschoss, Dachebene",
+          "fr": "Niveau sous-sol, rez-de-chaussée, niveau toiture"
+        },
+        {
+          "de": "Sensorebene, Kabelebene, Internetebene",
+          "fr": "Niveau capteurs, niveau câbles, niveau Internet"
+        },
+        {
+          "de": "Schicht 1, Schicht 4, Schicht 7",
+          "fr": "Couche 1, couche 4, couche 7"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Feld: Sensoren und Aktoren; Automation: DDC und Controller; Management: GLT und Bedienung.",
+        "fr": "Niveau terrain : capteurs et actionneurs ; niveau automatisation : DDC et contrôleurs ; niveau gestion : GTC et conduite."
+      }
+    },
+    {
+      "id": "ene-004",
+      "stufe": 2,
+      "f": {
+        "de": "Was geschieht, wenn in einer gut geplanten Anlage die GLT ausfällt?",
+        "fr": "Que se passe-t-il si la GTC tombe en panne dans une installation bien conçue ?"
+      },
+      "a": [
+        {
+          "de": "Alle Anlagen stehen sofort still.",
+          "fr": "Toutes les installations s'arrêtent immédiatement."
+        },
+        {
+          "de": "Die DDC-Stationen regeln autark weiter; nur Bedienung, Aufzeichnung und Alarmweiterleitung fehlen.",
+          "fr": "Les stations DDC continuent de réguler de manière autonome ; seules la conduite, l'enregistrement et la transmission des alarmes font défaut."
+        },
+        {
+          "de": "Die Feldgeräte schalten auf Handbetrieb.",
+          "fr": "Les appareils de terrain passent en fonctionnement manuel."
+        },
+        {
+          "de": "Das Gebäude wird stromlos.",
+          "fr": "Le bâtiment est mis hors tension."
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Die Regelfunktionen liegen auf der Automationsebene; die Managementebene beobachtet und optimiert.",
+        "fr": "Les fonctions de régulation se trouvent au niveau automatisation ; le niveau gestion surveille et optimise."
+      }
+    },
+    {
+      "id": "ene-005",
+      "stufe": 2,
+      "f": {
+        "de": "Warum spart eine witterungsgeführte Vorlauftemperatur Energie?",
+        "fr": "Pourquoi une température de départ en fonction de la température extérieure permet-elle d'économiser de l'énergie ?"
+      },
+      "a": [
+        {
+          "de": "Bei milder Witterung ist der Vorlauf nur so warm wie nötig; das senkt Verteilverluste und verbessert z. B. die Effizienz einer Wärmepumpe.",
+          "fr": "Par temps doux, le départ n'est chauffé qu'au niveau nécessaire ; cela réduit les pertes de distribution et améliore p. ex. le rendement d'une pompe à chaleur."
+        },
+        {
+          "de": "Weil die Heizung bei Regen abschaltet",
+          "fr": "Parce que le chauffage s'arrête en cas de pluie"
+        },
+        {
+          "de": "Weil die Raumtemperatur der Außentemperatur folgt",
+          "fr": "Parce que la température ambiante suit la température extérieure"
+        },
+        {
+          "de": "Weil die Umwälzpumpe nur bei Sonnenschein läuft",
+          "fr": "Parce que la pompe de circulation ne fonctionne que par temps ensoleillé"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die Heizkurve gibt bei 10 °C außen z. B. nur 35 °C Vorlauf vor statt dauernd 60 °C. Niedrigere Temperaturen bedeuten weniger Wärmeverluste der Leitungen und einen höheren Wirkungsgrad von Brennwertkessel und Wärmepumpe.",
+        "fr": "Par 10 °C à l'extérieur, la courbe de chauffe impose p. ex. seulement 35 °C au départ au lieu de 60 °C en permanence. Des températures plus basses signifient moins de pertes thermiques dans les conduites et un meilleur rendement de la chaudière à condensation et de la pompe à chaleur."
+      }
+    },
+    {
+      "id": "ene-006",
+      "stufe": 2,
+      "f": {
+        "de": "Was berücksichtigt die Enthalpiesteuerung einer Lüftungsanlage zusätzlich zur Temperatur?",
+        "fr": "Que prend en compte la commande enthalpique d'une installation de ventilation en plus de la température ?"
+      },
+      "a": [
+        {
+          "de": "Die Luftfeuchte – entscheidend ist der Energieinhalt der Luft",
+          "fr": "L'humidité de l'air – ce qui est déterminant, c'est la teneur en énergie de l'air"
+        },
+        {
+          "de": "Den CO₂-Gehalt",
+          "fr": "La teneur en CO₂"
+        },
+        {
+          "de": "Die Windrichtung",
+          "fr": "La direction du vent"
+        },
+        {
+          "de": "Den Strompreis",
+          "fr": "Le prix de l'électricité"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Außenluft wird nur dann bevorzugt, wenn ihr Energieinhalt (Temperatur und Feuchte) günstiger ist als der der Abluft.",
+        "fr": "L'air extérieur n'est utilisé prioritairement que si son contenu énergétique (température et humidité) est plus favorable que celui de l'air extrait."
+      }
+    },
+    {
+      "id": "ene-007",
+      "stufe": 2,
+      "f": {
+        "de": "Was leistet Optimum Start/Stop?",
+        "fr": "Quel est le principe de l'Optimum Start/Stop ?"
+      },
+      "a": [
+        {
+          "de": "Die Heizung startet so spät wie möglich, damit der Raum genau zu Nutzungsbeginn warm ist, und schaltet vor Nutzungsende rechtzeitig ab.",
+          "fr": "Le chauffage démarre le plus tard possible, afin que le local soit exactement à la température au début de l'utilisation, et s'arrête en temps utile avant la fin de l'utilisation."
+        },
+        {
+          "de": "Die Heizung läuft immer zur gleichen Uhrzeit an.",
+          "fr": "Le chauffage fonctionne toujours à la même heure."
+        },
+        {
+          "de": "Die Anlage startet nur nach Knopfdruck.",
+          "fr": "L'installation ne démarre qu'après appui sur un bouton."
+        },
+        {
+          "de": "Die Pumpe wird alle 10 Minuten neu gestartet.",
+          "fr": "La pompe est redémarrée toutes les 10 minutes."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die DDC lernt die Aufheiz- und Auskühlzeit des Gebäudes und berechnet daraus den Einschaltzeitpunkt.",
+        "fr": "La DDC apprend les temps de montée en température et de refroidissement du bâtiment et en déduit l'instant de mise en marche."
+      }
+    },
+    {
+      "id": "ene-008",
+      "stufe": 1,
+      "f": {
+        "de": "Was ist ein Nullenergieband (Totzone)?",
+        "fr": "Qu'est-ce qu'une zone morte (bande neutre) ?"
+      },
+      "a": [
+        {
+          "de": "Ein Temperaturbereich, in dem weder geheizt noch gekühlt wird",
+          "fr": "Une plage de température dans laquelle on ne chauffe ni ne refroidit"
+        },
+        {
+          "de": "Ein Kabel ohne Strom",
+          "fr": "Un câble sans courant"
+        },
+        {
+          "de": "Die Zeit, in der das Gebäude leer ist",
+          "fr": "La période pendant laquelle le bâtiment est inoccupé"
+        },
+        {
+          "de": "Ein Bereich ohne WLAN",
+          "fr": "Une zone sans WLAN"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Zwischen Heiz- und Kühlsollwert liegt ein Band, z. B. 21 °C bis 24 °C; so arbeiten Heizen und Kühlen nie gegeneinander.",
+        "fr": "Entre la consigne de chauffage et la consigne de refroidissement se trouve une bande, p. ex. 21 °C à 24 °C ; ainsi le chauffage et le refroidissement ne travaillent jamais l'un contre l'autre."
+      }
+    },
+    {
+      "id": "ene-009",
+      "stufe": 2,
+      "f": {
+        "de": "Was ist Nachtkühlung?",
+        "fr": "Qu'est-ce que le refroidissement nocturne ?"
+      },
+      "a": [
+        {
+          "de": "Im Sommer wird nachts kühle Außenluft durch das Gebäude geführt, um die Gebäudemasse für den nächsten Tag abzukühlen.",
+          "fr": "En été, on fait circuler de l'air extérieur frais la nuit à travers le bâtiment pour refroidir la masse du bâtiment en vue du jour suivant."
+        },
+        {
+          "de": "Die Heizung wird nachts auf 5 °C abgesenkt.",
+          "fr": "Le chauffage est abaissé à 5 °C la nuit."
+        },
+        {
+          "de": "Die Kältemaschine läuft nur nachts mit Volllast.",
+          "fr": "Le groupe froid ne fonctionne qu'en pleine charge la nuit."
+        },
+        {
+          "de": "Das Licht wird nachts gedimmt.",
+          "fr": "L'éclairage est atténué la nuit."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Kühle Nachtluft spart Kältemaschinenarbeit am Tag; sie wird nur genutzt, wenn draußen deutlich kühler ist als innen.",
+        "fr": "L'air frais de la nuit économise le travail du groupe froid pendant la journée ; on ne l'utilise que s'il fait nettement plus frais dehors qu'à l'intérieur."
+      }
+    },
+    {
+      "id": "ene-010",
+      "stufe": 2,
+      "f": {
+        "de": "Was ist ereignisabhängiges Schalten?",
+        "fr": "Qu'est-ce que la commutation événementielle ?"
+      },
+      "a": [
+        {
+          "de": "Anlagen laufen nur, wenn ein Ereignis es verlangt, z. B. Präsenz im Raum oder geöffnetes Fenster",
+          "fr": "Les installations ne fonctionnent que lorsqu'un événement l'exige, par exemple une présence dans le local ou une fenêtre ouverte."
+        },
+        {
+          "de": "Anlagen schalten nur nach Kalender.",
+          "fr": "Les installations ne commutent que selon le calendrier."
+        },
+        {
+          "de": "Anlagen schalten zufällig.",
+          "fr": "Les installations commutent de façon aléatoire."
+        },
+        {
+          "de": "Anlagen laufen immer mit voller Leistung.",
+          "fr": "Les installations fonctionnent toujours à pleine puissance."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Beispiele: Licht und Lüftung nach Präsenz, Heizventil zu bei offenem Fenster.",
+        "fr": "Exemples : éclairage et ventilation selon la présence, vanne de chauffage fermée quand la fenêtre est ouverte."
+      }
+    },
+    {
+      "id": "ene-011",
+      "stufe": 2,
+      "f": {
+        "de": "Wozu dient zyklisches Schalten?",
+        "fr": "À quoi sert la commutation cyclique ?"
+      },
+      "a": [
+        {
+          "de": "Mehrere Verbraucher werden abwechselnd kurz abgeschaltet, um die Spitzenlast zu senken, ohne dass der Komfort merklich leidet.",
+          "fr": "Plusieurs récepteurs sont coupés brièvement en alternance pour réduire la pointe sans que le confort en souffre de manière perceptible."
+        },
+        {
+          "de": "Pumpen werden zum Schutz vor Festsitzen einmal im Jahr bewegt.",
+          "fr": "Les pompes sont actionnées une fois par an pour éviter le blocage."
+        },
+        {
+          "de": "Licht blinkt im Alarmfall.",
+          "fr": "L'éclairage clignote en cas d'alarme."
+        },
+        {
+          "de": "Der Router startet täglich neu.",
+          "fr": "Le routeur redémarre quotidiennement."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Träge Verbraucher wie Heizregister oder Kühlgeräte vertragen kurze Pausen; die gleichzeitige Leistung sinkt.",
+        "fr": "Les récepteurs à forte inertie comme les batteries de chauffe ou les appareils frigorifiques supportent de courtes pauses ; la puissance appelée simultanément diminue."
+      }
+    },
+    {
+      "id": "ene-012",
+      "stufe": 2,
+      "f": {
+        "de": "Warum lohnt sich Lastmanagement für einen Gewerbebetrieb?",
+        "fr": "Pourquoi la gestion de charge est-elle rentable pour une entreprise ?"
+      },
+      "a": [
+        {
+          "de": "Weil die Spitzenleistung oft gesondert bezahlt wird und eine niedrigere Spitze Kosten und Anschlussleistung spart",
+          "fr": "Parce que la puissance de pointe est souvent facturée séparément et qu'une pointe plus basse réduit les coûts et la puissance souscrite."
+        },
+        {
+          "de": "Weil dadurch mehr Energie verbraucht wird",
+          "fr": "Parce que cela entraîne une consommation d'énergie plus élevée."
+        },
+        {
+          "de": "Weil die Spannung steigt",
+          "fr": "Parce que la tension augmente."
+        },
+        {
+          "de": "Weil dann keine Zähler mehr nötig sind",
+          "fr": "Parce qu'il n'est alors plus nécessaire d'installer de compteurs."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Lastmanagement verschiebt oder begrenzt Verbraucher, damit eine festgelegte Leistungsgrenze nicht überschritten wird.",
+        "fr": "La gestion de charge décale ou limite les récepteurs afin de ne pas dépasser une puissance limite fixée."
+      }
+    },
+    {
+      "id": "ene-013",
+      "stufe": 1,
+      "f": {
+        "de": "Welche Norm legt die Energieeffizienzklassen A bis D der Gebäudeautomation fest?",
+        "fr": "Quelle norme définit les classes d'efficacité énergétique A à D de l'automatisation du bâtiment ?"
+      },
+      "a": [
+        {
+          "de": "EN ISO 52120 (früher EN 15232)",
+          "fr": "EN ISO 52120 (anciennement EN 15232)"
+        },
+        "EN 50173",
+        "EN 54",
+        "IEEE 802.3"
+      ],
+      "r": 0,
+      "e": {
+        "de": "EN ISO 52120-1 beschreibt, wie stark GA-Funktionen die Energieeffizienz beeinflussen; EN 50173 betrifft Verkabelung, EN 54 Brandmeldetechnik.",
+        "fr": "EN ISO 52120-1 décrit dans quelle mesure les fonctions d'automatisation du bâtiment influent sur l'efficacité énergétique ; EN 50173 concerne le câblage, EN 54 la détection incendie."
+      }
+    },
+    {
+      "id": "ene-014",
+      "stufe": 2,
+      "f": {
+        "de": "Was bedeuten die GA-Effizienzklassen?",
+        "fr": "Que signifient les classes d'efficacité de l'automatisation du bâtiment ?"
+      },
+      "a": [
+        {
+          "de": "A: hoch energieeffizient, B: weiterentwickelt, C: Standard (Referenz), D: nicht energieeffizient",
+          "fr": "A : très haute efficacité énergétique, B : amélioré, C : standard (référence), D : non économe en énergie"
+        },
+        {
+          "de": "A: nicht effizient, D: hoch effizient",
+          "fr": "A : non efficace, D : très efficace"
+        },
+        {
+          "de": "Die Klassen geben die Zahl der Datenpunkte an.",
+          "fr": "Les classes indiquent le nombre de points de données."
+        },
+        {
+          "de": "Die Klassen geben das Baujahr an.",
+          "fr": "Les classes indiquent l'année de construction."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Klasse C dient als Bezug; Neubauten mit anspruchsvoller GA erreichen B oder A.",
+        "fr": "La classe C sert de référence ; les constructions neuves avec une automatisation performante atteignent B ou A."
+      }
+    },
+    {
+      "id": "ene-015",
+      "stufe": 2,
+      "f": {
+        "de": "Ein Gebäude hat keine zentrale Steuerung und keine Einzelraumregelung, nur Handventile. Welche GA-Klasse liegt vor?",
+        "fr": "Un bâtiment n'a ni commande centrale ni régulation pièce par pièce, seulement des robinets manuels. Dans quelle classe d'automatisation se situe-t-il ?"
+      },
+      "a": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "r": 3,
+      "e": {
+        "de": "Ohne automatische Regelung und Vernetzung erreicht die Anlage nur die Klasse D (nicht energieeffizient).",
+        "fr": "Sans régulation automatique et sans interconnexion, l'installation n'atteint que la classe D (non économe en énergie)."
+      }
+    },
+    {
+      "id": "ene-016",
+      "stufe": 3,
+      "f": {
+        "de": "Investition in Einzelraumregelung 12000 €, jährliche Einsparung 1500 €. Nach wie vielen Jahren hat sich die Investition (statisch) amortisiert?",
+        "fr": "Investissement dans une régulation pièce par pièce 12 000 €, économie annuelle 1 500 €. Après combien d'années l'investissement est-il amorti (amortissement statique) ?"
+      },
+      "a": [
+        {
+          "de": "8 Jahre",
+          "fr": "8 ans"
+        },
+        {
+          "de": "12 Jahre",
+          "fr": "12 ans"
+        },
+        {
+          "de": "1,25 Jahre",
+          "fr": "1,25 an"
+        },
+        {
+          "de": "18 Jahre",
+          "fr": "18 ans"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Amortisationszeit = Investition / jährliche Einsparung = 12000 € / 1500 €/a = 8 Jahre.",
+        "fr": "Délai d'amortissement = investissement / économie annuelle = 12 000 € / 1 500 €/a = 8 ans."
+      }
+    },
+    {
+      "id": "ene-017",
+      "stufe": 3,
+      "f": {
+        "de": "Heizenergie 80000 kWh/a, Preis 0,12 €/kWh, Einsparung durch GA 15 %, Investition 7200 €. Wie lange dauert die statische Amortisation?",
+        "fr": "Énergie de chauffage 80 000 kWh/a, prix 0,12 €/kWh, économie grâce à l'automatisation du bâtiment 15 %, investissement 7 200 €. Combien de temps dure l'amortissement statique ?"
+      },
+      "a": [
+        {
+          "de": "5 Jahre",
+          "fr": "5 ans"
+        },
+        {
+          "de": "6 Jahre",
+          "fr": "6 ans"
+        },
+        {
+          "de": "7,5 Jahre",
+          "fr": "7,5 ans"
+        },
+        {
+          "de": "0,75 Jahre",
+          "fr": "0,75 an"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Kosten: 80000 kWh · 0,12 €/kWh = 9600 €/a; Einsparung 15 %: 1440 €/a; 7200 € / 1440 €/a = 5 Jahre.",
+        "fr": "Coûts : 80 000 kWh · 0,12 €/kWh = 9 600 €/a ; économie 15 % : 1 440 €/a ; 7 200 € / 1 440 €/a = 5 ans."
+      }
+    },
+    {
+      "id": "ene-018",
+      "stufe": 2,
+      "f": {
+        "de": "Was wird beim Datenpunkttest geprüft?",
+        "fr": "Que vérifie-t-on lors du test des points de données ?"
+      },
+      "a": [
+        {
+          "de": "Ob jeder Datenpunkt vom Feldgerät bis zur GLT richtig ankommt, richtig benannt, skaliert und wirksam ist",
+          "fr": "Que chaque point de données arrive correctement de l'appareil de terrain jusqu'à la GTC, qu'il soit correctement nommé, mis à l'échelle et effectif"
+        },
+        {
+          "de": "Ob die Rechnung stimmt",
+          "fr": "Que le calcul soit correct"
+        },
+        {
+          "de": "Ob die Leitungen die richtige Farbe haben",
+          "fr": "Que les câbles aient la bonne couleur"
+        },
+        {
+          "de": "Ob das WLAN-Passwort sicher ist",
+          "fr": "Que le mot de passe WLAN soit sécurisé"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Jeder Melde-, Mess-, Schalt- und Stellbefehl wird einzeln durchgespielt und im Protokoll abgehakt.",
+        "fr": "Chaque signalisation, mesure, commande et consigne de réglage est testée individuellement et cochée dans le procès-verbal."
+      }
+    },
+    {
+      "id": "ene-019",
+      "stufe": 2,
+      "f": {
+        "de": "In welcher Reihenfolge laufen die Phasen eines GA-Projekts ab?",
+        "fr": "Dans quel ordre se déroulent les phases d'un projet d'automatisation du bâtiment ?"
+      },
+      "a": [
+        {
+          "de": "Bedarfsermittlung – Planung – Ausschreibung und Vergabe – Montage – Inbetriebnahme mit Datenpunkttest – Abnahme und Dokumentation",
+          "fr": "Détermination des besoins – planification – appel d'offres et attribution – montage – mise en service avec test des points de données – réception et documentation"
+        },
+        {
+          "de": "Montage – Planung – Abnahme – Bedarfsermittlung",
+          "fr": "Montage – planification – réception – détermination des besoins"
+        },
+        {
+          "de": "Abnahme – Montage – Planung – Inbetriebnahme",
+          "fr": "Réception – montage – planification – mise en service"
+        },
+        {
+          "de": "Inbetriebnahme – Ausschreibung – Planung – Montage",
+          "fr": "Mise en service – appel d'offres – planification – montage"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Erst wird geklärt, was gebraucht wird, dann geplant, vergeben und gebaut; vor der Abnahme werden alle Datenpunkte geprüft.",
+        "fr": "On commence par définir les besoins, puis on planifie, attribue et construit ; avant la réception, tous les points de données sont vérifiés."
+      }
+    },
+    {
+      "id": "ene-020",
+      "stufe": 2,
+      "f": {
+        "de": "Wie erhöht die Gebäudeautomation den Eigenverbrauch einer PV-Anlage?",
+        "fr": "Comment l'automatisation du bâtiment augmente-t-elle l'autoconsommation d'une installation photovoltaïque ?"
+      },
+      "a": [
+        {
+          "de": "Sie schaltet steuerbare Verbraucher wie Wärmepumpe, Warmwasser oder Wallbox bevorzugt dann ein, wenn PV-Überschuss vorhanden ist.",
+          "fr": "Elle enclenche en priorité les récepteurs pilotables tels que pompe à chaleur, eau chaude ou borne de recharge lorsqu'un surplus PV est disponible."
+        },
+        {
+          "de": "Sie speist den ganzen Strom ins Netz.",
+          "fr": "Elle injecte toute l'électricité dans le réseau."
+        },
+        {
+          "de": "Sie schaltet die PV-Anlage tagsüber ab.",
+          "fr": "Elle arrête l'installation PV en journée."
+        },
+        {
+          "de": "Sie erhöht die Modulleistung.",
+          "fr": "Elle augmente la puissance des modules."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die Überschussleistung wird z. B. über die P1-Schnittstelle des smarty gemessen und Verbraucher werden danach gesteuert.",
+        "fr": "La puissance excédentaire est mesurée par exemple via le port P1 du smarty, puis les consommateurs sont pilotés en conséquence."
+      }
+    },
+    {
+      "id": "ene-021",
+      "stufe": 3,
+      "f": {
+        "de": "PV-Erzeugung 6000 kWh/a, davon im Haus selbst verbraucht 2100 kWh/a. Wie groß ist die Eigenverbrauchsquote?",
+        "fr": "Production photovoltaïque 6 000 kWh/a, dont 2 100 kWh/a consommés dans la maison. Quel est le taux d'autoconsommation ?"
+      },
+      "a": [
+        "35 %",
+        "65 %",
+        "21 %",
+        "286 %"
+      ],
+      "r": 0,
+      "e": {
+        "de": "Eigenverbrauchsquote = selbst verbrauchter PV-Strom / erzeugter PV-Strom = 2100 / 6000 = 0,35 = 35 %.",
+        "fr": "Taux d'autoconsommation = courant photovoltaïque autoconsommé / courant photovoltaïque produit = 2 100 / 6 000 = 0,35 = 35 %."
+      }
+    },
+    {
+      "id": "ene-022",
+      "stufe": 2,
+      "f": {
+        "de": "Was ermöglicht die SG-Ready-Schnittstelle einer Wärmepumpe?",
+        "fr": "Que permet le port SG-Ready d'une pompe à chaleur ?"
+      },
+      "a": [
+        {
+          "de": "Über zwei Schaltkontakte kann eine externe Steuerung vier Betriebszustände vorgeben, z. B. Sperre, Normalbetrieb, verstärkter Betrieb bei PV-Überschuss.",
+          "fr": "Via deux contacts de commutation, une commande externe peut imposer quatre états de fonctionnement, p. ex. blocage, fonctionnement normal, fonctionnement renforcé en cas de surplus PV."
+        },
+        {
+          "de": "Die Wärmepumpe wird über WLAN programmiert.",
+          "fr": "La pompe à chaleur est programmée via WLAN."
+        },
+        {
+          "de": "Die Wärmepumpe misst die Netzfrequenz.",
+          "fr": "La pompe à chaleur mesure la fréquence du réseau."
+        },
+        {
+          "de": "Die Wärmepumpe speist Strom ins Netz.",
+          "fr": "La pompe à chaleur injecte de l'électricité dans le réseau."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die beiden Kontakte ergeben vier Kombinationen; bei Überschuss erhöht die Wärmepumpe z. B. die Speichertemperatur.",
+        "fr": "Les deux contacts donnent quatre combinaisons ; en cas d'excédent, la pompe à chaleur augmente par exemple la température du ballon de stockage."
+      }
+    },
+    {
+      "id": "ene-023",
+      "stufe": 3,
+      "f": {
+        "de": "Hausanschluss 3 × 40 A bei 230 V, Grundlast gerade 14 kW, Wallbox max. 11 kW. Wie viel Leistung darf das Lastmanagement der Wallbox zugestehen, wenn die Anschlussleistung von rund 27,6 kW nicht überschritten werden soll?",
+        "fr": "Raccordement 3 × 40 A sous 230 V, charge de base actuelle 14 kW, wallbox max. 11 kW. Quelle puissance la gestion de charge peut-elle accorder à la wallbox sans dépasser la puissance de raccordement d'environ 27,6 kW ?"
+      },
+      "a": [
+        {
+          "de": "Die vollen 11 kW, weil 13,6 kW frei sind",
+          "fr": "La totalité des 11 kW, car 13,6 kW sont disponibles"
+        },
+        {
+          "de": "Nur 11 kW minus 14 kW, also keine Leistung",
+          "fr": "Seulement 11 kW moins 14 kW, donc aucune puissance"
+        },
+        "Etwa 3 kW",
+        "27,6 kW"
+      ],
+      "r": 0,
+      "e": {
+        "de": "3 · 230 V · 40 A = 27600 W ≈ 27,6 kW; 27,6 kW − 14 kW = 13,6 kW frei, die Wallbox kann also mit vollen 11 kW laden.",
+        "fr": "3 · 230 V · 40 A = 27 600 W ≈ 27,6 kW ; 27,6 kW − 14 kW = 13,6 kW disponibles, la wallbox peut donc charger à pleine puissance (11 kW)."
+      }
+    },
+    {
+      "id": "ene-024",
+      "stufe": 2,
+      "f": {
+        "de": "Zwei Wallboxen mit je 11 kW sollen an einem Anschluss laden, an dem nur noch 11 kW frei sind. Was macht ein dynamisches Lastmanagement?",
+        "fr": "Deux bornes de recharge de 11 kW chacune doivent charger sur un raccordement où il ne reste que 11 kW disponibles. Que fait une gestion de charge dynamique ?"
+      },
+      "a": [
+        {
+          "de": "Es teilt die freie Leistung auf, z. B. je 5,5 kW, und passt sie laufend an die Hauslast an.",
+          "fr": "Elle répartit la puissance disponible, p. ex. 5,5 kW chacune, et l'adapte en permanence à la charge de la maison."
+        },
+        {
+          "de": "Es schaltet beide Wallboxen dauerhaft ab.",
+          "fr": "Elle coupe définitivement les deux bornes de recharge."
+        },
+        {
+          "de": "Es lässt beide mit 11 kW laden und löst die Hauptsicherung aus.",
+          "fr": "Elle laisse les deux charger à 11 kW et fait déclencher le disjoncteur principal."
+        },
+        {
+          "de": "Es erhöht die Netzspannung.",
+          "fr": "Elle augmente la tension du réseau."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Das Lastmanagement misst die Gesamtlast und verteilt nur die verfügbare Reserve; so wird kein teurer größerer Anschluss nötig.",
+        "fr": "La gestion de charge mesure la charge totale et ne répartit que la réserve disponible ; un raccordement plus puissant et plus coûteux devient ainsi inutile."
+      }
+    },
+    {
+      "id": "ene-025",
+      "stufe": 1,
+      "f": {
+        "de": "Was ist ein wesentlicher Nutzen der Gebäudeautomation?",
+        "fr": "Quel est l'avantage essentiel de l'automatisation du bâtiment ?"
+      },
+      "a": [
+        {
+          "de": "Energie sparen bei gleichem oder besserem Komfort",
+          "fr": "Économiser de l'énergie avec un confort identique ou meilleur"
+        },
+        {
+          "de": "Mehr Kabel verlegen",
+          "fr": "Poser plus de câbles"
+        },
+        {
+          "de": "Die Heizung immer voll laufen lassen",
+          "fr": "Laisser le chauffage tourner à pleine puissance en permanence"
+        },
+        {
+          "de": "Die Wartung überflüssig machen",
+          "fr": "Rendre la maintenance superflue"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "GA spart Energie, erhöht Komfort und Sicherheit und erleichtert Betrieb und Wartung – sie ersetzt die Wartung aber nicht.",
+        "fr": "L'automatisation du bâtiment économise de l'énergie, augmente le confort et la sécurité et facilite l'exploitation et la maintenance – mais elle ne remplace pas la maintenance."
+      }
+    }
+  ]
+}

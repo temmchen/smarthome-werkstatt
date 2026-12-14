@@ -1,0 +1,2544 @@
+{
+  "id": "b8-tiefgarage",
+  "welt": "building",
+  "nr": 8,
+  "titel": {
+    "de": "Öffentliche Tiefgarage",
+    "fr": "Parking souterrain public"
+  },
+  "kurz": {
+    "de": "CO-Warnung, Parkleitsystem, Brandschutz und Laden – die Technik eines öffentlichen Parkhauses unter der Erde.",
+    "fr": "Détection de CO, guidage à la place, protection incendie et recharge – la technique d'un parking public souterrain."
+  },
+  "lage": {
+    "de": "Eine Stadt baut unter dem Marktplatz eine öffentliche Tiefgarage mit zwei Parkebenen. Eine CO-Warnanlage steuert Strahlventilatoren in Stufen, ein Leitsystem mit Ultraschallsensoren zeigt jeden freien Platz mit grüner LED an, und Ein- und Ausfahrt arbeiten mit Induktionsschleifen und Kennzeichenerkennung. Brandmeldeanlage, Sprinkler, Entrauchung, Sicherheitsbeleuchtung und Notruf müssen zuverlässig zusammenwirken. Für die Ladeplätze steht nur ein begrenzter Anschluss zur Verfügung, und die Videoüberwachung läuft über PoE und Glasfaser bis zum Kassenhaus an der Einfahrt.",
+    "fr": "Une ville construit sous la place du marché un parking souterrain public sur deux niveaux. Une installation de détection de CO commande des ventilateurs à jet par paliers, un système de guidage à capteurs à ultrasons signale chaque place libre par une LED verte, et l'entrée et la sortie fonctionnent avec des boucles inductives et la lecture des plaques d'immatriculation. Détection incendie, sprinklers, désenfumage, éclairage de sécurité et appel d'urgence doivent fonctionner ensemble de manière fiable. Pour les places de recharge, seule une puissance de raccordement limitée est disponible, et la vidéosurveillance passe par PoE et fibre optique jusqu'au poste de caisse à l'entrée."
+  },
+  "eckdaten": [
+    {
+      "k": {
+        "de": "Stellplätze",
+        "fr": "Places de stationnement"
+      },
+      "v": {
+        "de": "420 auf 2 Ebenen",
+        "fr": "420 sur 2 niveaux"
+      }
+    },
+    {
+      "k": {
+        "de": "Fläche je Ebene",
+        "fr": "Surface par niveau"
+      },
+      "v": "6000 m²"
+    },
+    {
+      "k": {
+        "de": "Lüftung",
+        "fr": "Ventilation"
+      },
+      "v": {
+        "de": "24 Strahlventilatoren, 2 Abluftventilatoren im Schacht",
+        "fr": "24 ventilateurs à jet, 2 ventilateurs d'extraction dans le puits"
+      }
+    },
+    {
+      "k": {
+        "de": "CO-Schwellen",
+        "fr": "Seuils CO"
+      },
+      "v": {
+        "de": "Stufe 1 ab 30 ppm, Stufe 2 ab 60 ppm, Alarm ab 100 ppm",
+        "fr": "Palier 1 à partir de 30 ppm, palier 2 à partir de 60 ppm, alarme à partir de 100 ppm"
+      }
+    },
+    {
+      "k": {
+        "de": "Ladeplätze",
+        "fr": "Places de recharge"
+      },
+      "v": {
+        "de": "20 × 11 kW, Anschluss für Laden 150 kW",
+        "fr": "20 × 11 kW, raccordement pour recharge 150 kW"
+      }
+    },
+    {
+      "k": {
+        "de": "Videoüberwachung",
+        "fr": "Vidéosurveillance"
+      },
+      "v": {
+        "de": "48 IP-Kameras mit PoE",
+        "fr": "48 caméras IP avec PoE"
+      }
+    }
+  ],
+  "stationen": [
+    {
+      "id": "s1",
+      "art": "zuordnen",
+      "feld": "sensorik",
+      "titel": {
+        "de": "Geräte der Tiefgarage",
+        "fr": "Équipements du parking souterrain"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Gerät der Tiefgarage seiner Rolle zu: Sensor, Aktor, Regel- oder Steuergerät oder Netzwerkgerät.",
+        "fr": "Associe chaque équipement du parking souterrain à son rôle : capteur, actionneur, régulateur ou unité de commande, ou équipement réseau."
+      },
+      "ziele": [
+        {
+          "id": "sensor",
+          "t": {
+            "de": "Sensor",
+            "fr": "Capteur"
+          }
+        },
+        {
+          "id": "aktor",
+          "t": {
+            "de": "Aktor",
+            "fr": "Actionneur"
+          }
+        },
+        {
+          "id": "steuer",
+          "t": {
+            "de": "Regel- oder Steuergerät",
+            "fr": "Régulateur ou unité de commande"
+          }
+        },
+        {
+          "id": "netz",
+          "t": {
+            "de": "Netzwerkgerät",
+            "fr": "Équipement réseau"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Elektrochemischer CO-Sensor an der Säule",
+            "fr": "Capteur de CO électrochimique sur le poteau"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Der Sensor misst die CO-Konzentration in ppm und meldet sie an die CO-Warnzentrale.",
+            "fr": "Le capteur mesure la concentration de CO en ppm et la transmet à la centrale de détection de CO."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Ultraschallsensor über einem Stellplatz",
+            "fr": "Capteur à ultrasons au-dessus d'une place de parking"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Er misst über die Laufzeit des Echos den Abstand und erkennt so, ob ein Auto auf dem Platz steht.",
+            "fr": "Il mesure la distance par temps de vol de l'écho et détecte ainsi si une voiture est stationnée sur la place."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Induktionsschleife vor der Schranke",
+            "fr": "Boucle inductive devant la barrière"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Das Metall eines Fahrzeugs verändert die Induktivität der Schleife, und das Auswertegerät meldet ein Fahrzeug.",
+            "fr": "Le métal d'un véhicule modifie l'inductance de la boucle, et l'appareil d'évaluation signale un véhicule."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Kamera zur Kennzeichenerkennung",
+            "fr": "Caméra de reconnaissance de plaques d'immatriculation"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Die Kamera erfasst das Kennzeichen als Bild und liefert damit eine Eingangsinformation für das Parksystem.",
+            "fr": "La caméra acquiert la plaque d'immatriculation sous forme d'image et fournit ainsi une information d'entrée au système de parking."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Niveauschalter im Pumpensumpf",
+            "fr": "Interrupteur de niveau dans le puisard"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Der Schwimmerschalter meldet, wann der Wasserstand das Ein- oder Ausschaltniveau erreicht.",
+            "fr": "L'interrupteur à flotteur signale quand le niveau d'eau atteint le seuil de commutation haute ou basse."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Strahlventilator an der Decke",
+            "fr": "Ventilateur à jet au plafond"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Der Ventilator setzt den Lüftungsbefehl in eine Luftströmung zum Abluftschacht um.",
+            "fr": "Le ventilateur transforme l'ordre de ventilation en un courant d'air vers le puits d'extraction."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Schrankenantrieb",
+            "fr": "Moteur de barrière"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Der Antrieb hebt und senkt den Schrankenbaum auf Befehl.",
+            "fr": "Le moteur lève et abaisse la lisse de la barrière sur ordre."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "LED-Anzeige rot/grün über dem Stellplatz",
+            "fr": "Témoin LED rouge/vert au-dessus de la place de parking"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Die Anzeige setzt den Belegtzustand in ein sichtbares Signal für die Fahrer um.",
+            "fr": "Le témoin convertit l'état d'occupation en signal visible pour les conducteurs."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Tauchpumpe im Pumpensumpf",
+            "fr": "Pompe immergée dans le puisard"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Die Pumpe fördert das gesammelte Wasser auf Befehl in den Kanal.",
+            "fr": "La pompe refoule sur ordre l'eau collectée vers l'égout."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "CO-Warnzentrale",
+            "fr": "Centrale de détection de CO"
+          },
+          "ziel": "steuer",
+          "warum": {
+            "de": "Sie vergleicht die Messwerte mit den Schwellen und schaltet Lüftungsstufen und Alarm.",
+            "fr": "Elle compare les valeurs mesurées aux seuils et commande les paliers de ventilation et l'alarme."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Parkleitrechner",
+            "fr": "Ordinateur de guidage du parking"
+          },
+          "ziel": "steuer",
+          "warum": {
+            "de": "Er sammelt alle Platzmeldungen, zählt freie Plätze und steuert Anzeigen und Leitschilder.",
+            "fr": "Il collecte tous les messages de places, compte les places libres et pilote les affichages et panneaux de guidage."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "PoE-Switch im Technikraum",
+            "fr": "Switch PoE du local technique"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Der Switch verbindet Kameras und Notrufsprechstellen und versorgt sie über das Datenkabel mit Strom.",
+            "fr": "Le switch relie les caméras et les postes d'appel d'urgence et les alimente par le câble de données."
+          }
+        },
+        {
+          "id": "k13",
+          "t": {
+            "de": "Medienkonverter Glasfaser auf Kupfer",
+            "fr": "Convertisseur de média fibre optique vers cuivre"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Er setzt das optische Signal einer langen Glasfaserstrecke auf ein Kupferkabel um.",
+            "fr": "Il transpose le signal optique d'une longue liaison en fibre sur un câble en cuivre."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "art": "zuordnen",
+      "feld": "gewerke",
+      "titel": {
+        "de": "Gewerke der Tiefgarage",
+        "fr": "Lots techniques du parking souterrain"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Bauteil dem Gewerk zu, zu dem es gehört.",
+        "fr": "Associe chaque composant au lot technique auquel il appartient."
+      },
+      "ziele": [
+        {
+          "id": "lueftung",
+          "t": {
+            "de": "Lüftung und CO-Warnung",
+            "fr": "Ventilation et détection de CO"
+          }
+        },
+        {
+          "id": "licht",
+          "t": {
+            "de": "Beleuchtung",
+            "fr": "Éclairage"
+          }
+        },
+        {
+          "id": "brand",
+          "t": {
+            "de": "Brandschutz",
+            "fr": "Protection incendie"
+          }
+        },
+        {
+          "id": "sicherheit",
+          "t": {
+            "de": "Sicherheit und Notruf",
+            "fr": "Sécurité et appel d'urgence"
+          }
+        },
+        {
+          "id": "park",
+          "t": {
+            "de": "Parkierung und Kasse",
+            "fr": "Stationnement et caisse"
+          }
+        },
+        {
+          "id": "wasser",
+          "t": {
+            "de": "Entwässerung",
+            "fr": "Évacuation des eaux"
+          }
+        },
+        {
+          "id": "energie",
+          "t": {
+            "de": "Laden und Energie",
+            "fr": "Recharge et énergie"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "CO-Warnzentrale mit zwei Lüftungsstufen",
+            "fr": "Centrale de détection de CO avec deux paliers de ventilation"
+          },
+          "ziel": "lueftung",
+          "warum": {
+            "de": "Sie schaltet die Lüftung nach der CO-Konzentration und warnt bei Grenzwertüberschreitung.",
+            "fr": "Elle commande la ventilation en fonction de la concentration de CO et émet une alarme en cas de dépassement de la limite."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Abluftventilator im Schacht",
+            "fr": "Ventilateur d'extraction dans le puits"
+          },
+          "ziel": "lueftung",
+          "warum": {
+            "de": "Er fördert die verbrauchte Luft der Parkebenen ins Freie.",
+            "fr": "Il évacue l'air vicié des niveaux de parking vers l'extérieur."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "LED-Feuchtraumleuchte mit Präsenzmelder",
+            "fr": "Luminaire LED étanche avec détecteur de présence"
+          },
+          "ziel": "licht",
+          "warum": {
+            "de": "Sie hält ein Grundlicht und schaltet bei Anwesenheit auf volle Helligkeit.",
+            "fr": "Il maintient un éclairage de base et passe à la pleine intensité en cas de présence."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Rauchmelder der Brandmeldeanlage",
+            "fr": "Détecteur de fumée de l'installation de détection incendie"
+          },
+          "ziel": "brand",
+          "warum": {
+            "de": "Der Melder erkennt Brandrauch und meldet ihn an die Brandmelderzentrale.",
+            "fr": "Le détecteur reconnaît la fumée d'incendie et l'annonce à la centrale de détection incendie."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Sprinklerzentrale mit Alarmventil",
+            "fr": "Centrale de sprinklers avec vanne d'alarme"
+          },
+          "ziel": "brand",
+          "warum": {
+            "de": "Die Sprinkleranlage löscht einen Brand selbsttätig und meldet ihre Auslösung.",
+            "fr": "L'installation de sprinklers éteint un incendie automatiquement et signale son déclenchement."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Rettungszeichenleuchte über der Fluchttür",
+            "fr": "Bloc de signalisation de sécurité au-dessus de la porte de secours"
+          },
+          "ziel": [
+            "brand",
+            "licht"
+          ],
+          "warum": {
+            "de": "Die Sicherheitsbeleuchtung gehört zum Brandschutzkonzept und ist zugleich Teil der Beleuchtung, die bei Netzausfall weiterleuchtet.",
+            "fr": "L'éclairage de sécurité fait partie du concept de protection incendie et en même temps de l'éclairage, qui reste allumé en cas de coupure du réseau."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "IP-Kamera mit PoE an der Rampe",
+            "fr": "Caméra IP avec PoE sur la rampe"
+          },
+          "ziel": "sicherheit",
+          "warum": {
+            "de": "Die Videoüberwachung dient der Sicherheit der Nutzer und der Aufklärung von Vorfällen.",
+            "fr": "La vidéosurveillance sert à la sécurité des utilisateurs et à l'élucidation des incidents."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Notrufsprechstelle neben dem Aufzug",
+            "fr": "Poste d'appel d'urgence à côté de l'ascenseur"
+          },
+          "ziel": "sicherheit",
+          "warum": {
+            "de": "Über die Sprechstelle erreichen Nutzer im Notfall sofort die Leitstelle.",
+            "fr": "Grâce au poste d'appel, les usagers joignent immédiatement le centre de surveillance en cas d'urgence."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Ultraschallsensor für die Einzelplatzerkennung",
+            "fr": "Capteur à ultrasons pour la détection de place individuelle"
+          },
+          "ziel": "park",
+          "warum": {
+            "de": "Der Sensor liefert dem Parkleitsystem den Belegtzustand eines Platzes.",
+            "fr": "Le capteur fournit au système de guidage de stationnement l'état d'occupation d'une place."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Kassenautomat im Netz",
+            "fr": "Automate de caisse en réseau"
+          },
+          "ziel": "park",
+          "warum": {
+            "de": "Der Automat rechnet die Parkzeit ab und gibt das Ticket für die Ausfahrt frei.",
+            "fr": "L'automate calcule le prix du stationnement et valide le ticket pour la sortie."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Schranke mit Induktionsschleife",
+            "fr": "Barrière avec boucle inductive"
+          },
+          "ziel": "park",
+          "warum": {
+            "de": "Die Schranke steuert Ein- und Ausfahrt und gehört zur Parkierungstechnik.",
+            "fr": "La barrière commande l'entrée et la sortie et fait partie de la technique de stationnement."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Tauchpumpe mit Niveauschaltern",
+            "fr": "Pompe immergée avec interrupteurs de niveau"
+          },
+          "ziel": "wasser",
+          "warum": {
+            "de": "Die Pumpe hebt eingetragenes Regen- und Tropfwasser aus dem tiefsten Punkt in den Kanal.",
+            "fr": "La pompe relève l'eau de pluie et d'égouttage du point le plus bas vers l'égout."
+          }
+        },
+        {
+          "id": "k13",
+          "t": {
+            "de": "Ladepunkt 11 kW",
+            "fr": "Point de recharge 11 kW"
+          },
+          "ziel": "energie",
+          "warum": {
+            "de": "Der Ladepunkt ist ein großer Verbraucher am begrenzten Anschluss.",
+            "fr": "Le point de recharge est un gros consommateur sur un raccordement limité."
+          }
+        },
+        {
+          "id": "k14",
+          "t": {
+            "de": "Lastmanagement-Controller",
+            "fr": "Contrôleur de gestion de charge"
+          },
+          "ziel": "energie",
+          "warum": {
+            "de": "Er verteilt die verfügbaren 150 kW auf die ladenden Fahrzeuge.",
+            "fr": "Il répartit les 150 kW disponibles entre les véhicules en charge."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "art": "plan",
+      "feld": "aktorik",
+      "titel": {
+        "de": "Grundriss Parkebene −1",
+        "fr": "Plan du niveau −1"
+      },
+      "auftrag": {
+        "de": "Lege jeden Sensor und Aktor auf den richtigen Platz im Grundriss der Parkebene und der Einfahrt.",
+        "fr": "Place chaque capteur et chaque actionneur au bon endroit sur le plan du niveau de stationnement et de l'entrée."
+      },
+      "plan": {
+        "b": 1000,
+        "h": 600,
+        "raeume": [
+          {
+            "x": 20,
+            "y": 20,
+            "w": 760,
+            "h": 560,
+            "t": {
+              "de": "Parkebene −1",
+              "fr": "Niveau −1 du parking"
+            },
+            "art": "raum"
+          },
+          {
+            "x": 800,
+            "y": 20,
+            "w": 180,
+            "h": 260,
+            "t": {
+              "de": "Technikraum",
+              "fr": "Local technique"
+            },
+            "art": "technik"
+          },
+          {
+            "x": 800,
+            "y": 300,
+            "w": 180,
+            "h": 280,
+            "t": {
+              "de": "Ein- und Ausfahrt",
+              "fr": "Entrée et sortie"
+            },
+            "art": "aussen"
+          },
+          {
+            "x": 810,
+            "y": 50,
+            "w": 160,
+            "h": 55,
+            "t": {
+              "de": "Parkleitrechner",
+              "fr": "Ordinateur de guidage"
+            },
+            "art": "geraet"
+          },
+          {
+            "x": 810,
+            "y": 120,
+            "w": 160,
+            "h": 55,
+            "t": {
+              "de": "CO-Warnzentrale",
+              "fr": "Centrale de détection de CO"
+            },
+            "art": "geraet"
+          },
+          {
+            "x": 810,
+            "y": 190,
+            "w": 160,
+            "h": 55,
+            "t": {
+              "de": "BMA-Zentrale",
+              "fr": "Centrale de détection incendie"
+            },
+            "art": "geraet"
+          }
+        ],
+        "linien": [
+          {
+            "p": [
+              [
+                40,
+                155
+              ],
+              [
+                790,
+                155
+              ],
+              [
+                790,
+                78
+              ],
+              [
+                810,
+                78
+              ]
+            ],
+            "art": "bus",
+            "t": {
+              "de": "Parkleitbus RS-485",
+              "fr": "Bus de guidage du parking RS-485"
+            }
+          },
+          {
+            "p": [
+              [
+                540,
+                392
+              ],
+              [
+                540,
+                330
+              ],
+              [
+                790,
+                330
+              ],
+              [
+                790,
+                262
+              ]
+            ],
+            "art": "lan",
+            "t": "PoE"
+          }
+        ],
+        "texte": [
+          {
+            "x": 400,
+            "y": 350,
+            "t": {
+              "de": "Fahrgasse",
+              "fr": "Allée de circulation"
+            }
+          }
+        ],
+        "plaetze": [
+          {
+            "id": "p1",
+            "x": 120,
+            "y": 80,
+            "t": {
+              "de": "über Stellplatz 12",
+              "fr": "au-dessus de la place 12"
+            }
+          },
+          {
+            "id": "p2",
+            "x": 320,
+            "y": 80,
+            "t": {
+              "de": "Decke über Fahrgasse",
+              "fr": "plafond au-dessus de l'allée"
+            }
+          },
+          {
+            "id": "p3",
+            "x": 540,
+            "y": 80,
+            "t": {
+              "de": "Kreuzung Fahrgassen",
+              "fr": "croisement des allées"
+            }
+          },
+          {
+            "id": "p4",
+            "x": 120,
+            "y": 230,
+            "t": {
+              "de": "Säule, 1,5 m hoch",
+              "fr": "poteau, à 1,5 m"
+            }
+          },
+          {
+            "id": "p5",
+            "x": 320,
+            "y": 230,
+            "t": {
+              "de": "über der Fluchttür",
+              "fr": "au-dessus de la porte de secours"
+            }
+          },
+          {
+            "id": "p6",
+            "x": 540,
+            "y": 230,
+            "t": {
+              "de": "neben dem Aufzug",
+              "fr": "à côté de l'ascenseur"
+            }
+          },
+          {
+            "id": "p7",
+            "x": 120,
+            "y": 420,
+            "t": {
+              "de": "Sumpf am Rampenfuß",
+              "fr": "puisard au pied de la rampe"
+            }
+          },
+          {
+            "id": "p8",
+            "x": 320,
+            "y": 420,
+            "t": {
+              "de": "Wand, Stellplatz 1",
+              "fr": "mur, place 1"
+            }
+          },
+          {
+            "id": "p9",
+            "x": 540,
+            "y": 420,
+            "t": {
+              "de": "Ecke, 3 m hoch",
+              "fr": "angle, à 3 m"
+            }
+          },
+          {
+            "id": "p10",
+            "x": 890,
+            "y": 360,
+            "t": {
+              "de": "Fahrbahn vor Schranke",
+              "fr": "chaussée avant la barrière"
+            }
+          },
+          {
+            "id": "p11",
+            "x": 890,
+            "y": 450,
+            "t": {
+              "de": "Mast vor der Schranke",
+              "fr": "mât avant la barrière"
+            }
+          },
+          {
+            "id": "p12",
+            "x": 890,
+            "y": 540,
+            "t": {
+              "de": "neben der Fahrspur",
+              "fr": "à côté de la voie"
+            }
+          }
+        ]
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Ultraschallsensor",
+            "fr": "Capteur à ultrasons"
+          },
+          "platz": "p1",
+          "warum": {
+            "de": "Der Ultraschallsensor hängt genau über dem Stellplatz und misst den Abstand zum Dach des Autos.",
+            "fr": "Le capteur à ultrasons est placé exactement au-dessus de la place de parking et mesure la distance jusqu'au toit de la voiture."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Strahlventilator",
+            "fr": "Ventilateur à jet"
+          },
+          "platz": "p2",
+          "warum": {
+            "de": "Strahlventilatoren hängen über der Fahrgasse und schieben die Luft in Richtung Abluftschacht.",
+            "fr": "Les ventilateurs à jet sont suspendus au-dessus de l'allée de circulation et poussent l'air vers le puits d'extraction."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Anzeigetafel freie Plätze",
+            "fr": "Panneau des places libres"
+          },
+          "platz": "p3",
+          "warum": {
+            "de": "An der Kreuzung der Fahrgassen entscheidet der Fahrer, wohin er fährt – dort gehört die Leitanzeige hin.",
+            "fr": "Au croisement des allées, le conducteur décide où il va – c'est là que se place le panneau de guidage."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "CO-Sensor",
+            "fr": "Capteur de CO"
+          },
+          "platz": "p4",
+          "warum": {
+            "de": "CO ist etwa so schwer wie Luft und wird im Atembereich in rund 1,5 m Höhe gemessen.",
+            "fr": "Le CO est environ aussi lourd que l'air et se mesure dans la zone respiratoire à environ 1,5 m de hauteur."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Rettungszeichenleuchte",
+            "fr": "Bloc de signalisation de sécurité"
+          },
+          "platz": "p5",
+          "warum": {
+            "de": "Das beleuchtete Rettungszeichen kennzeichnet den Notausgang direkt über der Fluchttür.",
+            "fr": "Le signal de sécurité éclairé indique la sortie de secours directement au-dessus de la porte de secours."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Notrufsprechstelle",
+            "fr": "Poste d'appel d'urgence"
+          },
+          "platz": "p6",
+          "warum": {
+            "de": "Am Aufzug kommen alle Nutzer vorbei, dort ist die Notrufsprechstelle schnell zu finden.",
+            "fr": "Tous les usagers passent près de l'ascenseur ; le poste d'appel d'urgence y est vite trouvé."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Schwimmer-Niveauschalter",
+            "fr": "Interrupteur de niveau à flotteur"
+          },
+          "platz": "p7",
+          "warum": {
+            "de": "Am Rampenfuß sammelt sich das Regenwasser im Sumpf, wo der Niveauschalter den Wasserstand überwacht.",
+            "fr": "Au pied de la rampe, l'eau de pluie s'accumule dans le puisard, où l'interrupteur de niveau surveille le niveau d'eau."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Ladepunkt 11 kW",
+            "fr": "Point de recharge 11 kW"
+          },
+          "platz": "p8",
+          "warum": {
+            "de": "Der Ladepunkt hängt an der Wand vor dem Stellplatz, damit das Ladekabel das Fahrzeug erreicht.",
+            "fr": "Le point de recharge est fixé au mur devant la place de stationnement, de sorte que le câble de recharge atteigne le véhicule."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "IP-Kamera mit PoE",
+            "fr": "Caméra IP avec PoE"
+          },
+          "platz": "p9",
+          "warum": {
+            "de": "In der Ecke und erhöht überblickt die Kamera die ganze Fahrgasse.",
+            "fr": "Placée en hauteur dans l'angle, la caméra surveille toute l'allée de circulation."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Induktionsschleife",
+            "fr": "Boucle inductive"
+          },
+          "platz": "p10",
+          "warum": {
+            "de": "Die Schleife liegt in der Fahrbahn vor der Schranke und erkennt das wartende Fahrzeug.",
+            "fr": "La boucle est encastrée dans la chaussée devant la barrière et détecte le véhicule en attente."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Kennzeichenkamera",
+            "fr": "Caméra de lecture de plaques"
+          },
+          "platz": "p11",
+          "warum": {
+            "de": "Vom Mast aus sieht die Kamera das Kennzeichen des Fahrzeugs, das vor der Schranke hält.",
+            "fr": "Depuis le mât, la caméra voit la plaque d'immatriculation du véhicule qui s'arrête devant la barrière."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Schrankenantrieb",
+            "fr": "Moteur de barrière"
+          },
+          "platz": "p12",
+          "warum": {
+            "de": "Das Schrankengehäuse mit Antrieb steht neben der Fahrspur, der Baum schwenkt darüber.",
+            "fr": "Le fût de la barrière avec son moteur se trouve à côté de la voie, la lisse pivote au-dessus."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Steuern oder Regeln in der Tiefgarage?",
+        "fr": "Commande ou régulation dans le parking souterrain ?"
+      },
+      "auftrag": {
+        "de": "Entscheide für jeden Vorgang, ob gesteuert (offene Wirkungskette) oder geregelt (geschlossener Regelkreis) wird.",
+        "fr": "Pour chaque opération, détermine s'il s'agit d'une commande (chaîne d'action ouverte) ou d'une régulation (boucle de régulation fermée)."
+      },
+      "ziele": [
+        {
+          "id": "steuern",
+          "t": {
+            "de": "Steuern",
+            "fr": "Commande"
+          }
+        },
+        {
+          "id": "regeln",
+          "t": {
+            "de": "Regeln",
+            "fr": "Régulation"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Die CO-Warnanlage schaltet ab 30 ppm Lüftungsstufe 1 und ab 60 ppm Stufe 2.",
+            "fr": "L'installation de détection de CO enclenche le palier de ventilation 1 à partir de 30 ppm et le palier 2 à partir de 60 ppm."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der CO-Wert wird laufend gemessen, und die Lüftung wirkt auf genau diese Messgröße zurück – eine stufige Regelung.",
+            "fr": "La valeur de CO est mesurée en continu et la ventilation agit précisément sur cette grandeur mesurée – une régulation par paliers."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Die Einfahrtschranke öffnet, sobald ein Ticket gezogen ist.",
+            "fr": "La barrière d'entrée s'ouvre dès qu'un ticket est retiré."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Das Ticket löst den Öffnungsbefehl aus, eine Größe wird nicht auf einen Sollwert gehalten.",
+            "fr": "Le ticket déclenche l'ordre d'ouverture ; aucune grandeur n'est maintenue à une valeur de consigne."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Die Schranke schließt erst, wenn die Induktionsschleife frei meldet.",
+            "fr": "La barrière ne se ferme que lorsque la boucle inductive signale l'absence de véhicule."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Schleife wirkt als Verriegelung im Ablauf, nicht als Rückführung einer Regelgröße.",
+            "fr": "La boucle agit comme verrouillage dans la séquence, pas comme retour d'une grandeur réglée."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Die LED über dem Platz wechselt auf Rot, sobald der Ultraschallsensor ein Auto erkennt.",
+            "fr": "Le voyant LED au-dessus de la place passe au rouge dès que le capteur à ultrasons détecte une voiture."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Meldung schaltet nur die Anzeige um, die Anzeige wirkt nicht auf die Belegung zurück.",
+            "fr": "Le message commute uniquement l'affichage, l'affichage n'agit pas sur l'occupation."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Die Tauchpumpe läuft beim oberen Niveau an und stoppt beim unteren.",
+            "fr": "La pompe immergée démarre au niveau supérieur et s'arrête au niveau inférieur."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Wasserstand wird gemessen und von der Pumpe beeinflusst – eine Zweipunktregelung mit Hysterese.",
+            "fr": "Le niveau d'eau est mesuré et influencé par la pompe – une régulation tout ou rien avec hystérésis."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Die Beleuchtung hält 20 % Grundlicht und geht bei Präsenz auf 100 %.",
+            "fr": "L'éclairage maintient 20 % de lumière de base et passe à 100 % en cas de présence."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Präsenzmelder löst einen festen Dimmwert aus, die Helligkeit wird nicht zurückgemeldet.",
+            "fr": "Le détecteur de présence déclenche une valeur de gradation fixe, la luminosité n'est pas renvoyée."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Bei Netzausfall schaltet die Sicherheitsbeleuchtung auf Batteriebetrieb.",
+            "fr": "En cas de coupure du réseau, l'éclairage de sécurité passe sur batterie."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Netzausfall löst die Umschaltung aus, ohne Regelung einer Größe.",
+            "fr": "La coupure réseau déclenche la commutation, sans régulation d'une grandeur."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Bei Brandalarm starten die Entrauchungsventilatoren auf voller Leistung.",
+            "fr": "En cas d'alarme incendie, les ventilateurs de désenfumage démarrent à pleine puissance."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Brandfallsteuerung führt eine festgelegte Aktion aus.",
+            "fr": "La commande en cas d'incendie exécute une action prédéfinie."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Das Lastmanagement hält die Ladeleistung unter 150 kW, gemessen am Zähler der Ladeplätze.",
+            "fr": "La gestion de charge maintient la puissance de recharge sous 150 kW, mesurée au compteur des places de recharge."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Die gemessene Leistung wird mit der Grenze verglichen, und der Ladestrom wird so nachgeführt, dass sie eingehalten wird.",
+            "fr": "La puissance mesurée est comparée à la limite, et le courant de recharge est ajusté pour la respecter."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Die Rampenheizung hält die Fahrbahn mit einem Bodenfühler über 3 °C.",
+            "fr": "Le chauffage de la rampe maintient la chaussée au-dessus de 3 °C grâce à une sonde de sol."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Fühler misst die Temperatur, die die Heizung verändert – der Kreis ist geschlossen.",
+            "fr": "La sonde mesure la température que le chauffage modifie – la boucle est fermée."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Um 1 Uhr nachts verriegelt ein Zeitprogramm die Fußgängertüren.",
+            "fr": "À 1 h du matin, un programme horaire verrouille les portes piétonnes."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Uhrzeit löst den Befehl ohne Rückmeldung aus.",
+            "fr": "L'heure déclenche l'ordre sans retour d'information."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "art": "plan",
+      "feld": "regelung",
+      "titel": {
+        "de": "Regelkreis CO-Lüftung",
+        "fr": "Boucle de régulation de la ventilation CO"
+      },
+      "auftrag": {
+        "de": "Die CO-Warnzentrale schaltet die Strahlventilatoren in Stufen, damit die CO-Konzentration unter dem Grenzwert bleibt. Lege jedes Glied auf seinen Platz im Regelkreis.",
+        "fr": "La centrale de détection de CO commande les ventilateurs à jet par paliers pour que la concentration de CO reste sous la valeur limite. Place chaque élément au bon endroit dans la boucle de régulation."
+      },
+      "plan": {
+        "vorlage": "regelkreis"
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "CO-Grenzwert 30 ppm",
+            "fr": "Valeur limite CO 30 ppm"
+          },
+          "platz": "w",
+          "warum": {
+            "de": "Der Grenzwert, ab dem gelüftet wird, ist die Führungsgröße w.",
+            "fr": "La valeur limite à partir de laquelle on ventile est la consigne w."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Abweichung e = w − x",
+            "fr": "Écart de réglage e = w − x"
+          },
+          "platz": "e",
+          "warum": {
+            "de": "Die Regeldifferenz zeigt, wie weit die gemessene Konzentration vom Grenzwert entfernt ist.",
+            "fr": "L'écart de réglage indique de combien la concentration mesurée s'écarte de la valeur limite."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "CO-Warnzentrale",
+            "fr": "Centrale de détection de CO"
+          },
+          "platz": "regler",
+          "warum": {
+            "de": "Die Zentrale vergleicht die Messwerte mit den Schwellen und entscheidet über die Lüftungsstufe.",
+            "fr": "La centrale compare les valeurs mesurées aux seuils et décide du niveau de ventilation."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Befehl Lüftungsstufe 1/2",
+            "fr": "Ordre palier de ventilation 1/2"
+          },
+          "platz": "y",
+          "warum": {
+            "de": "Der Stufenbefehl an die Ventilatoren ist die Stellgröße y.",
+            "fr": "L'ordre de palier envoyé aux ventilateurs est la grandeur réglante y."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Ventilatoren mit Schütz",
+            "fr": "Ventilateurs avec contacteur"
+          },
+          "platz": "stellglied",
+          "warum": {
+            "de": "Schütze und Strahlventilatoren setzen den Stufenbefehl in Luftbewegung um.",
+            "fr": "Les contacteurs et les ventilateurs à jet transforment l'ordre de palier en mouvement d'air."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Luft der Parkebene −1",
+            "fr": "Air du niveau −1"
+          },
+          "platz": "strecke",
+          "warum": {
+            "de": "In der Luft der Parkebene soll die Konzentration niedrig gehalten werden – sie ist die Regelstrecke.",
+            "fr": "La concentration doit être maintenue basse dans l'air du niveau – c'est le système réglé."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Abgase einfahrender Autos",
+            "fr": "Gaz d'échappement des voitures entrantes"
+          },
+          "platz": "z",
+          "warum": {
+            "de": "Die Abgase erhöhen die CO-Konzentration unvorhersehbar und sind die Störgröße z.",
+            "fr": "Les gaz d'échappement augmentent la concentration en CO de manière imprévisible et constituent la grandeur perturbatrice z."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "CO-Konzentration in ppm",
+            "fr": "Concentration en CO en ppm"
+          },
+          "platz": "x",
+          "warum": {
+            "de": "Die tatsächliche CO-Konzentration ist die Regelgröße x.",
+            "fr": "La concentration réelle en CO est la grandeur réglée x."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Elektrochem. CO-Sensor",
+            "fr": "Capteur CO électrochimique"
+          },
+          "platz": "messglied",
+          "warum": {
+            "de": "Der Sensor misst die Konzentration und meldet sie an die Zentrale zurück.",
+            "fr": "Le capteur mesure la concentration et la renvoie à la centrale."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Rauchmelder der BMA",
+            "fr": "Détecteur de fumée (détection incendie)"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Der Rauchmelder gehört zur Brandmeldeanlage und misst nicht die CO-Konzentration.",
+            "fr": "Le détecteur de fumée fait partie de l'installation de détection incendie et ne mesure pas la concentration en CO."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Induktionsschleife",
+            "fr": "Boucle inductive"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Die Schleife erkennt Fahrzeuge an der Schranke und ist kein Glied des Lüftungs-Regelkreises.",
+            "fr": "La boucle détecte les véhicules à la barrière et n'est pas un élément de la boucle de régulation de la ventilation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Größen in Pumpensumpf und Lastmanagement",
+        "fr": "Grandeurs du puisard et de la gestion de charge"
+      },
+      "auftrag": {
+        "de": "Ordne die Größen der Sumpfpumpe und des Lastmanagements zu: Störgröße z, Führungsgröße w, Regelgröße x oder Stellgröße y.",
+        "fr": "Associe les grandeurs de la pompe de puisard et de la gestion de charge : grandeur perturbatrice z, consigne w, grandeur réglée x ou grandeur réglante y."
+      },
+      "ziele": [
+        {
+          "id": "z",
+          "t": {
+            "de": "Störgröße z",
+            "fr": "Grandeur perturbatrice z"
+          }
+        },
+        {
+          "id": "w",
+          "t": {
+            "de": "Führungsgröße w",
+            "fr": "Consigne w"
+          }
+        },
+        {
+          "id": "x",
+          "t": {
+            "de": "Regelgröße x",
+            "fr": "Grandeur réglée x"
+          }
+        },
+        {
+          "id": "y",
+          "t": {
+            "de": "Stellgröße y",
+            "fr": "Grandeur réglante y"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Sumpf: Wasserstand im Pumpensumpf",
+            "fr": "Puisard : niveau d'eau dans le puisard"
+          },
+          "ziel": "x",
+          "warum": {
+            "de": "Der Wasserstand wird von den Niveauschaltern erfasst und soll im erlaubten Bereich bleiben.",
+            "fr": "Le niveau d'eau est relevé par les interrupteurs de niveau et doit rester dans la plage autorisée."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Sumpf: Schaltpunkte Ein bei 60 cm, Aus bei 20 cm",
+            "fr": "Puisard : seuils marche à 60 cm, arrêt à 20 cm"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Die eingestellten Schaltpunkte geben vor, in welchem Bereich der Wasserstand gehalten wird.",
+            "fr": "Les seuils de commutation réglés définissent la plage dans laquelle le niveau d'eau est maintenu."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Sumpf: Befehl Pumpe Ein/Aus",
+            "fr": "Puisard : ordre pompe marche/arrêt"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Beim Zweipunktregler kennt die Stellgröße nur Ein und Aus.",
+            "fr": "Pour un régulateur tout ou rien, la grandeur réglante ne connaît que marche et arrêt."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Sumpf: Starkregen fließt über die Rampenrinne zu",
+            "fr": "Puisard : les fortes pluies arrivent par le caniveau de la rampe"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Der Zufluss erhöht den Wasserstand von außen und ungeplant.",
+            "fr": "L'arrivée d'eau augmente le niveau de l'extérieur et de façon imprévue."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Sumpf: Tropfwasser nasser Autos im Winter",
+            "fr": "Puisard : eau d'égouttage des voitures mouillées en hiver"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Auch das Schmelzwasser der Fahrzeuge ist ein Zufluss, den der Regler nicht beeinflusst.",
+            "fr": "L'eau de fonte des véhicules est également une arrivée d'eau que le régulateur ne peut pas influencer."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Laden: Gesamtleistung am Zähler der Ladeplätze",
+            "fr": "Recharge : puissance totale au compteur des places de recharge"
+          },
+          "ziel": "x",
+          "warum": {
+            "de": "Die gemessene Leistung ist die Größe, die unter der Grenze gehalten wird.",
+            "fr": "La puissance mesurée est la grandeur qui est maintenue sous la limite."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Laden: Grenze 150 kW",
+            "fr": "Recharge : limite 150 kW"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Die erlaubte Höchstleistung ist die Führungsgröße des Lastmanagements.",
+            "fr": "La puissance maximale autorisée est la consigne w de la gestion de charge."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Laden: Ladestromvorgabe an jeden Ladepunkt, z. B. 10 A",
+            "fr": "Recharge : courant de charge imposé à chaque point de recharge, p. ex. 10 A"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Mit der Stromvorgabe greift das Lastmanagement in die Strecke ein.",
+            "fr": "Par le courant imposé, la gestion de charge agit sur le système réglé."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Laden: Ein weiteres Elektroauto wird angesteckt",
+            "fr": "Recharge : une voiture électrique supplémentaire est branchée"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Das zusätzliche Fahrzeug erhöht die Leistung, ohne dass der Regler es veranlasst hat.",
+            "fr": "Le véhicule supplémentaire augmente la puissance sans que le régulateur l'ait provoqué."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Laden: Ein Fahrzeug beendet den Ladevorgang, weil sein Akku voll ist",
+            "fr": "Recharge : un véhicule termine la recharge parce que sa batterie est pleine"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Der Wegfall eines Verbrauchers verändert die Regelgröße von außen.",
+            "fr": "La disparition d'un consommateur modifie la grandeur réglée de l'extérieur."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Laden: Steckertyp 2 am Ladepunkt",
+            "fr": "Recharge : prise de type 2 sur le point de recharge"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Der Steckertyp ist eine feste Eigenschaft des Geräts und keine Größe im Regelkreis.",
+            "fr": "Le type de prise est une propriété fixe de l'appareil et non une grandeur dans la boucle de régulation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "art": "zuordnen",
+      "feld": "osi",
+      "titel": {
+        "de": "Das Garagennetz im ISO/OSI-Modell",
+        "fr": "Le réseau du parking dans le modèle ISO/OSI"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Gerät, Protokoll, Kabel und jede Adresse der Tiefgarage der passenden Schicht des ISO/OSI-Modells zu.",
+        "fr": "Associe chaque appareil, protocole, câble et chaque adresse du parking souterrain à la couche correspondante du modèle ISO/OSI."
+      },
+      "layout": "stapel",
+      "ziele": [
+        {
+          "id": "o7",
+          "t": {
+            "de": "Schicht 7 – Anwendung",
+            "fr": "Couche 7 – application"
+          }
+        },
+        {
+          "id": "o6",
+          "t": {
+            "de": "Schicht 6 – Darstellung",
+            "fr": "Couche 6 – présentation"
+          }
+        },
+        {
+          "id": "o5",
+          "t": {
+            "de": "Schicht 5 – Sitzung",
+            "fr": "Couche 5 – session"
+          }
+        },
+        {
+          "id": "o4",
+          "t": {
+            "de": "Schicht 4 – Transport",
+            "fr": "Couche 4 – transport"
+          }
+        },
+        {
+          "id": "o3",
+          "t": {
+            "de": "Schicht 3 – Vermittlung",
+            "fr": "Couche 3 – réseau"
+          }
+        },
+        {
+          "id": "o2",
+          "t": {
+            "de": "Schicht 2 – Sicherung",
+            "fr": "Couche 2 – liaison de données"
+          }
+        },
+        {
+          "id": "o1",
+          "t": {
+            "de": "Schicht 1 – Bitübertragung",
+            "fr": "Couche 1 – physique"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Webseite mit der Belegung aller Parkebenen",
+            "fr": "Page web avec l'occupation de tous les niveaux"
+          },
+          "ziel": "o7",
+          "warum": {
+            "de": "Die Webseite ist der Dienst, den Personal und Besucher direkt nutzen.",
+            "fr": "La page web est le service utilisé directement par le personnel et les visiteurs."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "TLS-Verschlüsselung der Kartenzahlung am Kassenautomaten",
+            "fr": "Chiffrement TLS du paiement par carte à l'automate de caisse"
+          },
+          "ziel": "o6",
+          "warum": {
+            "de": "Ver- und Entschlüsselung ordnet das OSI-Modell der Darstellungsschicht zu.",
+            "fr": "Le chiffrement et le déchiffrement sont rattachés par le modèle OSI à la couche présentation."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Videostream mit H.264 komprimiert",
+            "fr": "Flux vidéo comprimé en H.264"
+          },
+          "ziel": "o6",
+          "warum": {
+            "de": "Kompression und Kodierung der Bilddaten sind Aufgaben der Darstellungsschicht.",
+            "fr": "La compression et le codage des données d'image sont des tâches de la couche présentation."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Anmeldung des Personals am Videorekorder, die nach Zeitablauf endet",
+            "fr": "Connexion du personnel à l'enregistreur vidéo, qui expire après un délai"
+          },
+          "ziel": "o5",
+          "warum": {
+            "de": "Auf- und Abbau einer Sitzung gehören zur Sitzungsschicht.",
+            "fr": "L'ouverture et la fermeture d'une session appartiennent à la couche session."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "UDP für den Live-Videostream",
+            "fr": "UDP pour le flux vidéo en direct"
+          },
+          "ziel": "o4",
+          "warum": {
+            "de": "UDP ist ein Transportprotokoll, das auf Nachforderung verzichtet und so Verzögerungen im Bild vermeidet.",
+            "fr": "UDP est un protocole de transport qui ne prévoit pas de retransmission et évite ainsi les retards d'image."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "IP-Adresse 10.30.5.21 einer Kamera",
+            "fr": "Adresse IP 10.30.5.21 d'une caméra"
+          },
+          "ziel": "o3",
+          "warum": {
+            "de": "Die IP-Adresse ist die logische Adresse für die Wegefindung.",
+            "fr": "L'adresse IP est l'adresse logique servant au routage."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Router zum Zahlungsdienstleister",
+            "fr": "Routeur vers le prestataire de paiement"
+          },
+          "ziel": "o3",
+          "warum": {
+            "de": "Der Router verbindet das Garagennetz mit fremden Netzen anhand der IP-Adressen.",
+            "fr": "Le routeur relie le réseau du parking aux réseaux externes au moyen des adresses IP."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "MAC-Adresse des Kassenautomaten",
+            "fr": "Adresse MAC de l'automate de caisse"
+          },
+          "ziel": "o2",
+          "warum": {
+            "de": "Die MAC-Adresse ist die Hardwareadresse der Sicherungsschicht.",
+            "fr": "L'adresse MAC est l'adresse matérielle de la couche liaison de données."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Switch, der Rahmen nach MAC-Adressen weiterleitet",
+            "fr": "Switch qui transmet les trames en fonction des adresses MAC"
+          },
+          "ziel": "o2",
+          "warum": {
+            "de": "Weiterleiten nach MAC-Adresse ist die Arbeit der Sicherungsschicht.",
+            "fr": "La transmission selon l'adresse MAC relève de la couche liaison de données."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Glasfaser zwischen Ebene −1 und Ebene −2",
+            "fr": "Fibre optique entre le niveau −1 et le niveau −2"
+          },
+          "ziel": "o1",
+          "warum": {
+            "de": "Die Glasfaser überträgt die Bits als Lichtimpulse.",
+            "fr": "La fibre optique transmet les bits sous forme d'impulsions lumineuses."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Medienkonverter im Verteiler der Ebene −2",
+            "fr": "Convertisseur de média dans le répartiteur du niveau −2"
+          },
+          "ziel": "o1",
+          "warum": {
+            "de": "Der Medienkonverter wandelt nur das physikalische Signal.",
+            "fr": "Le convertisseur de média ne transforme que le signal physique."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Kabel Cat 6a mit RJ45 zur Kamera",
+            "fr": "Câble Cat 6a avec RJ45 vers la caméra"
+          },
+          "ziel": "o1",
+          "warum": {
+            "de": "Kabel und Stecker übertragen die Bits als elektrische Signale.",
+            "fr": "Le câble et les connecteurs transmettent les bits sous forme de signaux électriques."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "art": "zuordnen",
+      "feld": "medien",
+      "titel": {
+        "de": "Die richtige Übertragung je Aufgabe",
+        "fr": "La bonne transmission pour chaque tâche"
+      },
+      "auftrag": {
+        "de": "Ordne jeder Aufgabe in der Tiefgarage die passende Übertragung zu.",
+        "fr": "Associe à chaque tâche du parking souterrain la transmission adaptée."
+      },
+      "ziele": [
+        {
+          "id": "poe",
+          "t": {
+            "de": "Ethernet mit PoE",
+            "fr": "Ethernet avec PoE"
+          }
+        },
+        {
+          "id": "lwl",
+          "t": {
+            "de": "Glasfaser",
+            "fr": "Fibre optique"
+          }
+        },
+        {
+          "id": "rs485",
+          "t": {
+            "de": "RS-485-Feldbus (z. B. Modbus RTU)",
+            "fr": "Bus de terrain RS-485 (p. ex. Modbus RTU)"
+          }
+        },
+        {
+          "id": "ma",
+          "t": "4–20 mA"
+        },
+        {
+          "id": "mobil",
+          "t": {
+            "de": "Mobilfunk",
+            "fr": "Réseau mobile"
+          }
+        },
+        {
+          "id": "kontakt",
+          "t": {
+            "de": "Potentialfreier Kontakt",
+            "fr": "Contact sec (libre de potentiel)"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Kamera an der Rampe, 70 m vom Switch, Strom und Daten über ein Kabel",
+            "fr": "Caméra sur la rampe, à 70 m du switch, courant et données sur un seul câble"
+          },
+          "ziel": "poe",
+          "warum": {
+            "de": "PoE versorgt die Kamera über das Datenkabel, und 70 m liegen unter der Grenze von 100 m.",
+            "fr": "Le PoE alimente la caméra via le câble de données, et 70 m restent sous la limite de 100 m."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Notrufsprechstelle mit Sprache über IP, 40 m vom Switch",
+            "fr": "Poste d'appel d'urgence en voix sur IP, à 40 m du switch"
+          },
+          "ziel": "poe",
+          "warum": {
+            "de": "Die Sprechstelle braucht Daten und wenig Leistung, beides liefert ein PoE-Port.",
+            "fr": "Le poste d'appel a besoin de données et de peu de puissance ; un port PoE fournit les deux."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Technikraum zum Kassenhaus an der Einfahrt, 350 m neben Starkstromkabeln",
+            "fr": "Du local technique au poste de caisse de l'entrée, 350 m le long de câbles de puissance"
+          },
+          "ziel": "lwl",
+          "warum": {
+            "de": "Glasfaser überbrückt mehr als 100 m und ist gegen die Störfelder der Starkstromkabel immun.",
+            "fr": "La fibre optique franchit plus de 100 m et est insensible aux champs perturbateurs des câbles de puissance."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Kamerastrang auf Ebene −2, 180 m vom Switch im Technikraum",
+            "fr": "Groupe de caméras au niveau −2, à 180 m du switch du local technique"
+          },
+          "ziel": "lwl",
+          "warum": {
+            "de": "Für 180 m reicht Kupfer nicht, deshalb führt eine Glasfaser zu einem Medienkonverter vor Ort.",
+            "fr": "Sur 180 m, le cuivre ne suffit pas ; une fibre optique mène donc à un convertisseur de média sur place."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "60 Ultraschallsensoren einer Reihe an einem Zonen-Controller",
+            "fr": "60 capteurs à ultrasons d'une même ligne sur un contrôleur de zone"
+          },
+          "ziel": "rs485",
+          "warum": {
+            "de": "Viele einfache Sensoren hängen als Linie an einem Zweidrahtbus mit RS-485.",
+            "fr": "De nombreux capteurs simples sont reliés en ligne sur un bus bifilaire RS-485."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Energiezähler der Ladeplätze an den Lastmanager",
+            "fr": "Compteurs d'énergie des places de recharge au gestionnaire de charge"
+          },
+          "ziel": "rs485",
+          "warum": {
+            "de": "Energiezähler werden üblicherweise über Modbus RTU auf RS-485 ausgelesen.",
+            "fr": "Les compteurs d'énergie sont généralement relevés via Modbus RTU sur RS-485."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "CO-Sensor an der Warnzentrale, 50 m Leitung, Drahtbruch muss auffallen",
+            "fr": "Capteur de CO vers la centrale de détection, 50 m de câble, la rupture de fil doit être détectée"
+          },
+          "ziel": "ma",
+          "warum": {
+            "de": "Das Stromsignal ist störsicher, und 0 mA verrät sofort einen Drahtbruch.",
+            "fr": "Le signal de courant est insensible aux perturbations, et 0 mA révèle immédiatement une rupture de fil."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Drucksonde im Pumpensumpf für die Anzeige des Wasserstands",
+            "fr": "Sonde de pression dans le puisard pour l'affichage du niveau d'eau"
+          },
+          "ziel": "ma",
+          "warum": {
+            "de": "Füllstandssonden liefern ihren Messwert üblicherweise als Signal 4–20 mA.",
+            "fr": "Les sondes de niveau fournissent leur valeur mesurée sous forme de signal 4–20 mA."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Störmeldung an den Bereitschaftsdienst, auch wenn der Internetanschluss ausfällt",
+            "fr": "Message de défaut vers le service d'astreinte, même en cas de panne de la connexion Internet"
+          },
+          "ziel": "mobil",
+          "warum": {
+            "de": "Ein Mobilfunkweg ist unabhängig vom Festnetz und bleibt als Ersatzweg verfügbar.",
+            "fr": "Une liaison mobile est indépendante du réseau filaire et reste disponible comme voie de secours."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Ersatzweg für die Notrufsprechstellen zur Leitstelle",
+            "fr": "Voie de secours pour les postes d'appel d'urgence vers le centre de supervision"
+          },
+          "ziel": "mobil",
+          "warum": {
+            "de": "Bei Ausfall der Festleitung muss der Notruf über einen zweiten, unabhängigen Weg durchkommen.",
+            "fr": "Si la ligne fixe tombe en panne, l'appel d'urgence doit passer par une deuxième voie indépendante."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Brandmelderzentrale gibt „Brand“ an die Entrauchungssteuerung",
+            "fr": "La centrale de détection incendie envoie « Incendie » à la commande de désenfumage"
+          },
+          "ziel": "kontakt",
+          "warum": {
+            "de": "Brandfallsteuerungen werden über überwachte Relaiskontakte angesteuert, die ohne Datenprotokoll auskommen.",
+            "fr": "Les commandes en cas d'incendie sont pilotées par des contacts relais surveillés, qui se passent de protocole de données."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Sprinklerzentrale meldet „Sprinkler ausgelöst“ an die Brandmelderzentrale",
+            "fr": "La centrale de sprinklers signale « sprinklers déclenchés » à la centrale de détection incendie"
+          },
+          "ziel": "kontakt",
+          "warum": {
+            "de": "Die Auslösung ist eine einfache Ja-Nein-Meldung über einen Kontakt der Sprinklerzentrale.",
+            "fr": "Le déclenchement est un simple message oui-non via un contact de la centrale de sprinklers."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "art": "plan",
+      "feld": "netz",
+      "titel": {
+        "de": "Netztopologie Video, Notruf und Kasse",
+        "fr": "Topologie réseau vidéo, appel d'urgence et caisse"
+      },
+      "auftrag": {
+        "de": "Lege jedes Netzwerk- und Endgerät auf seinen Platz in der Netztopologie der Tiefgarage.",
+        "fr": "Place chaque équipement réseau et chaque terminal au bon endroit dans la topologie du réseau du parking souterrain."
+      },
+      "plan": {
+        "b": 1000,
+        "h": 600,
+        "raeume": [
+          {
+            "x": 20,
+            "y": 20,
+            "w": 460,
+            "h": 250,
+            "t": {
+              "de": "Technikraum Ebene −1",
+              "fr": "Local technique niveau −1"
+            },
+            "art": "technik"
+          },
+          {
+            "x": 500,
+            "y": 20,
+            "w": 480,
+            "h": 250,
+            "t": {
+              "de": "Parkebene −1",
+              "fr": "Niveau −1 du parking"
+            },
+            "art": "raum"
+          },
+          {
+            "x": 500,
+            "y": 300,
+            "w": 480,
+            "h": 280,
+            "t": {
+              "de": "Parkebene −2",
+              "fr": "Niveau −2 du parking"
+            },
+            "art": "raum"
+          },
+          {
+            "x": 20,
+            "y": 300,
+            "w": 460,
+            "h": 280,
+            "t": {
+              "de": "Kassenhaus an der Einfahrt",
+              "fr": "Poste de caisse à l'entrée"
+            },
+            "art": "aussen"
+          }
+        ],
+        "linien": [
+          {
+            "p": [
+              [
+                130,
+                24
+              ],
+              [
+                130,
+                52
+              ]
+            ],
+            "art": "lwl",
+            "t": {
+              "de": "Internet",
+              "fr": "Internet"
+            }
+          },
+          {
+            "p": [
+              [
+                210,
+                80
+              ],
+              [
+                270,
+                80
+              ]
+            ],
+            "art": "lan"
+          },
+          {
+            "p": [
+              [
+                350,
+                108
+              ],
+              [
+                350,
+                172
+              ]
+            ],
+            "art": "lan"
+          },
+          {
+            "p": [
+              [
+                270,
+                200
+              ],
+              [
+                210,
+                200
+              ]
+            ],
+            "art": "lan"
+          },
+          {
+            "p": [
+              [
+                430,
+                190
+              ],
+              [
+                470,
+                190
+              ],
+              [
+                470,
+                110
+              ],
+              [
+                540,
+                110
+              ]
+            ],
+            "art": "lan",
+            "t": "Cat 6a"
+          },
+          {
+            "p": [
+              [
+                700,
+                110
+              ],
+              [
+                770,
+                110
+              ]
+            ],
+            "art": "lan",
+            "t": "PoE"
+          },
+          {
+            "p": [
+              [
+                620,
+                138
+              ],
+              [
+                620,
+                220
+              ],
+              [
+                770,
+                220
+              ]
+            ],
+            "art": "lan",
+            "t": "PoE"
+          },
+          {
+            "p": [
+              [
+                430,
+                215
+              ],
+              [
+                490,
+                215
+              ],
+              [
+                490,
+                400
+              ],
+              [
+                540,
+                400
+              ]
+            ],
+            "art": "lwl",
+            "t": {
+              "de": "LWL 180 m",
+              "fr": "Fibre 180 m"
+            }
+          },
+          {
+            "p": [
+              [
+                700,
+                400
+              ],
+              [
+                770,
+                400
+              ]
+            ],
+            "art": "lan",
+            "t": "PoE"
+          },
+          {
+            "p": [
+              [
+                350,
+                228
+              ],
+              [
+                350,
+                392
+              ]
+            ],
+            "art": "lwl",
+            "t": {
+              "de": "LWL 350 m",
+              "fr": "Fibre 350 m"
+            }
+          },
+          {
+            "p": [
+              [
+                270,
+                420
+              ],
+              [
+                210,
+                420
+              ]
+            ],
+            "art": "lan"
+          }
+        ],
+        "texte": [],
+        "plaetze": [
+          {
+            "id": "p1",
+            "x": 130,
+            "y": 80,
+            "t": {
+              "de": "Hausanschluss",
+              "fr": "branchement au réseau"
+            }
+          },
+          {
+            "id": "p2",
+            "x": 350,
+            "y": 80,
+            "t": {
+              "de": "Rack, oben",
+              "fr": "baie, en haut"
+            }
+          },
+          {
+            "id": "p3",
+            "x": 350,
+            "y": 200,
+            "t": {
+              "de": "Rack, Mitte",
+              "fr": "baie, au milieu"
+            }
+          },
+          {
+            "id": "p4",
+            "x": 130,
+            "y": 200,
+            "t": {
+              "de": "Rack, unten",
+              "fr": "baie, en bas"
+            }
+          },
+          {
+            "id": "p5",
+            "x": 620,
+            "y": 110,
+            "t": {
+              "de": "Verteiler Ebene −1",
+              "fr": "répartiteur niveau −1"
+            }
+          },
+          {
+            "id": "p6",
+            "x": 850,
+            "y": 110,
+            "t": {
+              "de": "Rampe, Decke",
+              "fr": "rampe, plafond"
+            }
+          },
+          {
+            "id": "p7",
+            "x": 850,
+            "y": 220,
+            "t": {
+              "de": "neben dem Aufzug",
+              "fr": "à côté de l'ascenseur"
+            }
+          },
+          {
+            "id": "p8",
+            "x": 620,
+            "y": 400,
+            "t": {
+              "de": "Verteiler Ebene −2",
+              "fr": "répartiteur niveau −2"
+            }
+          },
+          {
+            "id": "p9",
+            "x": 850,
+            "y": 400,
+            "t": {
+              "de": "Säule C7, Decke",
+              "fr": "poteau C7, plafond"
+            }
+          },
+          {
+            "id": "p10",
+            "x": 130,
+            "y": 420,
+            "t": {
+              "de": "Kassenhaus, Wand",
+              "fr": "poste de caisse, mur"
+            }
+          },
+          {
+            "id": "p11",
+            "x": 350,
+            "y": 420,
+            "t": {
+              "de": "Kassenhaus, Verteiler",
+              "fr": "poste de caisse, répartiteur"
+            }
+          }
+        ]
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Router",
+            "fr": "Routeur"
+          },
+          "platz": "p1",
+          "warum": {
+            "de": "Der Router am Hausanschluss verbindet das Garagennetz mit dem Internet.",
+            "fr": "Le routeur au branchement relie le réseau du parking à Internet."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Firewall",
+            "fr": "Pare-feu"
+          },
+          "platz": "p2",
+          "warum": {
+            "de": "Die Firewall steht zwischen Router und internem Netz und lässt nur erlaubte Verbindungen durch.",
+            "fr": "Le pare-feu se situe entre le routeur et le réseau interne et ne laisse passer que les connexions autorisées."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Kern-Switch mit LWL-Ports",
+            "fr": "Switch central avec ports fibre"
+          },
+          "platz": "p3",
+          "warum": {
+            "de": "Der Kern-Switch verteilt alle Verbindungen und speist die Glasfaserstrecken zu Ebene −2 und Kassenhaus.",
+            "fr": "Le switch central distribue toutes les connexions et alimente les liaisons en fibre vers le niveau −2 et le poste de caisse."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Videorekorder (NVR)",
+            "fr": "Enregistreur vidéo (NVR)"
+          },
+          "platz": "p4",
+          "warum": {
+            "de": "Der Netzwerk-Videorekorder hängt am Kern-Switch und speichert die Streams aller Kameras.",
+            "fr": "L'enregistreur vidéo réseau est connecté au switch central et stocke les flux de toutes les caméras."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "PoE-Switch",
+            "fr": "Switch PoE"
+          },
+          "platz": "p5",
+          "warum": {
+            "de": "Der PoE-Switch auf Ebene −1 versorgt Kamera und Notrufsprechstelle mit Daten und Strom.",
+            "fr": "Le switch PoE du niveau −1 alimente la caméra et le poste d'appel d'urgence en données et en courant."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "IP-Kamera",
+            "fr": "Caméra IP"
+          },
+          "platz": [
+            "p6",
+            "p9"
+          ],
+          "warum": {
+            "de": "Die Kameras sitzen an den Enden der PoE-Leitungen in den Parkebenen.",
+            "fr": "Les caméras sont situées aux extrémités des lignes PoE dans les niveaux de parking."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Notrufsprechstelle VoIP",
+            "fr": "Poste d'appel d'urgence VoIP"
+          },
+          "platz": "p7",
+          "warum": {
+            "de": "Die Sprechstelle am Aufzug wird über PoE versorgt und überträgt Sprache über IP.",
+            "fr": "Le poste d'appel à côté de l'ascenseur est alimenté en PoE et transmet la voix sur IP."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Medienkonverter mit PoE",
+            "fr": "Convertisseur de média avec PoE"
+          },
+          "platz": "p8",
+          "warum": {
+            "de": "Am Ende der 180-m-Glasfaser wandelt er auf Kupfer um und versorgt die Kamera zugleich über PoE.",
+            "fr": "Au bout de la fibre de 180 m, il convertit vers le cuivre et alimente en même temps la caméra en PoE."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "IP-Kamera",
+            "fr": "Caméra IP"
+          },
+          "platz": [
+            "p6",
+            "p9"
+          ],
+          "warum": {
+            "de": "Die Kameras sitzen an den Enden der PoE-Leitungen in den Parkebenen.",
+            "fr": "Les caméras sont situées aux extrémités des lignes PoE dans les niveaux de parking."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Kassenautomat",
+            "fr": "Automate de caisse"
+          },
+          "platz": "p10",
+          "warum": {
+            "de": "Der Kassenautomat steht im Kassenhaus und ist über Kupfer an den Medienkonverter angeschlossen.",
+            "fr": "L'automate de caisse se trouve dans le poste de caisse et est relié en cuivre au convertisseur de média."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Medienkonverter",
+            "fr": "Convertisseur de média"
+          },
+          "platz": "p11",
+          "warum": {
+            "de": "Am Ende der 350-m-Glasfaser setzt er das Signal für den Kassenautomaten auf Kupfer um.",
+            "fr": "Au bout de la fibre de 350 m, il transpose le signal sur cuivre pour l'automate de caisse."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "art": "mc",
+      "feld": "signale",
+      "titel": {
+        "de": "Rechnen und Entscheiden in der Tiefgarage",
+        "fr": "Calculer et décider dans le parking souterrain"
+      },
+      "auftrag": {
+        "de": "Beantworte jede Frage. Rechne bei Stromsignalen mit dem Nullpunkt 4 mA und bei der Kleinsteuerung mit dem Rohwert 0…1000.",
+        "fr": "Réponds à chaque question. Pour les signaux de courant, calcule avec le point zéro à 4 mA et, pour le petit automate, avec la valeur brute 0…1000."
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "daten": {
+            "de": "CO-Sensor 0–300 ppm, Ausgang 4–20 mA, gemessen 9,6 mA",
+            "fr": "Capteur de CO 0–300 ppm, sortie 4–20 mA, valeur mesurée 9,6 mA"
+          },
+          "f": {
+            "de": "Welche CO-Konzentration liegt an?",
+            "fr": "Quelle concentration de CO est présente ?"
+          },
+          "a": [
+            "105 ppm",
+            "144 ppm",
+            "84 ppm",
+            "96 ppm"
+          ],
+          "r": 0,
+          "e": {
+            "de": "(9,6 mA − 4 mA) / 16 mA = 0,35; 0,35 · 300 ppm = 105 ppm – die Alarmschwelle von 100 ppm ist überschritten. Ohne Nullpunkt käme 9,6/20 · 300 ppm = 144 ppm heraus.",
+            "fr": "(9,6 mA − 4 mA) / 16 mA = 0,35 ; 0,35 · 300 ppm = 105 ppm – le seuil d'alarme de 100 ppm est dépassé. Sans point zéro, on obtiendrait 9,6/20 · 300 ppm = 144 ppm."
+          }
+        },
+        {
+          "id": "f2",
+          "daten": {
+            "de": "Füllstandssonde 0–2 m mit Ausgang 0–10 V an einer LOGO! (Rohwert 0…1000); Pumpe ein bei 60 cm, aus bei 20 cm",
+            "fr": "Sonde de niveau 0–2 m avec sortie 0–10 V sur une LOGO! (valeur brute 0…1000) ; pompe en marche à 60 cm, arrêt à 20 cm"
+          },
+          "f": {
+            "de": "Welche Rohwerte gehören zu Ein- und Ausschaltpunkt?",
+            "fr": "Quelles valeurs brutes correspondent au point de marche et au point d'arrêt ?"
+          },
+          "a": [
+            {
+              "de": "Ein 300, Aus 100",
+              "fr": "Marche 300, arrêt 100"
+            },
+            {
+              "de": "Ein 600, Aus 200",
+              "fr": "Marche 600, arrêt 200"
+            },
+            {
+              "de": "Ein 60, Aus 20",
+              "fr": "Marche 60, arrêt 20"
+            },
+            {
+              "de": "Ein 100, Aus 300",
+              "fr": "Marche 100, arrêt 300"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "60 cm / 200 cm · 1000 = 300 und 20 cm / 200 cm · 1000 = 100. 600 und 200 entstehen, wenn man mit 1 m statt 2 m Messbereich rechnet.",
+            "fr": "60 cm / 200 cm · 1000 = 300 et 20 cm / 200 cm · 1000 = 100. 600 et 200 proviennent d'un calcul avec 1 m comme plage de mesure au lieu de 2 m."
+          }
+        },
+        {
+          "id": "f3",
+          "daten": {
+            "de": "Kamerakabel: 74 m Kabeltrasse, zwei Steigungen à 5 m, 8 m Reserve, zwei Patchkabel à 5 m",
+            "fr": "Câble caméra : 74 m de chemin de câbles, deux dénivelés de 5 m, 8 m de réserve, deux câbles de brassage de 5 m"
+          },
+          "f": {
+            "de": "Wie lang ist die Strecke, und reicht Twisted Pair mit PoE?",
+            "fr": "Quelle est la longueur du trajet, et la paire torsadée avec PoE suffit-elle ?"
+          },
+          "a": [
+            {
+              "de": "102 m – über der Grenze von 100 m, Kupfer reicht so nicht",
+              "fr": "102 m – au-delà de la limite de 100 m, le cuivre ne suffit pas"
+            },
+            {
+              "de": "92 m – zulässig",
+              "fr": "92 m – admissible"
+            },
+            {
+              "de": "82 m – zulässig",
+              "fr": "82 m – admissible"
+            },
+            {
+              "de": "102 m – zulässig, weil PoE die Reichweite verlängert",
+              "fr": "102 m – admissible, car le PoE allonge la portée"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "74 m + 2 · 5 m + 8 m + 2 · 5 m = 102 m; ein Ethernet-Kanal mit PoE darf höchstens 100 m lang sein, also braucht es einen Switch näher an der Kamera oder Glasfaser mit Medienkonverter.",
+            "fr": "74 m + 2 · 5 m + 8 m + 2 · 5 m = 102 m ; un canal Ethernet avec PoE ne peut pas dépasser 100 m, il faut donc un switch plus près de la caméra ou de la fibre optique avec convertisseur de médias."
+          }
+        },
+        {
+          "id": "f4",
+          "daten": {
+            "de": "150 kW Anschluss für 20 Ladeplätze, alle 20 Fahrzeuge laden gleichzeitig dreiphasig an 400 V",
+            "fr": "Raccordement de 150 kW pour 20 places de recharge, les 20 véhicules se rechargent simultanément en triphasé sous 400 V"
+          },
+          "f": {
+            "de": "Welchen Ladestrom je Phase darf das Lastmanagement jedem Fahrzeug höchstens geben?",
+            "fr": "Quel courant de charge par phase le gestionnaire de charge peut-il accorder au maximum à chaque véhicule ?"
+          },
+          "a": [
+            {
+              "de": "rund 10,8 A",
+              "fr": "environ 10,8 A"
+            },
+            {
+              "de": "16 A",
+              "fr": "16 A"
+            },
+            {
+              "de": "18,75 A",
+              "fr": "18,75 A"
+            },
+            {
+              "de": "rund 32,6 A",
+              "fr": "environ 32,6 A"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "150 kW / 20 = 7,5 kW je Fahrzeug; I = P / (√3 · U) = 7500 W / (1,732 · 400 V) ≈ 10,8 A. 18,75 A ergibt sich, wenn man den Faktor √3 vergisst.",
+            "fr": "150 kW / 20 = 7,5 kW par véhicule ; I = P / (√3 · U) = 7 500 W / (1,732 · 400 V) ≈ 10,8 A. 18,75 A résulte de l'oubli du facteur √3."
+          }
+        },
+        {
+          "id": "f5",
+          "daten": {
+            "de": "Tauchpumpe ohne Frequenzumrichter im Pumpensumpf, zwei Niveauschalter",
+            "fr": "Pompe immergée sans variateur de fréquence dans le puisard, deux interrupteurs de niveau"
+          },
+          "f": {
+            "de": "Welche Regelung ist richtig?",
+            "fr": "Quelle régulation est correcte ?"
+          },
+          "a": [
+            {
+              "de": "Zweipunktregler mit Hysterese: Ein beim oberen, Aus beim unteren Niveau",
+              "fr": "Régulateur tout ou rien avec hystérésis : marche au niveau haut, arrêt au niveau bas"
+            },
+            {
+              "de": "Zweipunktregler ohne Hysterese mit einem einzigen Schaltpunkt",
+              "fr": "Régulateur tout ou rien sans hystérésis avec un seul point de commutation"
+            },
+            {
+              "de": "PID-Regler mit Stellsignal 0–10 V an die Pumpe",
+              "fr": "Régulateur PID avec signal de commande 0–10 V vers la pompe"
+            },
+            {
+              "de": "P-Regler mit bleibender Regelabweichung",
+              "fr": "Régulateur P avec écart permanent"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Eine Pumpe ohne Umrichter kennt nur Ein und Aus; der Abstand zwischen den beiden Niveaus ist die Hysterese, die ständiges Ein- und Ausschalten verhindert.",
+            "fr": "Une pompe sans variateur ne connaît que marche et arrêt ; l'écart entre les deux niveaux constitue l'hystérésis, qui évite les démarrages et arrêts incessants."
+          }
+        },
+        {
+          "id": "f6",
+          "daten": {
+            "de": "Die CO-Warnanlage schaltet Stufe 1 bei 30 ppm ein und bei 30 ppm wieder aus",
+            "fr": "L'installation de détection de CO enclenche le palier 1 à 30 ppm et le déclenche aussi à 30 ppm"
+          },
+          "f": {
+            "de": "Was passiert, und wie wird es behoben?",
+            "fr": "Que se passe-t-il, et comment y remédier ?"
+          },
+          "a": [
+            {
+              "de": "Die Ventilatoren schalten um 30 ppm ständig ein und aus; eine Hysterese, z. B. Aus erst unter 20 ppm, behebt das",
+              "fr": "Les ventilateurs s'enclenchent et se déclenchent sans cesse autour de 30 ppm ; une hystérésis, p. ex. arrêt seulement sous 20 ppm, y remédie"
+            },
+            {
+              "de": "Nichts, gleiche Schaltpunkte sind ideal",
+              "fr": "Rien, des points de commutation identiques sont idéaux"
+            },
+            {
+              "de": "Die Lüftung läuft nie an; ein PID-Regler behebt das",
+              "fr": "La ventilation ne se lance jamais ; un régulateur PID corrige le problème"
+            },
+            {
+              "de": "Der Sensor misst falsch; er muss an die Decke",
+              "fr": "Le capteur mesure mal ; il doit être placé au plafond"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Ohne Hysterese schaltet die Stufe bei jedem kleinen Schwanken um 30 ppm, was Schütze und Motoren verschleißt; ein Ausschaltpunkt unter dem Einschaltpunkt schafft Ruhe.",
+            "fr": "Sans hystérésis, le niveau commute à chaque petite oscillation autour de 30 ppm, ce qui use les contacteurs et les moteurs ; un point de désactivation situé en dessous du point d'activation rétablit la stabilité."
+          }
+        },
+        {
+          "id": "f7",
+          "daten": {
+            "de": "Alte analoge Kameras hängen an Koaxialkabeln und werden durch IP-Kameras ersetzt; die Wege zum Switch sind höchstens 80 m lang",
+            "fr": "Les anciennes caméras analogiques sont raccordées par câble coaxial et remplacées par des caméras IP ; les trajets vers le switch font au maximum 80 m"
+          },
+          "f": {
+            "de": "Welche Leitung ist richtig?",
+            "fr": "Quelle ligne est correcte ?"
+          },
+          "a": [
+            {
+              "de": "Twisted Pair Cat 6a mit RJ45 und PoE",
+              "fr": "Paire torsadée Cat 6a avec RJ45 et PoE"
+            },
+            {
+              "de": "Die Koaxialkabel ohne Adapter weiterverwenden",
+              "fr": "Réutiliser les câbles coaxiaux sans adaptateur"
+            },
+            {
+              "de": "WLAN, weil Beton Funk kaum dämpft",
+              "fr": "Le WLAN, car le béton n'atténue que peu la radio"
+            },
+            {
+              "de": "Glasfaser direkt bis in jede Kamera, die dann ohne Stromversorgung läuft",
+              "fr": "La fibre optique directement jusqu'à chaque caméra, qui fonctionne alors sans alimentation électrique"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Bis 100 m überträgt Twisted Pair Daten und mit PoE auch die Energie für die Kamera; Koaxialkabel passt nicht zum Ethernet-Anschluss der IP-Kamera, und Beton dämpft WLAN stark.",
+            "fr": "Jusqu'à 100 m, la paire torsadée transmet les données et avec PoE aussi l'énergie pour la caméra ; le câble coaxial ne convient pas à la prise Ethernet de la caméra IP, et le béton atténue fortement le WLAN."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2602 @@
+{
+  "id": "h1-einfamilienhaus",
+  "welt": "home",
+  "nr": 1,
+  "titel": {
+    "de": "Einfamilienhaus, Neubau mit KNX",
+    "fr": "Maison individuelle, construction neuve avec KNX"
+  },
+  "kurz": {
+    "de": "Neubau mit KNX TP: DALI-Licht, Jalousien mit Wetterstation, Fußbodenheizung, Lüftung mit Wärmerückgewinnung und Video-Türstation.",
+    "fr": "Construction neuve avec KNX TP : éclairage DALI, stores à lamelles avec station météo, plancher chauffant, VMC double flux avec récupération de chaleur et portier vidéo."
+  },
+  "lage": {
+    "de": "Eine Familie baut ein Einfamilienhaus mit 165 m² Wohnfläche auf zwei Geschossen. Die Elektroinstallation erhält eine KNX-TP-Linie, die Downlights im Wohn- und Essbereich hängen über ein DALI-Gateway am Bus. Raffstores werden über eine Wetterstation auf dem Dach geschützt und nachgeführt, jeder Raum der Fußbodenheizung hat eine Einzelraumregelung. Eine kontrollierte Wohnraumlüftung mit Wärmerückgewinnung sorgt für frische Luft; Visualisierung und Fernzugriff laufen über einen KNX-IP-Router, die Video-Türstation über das Netzwerk.",
+    "fr": "Une famille construit une maison individuelle de 165 m² de surface habitable sur deux niveaux. L'installation électrique reçoit une ligne KNX TP ; les downlights du séjour et de la salle à manger sont raccordés au bus via une passerelle DALI. Les stores à lamelles extérieurs sont protégés et orientés grâce à une station météo sur le toit ; chaque pièce équipée du plancher chauffant dispose d'une régulation pièce par pièce. Une VMC double flux avec récupération de chaleur assure l'air frais ; la visualisation et l'accès à distance passent par un routeur KNX-IP, le portier vidéo par le réseau."
+  },
+  "eckdaten": [
+    {
+      "k": {
+        "de": "Wohnfläche",
+        "fr": "Surface habitable"
+      },
+      "v": "165 m²"
+    },
+    {
+      "k": {
+        "de": "Geschosse",
+        "fr": "Niveaux"
+      },
+      "v": {
+        "de": "Erdgeschoss und Obergeschoss",
+        "fr": "Rez-de-chaussée et étage"
+      }
+    },
+    {
+      "k": {
+        "de": "Bussystem",
+        "fr": "Système de bus"
+      },
+      "v": {
+        "de": "KNX TP, eine Linie, DALI-Gateway",
+        "fr": "KNX TP, une ligne, passerelle DALI"
+      }
+    },
+    {
+      "k": {
+        "de": "Heizung",
+        "fr": "Chauffage"
+      },
+      "v": {
+        "de": "Fußbodenheizung, 11 Heizkreise",
+        "fr": "Plancher chauffant, 11 circuits de chauffage"
+      }
+    },
+    {
+      "k": {
+        "de": "Lüftung",
+        "fr": "Ventilation"
+      },
+      "v": {
+        "de": "Wohnraumlüftung mit Wärmerückgewinnung, 250 m³/h",
+        "fr": "VMC double flux avec récupération de chaleur, 250 m³/h"
+      }
+    },
+    {
+      "k": {
+        "de": "Netzwerk",
+        "fr": "Réseau"
+      },
+      "v": {
+        "de": "Glasfaser, Switch mit PoE, KNX-IP-Router",
+        "fr": "Fibre optique, switch PoE, routeur KNX-IP"
+      }
+    }
+  ],
+  "stationen": [
+    {
+      "id": "s1",
+      "art": "zuordnen",
+      "feld": "sensorik",
+      "titel": {
+        "de": "Wer misst, wer handelt, wer entscheidet?",
+        "fr": "Qui mesure, qui agit, qui décide ?"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Gerät des Neubaus seiner Rolle zu: Sensor, Aktor, Regel- oder Steuergerät oder Netzwerkgerät. Ein Teil gehört in keine Rolle und bleibt im Vorrat.",
+        "fr": "Associe chaque appareil de la construction neuve à son rôle : capteur, actionneur, appareil de régulation ou de commande, ou équipement réseau. Un élément n'a aucun de ces rôles et reste dans la réserve."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "sensor",
+          "t": {
+            "de": "Sensor",
+            "fr": "Capteur"
+          }
+        },
+        {
+          "id": "aktor",
+          "t": {
+            "de": "Aktor",
+            "fr": "Actionneur"
+          }
+        },
+        {
+          "id": "regel",
+          "t": {
+            "de": "Regel- oder Steuergerät",
+            "fr": "Appareil de régulation ou de commande"
+          }
+        },
+        {
+          "id": "netz",
+          "t": {
+            "de": "Netzwerkgerät",
+            "fr": "Équipement réseau"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Wetterstation auf dem Dach (Wind, Helligkeit, Regen)",
+            "fr": "Station météo sur le toit (vent, luminosité, pluie)"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Die Wetterstation erfasst Windgeschwindigkeit, Helligkeit und Regen und sendet die Messwerte als Telegramme auf den KNX-Bus.",
+            "fr": "La station météo mesure la vitesse du vent, la luminosité et la pluie, et envoie les valeurs mesurées sous forme de trames sur le bus KNX."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Präsenzmelder an der Flurdecke",
+            "fr": "Détecteur de présence au plafond du couloir"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Der Präsenzmelder erfasst Wärmebewegungen von Personen und meldet „Präsenz“ an den Bus, schaltet selbst aber nichts.",
+            "fr": "Le détecteur de présence capte les mouvements thermiques des personnes et envoie l'information « présence » au bus, mais ne commute rien lui-même."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Reedkontakt am Terrassenfenster",
+            "fr": "Contact reed sur la fenêtre de la terrasse"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Der Reedkontakt meldet über einen Binäreingang, ob das Fenster offen oder geschlossen ist.",
+            "fr": "Le contact reed signale via une entrée binaire si la fenêtre est ouverte ou fermée."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "CO₂-Fühler in der Abluft der Lüftungsanlage",
+            "fr": "Sonde CO₂ dans l'air extrait de la centrale de ventilation"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Der CO₂-Fühler misst die Luftqualität und liefert damit den Istwert für die bedarfsgeführte Lüftung.",
+            "fr": "La sonde CO₂ mesure la qualité de l'air et fournit ainsi la valeur réelle pour la ventilation à la demande."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Jalousieaktor 8-fach im Verteiler",
+            "fr": "Actionneur de stores 8 canaux dans le tableau électrique"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Der Jalousieaktor setzt Fahrbefehle aus dem Bus in 230-V-Spannung für die Auf- und Ab-Wicklung der Motoren um.",
+            "fr": "L'actionneur de stores convertit les ordres de montée et de descente reçus du bus en tension 230 V sur l'enroulement « montée » ou « descente » des moteurs."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Elektrothermischer Stellantrieb am Heizkreisverteiler",
+            "fr": "Servomoteur électrothermique sur le collecteur de chauffage"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Der Stellantrieb öffnet und schließt das Ventil eines Fußbodenheizkreises und greift damit direkt in den Prozess ein.",
+            "fr": "Le servomoteur ouvre et ferme la vanne d'un circuit du plancher chauffant et agit ainsi directement sur le processus."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "DALI-Betriebsgerät einer Deckenleuchte",
+            "fr": "Ballast DALI d'un plafonnier"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Das DALI-Betriebsgerät führt Dimmbefehle aus und stellt den Strom der LED-Leuchte ein.",
+            "fr": "Le ballast DALI exécute les ordres de variation et règle le courant du luminaire LED."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Elektrischer Türöffner an der Haustür",
+            "fr": "Gâche électrique de la porte d'entrée"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Der Türöffner wandelt ein elektrisches Signal in eine mechanische Bewegung der Falle um.",
+            "fr": "La gâche électrique transforme un signal électrique en un mouvement mécanique du pêne."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Raumtemperaturregler im Tastsensor Wohnen",
+            "fr": "Régulateur de température intégré au bouton-poussoir du séjour"
+          },
+          "ziel": "regel",
+          "warum": {
+            "de": "Der Raumtemperaturregler vergleicht Soll- und Istwert und berechnet daraus die Stellgröße für die Heizkreise.",
+            "fr": "Le régulateur de température ambiante compare la valeur de consigne et la valeur réelle et en déduit la grandeur réglante pour les circuits de chauffage."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Logikmodul mit Szenen und Zeitschaltprogramm",
+            "fr": "Module logique avec scènes et programme horaire"
+          },
+          "ziel": "regel",
+          "warum": {
+            "de": "Das Logikmodul verknüpft Eingangssignale nach festen Regeln und gibt daraus Befehle an die Aktoren aus, es ist also ein Steuergerät.",
+            "fr": "Le module logique combine des signaux d'entrée selon des règles fixes et en déduit des ordres pour les actionneurs ; c'est donc un appareil de commande."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "KNX-IP-Router",
+            "fr": "Routeur KNX-IP"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Der KNX-IP-Router koppelt die KNX-TP-Linie an das Ethernet-Netz, damit Visualisierung und Fernzugriff an die Busdaten kommen.",
+            "fr": "Le routeur KNX-IP couple la ligne KNX TP au réseau Ethernet, afin que la visualisation et l'accès à distance accèdent aux données du bus."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Switch mit PoE im Medienverteiler",
+            "fr": "Switch PoE dans le coffret multimédia"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Der Switch verteilt die Datenpakete im Heimnetz und versorgt die Türstation über das Netzwerkkabel mit Energie (PoE).",
+            "fr": "Le switch distribue les paquets de données dans le réseau domestique et alimente le portier vidéo par le câble réseau (PoE)."
+          }
+        },
+        {
+          "id": "k13",
+          "t": {
+            "de": "WLAN-Access-Point an der Decke im Obergeschoss",
+            "fr": "Point d'accès WLAN au plafond à l'étage"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Der Access Point macht das Kabelnetz für Tablet und Smartphone als Funknetz verfügbar.",
+            "fr": "Le point d'accès rend le réseau câblé disponible en réseau radio pour la tablette et le smartphone."
+          }
+        },
+        {
+          "id": "k14",
+          "t": {
+            "de": "Leerrohr für die Busleitung",
+            "fr": "Gaine vide pour le câble de bus"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Das Leerrohr schützt und führt die Leitung, es misst, entscheidet und bewegt nichts und hat deshalb keine Rolle in der Automation.",
+            "fr": "La gaine protège et guide le câble ; elle ne mesure, ne décide et ne déplace rien et n'a donc aucun rôle dans l'automatisation."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Sensoren melden, Aktoren handeln, Regel- und Steuergeräte entscheiden, Netzwerkgeräte transportieren die Daten.",
+        "fr": "Les capteurs informent, les actionneurs agissent, les appareils de régulation et de commande décident, les équipements réseau transportent les données."
+      }
+    },
+    {
+      "id": "s2",
+      "art": "zuordnen",
+      "feld": "gewerke",
+      "titel": {
+        "de": "Gewerke im Neubau",
+        "fr": "Lots techniques en construction neuve"
+      },
+      "auftrag": {
+        "de": "Ordne jede Funktion des Hauses dem Gewerk zu, zu dem sie gehört.",
+        "fr": "Associe chaque fonction de la maison au lot technique auquel elle appartient."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "licht",
+          "t": {
+            "de": "Beleuchtung",
+            "fr": "Éclairage"
+          }
+        },
+        {
+          "id": "beschattung",
+          "t": {
+            "de": "Beschattung",
+            "fr": "Occultation"
+          }
+        },
+        {
+          "id": "heizung",
+          "t": {
+            "de": "Heizung",
+            "fr": "Chauffage"
+          }
+        },
+        {
+          "id": "lueftung",
+          "t": {
+            "de": "Lüftung",
+            "fr": "Ventilation"
+          }
+        },
+        {
+          "id": "sicherheit",
+          "t": {
+            "de": "Sicherheit",
+            "fr": "Sécurité"
+          }
+        },
+        {
+          "id": "netz",
+          "t": {
+            "de": "Netzwerk",
+            "fr": "Réseau"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "DALI-Gateway für die Downlights im Wohnbereich",
+            "fr": "Passerelle DALI pour les downlights du séjour"
+          },
+          "ziel": "licht",
+          "warum": {
+            "de": "Das DALI-Gateway gibt Schalt- und Dimmbefehle aus dem KNX-Bus an die Leuchten weiter und gehört damit zur Beleuchtung.",
+            "fr": "La passerelle DALI transmet les ordres de commutation et de variation du bus KNX aux luminaires et appartient donc à l'éclairage."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Präsenzmelder schaltet das Flurlicht",
+            "fr": "Le détecteur de présence commute l'éclairage du couloir"
+          },
+          "ziel": "licht",
+          "warum": {
+            "de": "Hier dient der Präsenzmelder allein dazu, das Licht bei Bedarf ein- und nach der Nachlaufzeit wieder auszuschalten.",
+            "fr": "Ici, le détecteur de présence sert uniquement à allumer la lumière en cas de besoin et à l'éteindre après la temporisation."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Jalousien fahren bei starker Sonne auf Lamellenstellung 45°",
+            "fr": "Par fort soleil, les stores orientent leurs lamelles à 45°"
+          },
+          "ziel": "beschattung",
+          "warum": {
+            "de": "Das Verstellen der Lamellen gegen die Sonne ist die Kernaufgabe der Beschattung.",
+            "fr": "Orienter les lamelles contre le soleil est la tâche principale de l'occultation."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Windalarm über 10 m/s fährt alle Raffstores hoch",
+            "fr": "Alarme vent au-delà de 10 m/s : tous les stores à lamelles remontent"
+          },
+          "ziel": "beschattung",
+          "warum": {
+            "de": "Der Windalarm schützt den Behang vor Sturmschäden und ist eine Funktion des Gewerks Beschattung.",
+            "fr": "L'alarme vent protège le tablier contre les dégâts de tempête ; c'est une fonction du lot occultation."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Stellantriebe am Heizkreisverteiler der Fußbodenheizung",
+            "fr": "Servomoteurs sur le collecteur du plancher chauffant"
+          },
+          "ziel": "heizung",
+          "warum": {
+            "de": "Die Stellantriebe verteilen die Wärme auf die einzelnen Räume und gehören zur Heizung.",
+            "fr": "Les servomoteurs répartissent la chaleur entre les différentes pièces et appartiennent au chauffage."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Einzelraumregelung im Kinderzimmer mit 20 °C",
+            "fr": "Régulation pièce par pièce : chambre d'enfant à 20 °C"
+          },
+          "ziel": "heizung",
+          "warum": {
+            "de": "Die Einzelraumregelung hält jeden Raum auf seiner eigenen Solltemperatur und ist eine Heizungsfunktion.",
+            "fr": "La régulation pièce par pièce maintient chaque pièce à sa propre température de consigne ; c'est une fonction du chauffage."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Lüftungsgerät mit Wärmerückgewinnung im Technikraum",
+            "fr": "Centrale de ventilation avec récupération de chaleur dans le local technique"
+          },
+          "ziel": "lueftung",
+          "warum": {
+            "de": "Das Lüftungsgerät tauscht die Raumluft aus und gewinnt dabei Wärme aus der Abluft zurück.",
+            "fr": "La centrale de ventilation renouvelle l'air des pièces et récupère la chaleur de l'air extrait."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "CO₂-geführte Lüftungsstufe",
+            "fr": "Vitesse de ventilation pilotée par le CO₂"
+          },
+          "ziel": "lueftung",
+          "warum": {
+            "de": "Die Lüftungsstufe richtet sich nach der Luftqualität und gehört damit zur kontrollierten Wohnraumlüftung.",
+            "fr": "La vitesse de ventilation dépend de la qualité de l'air et appartient donc à la VMC double flux."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Video-Türstation mit Kamera am Eingang",
+            "fr": "Portier vidéo avec caméra à l'entrée"
+          },
+          "ziel": "sicherheit",
+          "warum": {
+            "de": "Die Türstation zeigt, wer vor der Tür steht, bevor geöffnet wird, und dient damit der Zutrittssicherheit.",
+            "fr": "Le portier vidéo montre qui se trouve devant la porte avant d'ouvrir et sert ainsi à la sécurité d'accès."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Türöffner mit Freigabe über die Innenstation",
+            "fr": "Gâche électrique libérée depuis le poste intérieur"
+          },
+          "ziel": "sicherheit",
+          "warum": {
+            "de": "Der Türöffner regelt den Zutritt zum Haus und wird der Sicherheit zugeordnet.",
+            "fr": "La gâche électrique contrôle l'accès à la maison et est classée dans la sécurité."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "KNX-IP-Router zur Visualisierung",
+            "fr": "Routeur KNX-IP pour la visualisation"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Der KNX-IP-Router verbindet Bus und Heimnetz und gehört zur Kommunikationstechnik, also zum Netzwerk.",
+            "fr": "Le routeur KNX-IP relie le bus au réseau domestique et appartient à la technique de communication, donc au réseau."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Switch mit PoE im Medienverteiler",
+            "fr": "Switch PoE dans le coffret multimédia"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Der Switch ist der zentrale Verteiler des Heimnetzes und damit ein Netzwerkgerät.",
+            "fr": "Le switch est le point central de distribution du réseau domestique et donc un équipement réseau."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Ein Gerät kann mehreren Gewerken dienen – entscheidend ist die Funktion, die es in diesem Fall erfüllt.",
+        "fr": "Un appareil peut servir à plusieurs lots techniques – ce qui compte, c'est la fonction qu'il remplit dans le cas donné."
+      }
+    },
+    {
+      "id": "s3",
+      "art": "plan",
+      "feld": "aktorik",
+      "titel": {
+        "de": "Grundriss Erdgeschoss",
+        "fr": "Plan du rez-de-chaussée"
+      },
+      "auftrag": {
+        "de": "Lege jedes Gerät auf den Platz im Grundriss, an dem es eingebaut wird.",
+        "fr": "Place chaque équipement à l'endroit du plan où il est installé."
+      },
+      "plan": {
+        "b": 1000,
+        "h": 600,
+        "raeume": [
+          {
+            "x": 20,
+            "y": 20,
+            "w": 840,
+            "h": 80,
+            "t": {
+              "de": "Dach",
+              "fr": "Toit"
+            },
+            "art": "aussen"
+          },
+          {
+            "x": 20,
+            "y": 100,
+            "w": 440,
+            "h": 300,
+            "t": {
+              "de": "Wohnen / Essen",
+              "fr": "Séjour / salle à manger"
+            },
+            "art": "raum"
+          },
+          {
+            "x": 460,
+            "y": 100,
+            "w": 200,
+            "h": 150,
+            "t": {
+              "de": "Küche",
+              "fr": "Cuisine"
+            },
+            "art": "raum"
+          },
+          {
+            "x": 460,
+            "y": 250,
+            "w": 200,
+            "h": 150,
+            "t": {
+              "de": "Flur",
+              "fr": "Couloir"
+            },
+            "art": "raum"
+          },
+          {
+            "x": 660,
+            "y": 100,
+            "w": 200,
+            "h": 300,
+            "t": {
+              "de": "Technikraum",
+              "fr": "Local technique"
+            },
+            "art": "technik"
+          },
+          {
+            "x": 20,
+            "y": 400,
+            "w": 440,
+            "h": 110,
+            "t": {
+              "de": "Terrasse",
+              "fr": "Terrasse"
+            },
+            "art": "aussen"
+          },
+          {
+            "x": 460,
+            "y": 400,
+            "w": 200,
+            "h": 110,
+            "t": {
+              "de": "Eingang",
+              "fr": "Entrée"
+            },
+            "art": "aussen"
+          }
+        ],
+        "linien": [
+          {
+            "p": [
+              [
+                680,
+                392
+              ],
+              [
+                30,
+                392
+              ]
+            ],
+            "art": "bus",
+            "t": "KNX TP"
+          },
+          {
+            "p": [
+              [
+                680,
+                108
+              ],
+              [
+                30,
+                108
+              ]
+            ],
+            "art": "bus",
+            "t": "DALI"
+          },
+          {
+            "p": [
+              [
+                700,
+                400
+              ],
+              [
+                700,
+                500
+              ],
+              [
+                645,
+                500
+              ]
+            ],
+            "art": "lan",
+            "t": "LAN"
+          }
+        ],
+        "texte": [
+          {
+            "x": 440,
+            "y": 585,
+            "t": {
+              "de": "Erdgeschoss mit Technikraum, KNX-TP-Linie und DALI-Linie",
+              "fr": "Rez-de-chaussée avec local technique, ligne KNX TP et ligne DALI"
+            }
+          }
+        ],
+        "plaetze": [
+          {
+            "id": "p1",
+            "x": 150,
+            "y": 170,
+            "t": {
+              "de": "Decke Essbereich",
+              "fr": "Plafond salle à manger"
+            }
+          },
+          {
+            "id": "p2",
+            "x": 370,
+            "y": 250,
+            "t": {
+              "de": "Wand an der Flurtür",
+              "fr": "Mur près de la porte du couloir"
+            }
+          },
+          {
+            "id": "p3",
+            "x": 150,
+            "y": 350,
+            "t": {
+              "de": "Fenstersturz Süd",
+              "fr": "Linteau fenêtre sud"
+            }
+          },
+          {
+            "id": "p4",
+            "x": 370,
+            "y": 445,
+            "t": {
+              "de": "Terrassentür",
+              "fr": "Porte-fenêtre de terrasse"
+            }
+          },
+          {
+            "id": "p5",
+            "x": 560,
+            "y": 290,
+            "t": {
+              "de": "Decke Flur",
+              "fr": "Plafond du couloir"
+            }
+          },
+          {
+            "id": "p6",
+            "x": 560,
+            "y": 360,
+            "t": {
+              "de": "Nische im Flur",
+              "fr": "Niche dans le couloir"
+            }
+          },
+          {
+            "id": "p7",
+            "x": 560,
+            "y": 455,
+            "t": {
+              "de": "neben der Haustür",
+              "fr": "À côté de la porte d'entrée"
+            }
+          },
+          {
+            "id": "p8",
+            "x": 760,
+            "y": 150,
+            "t": {
+              "de": "Verteiler, Reihe 1",
+              "fr": "Tableau, rangée 1"
+            }
+          },
+          {
+            "id": "p9",
+            "x": 760,
+            "y": 215,
+            "t": {
+              "de": "Verteiler, Reihe 2",
+              "fr": "Tableau, rangée 2"
+            }
+          },
+          {
+            "id": "p10",
+            "x": 760,
+            "y": 280,
+            "t": {
+              "de": "Verteiler, Reihe 3",
+              "fr": "Tableau, rangée 3"
+            }
+          },
+          {
+            "id": "p11",
+            "x": 760,
+            "y": 50,
+            "t": {
+              "de": "Dachfirst",
+              "fr": "Faîtage"
+            }
+          },
+          {
+            "id": "p12",
+            "x": 760,
+            "y": 350,
+            "t": {
+              "de": "Boden Technikraum",
+              "fr": "Sol du local technique"
+            }
+          }
+        ]
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "DALI-Downlight",
+            "fr": "Downlight DALI"
+          },
+          "platz": "p1",
+          "warum": {
+            "de": "Die dimmbaren Downlights sitzen in der Decke des Wohn- und Essbereichs, für den die DALI-Linie verlegt ist.",
+            "fr": "Les downlights à variation sont encastrés dans le plafond du séjour et de la salle à manger, pour lesquels la ligne DALI est posée."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Tastsensor mit Raumregler",
+            "fr": "Bouton-poussoir avec régulateur"
+          },
+          "platz": "p2",
+          "warum": {
+            "de": "Der Tastsensor gehört gut erreichbar an die Wand neben der Tür, sein Fühler misst dort die Raumtemperatur ohne direkte Sonne.",
+            "fr": "Le bouton-poussoir se place au mur près de la porte, bien accessible ; sa sonde y mesure la température ambiante à l'abri du soleil direct."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Raffstoremotor 230 V",
+            "fr": "Moteur de store à lamelles 230 V"
+          },
+          "platz": "p3",
+          "warum": {
+            "de": "Der Antrieb des Raffstores sitzt im Sturzkasten über dem Südfenster.",
+            "fr": "Le moteur du store à lamelles se trouve dans le caisson du linteau au-dessus de la fenêtre sud."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Reedkontakt",
+            "fr": "Contact reed"
+          },
+          "platz": "p4",
+          "warum": {
+            "de": "Der Reedkontakt wird am Rahmen der Terrassentür montiert und meldet, ob sie offen ist.",
+            "fr": "Le contact reed est monté sur le dormant de la porte-fenêtre de la terrasse et signale si elle est ouverte."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Präsenzmelder 360°",
+            "fr": "Détecteur de présence 360°"
+          },
+          "platz": "p5",
+          "warum": {
+            "de": "Ein Präsenzmelder erfasst den Raum von der Decke aus mit seinem kreisförmigen Erfassungsbereich am besten.",
+            "fr": "Monté au plafond, un détecteur de présence couvre le mieux la pièce avec sa zone de détection circulaire."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Stellantriebe Heizkreise",
+            "fr": "Servomoteurs des circuits de chauffage"
+          },
+          "platz": "p6",
+          "warum": {
+            "de": "Die Stellantriebe sitzen auf den Ventilen des Heizkreisverteilers, der in einer Wandnische im Flur eingebaut ist.",
+            "fr": "Les servomoteurs sont montés sur les vannes du collecteur de chauffage, installé dans une niche murale du couloir."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Video-Türstation",
+            "fr": "Portier vidéo"
+          },
+          "platz": "p7",
+          "warum": {
+            "de": "Die Türstation gehört außen neben die Haustür, damit Besucher klingeln und von der Kamera erfasst werden.",
+            "fr": "Le portier vidéo se place à l'extérieur à côté de la porte d'entrée, pour que les visiteurs puissent sonner et soient filmés par la caméra."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Jalousieaktor 8-fach",
+            "fr": "Actionneur de stores 8 canaux"
+          },
+          "platz": [
+            "p8",
+            "p9",
+            "p10"
+          ],
+          "warum": {
+            "de": "Der Jalousieaktor ist ein Reiheneinbaugerät und sitzt im Verteiler im Technikraum.",
+            "fr": "L'actionneur de stores est un appareil modulaire sur rail et se trouve dans le tableau du local technique."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "DALI-Gateway",
+            "fr": "Passerelle DALI"
+          },
+          "platz": [
+            "p8",
+            "p9",
+            "p10"
+          ],
+          "warum": {
+            "de": "Das DALI-Gateway sitzt als Reiheneinbaugerät im Verteiler, von dort geht die DALI-Linie zu den Leuchten.",
+            "fr": "La passerelle DALI est un appareil modulaire installé dans le tableau ; c'est de là que part la ligne DALI vers les luminaires."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "KNX-IP-Router",
+            "fr": "Routeur KNX-IP"
+          },
+          "platz": [
+            "p8",
+            "p9",
+            "p10"
+          ],
+          "warum": {
+            "de": "Der KNX-IP-Router sitzt im Verteiler an der KNX-Linie und hat dort den Netzwerkanschluss zum Switch.",
+            "fr": "Le routeur KNX-IP se trouve dans le tableau sur la ligne KNX et y dispose du raccordement réseau vers le switch."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Wetterstation",
+            "fr": "Station météo"
+          },
+          "platz": "p11",
+          "warum": {
+            "de": "Die Wetterstation braucht freie Anströmung und ungehinderten Lichteinfall und wird deshalb am höchsten Punkt des Daches montiert.",
+            "fr": "La station météo a besoin d'un vent sans obstacle et d'une lumière non masquée ; elle est donc montée au point le plus haut du toit."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Lüftungsgerät mit WRG",
+            "fr": "Centrale VMC double flux"
+          },
+          "platz": "p12",
+          "warum": {
+            "de": "Das Lüftungsgerät mit Wärmerückgewinnung steht im Technikraum, von dort gehen die Luftkanäle in alle Räume.",
+            "fr": "La centrale de ventilation avec récupération de chaleur se trouve dans le local technique ; de là partent les conduits d'air vers toutes les pièces."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Reiheneinbaugeräte (Aktoren, Gateways, Router) gehören in den Verteiler, Bedien- und Messgeräte an den Ort des Geschehens.",
+        "fr": "Les appareils modulaires sur rail (actionneurs, passerelles, routeurs) vont dans le tableau électrique, les appareils de commande et de mesure à l'endroit où ils agissent."
+      }
+    },
+    {
+      "id": "s4",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Steuern oder Regeln?",
+        "fr": "Commande ou régulation ?"
+      },
+      "auftrag": {
+        "de": "Entscheide für jeden Vorgang im Haus, ob gesteuert (offene Wirkungskette) oder geregelt (geschlossene Wirkungskette) wird.",
+        "fr": "Pour chaque processus de la maison, décide s'il s'agit d'une commande (chaîne d'action ouverte) ou d'une régulation (boucle fermée)."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "steuern",
+          "t": {
+            "de": "Steuern (offene Wirkungskette)",
+            "fr": "Commande (chaîne d'action ouverte)"
+          }
+        },
+        {
+          "id": "regeln",
+          "t": {
+            "de": "Regeln (geschlossene Wirkungskette)",
+            "fr": "Régulation (boucle fermée)"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Die Einzelraumregelung hält das Bad auf 23 °C und misst dazu laufend die Raumtemperatur.",
+            "fr": "La régulation pièce par pièce maintient la salle de bains à 23 °C et mesure pour cela en permanence la température ambiante."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Die gemessene Raumtemperatur wird mit dem Sollwert verglichen und wirkt über die Stellantriebe auf sich selbst zurück – der Kreis ist geschlossen.",
+            "fr": "La température ambiante mesurée est comparée à la valeur de consigne et agit sur elle-même via les servomoteurs – la boucle est fermée."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Der Präsenzmelder hält 500 lx auf dem Esstisch und dimmt dazu die DALI-Leuchten nach.",
+            "fr": "Le détecteur de présence maintient 500 lx sur la table à manger et fait varier pour cela les luminaires DALI."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Bei dieser Konstantlichtregelung misst der Melder die Helligkeit im Raum, also auch das Licht der Leuchten, die er selbst verstellt.",
+            "fr": "Dans cette régulation à lumière constante, le détecteur mesure la luminosité de la pièce, donc aussi la lumière des luminaires qu'il règle lui-même."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Die Lüftung erhöht die Drehzahl, bis der CO₂-Gehalt der Abluft unter 1000 ppm fällt.",
+            "fr": "La ventilation augmente la vitesse de rotation jusqu'à ce que la teneur en CO₂ de l'air extrait descende sous 1000 ppm."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der CO₂-Gehalt wird laufend gemessen, und die Wirkung der Drehzahländerung wird über den Fühler zurückgemeldet.",
+            "fr": "La teneur en CO₂ est mesurée en permanence, et l'effet de la variation de vitesse revient par la sonde."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Nach dem Duschen läuft die Lüftung in hoher Stufe, bis die Feuchte im Bad unter 60 % liegt.",
+            "fr": "Après la douche, la ventilation tourne en grande vitesse jusqu'à ce que l'humidité de la salle de bains passe sous 60 %."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Die Feuchte wird gemessen und die Stufe so lange gehalten, bis der Sollwert erreicht ist – das ist ein geschlossener Kreis.",
+            "fr": "L'humidité est mesurée et la vitesse est maintenue jusqu'à ce que la consigne soit atteinte – c'est une boucle fermée."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Bei Wind über 10 m/s fahren alle Raffstores hoch.",
+            "fr": "Quand le vent dépasse 10 m/s, tous les stores à lamelles montent."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Stellung der Raffstores hat keinen Einfluss auf die gemessene Windgeschwindigkeit, es gibt also keine Rückwirkung.",
+            "fr": "La position des stores à lamelles n'influence pas la vitesse du vent mesurée, il n'y a donc pas de rétroaction."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Bei mehr als 40 klx an der Südfassade fahren die Raffstores in Sonnenschutzstellung.",
+            "fr": "Au-delà de 40 klx sur la façade sud, les stores à lamelles passent en position de protection solaire."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Wetterstation misst die Helligkeit außen; das Herunterfahren ändert diesen Messwert nicht, die Kette bleibt offen.",
+            "fr": "La station météo mesure la luminosité extérieure ; la descente des stores ne modifie pas cette valeur mesurée, la chaîne reste ouverte."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Der Präsenzmelder im Flur schaltet das Licht ein und nach 2 min ohne Bewegung wieder aus.",
+            "fr": "Le détecteur de présence dans le couloir allume l'éclairage et l'éteint après 2 min sans mouvement."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Es wird nur nach Bewegung geschaltet, eine gemessene Helligkeit wird nicht nachgeführt.",
+            "fr": "La commutation dépend uniquement du mouvement ; aucune luminosité mesurée n'est prise en compte."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Die Szene „Fernsehen“ dimmt das Wohnzimmer auf 20 % und schließt die Raffstores.",
+            "fr": "La scène « Télévision » règle le séjour à 20 % et ferme les stores à lamelles."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Szene gibt feste Werte aus, ohne zu prüfen, welche Helligkeit sich tatsächlich einstellt.",
+            "fr": "La scène émet des valeurs fixes, sans vérifier quelle luminosité s'établit réellement."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Um 22:00 Uhr setzt das Zeitprogramm den Sollwert der Schlafzimmer auf 18 °C.",
+            "fr": "À 22 h 00, le programme horaire règle la consigne des chambres à 18 °C."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Das Zeitprogramm verstellt nur die Führungsgröße nach der Uhr; dieses Umschalten selbst bekommt keine Rückmeldung.",
+            "fr": "Le programme horaire ne modifie que la grandeur de consigne selon l'heure ; cette commutation ne reçoit elle-même aucun retour."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Ein Druck auf die Taste der Innenstation öffnet die Haustür für 3 s.",
+            "fr": "Un appui sur la touche du poste intérieur ouvre la porte d'entrée pendant 3 s."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Türöffner wird für eine feste Zeit angesteuert, ohne dass eine Größe gemessen und zurückgeführt wird.",
+            "fr": "La gâche électrique est activée pendant une durée fixe, sans qu'aucune grandeur ne soit mesurée et ramenée."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Bei Dämmerung schaltet die Wetterstation die Außenbeleuchtung ein.",
+            "fr": "Au crépuscule, la station météo allume l'éclairage extérieur."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Außenleuchten ändern das Tageslicht an der Wetterstation praktisch nicht, deshalb gibt es keine Rückkopplung.",
+            "fr": "Les luminaires extérieurs ne modifient pratiquement pas la lumière du jour sur la station météo, il n'y a donc pas de rétroaction."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Regeln heißt: Die Größe, die beeinflusst wird, wird selbst gemessen und zurückgeführt. Fehlt diese Rückführung, wird gesteuert.",
+        "fr": "Réguler signifie : la grandeur influencée est elle-même mesurée et ramenée à l'entrée. Sans ce retour, il s'agit d'une commande."
+      }
+    },
+    {
+      "id": "s5",
+      "art": "plan",
+      "feld": "regelung",
+      "titel": {
+        "de": "Regelkreis Kinderzimmer",
+        "fr": "Boucle de régulation chambre d'enfant"
+      },
+      "auftrag": {
+        "de": "Das Kinderzimmer mit Fußbodenheizung soll 21 °C haben. Lege jede Karte auf den richtigen Platz im Regelkreis; zwei Karten gehören nicht dazu.",
+        "fr": "La chambre d'enfant avec plancher chauffant doit être à 21 °C. Place chaque carte au bon endroit dans la boucle de régulation ; deux cartes n'en font pas partie."
+      },
+      "plan": {
+        "vorlage": "regelkreis"
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Sollwert 21 °C",
+            "fr": "Valeur de consigne 21 °C"
+          },
+          "platz": "w",
+          "warum": {
+            "de": "Der Sollwert ist die Führungsgröße w, die von außen am Tastsensor vorgegeben wird.",
+            "fr": "La valeur de consigne est la grandeur de consigne w, imposée de l'extérieur sur le bouton-poussoir."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "e = 21 °C − 20,2 °C",
+            "fr": "e = 21 °C − 20,2 °C"
+          },
+          "platz": "e",
+          "warum": {
+            "de": "Die Regeldifferenz e = w − x beträgt hier 0,8 K und ist der Antrieb des Reglers.",
+            "fr": "L'écart de réglage e = w − x vaut ici 0,8 K et constitue l'entrée du régulateur."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "PI-Regler im Tastsensor",
+            "fr": "Régulateur PI du bouton-poussoir"
+          },
+          "platz": "regler",
+          "warum": {
+            "de": "Der PI-Regler ist die Regeleinrichtung: Er vergleicht w und x und bildet daraus die Stellgröße.",
+            "fr": "Le régulateur PI est le dispositif de régulation : il compare w et x et en déduit la grandeur réglante."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Stellsignal PWM 0–100 %",
+            "fr": "Signal de réglage MLI 0–100 %"
+          },
+          "platz": "y",
+          "warum": {
+            "de": "Die Stellgröße y ist das Ausgangssignal des Reglers, das der Heizungsaktor als Pulsweitenmodulation an den Stellantrieb gibt.",
+            "fr": "La grandeur réglante y est le signal de sortie du régulateur, que l'actionneur de chauffage transmet au servomoteur en modulation de largeur d'impulsion (MLI)."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Ventil mit Stellantrieb",
+            "fr": "Vanne avec servomoteur"
+          },
+          "platz": "stellglied",
+          "warum": {
+            "de": "Das Heizkreisventil mit thermischem Stellantrieb ist das Stellglied, das den Heizwasserstrom verändert.",
+            "fr": "La vanne de circuit de chauffage avec servomoteur thermique est l'organe de réglage qui modifie le débit d'eau chaude."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Kinderzimmer mit Estrich",
+            "fr": "Chambre d'enfant avec sa chape"
+          },
+          "platz": "strecke",
+          "warum": {
+            "de": "Raum und Estrich bilden die Regelstrecke, deren Temperatur geregelt wird; die Estrichmasse macht sie träge.",
+            "fr": "La pièce et la chape forment le système réglé dont la température est régulée ; la masse de la chape le rend lent."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Sonne durch das Südfenster",
+            "fr": "Soleil à travers la fenêtre sud"
+          },
+          "platz": "z",
+          "warum": {
+            "de": "Die Sonneneinstrahlung erwärmt den Raum von außen und ist eine Störgröße z.",
+            "fr": "Le rayonnement solaire réchauffe la pièce de l'extérieur et constitue une grandeur perturbatrice z."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Raumtemperatur 20,2 °C",
+            "fr": "Température ambiante 20,2 °C"
+          },
+          "platz": "x",
+          "warum": {
+            "de": "Die tatsächliche Raumtemperatur ist die Regelgröße x, die dem Sollwert folgen soll.",
+            "fr": "La température réelle de la pièce est la grandeur réglée x, qui doit suivre la valeur de consigne."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Temperaturfühler im Taster",
+            "fr": "Sonde intégrée au bouton-poussoir"
+          },
+          "platz": "messglied",
+          "warum": {
+            "de": "Der im Tastsensor eingebaute Fühler misst die Raumtemperatur und meldet sie an den Regler zurück.",
+            "fr": "La sonde intégrée au bouton-poussoir mesure la température ambiante et la renvoie au régulateur."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Jalousieaktor 8-fach",
+            "fr": "Actionneur de stores 8 canaux"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Der Jalousieaktor gehört zur Beschattung und hat in diesem Heizungsregelkreis keine Aufgabe.",
+            "fr": "L'actionneur de stores relève de l'occultation et n'a aucun rôle dans cette boucle de régulation du chauffage."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "KNX-IP-Router",
+            "fr": "Routeur KNX-IP"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Der KNX-IP-Router verbindet nur Bus und Netzwerk und ist kein Glied des Regelkreises.",
+            "fr": "Le routeur KNX-IP relie uniquement le bus et le réseau et ne fait pas partie de la boucle de régulation."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Rundgang im Regelkreis: w → e → Regler → y → Stellglied → Strecke → x → Messglied → zurück zum Vergleich; z greift an der Strecke an.",
+        "fr": "Tour de la boucle de régulation : w → e → régulateur → y → organe de réglage → système réglé → x → organe de mesure → retour à la comparaison ; z agit sur le système réglé."
+      }
+    },
+    {
+      "id": "s6",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Größen in zwei Regelkreisen",
+        "fr": "Grandeurs dans deux boucles de régulation"
+      },
+      "auftrag": {
+        "de": "Ordne die Größen der Einzelraumregelung Wohnen und der CO₂-geführten Lüftung den Begriffen zu. Zwei Angaben sind keine Regelkreisgrößen.",
+        "fr": "Associe les grandeurs de la régulation de température du séjour et de la ventilation pilotée par le CO₂ aux notions correspondantes. Deux indications ne sont pas des grandeurs de boucle de régulation."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "z",
+          "t": {
+            "de": "Störgröße z",
+            "fr": "Grandeur perturbatrice z"
+          }
+        },
+        {
+          "id": "w",
+          "t": {
+            "de": "Führungsgröße w",
+            "fr": "Grandeur de consigne w"
+          }
+        },
+        {
+          "id": "x",
+          "t": {
+            "de": "Regelgröße x",
+            "fr": "Grandeur réglée x"
+          }
+        },
+        {
+          "id": "y",
+          "t": {
+            "de": "Stellgröße y",
+            "fr": "Grandeur réglante y"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Sollwert Wohnen 21 °C",
+            "fr": "Consigne séjour 21 °C"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Der Sollwert gibt vor, welche Temperatur erreicht werden soll, und ist damit die Führungsgröße.",
+            "fr": "La valeur de consigne fixe la température à atteindre ; c'est donc la grandeur de consigne."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Gemessene Raumtemperatur Wohnen 20,4 °C",
+            "fr": "Température ambiante mesurée au séjour 20,4 °C"
+          },
+          "ziel": "x",
+          "warum": {
+            "de": "Die gemessene Temperatur ist der Istwert, also die Regelgröße.",
+            "fr": "La température mesurée est la valeur réelle, c'est-à-dire la grandeur réglée."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Ventilöffnung der Heizkreise Wohnen 60 %",
+            "fr": "Ouverture des vannes des circuits du séjour 60 %"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Mit der Ventilöffnung greift der Regler über das Stellglied in die Strecke ein; sie ist die Stellgröße.",
+            "fr": "Par l'ouverture des vannes, le régulateur agit sur le système réglé via l'organe de réglage ; c'est la grandeur réglante."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Wärme durch tief stehende Wintersonne",
+            "fr": "Chaleur du soleil d'hiver bas sur l'horizon"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Die Sonne verändert die Raumtemperatur von außen, ohne vom Regler gewollt zu sein – eine Störgröße.",
+            "fr": "Le soleil modifie la température de la pièce de l'extérieur, sans que le régulateur l'ait voulu – une grandeur perturbatrice."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Geöffnetes Terrassenfenster",
+            "fr": "Fenêtre de terrasse ouverte"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Durch das offene Fenster strömt kalte Luft ein, die die Raumtemperatur von außen verändert.",
+            "fr": "Par la fenêtre ouverte entre de l'air froid qui modifie la température de la pièce de l'extérieur."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "CO₂-Grenzwert 1000 ppm",
+            "fr": "Valeur limite de CO₂ 1 000 ppm"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Der Grenzwert ist der Wert, auf den der CO₂-Gehalt gehalten werden soll, also die Führungsgröße der Lüftung.",
+            "fr": "La valeur limite est la valeur à laquelle la teneur en CO₂ doit être maintenue, donc la grandeur de consigne de la ventilation."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "CO₂-Gehalt der Abluft 1250 ppm",
+            "fr": "Teneur en CO₂ de l'air extrait 1 250 ppm"
+          },
+          "ziel": "x",
+          "warum": {
+            "de": "Der gemessene CO₂-Gehalt ist die Regelgröße der bedarfsgeführten Lüftung.",
+            "fr": "La teneur en CO₂ mesurée est la grandeur réglée de la ventilation à la demande."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Drehzahlvorgabe 7,5 V an die Ventilatoren (0–10 V)",
+            "fr": "Consigne de vitesse 7,5 V vers les ventilateurs (0–10 V)"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Das 0–10-V-Signal an die Ventilatoren ist die Stellgröße, mit der der Luftvolumenstrom verändert wird.",
+            "fr": "Le signal 0–10 V vers les ventilateurs est la grandeur réglante qui modifie le débit d'air."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Acht Gäste beim Abendessen",
+            "fr": "Huit convives au dîner"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Die Gäste atmen zusätzlich CO₂ aus und verändern die Regelgröße von außen – eine Störgröße.",
+            "fr": "Les convives expirent du CO₂ supplémentaire et modifient la grandeur réglée depuis l'extérieur – une grandeur perturbatrice."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Wohnfläche 165 m²",
+            "fr": "Surface habitable 165 m²"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Die Wohnfläche ist eine feste Gebäudeangabe und keine veränderliche Größe eines Regelkreises.",
+            "fr": "La surface habitable est une donnée fixe du bâtiment et non une variable d'une boucle de régulation."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Busspannung 30 V DC",
+            "fr": "Tension de bus 30 V CC"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Die Busspannung versorgt die KNX-Geräte, sie ist keine Größe der Temperatur- oder Lüftungsregelung.",
+            "fr": "La tension de bus alimente les appareils KNX, ce n'est pas une grandeur de la régulation de température ou de ventilation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "art": "zuordnen",
+      "feld": "osi",
+      "titel": {
+        "de": "Das Haus im ISO/OSI-Modell",
+        "fr": "La maison dans le modèle ISO/OSI"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Gerät, Protokoll und jede Leitung des Hauses der ISO/OSI-Schicht zu, auf der es hauptsächlich arbeitet.",
+        "fr": "Associe chaque appareil, protocole et ligne de la maison à la couche ISO/OSI sur laquelle il travaille principalement."
+      },
+      "layout": "stapel",
+      "ziele": [
+        {
+          "id": "s7",
+          "t": {
+            "de": "Schicht 7 – Anwendung",
+            "fr": "Couche 7 – application"
+          }
+        },
+        {
+          "id": "s6",
+          "t": {
+            "de": "Schicht 6 – Darstellung",
+            "fr": "Couche 6 – présentation"
+          }
+        },
+        {
+          "id": "s5",
+          "t": {
+            "de": "Schicht 5 – Sitzung",
+            "fr": "Couche 5 – session"
+          }
+        },
+        {
+          "id": "s4",
+          "t": {
+            "de": "Schicht 4 – Transport",
+            "fr": "Couche 4 – transport"
+          }
+        },
+        {
+          "id": "s3",
+          "t": {
+            "de": "Schicht 3 – Vermittlung",
+            "fr": "Couche 3 – réseau"
+          }
+        },
+        {
+          "id": "s2",
+          "t": {
+            "de": "Schicht 2 – Sicherung",
+            "fr": "Couche 2 – liaison de données"
+          }
+        },
+        {
+          "id": "s1",
+          "t": {
+            "de": "Schicht 1 – Bitübertragung",
+            "fr": "Couche 1 – physique"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Visualisierung auf dem Tablet zeigt 21,4 °C im Wohnzimmer",
+            "fr": "La visualisation sur la tablette affiche 21,4 °C dans le séjour"
+          },
+          "ziel": "s7",
+          "warum": {
+            "de": "Die Visualisierung ist eine Anwendung, die der Benutzer direkt bedient – Schicht 7.",
+            "fr": "La visualisation est une application utilisée directement par l'utilisateur – couche 7."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Schaltbefehl „Licht Essen EIN“ aus der App",
+            "fr": "Ordre de commutation « Lumière salle à manger ON » depuis l'application"
+          },
+          "ziel": "s7",
+          "warum": {
+            "de": "Der Befehl selbst ist der Dienst, den die Anwendung nutzt, und gehört zur Anwendungsschicht.",
+            "fr": "L'ordre lui-même est le service utilisé par l'application et appartient à la couche application."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Verschlüsselung der Fernzugriffsverbindung (TLS)",
+            "fr": "Chiffrement de la connexion d'accès à distance (TLS)"
+          },
+          "ziel": "s6",
+          "warum": {
+            "de": "Ver- und Entschlüsseln ordnet das Skript der Darstellungsschicht zu, weil es die Form der Daten betrifft.",
+            "fr": "Le cours range le chiffrement et le déchiffrement dans la couche présentation, car ils concernent la forme des données."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Messwert als 2-Byte-Gleitkommazahl codiert",
+            "fr": "Valeur de mesure codée en nombre à virgule flottante sur 2 octets"
+          },
+          "ziel": "s6",
+          "warum": {
+            "de": "Das festgelegte Datenformat sorgt dafür, dass beide Seiten den Wert gleich deuten – Aufgabe der Darstellungsschicht.",
+            "fr": "Le format de données défini garantit que les deux côtés interprètent la valeur de manière identique – rôle de la couche présentation."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Anmeldung an der Visualisierung bis zum Abmelden",
+            "fr": "Connexion à la visualisation jusqu'à la déconnexion"
+          },
+          "ziel": "s5",
+          "warum": {
+            "de": "Eine Anmeldung, die bis zum Abmelden bestehen bleibt, ist eine Sitzung – Schicht 5.",
+            "fr": "Une connexion qui reste active jusqu'à la déconnexion constitue une session – couche 5."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "KNXnet/IP-Routing über UDP, Port 3671",
+            "fr": "Routage KNXnet/IP via UDP, port 3671"
+          },
+          "ziel": "s4",
+          "warum": {
+            "de": "UDP mit seiner Portnummer ist ein Transportprotokoll der Schicht 4.",
+            "fr": "L'UDP avec son numéro de port est un protocole de transport de la couche 4."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "IP-Adresse 192.168.1.20 des KNX-IP-Routers",
+            "fr": "Adresse IP 192.168.1.20 du routeur KNX-IP"
+          },
+          "ziel": "s3",
+          "warum": {
+            "de": "Die IP-Adresse ist eine logische Adresse für die Wegefindung zwischen Netzen – Schicht 3.",
+            "fr": "L'adresse IP est une adresse logique pour le routage entre réseaux – couche 3."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Internet-Router zwischen Heimnetz und Glasfaser",
+            "fr": "Routeur Internet entre le réseau domestique et la fibre optique"
+          },
+          "ziel": "s3",
+          "warum": {
+            "de": "Der Router verbindet zwei Netze und wählt den Weg anhand der IP-Adressen – Schicht 3.",
+            "fr": "Le routeur relie deux réseaux et choisit le chemin en fonction des adresses IP – couche 3."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Switch leitet Rahmen anhand der MAC-Adresse weiter",
+            "fr": "Le switch transmet les trames sur la base de l'adresse MAC"
+          },
+          "ziel": "s2",
+          "warum": {
+            "de": "Der Switch arbeitet mit Rahmen und MAC-Adressen im selben Netz und damit auf Schicht 2.",
+            "fr": "Le switch travaille avec des trames et des adresses MAC dans un même réseau, donc au niveau de la couche 2."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "CSMA/CA-Buszugriff auf der KNX-Linie",
+            "fr": "Accès au bus en CSMA/CA sur la ligne KNX"
+          },
+          "ziel": "s2",
+          "warum": {
+            "de": "Die Regel, wer auf dem gemeinsamen Medium wann senden darf, ist Aufgabe der Sicherungsschicht.",
+            "fr": "La règle déterminant qui peut émettre sur le média partagé et quand relève de la couche liaison de données."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "KNX-Busleitung J-Y(St)Y 2×2×0,8",
+            "fr": "Câble de bus KNX J-Y(St)Y 2×2×0,8"
+          },
+          "ziel": "s1",
+          "warum": {
+            "de": "Die Busleitung überträgt die Bits als Spannungssignal und gehört zur Bitübertragungsschicht.",
+            "fr": "Le câble de bus transmet les bits sous forme de signal de tension et appartient à la couche physique."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Cat-6-Leitung zur Türstation",
+            "fr": "Câble Cat 6 vers le portier vidéo"
+          },
+          "ziel": "s1",
+          "warum": {
+            "de": "Das Netzwerkkabel ist das physikalische Medium und damit Schicht 1.",
+            "fr": "Le câble réseau est le support physique et donc la couche 1."
+          }
+        },
+        {
+          "id": "k13",
+          "t": {
+            "de": "WLAN-Funk im 5-GHz-Band",
+            "fr": "Radio WLAN en bande 5 GHz"
+          },
+          "ziel": "s1",
+          "warum": {
+            "de": "Die Funkwelle ist das Übertragungsmedium des WLAN und gehört zu Schicht 1.",
+            "fr": "L'onde radio est le support de transmission du WLAN et appartient à la couche 1."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Unten die Physik (Kabel, Funk), in der Mitte Rahmen, Adressen und Transport, oben das, was der Mensch sieht.",
+        "fr": "En bas la physique (câble, radio), au milieu les trames, les adresses et le transport, en haut ce que voit l'utilisateur."
+      }
+    },
+    {
+      "id": "s8",
+      "art": "zuordnen",
+      "feld": "bus",
+      "titel": {
+        "de": "Das passende System je Aufgabe",
+        "fr": "Le système adapté selon la tâche"
+      },
+      "auftrag": {
+        "de": "Ordne jede Aufgabe im Haus dem Bussystem bzw. der Übertragung zu, mit der sie gelöst wird.",
+        "fr": "Associe chaque tâche de la maison au système de bus ou à la transmission avec lequel elle est résolue."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "knx",
+          "t": {
+            "de": "KNX TP",
+            "fr": "KNX TP"
+          }
+        },
+        {
+          "id": "dali",
+          "t": {
+            "de": "DALI",
+            "fr": "DALI"
+          }
+        },
+        {
+          "id": "ip",
+          "t": {
+            "de": "Ethernet/IP",
+            "fr": "Ethernet/IP"
+          }
+        },
+        {
+          "id": "wlan",
+          "t": {
+            "de": "WLAN",
+            "fr": "WLAN"
+          }
+        },
+        {
+          "id": "modbus",
+          "t": {
+            "de": "Modbus RTU",
+            "fr": "Modbus RTU"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Downlights im Wohnbereich einzeln dimmen und in der Farbtemperatur verstellen",
+            "fr": "Varier individuellement les downlights du séjour et régler leur température de couleur"
+          },
+          "ziel": "dali",
+          "warum": {
+            "de": "DALI ist das Spezialsystem für die Beleuchtung und spricht jedes Betriebsgerät einzeln an.",
+            "fr": "DALI est le système spécialisé pour l'éclairage et adresse chaque ballast individuellement."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Küchenleuchten als Gruppe gemeinsam dimmen",
+            "fr": "Faire varier ensemble les luminaires de la cuisine en groupe"
+          },
+          "ziel": "dali",
+          "warum": {
+            "de": "DALI kennt bis zu 16 Gruppen, sodass mehrere Leuchten mit einem Befehl gedimmt werden.",
+            "fr": "DALI gère jusqu'à 16 groupes, de sorte que plusieurs luminaires varient avec une seule commande."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Tastsensoren mit Jalousie- und Heizungsaktoren verknüpfen",
+            "fr": "Relier des boutons-poussoirs à des actionneurs de stores et de chauffage"
+          },
+          "ziel": "knx",
+          "warum": {
+            "de": "Die Raumautomation mit Tastern und Aktoren ist das klassische Einsatzfeld von KNX TP.",
+            "fr": "L'automatisation des locaux avec boutons-poussoirs et actionneurs est le domaine d'application classique de KNX TP."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Wetterstation auf dem Dach an die Beschattung anbinden",
+            "fr": "Raccorder la station météo du toit à l'occultation"
+          },
+          "ziel": "knx",
+          "warum": {
+            "de": "Die Wetterstation sendet ihre Messwerte als KNX-Telegramme direkt an die Jalousieaktoren.",
+            "fr": "La station météo envoie ses valeurs mesurées sous forme de télégrammes KNX directement aux actionneurs de stores."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Reedkontakte der Fenster an den Bus melden",
+            "fr": "Signaler au bus l'état des contacts reed des fenêtres"
+          },
+          "ziel": "knx",
+          "warum": {
+            "de": "Die Kontakte werden über einen KNX-Binäreingang angeschlossen und melden ihren Zustand auf den Bus.",
+            "fr": "Les contacts sont raccordés via une entrée binaire KNX et signalent leur état sur le bus."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "KNX-Linie mit dem Visualisierungsserver verbinden",
+            "fr": "Relier la ligne KNX au serveur de visualisation"
+          },
+          "ziel": "ip",
+          "warum": {
+            "de": "Der KNX-IP-Router überträgt die Telegramme als KNXnet/IP über das Ethernet-Netz zum Server.",
+            "fr": "Le routeur KNX-IP transmet les télégrammes en KNXnet/IP au serveur via le réseau Ethernet."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Video-Türstation mit Energie und Daten über ein Kabel versorgen",
+            "fr": "Alimenter le portier vidéo en énergie et en données par un seul câble"
+          },
+          "ziel": "ip",
+          "warum": {
+            "de": "Die Türstation arbeitet im IP-Netz und wird über Power over Ethernet mit einem einzigen Kabel versorgt.",
+            "fr": "Le portier vidéo fonctionne sur le réseau IP et est alimenté par un seul câble grâce au Power over Ethernet."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Tablet der Visualisierung im Wohnzimmer",
+            "fr": "Tablette de visualisation au séjour"
+          },
+          "ziel": "wlan",
+          "warum": {
+            "de": "Das Tablet ist mobil und hat keinen Kabelanschluss, es verbindet sich über WLAN mit dem Heimnetz.",
+            "fr": "La tablette est mobile et sans connexion filaire, elle se connecte au réseau domestique via WLAN."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Smartphone als Türsprechstelle im Garten",
+            "fr": "Smartphone servant de poste intérieur au jardin"
+          },
+          "ziel": "wlan",
+          "warum": {
+            "de": "Im Haus und im Garten erreicht das Smartphone die Türkommunikation über das WLAN.",
+            "fr": "Dans la maison et au jardin, le smartphone accède au portier par le WLAN."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Lüftungsgerät mit RS-485-Klemmen A und B",
+            "fr": "Centrale de ventilation avec bornes RS-485 A et B"
+          },
+          "ziel": "modbus",
+          "warum": {
+            "de": "RS-485-Klemmen A und B zeigen die Modbus-RTU-Schnittstelle des Lüftungsgeräts an; ein Gateway übersetzt die Register in KNX.",
+            "fr": "Les bornes RS-485 A et B indiquent l'interface Modbus RTU de la centrale de ventilation ; une passerelle traduit les registres en KNX."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Betriebsdaten der Wärmepumpe aus den Holding-Registern lesen",
+            "fr": "Lire les données de fonctionnement de la pompe à chaleur dans les registres de maintien (holding registers)"
+          },
+          "ziel": "modbus",
+          "warum": {
+            "de": "Holding-Register sind die Datenobjekte von Modbus; die Wärmepumpe wird hier über RS-485 abgefragt.",
+            "fr": "Les registres de maintien sont les objets de données Modbus ; la pompe à chaleur est interrogée ici via RS-485."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "KNX für die Raumautomation, DALI für das Licht, Modbus für Haustechnikgeräte, Ethernet/IP und WLAN für Visualisierung und Kommunikation.",
+        "fr": "KNX pour l'automatisation des locaux, DALI pour l'éclairage, Modbus pour les appareils techniques du bâtiment, Ethernet/IP et WLAN pour la visualisation et la communication."
+      }
+    },
+    {
+      "id": "s9",
+      "art": "plan",
+      "feld": "netz",
+      "titel": {
+        "de": "Netz- und Bustopologie des Hauses",
+        "fr": "Topologie réseau et bus de la maison"
+      },
+      "auftrag": {
+        "de": "Lege die Geräte in das Schema: oben das Ethernet-Netz, in der Mitte die KNX-TP-Linie, unten die DALI-Linie. Ein Gerät wird in diesem Haus nicht gebraucht.",
+        "fr": "Place les appareils dans le schéma : en haut le réseau Ethernet, au milieu la ligne KNX-TP, en bas la ligne DALI. Un appareil n'est pas nécessaire dans cette maison."
+      },
+      "plan": {
+        "b": 1000,
+        "h": 600,
+        "raeume": [
+          {
+            "x": 30,
+            "y": 20,
+            "w": 940,
+            "h": 110,
+            "t": {
+              "de": "Medienverteiler",
+              "fr": "Coffret multimédia"
+            },
+            "art": "technik"
+          },
+          {
+            "x": 30,
+            "y": 150,
+            "w": 940,
+            "h": 110,
+            "t": {
+              "de": "Netzwerkgeräte im Haus",
+              "fr": "Appareils réseau dans la maison"
+            },
+            "art": "raum"
+          },
+          {
+            "x": 30,
+            "y": 340,
+            "w": 940,
+            "h": 120,
+            "t": {
+              "de": "Unterverteiler KNX",
+              "fr": "Tableau KNX"
+            },
+            "art": "technik"
+          },
+          {
+            "x": 30,
+            "y": 480,
+            "w": 940,
+            "h": 110,
+            "t": {
+              "de": "Wohnbereich",
+              "fr": "Séjour"
+            },
+            "art": "raum"
+          }
+        ],
+        "linien": [
+          {
+            "p": [
+              [
+                230,
+                70
+              ],
+              [
+                420,
+                70
+              ]
+            ],
+            "art": "lan",
+            "t": "LAN"
+          },
+          {
+            "p": [
+              [
+                580,
+                70
+              ],
+              [
+                770,
+                70
+              ]
+            ],
+            "art": "lan"
+          },
+          {
+            "p": [
+              [
+                460,
+                98
+              ],
+              [
+                460,
+                130
+              ],
+              [
+                150,
+                130
+              ],
+              [
+                150,
+                172
+              ]
+            ],
+            "art": "lan"
+          },
+          {
+            "p": [
+              [
+                500,
+                98
+              ],
+              [
+                500,
+                172
+              ]
+            ],
+            "art": "lan"
+          },
+          {
+            "p": [
+              [
+                540,
+                98
+              ],
+              [
+                540,
+                130
+              ],
+              [
+                850,
+                130
+              ],
+              [
+                850,
+                172
+              ]
+            ],
+            "art": "lan"
+          },
+          {
+            "p": [
+              [
+                500,
+                228
+              ],
+              [
+                500,
+                315
+              ]
+            ],
+            "art": "bus"
+          },
+          {
+            "p": [
+              [
+                60,
+                315
+              ],
+              [
+                940,
+                315
+              ]
+            ],
+            "art": "bus",
+            "t": "KNX TP"
+          },
+          {
+            "p": [
+              [
+                150,
+                315
+              ],
+              [
+                150,
+                372
+              ]
+            ],
+            "art": "bus"
+          },
+          {
+            "p": [
+              [
+                500,
+                315
+              ],
+              [
+                500,
+                372
+              ]
+            ],
+            "art": "bus"
+          },
+          {
+            "p": [
+              [
+                850,
+                315
+              ],
+              [
+                850,
+                372
+              ]
+            ],
+            "art": "bus"
+          },
+          {
+            "p": [
+              [
+                500,
+                428
+              ],
+              [
+                500,
+                512
+              ]
+            ],
+            "art": "bus",
+            "t": "DALI"
+          },
+          {
+            "p": [
+              [
+                45,
+                400
+              ],
+              [
+                70,
+                400
+              ]
+            ],
+            "art": "strom",
+            "t": "230 V"
+          },
+          {
+            "p": [
+              [
+                930,
+                400
+              ],
+              [
+                955,
+                400
+              ],
+              [
+                955,
+                560
+              ]
+            ],
+            "art": "strom",
+            "t": {
+              "de": "Motoren",
+              "fr": "Moteurs"
+            }
+          },
+          {
+            "p": [
+              [
+                930,
+                70
+              ],
+              [
+                955,
+                70
+              ],
+              [
+                955,
+                240
+              ]
+            ],
+            "art": "funk",
+            "t": "WLAN"
+          }
+        ],
+        "texte": [],
+        "plaetze": [
+          {
+            "id": "p1",
+            "x": 150,
+            "y": 70,
+            "t": {
+              "de": "Hausanschluss",
+              "fr": "Raccordement de la maison"
+            }
+          },
+          {
+            "id": "p2",
+            "x": 500,
+            "y": 70,
+            "t": {
+              "de": "Mitte des Verteilers",
+              "fr": "Centre du coffret"
+            }
+          },
+          {
+            "id": "p3",
+            "x": 850,
+            "y": 70,
+            "t": {
+              "de": "Decke Obergeschoss",
+              "fr": "Plafond de l'étage"
+            }
+          },
+          {
+            "id": "p4",
+            "x": 150,
+            "y": 200,
+            "t": {
+              "de": "Medienschrank",
+              "fr": "Armoire multimédia"
+            }
+          },
+          {
+            "id": "p5",
+            "x": 500,
+            "y": 200,
+            "t": {
+              "de": "im Verteiler",
+              "fr": "dans le tableau"
+            }
+          },
+          {
+            "id": "p6",
+            "x": 850,
+            "y": 200,
+            "t": {
+              "de": "Hauseingang",
+              "fr": "Entrée de la maison"
+            }
+          },
+          {
+            "id": "p7",
+            "x": 150,
+            "y": 400,
+            "t": {
+              "de": "Unterverteiler links",
+              "fr": "Tableau, à gauche"
+            }
+          },
+          {
+            "id": "p8",
+            "x": 500,
+            "y": 400,
+            "t": {
+              "de": "Unterverteiler Mitte",
+              "fr": "Tableau, au milieu"
+            }
+          },
+          {
+            "id": "p9",
+            "x": 850,
+            "y": 400,
+            "t": {
+              "de": "Unterverteiler rechts",
+              "fr": "Tableau, à droite"
+            }
+          },
+          {
+            "id": "p10",
+            "x": 500,
+            "y": 540,
+            "t": {
+              "de": "Decke Wohnen",
+              "fr": "Plafond séjour"
+            }
+          }
+        ]
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Internet-Router",
+            "fr": "Routeur Internet"
+          },
+          "platz": "p1",
+          "warum": {
+            "de": "Der Router sitzt am Hausanschluss und verbindet das Heimnetz mit dem Glasfaseranschluss des Anbieters.",
+            "fr": "Le routeur se trouve au point de raccordement de la maison et relie le réseau domestique à l'accès fibre optique de l'opérateur."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Switch mit PoE",
+            "fr": "Switch PoE"
+          },
+          "platz": "p2",
+          "warum": {
+            "de": "Der Switch ist der Sternpunkt des Heimnetzes, an dem alle anderen Netzwerkgeräte hängen.",
+            "fr": "Le switch est le centre de l'étoile du réseau domestique ; tous les autres équipements réseau y sont raccordés."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "WLAN-Access-Point",
+            "fr": "Point d'accès WLAN"
+          },
+          "platz": "p3",
+          "warum": {
+            "de": "Der Access Point hängt per Kabel am Switch und strahlt das WLAN von der Decke aus ab.",
+            "fr": "Le point d'accès est relié par câble au switch et émet le WLAN depuis le plafond."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Visualisierungsserver",
+            "fr": "Serveur de visualisation"
+          },
+          "platz": "p4",
+          "warum": {
+            "de": "Der Server mit der Visualisierung steht im Medienschrank und holt die Busdaten über das LAN.",
+            "fr": "Le serveur de visualisation se trouve dans l'armoire multimédia et récupère les données du bus via le LAN."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "KNX-IP-Router",
+            "fr": "Routeur KNX-IP"
+          },
+          "platz": "p5",
+          "warum": {
+            "de": "Der KNX-IP-Router ist das Bindeglied zwischen Ethernet-Netz und KNX-TP-Linie.",
+            "fr": "Le routeur KNX-IP est le maillon entre le réseau Ethernet et la ligne KNX-TP."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Video-Türstation",
+            "fr": "Portier vidéo"
+          },
+          "platz": "p6",
+          "warum": {
+            "de": "Die Türstation am Eingang hängt mit einem Netzwerkkabel am PoE-Switch.",
+            "fr": "Le portier vidéo à l'entrée est raccordé au switch PoE par un câble réseau."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "KNX-Spannungsversorgung",
+            "fr": "Alimentation KNX"
+          },
+          "platz": "p7",
+          "warum": {
+            "de": "Die Spannungsversorgung speist aus 230 V die Busspannung von etwa 30 V über eine Drossel in die Linie ein.",
+            "fr": "L'alimentation produit à partir du 230 V la tension de bus d'environ 30 V et l'injecte dans la ligne via une self."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "DALI-Gateway",
+            "fr": "Passerelle DALI"
+          },
+          "platz": "p8",
+          "warum": {
+            "de": "Das DALI-Gateway hängt an der KNX-Linie und ist zugleich Master der DALI-Linie zu den Leuchten.",
+            "fr": "La passerelle DALI est raccordée à la ligne KNX et est en même temps maître de la ligne DALI vers les luminaires."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Jalousieaktor 8-fach",
+            "fr": "Actionneur de stores 8 canaux"
+          },
+          "platz": "p9",
+          "warum": {
+            "de": "Der Jalousieaktor erhält seine Befehle über KNX und schaltet über seine Abgänge die Jalousiemotoren.",
+            "fr": "L'actionneur de stores reçoit ses ordres via KNX et commute les moteurs de stores via ses sorties."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "DALI-LED-Betriebsgerät",
+            "fr": "Ballast LED DALI"
+          },
+          "platz": "p10",
+          "warum": {
+            "de": "Das Betriebsgerät in der Leuchte ist Teilnehmer der DALI-Linie und führt die Dimmbefehle aus.",
+            "fr": "Le ballast intégré au luminaire est un abonné de la ligne DALI et exécute les ordres de variation."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Bereichskoppler",
+            "fr": "Coupleur de zone"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Ein Einfamilienhaus kommt mit einer einzigen KNX-Linie aus; Bereiche und damit Bereichskoppler werden nicht gebraucht.",
+            "fr": "Une maison individuelle se contente d'une seule ligne KNX ; des zones, et donc des coupleurs de zone, ne sont pas nécessaires."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Ethernet ist sternförmig über den Switch verdrahtet, die KNX-Linie als Linie oder Baum ohne Ring, DALI hängt als eigene Linie am Gateway.",
+        "fr": "Ethernet est câblé en étoile autour du switch, la ligne KNX en ligne ou en arbre sans boucle, DALI forme une ligne propre raccordée à la passerelle."
+      }
+    },
+    {
+      "id": "s10",
+      "art": "mc",
+      "feld": "signale",
+      "titel": {
+        "de": "Rechnen und entscheiden im KNX-Haus",
+        "fr": "Calculer et décider dans la maison KNX"
+      },
+      "auftrag": {
+        "de": "Beantworte die Fragen zum Neubau. Rechne mit den angegebenen Werten.",
+        "fr": "Réponds aux questions sur la construction neuve. Calcule avec les valeurs indiquées."
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "daten": {
+            "de": "CO₂-Fühler 0–2000 ppm mit Ausgang 0–10 V am KNX-Analogeingang, gemessen 6,2 V",
+            "fr": "Sonde CO₂ 0–2000 ppm avec sortie 0–10 V sur l'entrée analogique KNX, valeur mesurée 6,2 V"
+          },
+          "f": {
+            "de": "Welcher CO₂-Gehalt liegt an?",
+            "fr": "Quelle teneur en CO₂ est mesurée ?"
+          },
+          "a": [
+            {
+              "de": "1240 ppm",
+              "fr": "1240 ppm"
+            },
+            {
+              "de": "620 ppm",
+              "fr": "620 ppm"
+            },
+            {
+              "de": "1050 ppm",
+              "fr": "1050 ppm"
+            },
+            {
+              "de": "2000 ppm",
+              "fr": "2000 ppm"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "6,2 V / 10 V = 0,62; 0,62 · 2000 ppm = 1240 ppm. 1050 ppm erhält, wer fälschlich einen Nullpunkt von 2 V annimmt.",
+            "fr": "6,2 V / 10 V = 0,62 ; 0,62 · 2000 ppm = 1240 ppm. 1050 ppm s'obtient en supposant à tort un point zéro de 2 V."
+          }
+        },
+        {
+          "id": "f2",
+          "daten": {
+            "de": "Windsensor 0–40 m/s mit Ausgang 4–20 mA, gemessen 8 mA",
+            "fr": "Anémomètre 0–40 m/s avec sortie 4–20 mA, valeur mesurée 8 mA"
+          },
+          "f": {
+            "de": "Welche Windgeschwindigkeit wird gemessen?",
+            "fr": "Quelle vitesse de vent est mesurée ?"
+          },
+          "a": [
+            {
+              "de": "10 m/s",
+              "fr": "10 m/s"
+            },
+            {
+              "de": "16 m/s",
+              "fr": "16 m/s"
+            },
+            {
+              "de": "20 m/s",
+              "fr": "20 m/s"
+            },
+            {
+              "de": "8 m/s",
+              "fr": "8 m/s"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "(8 mA − 4 mA) / 16 mA = 0,25; 0,25 · 40 m/s = 10 m/s. Wer den Nullpunkt 4 mA vergisst, rechnet 8/20 · 40 = 16 m/s.",
+            "fr": "(8 mA − 4 mA) / 16 mA = 0,25 ; 0,25 · 40 m/s = 10 m/s. Qui oublie le point zéro 4 mA calcule 8/20 · 40 = 16 m/s."
+          }
+        },
+        {
+          "id": "f3",
+          "daten": {
+            "de": "KNX TP, 9600 bit/s; ein Telegramm mit Quittung belegt den Bus rund 20 ms. Die Zentralfunktion „Alles aus“ sendet nacheinander 24 einzelne Telegramme.",
+            "fr": "KNX TP, 9600 bit/s ; un télégramme avec acquittement occupe le bus environ 20 ms. La fonction centrale « Tout éteindre » envoie l'un après l'autre 24 télégrammes individuels."
+          },
+          "f": {
+            "de": "Wie lange ist der Bus dadurch mindestens belegt?",
+            "fr": "Pendant combien de temps le bus est-il occupé au minimum ?"
+          },
+          "a": [
+            {
+              "de": "0,48 s",
+              "fr": "0,48 s"
+            },
+            {
+              "de": "0,24 s",
+              "fr": "0,24 s"
+            },
+            {
+              "de": "4,8 s",
+              "fr": "4,8 s"
+            },
+            {
+              "de": "20 ms",
+              "fr": "20 ms"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "24 · 20 ms = 480 ms = 0,48 s. Eine einzige gemeinsame Gruppenadresse würde mit einem Telegramm von 20 ms auskommen.",
+            "fr": "24 · 20 ms = 480 ms = 0,48 s. Une seule adresse de groupe commune suffirait avec un télégramme de 20 ms."
+          }
+        },
+        {
+          "id": "f4",
+          "daten": {
+            "de": "Analogeingang des Lüftungsgeräts: 0–10 V, Analog-Digital-Umsetzer mit 12 bit",
+            "fr": "Entrée analogique de la centrale de ventilation : 0–10 V, convertisseur analogique-numérique 12 bit"
+          },
+          "f": {
+            "de": "Wie groß ist ein Auflösungsschritt?",
+            "fr": "Quelle est la valeur d'un pas de résolution ?"
+          },
+          "a": [
+            {
+              "de": "2,4 mV",
+              "fr": "2,4 mV"
+            },
+            {
+              "de": "9,8 mV",
+              "fr": "9,8 mV"
+            },
+            {
+              "de": "39 mV",
+              "fr": "39 mV"
+            },
+            {
+              "de": "0,83 V",
+              "fr": "0,83 V"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "12 bit ergeben 2¹² = 4096 Stufen; 10 V / 4096 = 2,44 mV. 9,8 mV gilt für 10 bit, 39 mV für 8 bit, 0,83 V entsteht durch die falsche Rechnung 10 V / 12.",
+            "fr": "12 bit donnent 2¹² = 4096 pas ; 10 V / 4096 = 2,44 mV. 9,8 mV correspond à 10 bit, 39 mV à 8 bit, 0,83 V résulte du calcul erroné 10 V / 12."
+          }
+        },
+        {
+          "id": "f5",
+          "f": {
+            "de": "Welcher Regler passt für die Einzelraumregelung der Fußbodenheizung mit elektrothermischen Stellantrieben am besten?",
+            "fr": "Quel régulateur convient le mieux à la régulation pièce par pièce du plancher chauffant avec servomoteurs électrothermiques ?"
+          },
+          "a": [
+            {
+              "de": "PI-Regler mit PWM-Ausgang auf die Stellantriebe",
+              "fr": "Régulateur PI avec sortie MLI vers les servomoteurs"
+            },
+            {
+              "de": "Zweipunktregler ohne Hysterese",
+              "fr": "Régulateur tout ou rien sans hystérésis"
+            },
+            {
+              "de": "P-Regler mit großer Verstärkung",
+              "fr": "Régulateur P avec gain élevé"
+            },
+            {
+              "de": "PID-Regler mit großem D-Anteil",
+              "fr": "Régulateur PID avec forte composante D"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Die Estrichmasse macht die Strecke sehr träge: Ein Zweipunktregler würde stark überschwingen, ein P-Regler eine bleibende Abweichung lassen, und ein D-Anteil bringt bei der langsamen Temperatur nichts. Der PI-Regler regelt ohne bleibende Abweichung, seine stetige Stellgröße wird als Pulsweitenmodulation auf die Stellantriebe gegeben.",
+            "fr": "La masse de la chape rend le système réglé très lent : un régulateur tout ou rien provoquerait de forts dépassements, un régulateur P laisserait un écart permanent, et une composante D n'apporte rien face à une température qui varie lentement. Le régulateur PI régule sans écart permanent ; sa grandeur réglante continue est transmise aux servomoteurs en modulation de largeur d'impulsion."
+          }
+        },
+        {
+          "id": "f6",
+          "f": {
+            "de": "Zu welcher Ebene der Gebäudeautomation gehört die Visualisierung mit Trendkurven und Störmeldungen auf dem Tablet?",
+            "fr": "À quel niveau de l'automatisation du bâtiment appartient la visualisation avec courbes de tendance et messages de défaut sur tablette ?"
+          },
+          "a": [
+            {
+              "de": "Managementebene",
+              "fr": "Niveau gestion"
+            },
+            {
+              "de": "Automationsebene",
+              "fr": "Niveau automatisation"
+            },
+            {
+              "de": "Feldebene",
+              "fr": "Niveau terrain"
+            },
+            {
+              "de": "Bitübertragungsschicht",
+              "fr": "Couche physique"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Bedienen, Beobachten, Archivieren und Melden sind Aufgaben der Managementebene; die Bitübertragungsschicht ist ein Begriff des OSI-Modells und keine Ebene der Gebäudeautomation.",
+            "fr": "Commander, observer, archiver et signaler sont des tâches du niveau gestion ; la couche physique est une notion du modèle OSI et non un niveau de l'automatisation du bâtiment."
+          }
+        },
+        {
+          "id": "f7",
+          "f": {
+            "de": "Mit welcher Leitung werden die DALI-Downlights im Wohnbereich sinnvoll angeschlossen?",
+            "fr": "Avec quel câble raccorde-t-on judicieusement les downlights DALI du séjour ?"
+          },
+          "a": [
+            {
+              "de": "NYM-J 5×1,5 mm² (L, N, PE und die beiden DALI-Adern)",
+              "fr": "Câble NYM-J 5×1,5 mm² (L, N, PE et les deux fils DALI)"
+            },
+            {
+              "de": "J-Y(St)Y 2×2×0,8 für alles",
+              "fr": "Câble J-Y(St)Y 2×2×0,8 pour tout"
+            },
+            {
+              "de": "Cat-6-Netzwerkleitung",
+              "fr": "Câble réseau Cat 6"
+            },
+            {
+              "de": "Koaxialkabel",
+              "fr": "Câble coaxial"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Die DALI-Steuerleitung ist basisisoliert und darf in derselben Mantelleitung wie die Netzspannung geführt werden; mit einer fünfadrigen Leitung kommen Energie und Steuerung gemeinsam an die Leuchte.",
+            "fr": "Les conducteurs de commande DALI ne disposent que d'une isolation principale (pas de TBTS) et peuvent donc passer dans le même câble que la tension du réseau ; avec un câble à cinq conducteurs, l'énergie et la commande arrivent ensemble au luminaire."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Bei 4–20 mA immer zuerst den Nullpunkt 4 mA abziehen und durch die Spanne 16 mA teilen.",
+        "fr": "En 4–20 mA, toujours soustraire d'abord le point zéro 4 mA et diviser par l'étendue 16 mA."
+      }
+    }
+  ]
+}

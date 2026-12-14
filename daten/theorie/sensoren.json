@@ -1,0 +1,1055 @@
+{
+  "id": "sensoren",
+  "feld": "sensorik",
+  "titel": {
+    "de": "Sensoren",
+    "fr": "Capteurs"
+  },
+  "kurz": {
+    "de": "Temperatur, Licht, Präsenz, Luftqualität, Druck, Füllstand, Sicherheit und Energie: Messprinzipien, Kennlinien und Anschluss.",
+    "fr": "Température, lumière, présence, qualité de l'air, pression, niveau de remplissage, sécurité et énergie : principes de mesure, caractéristiques et raccordement."
+  },
+  "fragen": [
+    {
+      "id": "sen-001",
+      "stufe": 1,
+      "f": {
+        "de": "Wie verhält sich der Widerstand eines NTC bei steigender Temperatur?",
+        "fr": "Comment se comporte la résistance d'une NTC lorsque la température augmente ?"
+      },
+      "a": [
+        {
+          "de": "Er sinkt.",
+          "fr": "Elle diminue."
+        },
+        {
+          "de": "Er steigt linear.",
+          "fr": "Elle augmente linéairement."
+        },
+        {
+          "de": "Er bleibt gleich.",
+          "fr": "Elle reste constante."
+        },
+        {
+          "de": "Er springt bei einer festen Temperatur auf unendlich.",
+          "fr": "Elle passe à l'infini à une température fixe."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "NTC heißt Negative Temperature Coefficient: warm bedeutet weniger Ohm. Die Kennlinie ist stark nichtlinear.",
+        "fr": "NTC signifie Negative Temperature Coefficient : chaud signifie moins d'ohms. La caractéristique est fortement non linéaire."
+      }
+    },
+    {
+      "id": "sen-002",
+      "stufe": 1,
+      "f": {
+        "de": "Wofür wird ein PTC-Kaltleiter in der Praxis häufig eingesetzt?",
+        "fr": "À quoi sert fréquemment une PTC en pratique ?"
+      },
+      "a": [
+        {
+          "de": "Als Temperaturüberwachung in Motorwicklungen (Motorschutz)",
+          "fr": "Comme surveillance de température dans les enroulements de moteur (protection moteur)"
+        },
+        {
+          "de": "Als genauer Fühler für die Vorlauftemperatur nach Norm",
+          "fr": "Comme sonde précise de température de départ conforme à la norme"
+        },
+        {
+          "de": "Als Helligkeitssensor",
+          "fr": "Comme capteur de luminosité"
+        },
+        {
+          "de": "Zur Messung der Luftfeuchte",
+          "fr": "Pour mesurer l'humidité de l'air"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der PTC steigt bei seiner Nenntemperatur sprunghaft im Widerstand an und eignet sich daher als Grenzwertgeber, z. B. im Motor.",
+        "fr": "La PTC voit sa résistance augmenter de façon brutale à sa température nominale, ce qui la rend adaptée comme détecteur de seuil, p. ex. dans un moteur."
+      }
+    },
+    {
+      "id": "sen-003",
+      "stufe": 1,
+      "f": {
+        "de": "Was bedeutet die Bezeichnung Pt100?",
+        "fr": "Que désigne la dénomination Pt100 ?"
+      },
+      "a": [
+        {
+          "de": "Platin-Messwiderstand mit 100 Ω bei 0 °C",
+          "fr": "Résistance de mesure en platine de 100 Ω à 0 °C"
+        },
+        {
+          "de": "Platin-Fühler für Temperaturen bis 100 °C",
+          "fr": "Sonde platine pour températures jusqu'à 100 °C"
+        },
+        {
+          "de": "Fühler mit 100 Ω bei 20 °C",
+          "fr": "Sonde avec 100 Ω à 20 °C"
+        },
+        {
+          "de": "Fühler mit einer Empfindlichkeit von 100 mV/K",
+          "fr": "Sonde avec une sensibilité de 100 mV/K"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Pt steht für Platin, 100 für den Nennwiderstand 100 Ω bei 0 °C. Der Pt1000 hat 1000 Ω bei 0 °C.",
+        "fr": "Pt signifie platine, 100 la résistance nominale de 100 Ω à 0 °C. La Pt1000 a 1000 Ω à 0 °C."
+      }
+    },
+    {
+      "id": "sen-004",
+      "stufe": 3,
+      "f": {
+        "de": "Welchen Widerstand hat ein Pt100 bei 50 °C (Temperaturkoeffizient etwa 0,385 Ω/K)?",
+        "fr": "Quelle résistance a une Pt100 à 50 °C (coefficient de température environ 0,385 Ω/K) ?"
+      },
+      "a": [
+        "119,3 Ω",
+        "150 Ω",
+        "100 Ω",
+        "138,5 Ω"
+      ],
+      "r": 0,
+      "e": {
+        "de": "R = 100 Ω + 50 K · 0,385 Ω/K = 100 Ω + 19,25 Ω ≈ 119,3 Ω.",
+        "fr": "R = 100 Ω + 50 K · 0,385 Ω/K = 100 Ω + 19,25 Ω ≈ 119,3 Ω."
+      }
+    },
+    {
+      "id": "sen-005",
+      "stufe": 2,
+      "f": {
+        "de": "In einer Schwimmbad-Wasseraufbereitung werden mehrere Messzellen eingesetzt. Welche Zuordnung ist richtig?",
+        "fr": "Dans un traitement d'eau de piscine, plusieurs cellules de mesure sont utilisées. Quelle association est correcte ?"
+      },
+      "a": [
+        {
+          "de": "pH-Elektrode: Säuregrad; Redox-Elektrode: Desinfektionswirkung in mV; Chlor-Messzelle: freies Chlor in mg/l",
+          "fr": "Électrode pH : acidité ; électrode redox : effet désinfectant en mV ; cellule chlore : chlore libre en mg/l"
+        },
+        {
+          "de": "pH-Elektrode: freies Chlor; Redox-Elektrode: Wassertemperatur; Chlor-Messzelle: Säuregrad",
+          "fr": "Électrode pH : chlore libre ; électrode redox : température de l'eau ; cellule chlore : acidité"
+        },
+        {
+          "de": "pH-Elektrode: Leitfähigkeit; Redox-Elektrode: Füllstand; Chlor-Messzelle: Trübung",
+          "fr": "Électrode pH : conductivité ; électrode redox : niveau de remplissage ; cellule chlore : turbidité"
+        },
+        {
+          "de": "Alle drei messen dasselbe und dienen nur der Redundanz.",
+          "fr": "Les trois mesurent la même chose et servent uniquement à la redondance."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "pH (Sollbereich etwa 7,0 bis 7,4), Redoxspannung in mV und freies Chlor in mg/l ergänzen sich. Die Messzellen altern und müssen regelmäßig kalibriert werden.",
+        "fr": "Le pH (domaine de consigne environ 7,0 à 7,4), la tension redox en mV et le chlore libre en mg/l se complètent. Les cellules de mesure vieillissent et doivent être étalonnées régulièrement."
+      }
+    },
+    {
+      "id": "sen-006",
+      "stufe": 2,
+      "f": {
+        "de": "Ein Wärmemengenzähler im Heizkreis erfasst die gelieferte Wärme. Was muss er dafür messen?",
+        "fr": "Un compteur de chaleur dans le circuit de chauffage mesure la chaleur fournie. Que doit-il mesurer pour cela ?"
+      },
+      "a": [
+        {
+          "de": "Den Durchfluss sowie die Vorlauf- und die Rücklauftemperatur",
+          "fr": "Le débit ainsi que la température de départ et la température de retour"
+        },
+        {
+          "de": "Nur die Vorlauftemperatur",
+          "fr": "Uniquement la température de départ"
+        },
+        {
+          "de": "Den Druck im Heizkreis und die Außentemperatur",
+          "fr": "La pression dans le circuit de chauffage et la température extérieure"
+        },
+        {
+          "de": "Die elektrische Leistung der Pumpe",
+          "fr": "La puissance électrique de la pompe"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Wärme = Volumenstrom · Temperaturdifferenz · Wärmekapazität. Der Durchfluss wird z. B. mit Ultraschall oder einem Flügelrad gemessen, die Temperaturen mit zwei gepaarten Pt1000.",
+        "fr": "Chaleur = débit volumique · différence de température · capacité thermique. Le débit est mesuré p. ex. par ultrasons ou par une turbine, les températures par deux sondes Pt1000 appariées."
+      }
+    },
+    {
+      "id": "sen-007",
+      "stufe": 3,
+      "daten": {
+        "de": "Pt100 in Zweileitertechnik, jede der beiden Adern hat 0,5 Ω",
+        "fr": "Pt100 en technique 2 fils, chacun des deux conducteurs a 0,5 Ω"
+      },
+      "f": {
+        "de": "Welchen Messfehler verursacht die Leitung etwa?",
+        "fr": "Quelle erreur de mesure la ligne provoque-t-elle environ ?"
+      },
+      "a": [
+        {
+          "de": "Etwa 2,6 K zu warm",
+          "fr": "Environ 2,6 K trop chaud"
+        },
+        {
+          "de": "Etwa 1,3 K zu warm",
+          "fr": "Environ 1,3 K trop chaud"
+        },
+        {
+          "de": "Etwa 2,6 K zu kalt",
+          "fr": "Environ 2,6 K trop froid"
+        },
+        {
+          "de": "Kein Fehler, die Leitung ist zu kurz",
+          "fr": "Aucune erreur, la ligne est trop courte"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Beide Adern liegen in Reihe: 2 · 0,5 Ω = 1 Ω zusätzlich. 1 Ω / 0,385 Ω/K ≈ 2,6 K; mehr Widerstand bedeutet höhere angezeigte Temperatur.",
+        "fr": "Les deux conducteurs sont en série : 2 · 0,5 Ω = 1 Ω supplémentaire. 1 Ω / 0,385 Ω/K ≈ 2,6 K ; une résistance plus élevée donne une température affichée plus haute."
+      }
+    },
+    {
+      "id": "sen-008",
+      "stufe": 2,
+      "f": {
+        "de": "Warum wird ein Pt100 bei genauen Messungen in Drei- oder Vierleitertechnik angeschlossen?",
+        "fr": "Pourquoi une Pt100 est-elle raccordée en technique 3 fils ou 4 fils pour les mesures précises ?"
+      },
+      "a": [
+        {
+          "de": "Damit der Widerstand der Zuleitung ausgeglichen bzw. nicht mitgemessen wird",
+          "fr": "Pour que la résistance des conducteurs de raccordement soit compensée ou ne soit pas mesurée"
+        },
+        {
+          "de": "Damit der Fühler schneller reagiert",
+          "fr": "Pour que la sonde réponde plus vite"
+        },
+        {
+          "de": "Weil der Pt100 drei Messelemente enthält",
+          "fr": "Parce que la Pt100 contient trois éléments de mesure"
+        },
+        {
+          "de": "Damit der Fühler auch ohne Versorgung arbeitet",
+          "fr": "Pour que la sonde fonctionne aussi sans alimentation"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Beim Dreileiter wird der Leitungswiderstand kompensiert, beim Vierleiter fließt der Messstrom über zwei Adern und die Spannung wird stromlos über die anderen zwei gemessen.",
+        "fr": "En 3 fils, la résistance de ligne est compensée ; en 4 fils, le courant de mesure circule dans deux conducteurs et la tension est mesurée sans courant par les deux autres."
+      }
+    },
+    {
+      "id": "sen-009",
+      "stufe": 2,
+      "f": {
+        "de": "Wie arbeitet ein Thermoelement?",
+        "fr": "Comment fonctionne un thermocouple ?"
+      },
+      "a": [
+        {
+          "de": "Zwei verschiedene Metalle erzeugen an ihrer Verbindungsstelle eine kleine temperaturabhängige Spannung.",
+          "fr": "Deux métaux différents génèrent à leur point de jonction une petite tension dépendant de la température."
+        },
+        {
+          "de": "Ein Platinwiderstand ändert seinen Wert mit der Temperatur.",
+          "fr": "Une résistance en platine voit sa valeur varier avec la température."
+        },
+        {
+          "de": "Ein Halbleiter leitet bei Wärme besser.",
+          "fr": "Un semi-conducteur conduit mieux quand il est chaud."
+        },
+        {
+          "de": "Ein Bimetall biegt sich und schließt einen Kontakt.",
+          "fr": "Un bilame se courbe et ferme un contact."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Das Thermoelement liefert eine Thermospannung im Millivoltbereich und eignet sich für hohe Temperaturen, etwa im Brennraum.",
+        "fr": "Le thermocouple fournit une tension thermoélectrique de l'ordre du millivolt et convient aux températures élevées, par exemple dans la chambre de combustion."
+      }
+    },
+    {
+      "id": "sen-010",
+      "stufe": 1,
+      "f": {
+        "de": "Wie reagiert ein LDR (Fotowiderstand) auf zunehmende Helligkeit?",
+        "fr": "Comment réagit une cellule LDR (résistance photoconductrice) lorsque la luminosité augmente ?"
+      },
+      "a": [
+        {
+          "de": "Sein Widerstand sinkt.",
+          "fr": "Sa résistance diminue."
+        },
+        {
+          "de": "Sein Widerstand steigt.",
+          "fr": "Sa résistance augmente."
+        },
+        {
+          "de": "Er erzeugt eine Spannung.",
+          "fr": "Elle génère une tension."
+        },
+        {
+          "de": "Er reagiert nur auf Infrarot von Personen.",
+          "fr": "Elle ne réagit qu'aux infrarouges émis par les personnes."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Licht setzt im Halbleiter Ladungsträger frei, der LDR leitet besser. Er ist träge und wird heute oft durch Fotodioden ersetzt.",
+        "fr": "La lumière libère des porteurs de charge dans le semi-conducteur, la LDR conduit mieux. Elle est lente et est aujourd'hui souvent remplacée par des photodiodes."
+      }
+    },
+    {
+      "id": "sen-011",
+      "stufe": 1,
+      "f": {
+        "de": "Worauf reagiert ein passiver Infrarot-Bewegungsmelder (PIR)?",
+        "fr": "Sur quoi réagit un détecteur de mouvement passif infrarouge (PIR) ?"
+      },
+      "a": [
+        {
+          "de": "Auf die Änderung der Wärmestrahlung, wenn sich eine warme Person durch seine Erfassungszonen bewegt",
+          "fr": "Sur la variation du rayonnement thermique lorsqu'une personne chaude se déplace dans ses zones de détection"
+        },
+        {
+          "de": "Auf reflektierte Funkwellen, die er selbst aussendet",
+          "fr": "Sur les ondes radio réfléchies qu'il émet lui-même"
+        },
+        {
+          "de": "Auf Geräusche im Raum",
+          "fr": "Sur les bruits dans la pièce"
+        },
+        {
+          "de": "Auf die CO2-Konzentration",
+          "fr": "Sur la concentration de CO2"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der PIR sendet nichts aus (passiv) und erkennt Temperaturunterschiede in Bewegung. Eine ruhig sitzende Person erkennt er schlecht.",
+        "fr": "Le PIR n'émet rien (passif) et détecte les différences de température en mouvement. Une personne assise immobile est mal détectée."
+      }
+    },
+    {
+      "id": "sen-012",
+      "stufe": 2,
+      "f": {
+        "de": "Was unterscheidet einen Präsenzmelder von einem einfachen Bewegungsmelder?",
+        "fr": "Qu'est-ce qui distingue un détecteur de présence d'un simple détecteur de mouvement ?"
+      },
+      "a": [
+        {
+          "de": "Er ist so empfindlich, dass er auch kleine Bewegungen sitzender Personen erkennt, und misst meist zusätzlich die Helligkeit.",
+          "fr": "Il est assez sensible pour détecter aussi les petits mouvements d'une personne assise, et mesure généralement en plus la luminosité."
+        },
+        {
+          "de": "Er arbeitet nur im Freien.",
+          "fr": "Il ne fonctionne qu'à l'extérieur."
+        },
+        {
+          "de": "Er kann nur Licht schalten, keine Heizung.",
+          "fr": "Il ne peut commuter que l'éclairage, pas le chauffage."
+        },
+        {
+          "de": "Er erkennt Personen am Gewicht.",
+          "fr": "Il reconnaît les personnes par leur poids."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Präsenzmelder erfassen Schreibbewegungen am Arbeitsplatz und werten die Mischlichtmessung für Konstantlicht aus.",
+        "fr": "Les détecteurs de présence captent les mouvements d'écriture au poste de travail et évaluent la mesure de lumière mixte pour l'éclairage constant."
+      }
+    },
+    {
+      "id": "sen-013",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Eigenschaft hat ein HF-Bewegungsmelder (Radar)?",
+        "fr": "Quelle caractéristique présente un détecteur de mouvement HF (radar) ?"
+      },
+      "a": [
+        {
+          "de": "Er sendet selbst Hochfrequenz aus und kann auch durch dünne Wände und Glas hindurch erfassen.",
+          "fr": "Il émet lui-même des ondes haute fréquence et peut détecter à travers des parois minces et du verre."
+        },
+        {
+          "de": "Er braucht Sichtkontakt zu einer warmen Person.",
+          "fr": "Il a besoin d'un contact visuel avec une personne chaude."
+        },
+        {
+          "de": "Er reagiert nur auf Temperaturänderungen.",
+          "fr": "Il ne réagit qu'aux variations de température."
+        },
+        {
+          "de": "Er arbeitet ohne jede Energieversorgung.",
+          "fr": "Il fonctionne sans aucune alimentation."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der HF-Melder wertet den Dopplereffekt reflektierter Wellen aus. Das Durchdringen leichter Wände kann zu Fehlauslösungen aus dem Nachbarraum führen.",
+        "fr": "Le détecteur HF évalue l'effet Doppler des ondes réfléchies. La traversée de cloisons légères peut entraîner des déclenchements intempestifs depuis la pièce voisine."
+      }
+    },
+    {
+      "id": "sen-014",
+      "stufe": 2,
+      "f": {
+        "de": "Nach welchem Prinzip messen übliche CO2-Fühler für die Lüftung?",
+        "fr": "Selon quel principe mesurent les capteurs de CO2 courants pour la ventilation ?"
+      },
+      "a": [
+        {
+          "de": "NDIR: CO2 absorbiert Infrarotlicht einer bestimmten Wellenlänge, gemessen wird die Abschwächung.",
+          "fr": "NDIR : le CO2 absorbe la lumière infrarouge d'une longueur d'onde déterminée, on mesure l'affaiblissement."
+        },
+        {
+          "de": "Ein beheizter Metalloxid-Sensor reagiert auf alle flüchtigen organischen Stoffe.",
+          "fr": "Un capteur d'oxyde métallique chauffé réagit à tous les composés organiques volatils."
+        },
+        {
+          "de": "Ein Kondensator ändert seine Kapazität mit dem CO2-Gehalt.",
+          "fr": "Un condensateur modifie sa capacité en fonction de la teneur en CO2."
+        },
+        {
+          "de": "Ein Streulichtsensor zählt CO2-Teilchen.",
+          "fr": "Un capteur de lumière diffuse compte les particules de CO2."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der nichtdispersive Infrarotsensor misst gezielt CO2. Ein Metalloxid-Sensor misst dagegen VOC als Mischsignal.",
+        "fr": "Le capteur infrarouge non dispersif mesure spécifiquement le CO2. Un capteur à oxyde métallique mesure en revanche les COV sous forme de signal mixte."
+      }
+    },
+    {
+      "id": "sen-015",
+      "stufe": 2,
+      "f": {
+        "de": "Was misst ein VOC-Sensor?",
+        "fr": "Que mesure un capteur de COV ?"
+      },
+      "a": [
+        {
+          "de": "Flüchtige organische Verbindungen (Gerüche, Ausdünstungen) als Summensignal",
+          "fr": "Composés organiques volatils (odeurs, dégazages) sous forme de signal global"
+        },
+        {
+          "de": "Genau die CO2-Konzentration in ppm",
+          "fr": "Exactement la concentration de CO2 en ppm"
+        },
+        {
+          "de": "Den Feinstaub in µg/m³",
+          "fr": "Les poussières fines en µg/m³"
+        },
+        {
+          "de": "Die relative Luftfeuchte",
+          "fr": "L'humidité relative de l'air"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "VOC-Sensoren reagieren auf viele Stoffe zugleich und liefern einen Luftqualitätsindex, keinen genauen Wert eines einzelnen Gases.",
+        "fr": "Les capteurs de COV réagissent à de nombreuses substances à la fois et fournissent un indice de qualité de l'air, pas une valeur exacte d'un gaz individuel."
+      }
+    },
+    {
+      "id": "sen-016",
+      "stufe": 1,
+      "f": {
+        "de": "Wie messen übliche Feuchtefühler die relative Luftfeuchte?",
+        "fr": "Comment les sondes d'humidité courantes mesurent-elles l'humidité relative de l'air ?"
+      },
+      "a": [
+        {
+          "de": "Kapazitiv: Ein Polymer zwischen zwei Elektroden nimmt Wasser auf und ändert die Kapazität.",
+          "fr": "De manière capacitive : un polymère entre deux électrodes absorbe de l'eau et modifie la capacité."
+        },
+        {
+          "de": "Mit einem Schwimmer im Kondenswasser",
+          "fr": "Avec un flotteur dans les condensats"
+        },
+        {
+          "de": "Über die Wärmestrahlung der Luft",
+          "fr": "Par le rayonnement thermique de l'air"
+        },
+        {
+          "de": "Mit einem Reedkontakt",
+          "fr": "Avec un contact Reed"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Das Dielektrikum des Sensors nimmt je nach Luftfeuchte Wasser auf; die Kapazität ändert sich und wird in ein Signal umgeformt.",
+        "fr": "Le diélectrique du capteur absorbe de l'eau selon l'humidité de l'air ; la capacité varie et est convertie en signal."
+      }
+    },
+    {
+      "id": "sen-017",
+      "stufe": 2,
+      "f": {
+        "de": "Warum wird bei Kühldecken die Taupunkttemperatur überwacht?",
+        "fr": "Pourquoi surveille-t-on la température de point de rosée dans les plafonds refroidissants ?"
+      },
+      "a": [
+        {
+          "de": "Unterschreitet die Oberfläche den Taupunkt der Raumluft, bildet sich Kondenswasser; der Taupunktwächter sperrt dann die Kühlung.",
+          "fr": "Si la surface descend sous le point de rosée de l'air ambiant, de la condensation se forme ; le détecteur de point de rosée bloque alors le refroidissement."
+        },
+        {
+          "de": "Damit die Decke nicht zu warm wird",
+          "fr": "Pour que le plafond ne devienne pas trop chaud"
+        },
+        {
+          "de": "Weil der Taupunkt die CO2-Konzentration anzeigt",
+          "fr": "Parce que le point de rosée indique la concentration de CO2"
+        },
+        {
+          "de": "Damit die Pumpe nicht trocken läuft",
+          "fr": "Pour que la pompe ne fonctionne pas à sec"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der Taupunkt hängt von Temperatur und Feuchte ab. Kalte Flächen darunter beschlagen, Wasser tropft und schadet der Bausubstanz.",
+        "fr": "Le point de rosée dépend de la température et de l'humidité. Les surfaces plus froides que lui se couvrent de buée, l'eau goutte et endommage le bâti."
+      }
+    },
+    {
+      "id": "sen-018",
+      "stufe": 1,
+      "f": {
+        "de": "Wozu dient ein Differenzdruckwächter an einem Luftfilter einer Lüftungsanlage?",
+        "fr": "À quoi sert un pressostat différentiel sur un filtre d'air d'une installation de ventilation ?"
+      },
+      "a": [
+        {
+          "de": "Er meldet, wenn der Druckverlust über dem Filter zu groß wird, also der Filter verschmutzt ist.",
+          "fr": "Il signale quand la perte de charge sur le filtre devient trop grande, c'est-à-dire que le filtre est encrassé."
+        },
+        {
+          "de": "Er misst den Luftdruck draußen für die Wetterstation.",
+          "fr": "Il mesure la pression d'air extérieure pour la station météo."
+        },
+        {
+          "de": "Er regelt die Drehzahl des Ventilators direkt.",
+          "fr": "Il régule directement la vitesse du ventilateur."
+        },
+        {
+          "de": "Er misst die Luftfeuchte im Kanal.",
+          "fr": "Il mesure l'humidité de l'air dans la gaine."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Ein zugesetzter Filter erhöht den Druckunterschied zwischen vorher und nachher. Der Wächter gibt dann eine Wartungsmeldung.",
+        "fr": "Un filtre colmaté augmente la différence de pression entre l'amont et l'aval. Le pressostat émet alors un message de maintenance."
+      }
+    },
+    {
+      "id": "sen-019",
+      "stufe": 3,
+      "daten": {
+        "de": "Hydrostatischer Füllstandssensor am Boden eines Wassertanks, gemessen 0,25 bar (1 m Wassersäule ≈ 0,1 bar)",
+        "fr": "Sonde de niveau hydrostatique au fond d'un réservoir d'eau, valeur mesurée 0,25 bar (1 m de colonne d'eau ≈ 0,1 bar)"
+      },
+      "f": {
+        "de": "Wie hoch steht das Wasser etwa?",
+        "fr": "À quelle hauteur se trouve approximativement l'eau ?"
+      },
+      "a": [
+        "2,5 m",
+        "0,25 m",
+        "25 m",
+        "4 m"
+      ],
+      "r": 0,
+      "e": {
+        "de": "0,25 bar / 0,1 bar je m = 2,5 m. Genauer: 1 m Wasser ≈ 0,098 bar, also rund 2,55 m.",
+        "fr": "0,25 bar / 0,1 bar par m = 2,5 m. Plus précisément : 1 m d'eau ≈ 0,098 bar, soit environ 2,55 m."
+      }
+    },
+    {
+      "id": "sen-020",
+      "stufe": 3,
+      "f": {
+        "de": "Ein Ultraschallsensor misst eine Laufzeit von 10 ms für Hin- und Rückweg (Schallgeschwindigkeit 343 m/s). Wie weit ist das Hindernis entfernt?",
+        "fr": "Un capteur à ultrasons mesure un temps de propagation de 10 ms pour l'aller-retour (vitesse du son 343 m/s). À quelle distance se trouve l'obstacle ?"
+      },
+      "a": [
+        "1,72 m",
+        "3,43 m",
+        "0,86 m",
+        "34,3 m"
+      ],
+      "r": 0,
+      "e": {
+        "de": "Weg insgesamt: 343 m/s · 0,01 s = 3,43 m. Der Schall läuft hin und zurück: 3,43 m / 2 ≈ 1,72 m.",
+        "fr": "Distance totale : 343 m/s · 0,01 s = 3,43 m. Le son va et revient : 3,43 m / 2 ≈ 1,72 m."
+      }
+    },
+    {
+      "id": "sen-021",
+      "stufe": 3,
+      "daten": {
+        "de": "Ultraschall-Füllstandssensor 3,0 m über dem Tankboden, Echo-Laufzeit 7 ms, Schallgeschwindigkeit 343 m/s",
+        "fr": "Capteur de niveau à ultrasons à 3,0 m au-dessus du fond du réservoir, temps de propagation de l'écho 7 ms, vitesse du son 343 m/s"
+      },
+      "f": {
+        "de": "Wie hoch ist der Füllstand?",
+        "fr": "Quel est le niveau de remplissage ?"
+      },
+      "a": [
+        "1,8 m",
+        "1,2 m",
+        "2,4 m",
+        "0,6 m"
+      ],
+      "r": 0,
+      "e": {
+        "de": "Abstand zur Oberfläche: 343 m/s · 0,007 s / 2 ≈ 1,2 m. Füllstand: 3,0 m − 1,2 m = 1,8 m. 1,2 m ist der Abstand, nicht der Füllstand.",
+        "fr": "Distance à la surface : 343 m/s · 0,007 s / 2 ≈ 1,2 m. Niveau de remplissage : 3,0 m − 1,2 m = 1,8 m. 1,2 m est la distance, pas le niveau de remplissage."
+      }
+    },
+    {
+      "id": "sen-022",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Verfahren liefern einen stetigen Füllstandswert? Mehrere Antworten sind richtig.",
+        "fr": "Quels procédés fournissent une valeur de niveau continue ? Plusieurs réponses sont correctes."
+      },
+      "a": [
+        {
+          "de": "Hydrostatischer Drucksensor am Behälterboden",
+          "fr": "Capteur de pression hydrostatique au fond du réservoir"
+        },
+        {
+          "de": "Ultraschallsensor über der Oberfläche",
+          "fr": "Capteur à ultrasons au-dessus de la surface"
+        },
+        {
+          "de": "Kapazitive Stabsonde",
+          "fr": "Sonde capacitive à tige"
+        },
+        {
+          "de": "Schwimmerschalter",
+          "fr": "Interrupteur à flotteur"
+        }
+      ],
+      "r": [
+        0,
+        1,
+        2
+      ],
+      "e": {
+        "de": "Druck, Laufzeit und Kapazität ändern sich stetig mit der Füllhöhe. Der Schwimmerschalter meldet nur das Erreichen eines Niveaus (Grenzwert).",
+        "fr": "La pression, le temps de vol et la capacité varient continûment avec la hauteur de liquide. L'interrupteur à flotteur signale uniquement l'atteinte d'un niveau (valeur limite)."
+      }
+    },
+    {
+      "id": "sen-023",
+      "stufe": 1,
+      "f": {
+        "de": "Welcher Näherungsschalter erkennt nur metallische Gegenstände?",
+        "fr": "Quel capteur de proximité ne détecte que les objets métalliques ?"
+      },
+      "a": [
+        {
+          "de": "Induktiver Näherungsschalter",
+          "fr": "Capteur de proximité inductif"
+        },
+        {
+          "de": "Kapazitiver Näherungsschalter",
+          "fr": "Capteur de proximité capacitif"
+        },
+        {
+          "de": "Optischer Lichttaster",
+          "fr": "Détecteur photoélectrique à réflexion directe"
+        },
+        {
+          "de": "Ultraschallsensor",
+          "fr": "Capteur à ultrasons"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der induktive Sensor baut ein Wechselfeld auf, das von Metall bedämpft wird. Der kapazitive erkennt auch Kunststoff, Holz und Flüssigkeiten.",
+        "fr": "Le capteur inductif génère un champ alternatif qui est atténué par le métal. Le capacitif détecte aussi le plastique, le bois et les liquides."
+      }
+    },
+    {
+      "id": "sen-024",
+      "stufe": 1,
+      "f": {
+        "de": "Wie wird ein Reedkontakt betätigt?",
+        "fr": "Comment un contact reed est-il actionné ?"
+      },
+      "a": [
+        {
+          "de": "Durch ein Magnetfeld, z. B. einen Magneten im Fensterflügel",
+          "fr": "Par un champ magnétique, p. ex. un aimant dans le battant de fenêtre"
+        },
+        {
+          "de": "Durch Licht",
+          "fr": "Par la lumière"
+        },
+        {
+          "de": "Durch Wärme",
+          "fr": "Par la chaleur"
+        },
+        {
+          "de": "Durch Druck auf eine Membran",
+          "fr": "Par pression sur une membrane"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Zwei ferromagnetische Kontaktzungen in einem Glasröhrchen schließen im Magnetfeld. Darum ist er der typische Fenster- und Türkontakt.",
+        "fr": "Deux lames de contact ferromagnétiques dans un tube de verre se ferment sous l'effet du champ magnétique. C'est pourquoi il constitue le contact de fenêtre et de porte typique."
+      }
+    },
+    {
+      "id": "sen-025",
+      "stufe": 2,
+      "f": {
+        "de": "Ein Fensterkontakt wird in der Gebäudeautomation mehrfach genutzt. Welche Funktionen sind typisch? Mehrere Antworten sind richtig.",
+        "fr": "Un contact de fenêtre est utilisé à plusieurs titres dans l'automatisation du bâtiment. Quelles fonctions sont typiques ? Plusieurs réponses sont correctes."
+      },
+      "a": [
+        {
+          "de": "Heizung im Raum bei offenem Fenster absenken",
+          "fr": "Abaisser le chauffage du local lorsque la fenêtre est ouverte"
+        },
+        {
+          "de": "Meldung an die Einbruchmeldeanlage",
+          "fr": "Envoi d'un message à l'installation d'alarme anti-intrusion"
+        },
+        {
+          "de": "Messen der Raumtemperatur",
+          "fr": "Mesure de la température ambiante"
+        },
+        {
+          "de": "Aussperrschutz: Jalousie an offener Terrassentür nicht abfahren",
+          "fr": "Protection anti-verrouillage : ne pas descendre le store à lamelles devant une porte-fenêtre ouverte"
+        }
+      ],
+      "r": [
+        0,
+        1,
+        3
+      ],
+      "e": {
+        "de": "Der Kontakt meldet nur offen oder geschlossen. Diese Meldung nutzen Heizung, Sicherheit und Beschattung; eine Temperatur misst er nicht.",
+        "fr": "Le contact ne signale que l'état ouvert ou fermé. Ce signal est utilisé par le chauffage, la sécurité et la protection solaire ; il ne mesure pas de température."
+      }
+    },
+    {
+      "id": "sen-026",
+      "stufe": 1,
+      "f": {
+        "de": "Wozu dient ein Windwächter an einer Wetterstation?",
+        "fr": "À quoi sert un détecteur de vent sur une station météorologique ?"
+      },
+      "a": [
+        {
+          "de": "Ab einer eingestellten Windgeschwindigkeit fährt er Markisen und Raffstores in die sichere Position.",
+          "fr": "À partir d'une vitesse de vent réglée, il fait remonter les stores bannes et les brise-soleil orientables en position de sécurité."
+        },
+        {
+          "de": "Er regelt die Lüftung nach der Windrichtung.",
+          "fr": "Il régule la ventilation en fonction de la direction du vent."
+        },
+        {
+          "de": "Er misst den Luftdruck für die Heizung.",
+          "fr": "Il mesure la pression d'air pour le chauffage."
+        },
+        {
+          "de": "Er schaltet das Licht bei Sturm ein.",
+          "fr": "Il allume l'éclairage par vent de tempête."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Wind ist die häufigste Ursache für Schäden am Sonnenschutz. Der Windalarm hat Vorrang vor allen anderen Befehlen.",
+        "fr": "Le vent est la cause la plus fréquente de dommages sur la protection solaire. L'alarme vent a la priorité sur toutes les autres commandes."
+      }
+    },
+    {
+      "id": "sen-027",
+      "stufe": 2,
+      "f": {
+        "de": "Warum ist ein Regensensor meist beheizt?",
+        "fr": "Pourquoi un capteur de pluie est-il généralement chauffé ?"
+      },
+      "a": [
+        {
+          "de": "Damit er nach dem Regen schnell abtrocknet und kein Tau oder Reif als Regen gemeldet wird",
+          "fr": "Pour qu'il sèche rapidement après la pluie et que ni la rosée ni le givre ne soient signalés comme de la pluie"
+        },
+        {
+          "de": "Damit das Regenwasser verdampft, bevor es den Boden erreicht",
+          "fr": "Pour que l'eau de pluie s'évapore avant d'atteindre le sol"
+        },
+        {
+          "de": "Damit er auch die Außentemperatur messen kann",
+          "fr": "Pour qu'il puisse aussi mesurer la température extérieure"
+        },
+        {
+          "de": "Weil die Elektronik sonst zu kalt wäre und abschaltet",
+          "fr": "Parce que l'électronique serait sinon trop froide et s'arrêterait"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die Heizung lässt Tau, Nebel und Reif verdunsten und sorgt dafür, dass der Sensor das Regenende rasch erkennt.",
+        "fr": "Le chauffage fait évaporer la rosée, le brouillard et le givre et permet au capteur de détecter rapidement la fin de la pluie."
+      }
+    },
+    {
+      "id": "sen-028",
+      "stufe": 1,
+      "f": {
+        "de": "Nach welchem Prinzip arbeitet ein üblicher optischer Rauchwarnmelder?",
+        "fr": "Selon quel principe fonctionne un détecteur de fumée optique courant ?"
+      },
+      "a": [
+        {
+          "de": "Streulicht: Rauchpartikel lenken Licht in der Messkammer auf eine Fotodiode.",
+          "fr": "Lumière diffusée : les particules de fumée dévient la lumière dans la chambre de mesure vers une photodiode."
+        },
+        {
+          "de": "Er misst die Temperatur und löst bei 57 °C aus.",
+          "fr": "Il mesure la température et se déclenche à 57 °C."
+        },
+        {
+          "de": "Er misst die CO-Konzentration.",
+          "fr": "Il mesure la concentration en CO."
+        },
+        {
+          "de": "Er erkennt Flammen über Ultraschall.",
+          "fr": "Il détecte les flammes par ultrasons."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "In der dunklen Kammer trifft das Licht der Sendediode normalerweise nicht auf den Empfänger; erst Rauch streut es dorthin.",
+        "fr": "Dans la chambre sombre, la lumière de la diode émettrice n'atteint normalement pas le récepteur ; c'est la fumée qui la diffuse vers celui-ci."
+      }
+    },
+    {
+      "id": "sen-029",
+      "stufe": 2,
+      "f": {
+        "de": "Warum ersetzt ein Rauchmelder keinen CO-Melder im Heizraum mit Gastherme?",
+        "fr": "Pourquoi un détecteur de fumée ne remplace-t-il pas un détecteur de CO dans la chaufferie avec chaudière gaz ?"
+      },
+      "a": [
+        {
+          "de": "Kohlenmonoxid ist ein unsichtbares, geruchloses Gas ohne Rauchpartikel, das ein Streulichtmelder nicht erkennt.",
+          "fr": "Le monoxyde de carbone est un gaz invisible et inodore, sans particules de fumée, qu'un détecteur à lumière diffusée ne reconnaît pas."
+        },
+        {
+          "de": "Rauchmelder dürfen nicht in Heizräumen hängen.",
+          "fr": "Les détecteurs de fumée ne doivent pas être installés dans les locaux de chauffage."
+        },
+        {
+          "de": "CO ist schwerer als Luft und erreicht die Decke nie.",
+          "fr": "Le CO est plus lourd que l'air et n'atteint jamais le plafond."
+        },
+        {
+          "de": "Rauchmelder erkennen CO zwar, lösen aber zu spät aus.",
+          "fr": "Les détecteurs de fumée détectent bien le CO, mais se déclenchent trop tard."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "CO entsteht bei unvollständiger Verbrennung und enthält keine Partikel. Dafür braucht es einen elektrochemischen CO-Melder.",
+        "fr": "Le CO se forme lors d'une combustion incomplète et ne contient pas de particules. Il faut pour cela un détecteur de CO électrochimique."
+      }
+    },
+    {
+      "id": "sen-030",
+      "stufe": 1,
+      "f": {
+        "de": "Was erkennt ein akustischer Glasbruchmelder?",
+        "fr": "Que détecte un détecteur acoustique de bris de vitre ?"
+      },
+      "a": [
+        {
+          "de": "Das typische Frequenzmuster von zerbrechendem Glas",
+          "fr": "Le profil de fréquence typique d'un verre qui se brise"
+        },
+        {
+          "de": "Das Öffnen des Fensterflügels",
+          "fr": "L'ouverture du vantail de la fenêtre"
+        },
+        {
+          "de": "Bewegung im Raum",
+          "fr": "Un mouvement dans le local"
+        },
+        {
+          "de": "Erschütterungen durch Wind",
+          "fr": "Des vibrations dues au vent"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Er wertet den Schall aus und erkennt das Klirren von Glas. Ein Öffnungskontakt würde ein eingeschlagenes, aber geschlossenes Fenster nicht melden.",
+        "fr": "Il analyse le son et reconnaît le bruit du verre qui se brise. Un contact d'ouverture ne signalerait pas une vitre brisée sur une fenêtre restée fermée."
+      }
+    },
+    {
+      "id": "sen-031",
+      "stufe": 3,
+      "daten": {
+        "de": "Stromwandler 100/5 A, im Sekundärkreis werden 2 A gemessen",
+        "fr": "Transformateur de courant 100/5 A, on mesure 2 A dans le circuit secondaire"
+      },
+      "f": {
+        "de": "Welcher Strom fließt im Primärleiter?",
+        "fr": "Quel est le courant dans le conducteur primaire ?"
+      },
+      "a": [
+        "40 A",
+        "10 A",
+        "200 A",
+        "2,5 A"
+      ],
+      "r": 0,
+      "e": {
+        "de": "Übersetzung 100 A / 5 A = 20; 2 A · 20 = 40 A.",
+        "fr": "Rapport de transformation 100 A / 5 A = 20 ; 2 A · 20 = 40 A."
+      }
+    },
+    {
+      "id": "sen-032",
+      "stufe": 3,
+      "daten": {
+        "de": "Energiezähler mit S0-Schnittstelle, 1000 Impulse/kWh",
+        "fr": "Compteur d'énergie avec interface S0, 1000 impulsions/kWh"
+      },
+      "f": {
+        "de": "Eine Wärmepumpe nimmt konstant 3,6 kW auf. Wie viele Impulse liefert der Zähler pro Sekunde?",
+        "fr": "Une pompe à chaleur consomme en permanence 3,6 kW. Combien d'impulsions le compteur délivre-t-il par seconde ?"
+      },
+      "a": [
+        "1",
+        "3,6",
+        "1000",
+        "0,28"
+      ],
+      "r": 0,
+      "e": {
+        "de": "In einer Stunde: 3,6 kWh · 1000 Imp/kWh = 3600 Impulse. 3600 Impulse / 3600 s = 1 Impuls pro Sekunde.",
+        "fr": "En une heure : 3,6 kWh · 1000 imp/kWh = 3600 impulsions. 3600 impulsions / 3600 s = 1 impulsion par seconde."
+      }
+    },
+    {
+      "id": "sen-033",
+      "stufe": 2,
+      "f": {
+        "de": "Was ist ein passiver Sensor?",
+        "fr": "Qu'est-ce qu'un capteur passif ?"
+      },
+      "a": [
+        {
+          "de": "Ein Sensor, der keine eigene Hilfsenergie braucht und z. B. nur seinen Widerstand ändert (Pt100, NTC, Kontakt)",
+          "fr": "Un capteur qui n'a pas besoin d'alimentation auxiliaire propre et qui modifie p. ex. uniquement sa résistance (Pt100, NTC, contact)"
+        },
+        {
+          "de": "Ein Sensor, der nur selten misst",
+          "fr": "Un capteur qui mesure rarement"
+        },
+        {
+          "de": "Ein Sensor mit Ausgang 4–20 mA",
+          "fr": "Un capteur avec sortie 4–20 mA"
+        },
+        {
+          "de": "Ein Sensor, der abgeschaltet ist",
+          "fr": "Un capteur qui est hors service"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Passive Sensoren werden von der Auswertung gespeist bzw. gemessen. Aktive Sensoren haben eine eigene Elektronik mit Versorgung und liefern ein Einheitssignal.",
+        "fr": "Les capteurs passifs sont alimentés ou mesurés par l'appareil d'évaluation. Les capteurs actifs possèdent leur propre électronique alimentée et fournissent un signal normalisé."
+      }
+    },
+    {
+      "id": "sen-034",
+      "stufe": 2,
+      "f": {
+        "de": "Ein Fensterkontakt für die Einbruchmeldung wird als Öffner im Ruhestromkreis angeschlossen. Warum?",
+        "fr": "Un contact de fenêtre pour l'alarme anti-intrusion est raccordé en contact NF dans un circuit à courant de repos. Pourquoi ?"
+      },
+      "a": [
+        {
+          "de": "Ein Drahtbruch oder Durchtrennen der Leitung unterbricht den Kreis ebenfalls und wird als Alarm erkannt.",
+          "fr": "Une rupture de fil ou un sectionnement du câble interrompt également le circuit et est détecté comme alarme."
+        },
+        {
+          "de": "Ein Öffner braucht weniger Strom als ein Schließer.",
+          "fr": "Un contact NF consomme moins de courant qu'un contact NO."
+        },
+        {
+          "de": "Ein Schließer kann keinen Magnetkontakt haben.",
+          "fr": "Un contact NO ne peut pas avoir de contact magnétique."
+        },
+        {
+          "de": "Damit die Anlage bei Stromausfall still bleibt.",
+          "fr": "Afin que l'installation reste à l'arrêt en cas de coupure de courant."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Im Ruhestromprinzip fließt im Normalzustand Strom. Jede Unterbrechung, gewollt oder durch Sabotage, löst die Meldung aus.",
+        "fr": "Selon le principe du courant de repos, un courant circule à l'état normal. Toute interruption, voulue ou due à un sabotage, déclenche le signalement."
+      }
+    },
+    {
+      "id": "sen-035",
+      "stufe": 2,
+      "f": {
+        "de": "Ein PNP-Näherungsschalter (24 V DC) wird an einen Digitaleingang angeschlossen. Was liegt am Signalausgang, wenn er geschaltet hat?",
+        "fr": "Un capteur de proximité PNP (24 V CC) est raccordé à une entrée TOR. Quel signal la sortie délivre-t-elle lorsqu'il a commuté ?"
+      },
+      "a": [
+        {
+          "de": "+24 V; der Eingang muss plusschaltende Signale auswerten.",
+          "fr": "+24 V ; l'entrée doit évaluer des signaux à commutation positive."
+        },
+        {
+          "de": "0 V; der Ausgang schaltet gegen Masse.",
+          "fr": "0 V ; la sortie commute vers la masse."
+        },
+        {
+          "de": "4–20 mA",
+          "fr": "4–20 mA"
+        },
+        {
+          "de": "Der Ausgang ist hochohmig, egal ob geschaltet oder nicht.",
+          "fr": "La sortie est à haute impédance, qu'elle ait commuté ou non."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "PNP schaltet die Last gegen Plus (plusschaltend), NPN gegen Minus (minusschaltend). Die Art muss zum Eingang der Steuerung passen.",
+        "fr": "PNP commute la charge vers le plus (commutation sur plus), NPN vers le moins (commutation sur moins). Le type doit correspondre à l'entrée de la commande."
+      }
+    }
+  ]
+}

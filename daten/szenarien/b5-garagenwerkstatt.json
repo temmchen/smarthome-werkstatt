@@ -1,0 +1,2099 @@
+{
+  "id": "b5-garagenwerkstatt",
+  "welt": "building",
+  "nr": 5,
+  "titel": {
+    "de": "Kfz-Werkstatt mit Büro",
+    "fr": "Atelier automobile avec bureau"
+  },
+  "kurz": {
+    "de": "Abgas, Druckluft, Tore und Ladepunkte – eine Werkstatt wird mit einer Kleinsteuerung automatisiert.",
+    "fr": "Gaz d'échappement, air comprimé, portes et points de recharge – un atelier est automatisé avec un petit automate."
+  },
+  "lage": {
+    "de": "Ein Kfz-Meisterbetrieb erneuert die Technik seiner Werkhalle mit vier Hebebühnen, zwei Rolltoren und einem kleinen Büro. Abgasabsaugung und Hallenlüftung sollen nach der gemessenen CO- und NO2-Konzentration arbeiten, die Hallenheizung soll bei offenem Tor nicht ins Freie heizen. Eine Kleinsteuerung LOGO! mit Analogmodul überwacht die Druckluftanlage und meldet Leckagen. Für die eigenen Elektroautos und die Kundenfahrzeuge kommen vier Ladepunkte hinzu, die der vorhandene Netzanschluss nur mit Lastmanagement versorgen kann.",
+    "fr": "Un garage automobile rénove la technique de son atelier avec quatre ponts élévateurs, deux portes enroulables et un petit bureau. L'aspiration des gaz d'échappement et la ventilation de la halle doivent fonctionner en fonction de la concentration mesurée de CO et de NO2 ; le chauffage de la halle ne doit pas chauffer l'extérieur lorsque la porte est ouverte. Un petit automate LOGO! avec module analogique surveille l'installation d'air comprimé et signale les fuites. Pour les voitures électriques de l'entreprise et les véhicules des clients, quatre points de recharge sont ajoutés, que le raccordement réseau existant ne peut alimenter qu'avec une gestion de charge."
+  },
+  "eckdaten": [
+    {
+      "k": {
+        "de": "Werkhalle",
+        "fr": "Halle d'atelier"
+      },
+      "v": {
+        "de": "620 m², 6 m hoch",
+        "fr": "620 m², 6 m de hauteur"
+      }
+    },
+    {
+      "k": {
+        "de": "Büro",
+        "fr": "Bureau"
+      },
+      "v": "80 m²"
+    },
+    {
+      "k": {
+        "de": "Arbeitsplätze",
+        "fr": "Postes de travail"
+      },
+      "v": {
+        "de": "4 Hebebühnen, 2 Rolltore 4,5 m × 4,5 m",
+        "fr": "4 ponts élévateurs, 2 portes enroulables 4,5 m × 4,5 m"
+      }
+    },
+    {
+      "k": {
+        "de": "Druckluft",
+        "fr": "Air comprimé"
+      },
+      "v": {
+        "de": "Kompressor 7,5 kW, Kessel 500 l, Betriebsdruck 6 bis 8 bar",
+        "fr": "Compresseur 7,5 kW, réservoir 500 l, pression de service 6 à 8 bar"
+      }
+    },
+    {
+      "k": {
+        "de": "Netzanschluss",
+        "fr": "Raccordement réseau"
+      },
+      "v": {
+        "de": "3 × 400 V, 125 A (rund 87 kW)",
+        "fr": "3 × 400 V, 125 A (environ 87 kW)"
+      }
+    },
+    {
+      "k": {
+        "de": "Ladepunkte",
+        "fr": "Points de recharge"
+      },
+      "v": "4 × 22 kW"
+    },
+    {
+      "k": {
+        "de": "Steuerung",
+        "fr": "Commande"
+      },
+      "v": {
+        "de": "LOGO! mit Analogmodul AM2, Ethernet",
+        "fr": "LOGO! avec module analogique AM2, Ethernet"
+      }
+    }
+  ],
+  "stationen": [
+    {
+      "id": "s1",
+      "art": "zuordnen",
+      "feld": "sensorik",
+      "titel": {
+        "de": "Wer misst, wer handelt, wer entscheidet?",
+        "fr": "Qui mesure, qui agit, qui décide ?"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Gerät der Werkstatt seiner Rolle zu: Sensor, Aktor, Regel- oder Steuergerät oder Netzwerkgerät.",
+        "fr": "Associe chaque appareil de l'atelier à son rôle : capteur, actionneur, régulateur ou unité de commande, ou équipement réseau."
+      },
+      "ziele": [
+        {
+          "id": "sensor",
+          "t": {
+            "de": "Sensor",
+            "fr": "Capteur"
+          }
+        },
+        {
+          "id": "aktor",
+          "t": {
+            "de": "Aktor",
+            "fr": "Actionneur"
+          }
+        },
+        {
+          "id": "steuer",
+          "t": {
+            "de": "Regel- oder Steuergerät",
+            "fr": "Régulateur ou unité de commande"
+          }
+        },
+        {
+          "id": "netz",
+          "t": {
+            "de": "Netzwerkgerät",
+            "fr": "Équipement réseau"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "CO-Messkopf an der Hallenwand",
+            "fr": "Tête de mesure CO sur le mur de la halle"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Der Messkopf erfasst die Kohlenmonoxid-Konzentration der Hallenluft und gibt sie als Signal 4–20 mA weiter.",
+            "fr": "La tête de mesure saisit la concentration de monoxyde de carbone dans l'air de la halle et la transmet sous forme de signal 4–20 mA."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Drucksensor 0–16 bar am Druckluftkessel",
+            "fr": "Capteur de pression 0–16 bar sur le réservoir d'air comprimé"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Er wandelt den Kesseldruck in ein genormtes Stromsignal 4–20 mA um und liefert damit den Istwert für die Steuerung.",
+            "fr": "Il convertit la pression du réservoir en un signal de courant normalisé 4–20 mA et fournit ainsi la valeur réelle pour la commande."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Lichtschranke am Rolltor",
+            "fr": "Barrière photoélectrique de la porte enroulable"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Die Lichtschranke meldet, ob ein Hindernis im Torbereich steht, und ist damit ein Sensor der Torsicherheit.",
+            "fr": "La barrière photoélectrique signale la présence d'un obstacle dans la zone de la porte et constitue un capteur de sécurité de porte."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Sicherheitsleiste an der Torunterkante",
+            "fr": "Bord de sécurité au bas de la porte"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Die Schließkantensicherung erkennt den Kontakt mit einem Hindernis und meldet ihn sofort an die Torsteuerung.",
+            "fr": "Le bord de sécurité détecte le contact avec un obstacle et le signale immédiatement à la commande de porte."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Schichtdickensonde im Ölabscheider",
+            "fr": "Sonde d'épaisseur de couche dans le séparateur d'hydrocarbures"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Die Sonde erkennt, wann die abgeschiedene Ölschicht ihre Höchstdicke erreicht, und löst damit den Füllstand-Alarm aus.",
+            "fr": "La sonde détecte quand la couche d'huile séparée atteint son épaisseur maximale et déclenche ainsi l'alarme de niveau."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Ventilator der Abgasabsaugung",
+            "fr": "Ventilateur d'aspiration des gaz d'échappement"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Der Ventilator setzt den Befehl der Steuerung in eine Luftbewegung um und saugt die Abgase am Auspuff ab.",
+            "fr": "Le ventilateur transforme l'ordre de la commande en mouvement d'air et aspire les gaz d'échappement au pot d'échappement."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Schütz des Kompressors",
+            "fr": "Contacteur du compresseur"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Das Schütz schaltet den 7,5-kW-Motor des Kompressors auf Befehl der LOGO! ein und aus und wirkt damit als Stellglied.",
+            "fr": "Le contacteur met en marche et à l'arrêt le moteur de 7,5 kW du compresseur sur ordre de la LOGO! et agit ainsi comme organe de réglage."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Antrieb des Rolltors",
+            "fr": "Moteur de la porte enroulable"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Der Torantrieb wandelt den Fahrbefehl in eine mechanische Bewegung des Torpanzers um.",
+            "fr": "Le moteur de porte transforme l'ordre de marche en mouvement mécanique du tablier de la porte."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Infrarot-Deckenstrahler über einem Arbeitsplatz",
+            "fr": "Panneau rayonnant infrarouge au-dessus d'un poste de travail"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Der Strahler gibt auf Befehl Wärme ab und verändert damit die Prozessgröße Temperatur am Arbeitsplatz.",
+            "fr": "Le panneau rayonnant émet de la chaleur sur ordre et modifie ainsi la grandeur de processus température au poste de travail."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "LOGO! mit Analogmodul AM2",
+            "fr": "LOGO! avec module analogique AM2"
+          },
+          "ziel": "steuer",
+          "warum": {
+            "de": "Die Kleinsteuerung liest die Analogwerte ein, verknüpft sie im Programm und schaltet daraufhin ihre Ausgänge.",
+            "fr": "Le petit automate lit les valeurs analogiques, les combine dans le programme et commande ensuite ses sorties."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Torsteuerung mit Auswertung der Sicherheitsleiste",
+            "fr": "Commande de porte avec évaluation du bord de sécurité"
+          },
+          "ziel": "steuer",
+          "warum": {
+            "de": "Sie verarbeitet Tastbefehle, Lichtschranke und Sicherheitsleiste und entscheidet, ob der Antrieb fahren, stoppen oder reversieren muss.",
+            "fr": "Elle traite les ordres des boutons-poussoirs, la barrière photoélectrique et le bord de sécurité, et décide si le moteur doit tourner, s'arrêter ou inverser le sens."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Lastmanagement-Controller der Ladepunkte",
+            "fr": "Contrôleur de gestion de charge des points de recharge"
+          },
+          "ziel": "steuer",
+          "warum": {
+            "de": "Er vergleicht die gemessene Anschlussleistung mit der Grenze und teilt den Ladepunkten den zulässigen Ladestrom zu.",
+            "fr": "Il compare la puissance mesurée au raccordement à la limite et attribue aux points de recharge le courant de charge admissible."
+          }
+        },
+        {
+          "id": "k13",
+          "t": {
+            "de": "Switch im Technikraum",
+            "fr": "Switch du local technique"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Der Switch verbindet LOGO!, Ladepunkte und Büro-PC im lokalen Netz und leitet die Datenrahmen weiter.",
+            "fr": "Le switch relie la LOGO!, les points de recharge et le PC du bureau au réseau local et transmet les trames de données."
+          }
+        },
+        {
+          "id": "k14",
+          "t": {
+            "de": "WLAN-Access-Point im Büro",
+            "fr": "Point d'accès WLAN au bureau"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Der Access Point bindet Tablets und Diagnosegeräte per Funk an das kabelgebundene Netz an.",
+            "fr": "Le point d'accès raccorde par radio les tablettes et les appareils de diagnostic au réseau câblé."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Sensoren erfassen, Aktoren stellen, Steuer- und Regelgeräte entscheiden, Netzwerkgeräte transportieren nur Daten.",
+        "fr": "Les capteurs saisissent, les actionneurs agissent, les régulateurs et unités de commande décident, les équipements réseau ne font que transporter des données."
+      }
+    },
+    {
+      "id": "s2",
+      "art": "zuordnen",
+      "feld": "gewerke",
+      "titel": {
+        "de": "Gewerke und Anlagenteile der Werkstatt",
+        "fr": "Lots techniques et éléments d'installation de l'atelier"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Bauteil dem Gewerk bzw. Anlagenteil zu, zu dem es gehört.",
+        "fr": "Associe chaque élément au lot technique ou à l'élément d'installation auquel il appartient."
+      },
+      "ziele": [
+        {
+          "id": "lueftung",
+          "t": {
+            "de": "Lüftung und Abgasabsaugung",
+            "fr": "Ventilation et aspiration des gaz d'échappement"
+          }
+        },
+        {
+          "id": "heizung",
+          "t": {
+            "de": "Heizung",
+            "fr": "Chauffage"
+          }
+        },
+        {
+          "id": "licht",
+          "t": {
+            "de": "Beleuchtung",
+            "fr": "Éclairage"
+          }
+        },
+        {
+          "id": "druckluft",
+          "t": {
+            "de": "Druckluft",
+            "fr": "Air comprimé"
+          }
+        },
+        {
+          "id": "sicherheit",
+          "t": {
+            "de": "Sicherheit und Gaswarnung",
+            "fr": "Sécurité et détection de gaz"
+          }
+        },
+        {
+          "id": "energie",
+          "t": {
+            "de": "Energie und Laden",
+            "fr": "Énergie et recharge"
+          }
+        },
+        {
+          "id": "abwasser",
+          "t": {
+            "de": "Abwasser",
+            "fr": "Eaux usées"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Abgas-Schlauchtrommel mit Absaugventilator",
+            "fr": "Enrouleur de gaine d'échappement avec ventilateur d'aspiration"
+          },
+          "ziel": "lueftung",
+          "warum": {
+            "de": "Sie saugt die Abgase direkt am Auspuff ab, bevor sie sich in der Halle verteilen.",
+            "fr": "Il aspire les gaz d'échappement directement au pot d'échappement, avant qu'ils ne se répandent dans la halle."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Zuluftgerät mit Außenluftklappe",
+            "fr": "Groupe d'air neuf avec volet d'air extérieur"
+          },
+          "ziel": "lueftung",
+          "warum": {
+            "de": "Das Zuluftgerät ersetzt die abgesaugte Luft durch frische Außenluft.",
+            "fr": "Le groupe d'air neuf remplace l'air aspiré par de l'air extérieur frais."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Lufterhitzer neben dem Rolltor",
+            "fr": "Aérotherme à côté de la porte enroulable"
+          },
+          "ziel": "heizung",
+          "warum": {
+            "de": "Der Lufterhitzer bringt Wärme in die Halle und gleicht die Verluste am Tor aus.",
+            "fr": "L'aérotherme apporte de la chaleur dans la halle et compense les pertes au niveau de la porte."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Torkontakt, der die Hallenheizung bei offenem Tor sperrt",
+            "fr": "Contact de porte qui bloque le chauffage de la halle lorsque la porte est ouverte"
+          },
+          "ziel": "heizung",
+          "warum": {
+            "de": "Seine Aufgabe ist das Energiesparen der Heizung: Bei offenem Tor wird nicht ins Freie geheizt.",
+            "fr": "Sa fonction est l'économie d'énergie du chauffage : lorsque la porte est ouverte, on ne chauffe pas l'extérieur."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Präsenzmelder für Hallenhöhen bis 8 m",
+            "fr": "Détecteur de présence pour hauteurs de halle jusqu'à 8 m"
+          },
+          "ziel": "licht",
+          "warum": {
+            "de": "Er schaltet die Hallenbeleuchtung nur dort ein, wo tatsächlich gearbeitet wird.",
+            "fr": "Il n'allume l'éclairage de la halle que là où l'on travaille réellement."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Tageslichtsensor unter dem Lichtband",
+            "fr": "Capteur de lumière du jour sous le lanterneau filant"
+          },
+          "ziel": "licht",
+          "warum": {
+            "de": "Er misst das einfallende Tageslicht, damit die Leuchten bei hellem Himmel gedimmt werden.",
+            "fr": "Il mesure la lumière du jour incidente afin que les luminaires soient gradués par ciel clair."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Kompressor mit Kältetrockner",
+            "fr": "Compresseur avec sécheur à réfrigération"
+          },
+          "ziel": "druckluft",
+          "warum": {
+            "de": "Kompressor und Trockner erzeugen trockene Druckluft für Schlagschrauber und Reifenfüller.",
+            "fr": "Le compresseur et le sécheur produisent de l'air comprimé sec pour les clés à chocs et les gonfleurs de pneus."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Leckage-Überwachung über den Druckabfall in der Nacht",
+            "fr": "Surveillance des fuites par la chute de pression la nuit"
+          },
+          "ziel": "druckluft",
+          "warum": {
+            "de": "Fällt der Kesseldruck ohne Verbrauch, ist das Rohrnetz undicht, und das kostet Kompressorstrom.",
+            "fr": "Si la pression du réservoir baisse sans consommation, le réseau de tuyauterie n'est pas étanche, et cela coûte de l'électricité au compresseur."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Warnleuchte und Hupe bei 100 ppm CO",
+            "fr": "Feu d'alarme et avertisseur sonore à 100 ppm de CO"
+          },
+          "ziel": "sicherheit",
+          "warum": {
+            "de": "Sie warnen die Beschäftigten vor einer gesundheitsgefährdenden Gaskonzentration.",
+            "fr": "Elles avertissent le personnel d'une concentration de gaz dangereuse pour la santé."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Alarmzentrale mit Bewegungsmeldern",
+            "fr": "Centrale d'alarme avec détecteurs de mouvement"
+          },
+          "ziel": "sicherheit",
+          "warum": {
+            "de": "Die Einbruchmeldeanlage überwacht Halle und Büro außerhalb der Arbeitszeit.",
+            "fr": "L'installation d'alarme anti-intrusion surveille la halle et le bureau en dehors des heures de travail."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Ladepunkt 22 kW im Hof",
+            "fr": "Point de recharge 22 kW dans la cour"
+          },
+          "ziel": "energie",
+          "warum": {
+            "de": "Der Ladepunkt ist ein großer Verbraucher am Netzanschluss und gehört zur Ladeinfrastruktur.",
+            "fr": "Le point de recharge est un gros consommateur au raccordement réseau et fait partie de l'infrastructure de recharge."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Energiezähler im Hauptverteiler",
+            "fr": "Compteur d'énergie dans le tableau principal"
+          },
+          "ziel": "energie",
+          "warum": {
+            "de": "Er misst die Gesamtleistung, die das Lastmanagement für die Ladepunkte braucht.",
+            "fr": "Il mesure la puissance totale dont le gestionnaire de charge a besoin pour les points de recharge."
+          }
+        },
+        {
+          "id": "k13",
+          "t": {
+            "de": "Schichtdickensonde mit Alarmgerät im Ölabscheider",
+            "fr": "Sonde d'épaisseur de couche avec alarme dans le séparateur d'hydrocarbures"
+          },
+          "ziel": "abwasser",
+          "warum": {
+            "de": "Der Ölabscheider reinigt das Abwasser der Halle, und seine Warnanlage meldet, wann er geleert werden muss.",
+            "fr": "Le séparateur d'hydrocarbures épure les eaux usées de la halle, et son dispositif d'alarme signale quand il faut le vidanger."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "art": "plan",
+      "feld": "aktorik",
+      "titel": {
+        "de": "Grundriss der Werkstatt",
+        "fr": "Plan de l'atelier"
+      },
+      "auftrag": {
+        "de": "Lege jeden Sensor, Aktor und die Steuerung auf den richtigen Platz im Grundriss.",
+        "fr": "Place chaque capteur, actionneur et la commande au bon endroit sur le plan."
+      },
+      "plan": {
+        "b": 1000,
+        "h": 600,
+        "raeume": [
+          {
+            "x": 20,
+            "y": 20,
+            "w": 640,
+            "h": 560,
+            "t": {
+              "de": "Werkhalle",
+              "fr": "Halle d'atelier"
+            },
+            "art": "raum"
+          },
+          {
+            "x": 680,
+            "y": 20,
+            "w": 300,
+            "h": 200,
+            "t": {
+              "de": "Büro",
+              "fr": "Bureau"
+            },
+            "art": "raum"
+          },
+          {
+            "x": 680,
+            "y": 240,
+            "w": 300,
+            "h": 200,
+            "t": {
+              "de": "Technikraum",
+              "fr": "Local technique"
+            },
+            "art": "technik"
+          },
+          {
+            "x": 680,
+            "y": 460,
+            "w": 300,
+            "h": 120,
+            "t": {
+              "de": "Hof",
+              "fr": "Cour"
+            },
+            "art": "aussen"
+          },
+          {
+            "x": 250,
+            "y": 140,
+            "w": 130,
+            "h": 80,
+            "t": {
+              "de": "Hebebühne 1",
+              "fr": "Pont élévateur 1"
+            },
+            "art": "geraet"
+          },
+          {
+            "x": 440,
+            "y": 140,
+            "w": 130,
+            "h": 80,
+            "t": {
+              "de": "Hebebühne 2",
+              "fr": "Pont élévateur 2"
+            },
+            "art": "geraet"
+          },
+          {
+            "x": 300,
+            "y": 562,
+            "w": 240,
+            "h": 18,
+            "t": {
+              "de": "Rolltor 1",
+              "fr": "Porte enroulable 1"
+            },
+            "art": "geraet"
+          }
+        ],
+        "linien": [
+          {
+            "p": [
+              [
+                680,
+                270
+              ],
+              [
+                640,
+                270
+              ],
+              [
+                640,
+                260
+              ],
+              [
+                40,
+                260
+              ]
+            ],
+            "art": "rohr",
+            "t": {
+              "de": "Druckluft",
+              "fr": "Air comprimé"
+            }
+          },
+          {
+            "p": [
+              [
+                750,
+                390
+              ],
+              [
+                700,
+                390
+              ],
+              [
+                700,
+                110
+              ],
+              [
+                750,
+                110
+              ]
+            ],
+            "art": "lan",
+            "t": {
+              "de": "Ethernet",
+              "fr": "Ethernet"
+            }
+          }
+        ],
+        "texte": [
+          {
+            "x": 500,
+            "y": 596,
+            "t": {
+              "de": "Erdgeschoss",
+              "fr": "Rez-de-chaussée"
+            }
+          }
+        ],
+        "plaetze": [
+          {
+            "id": "p1",
+            "x": 120,
+            "y": 70,
+            "t": {
+              "de": "Hallenwand, 1,5 m hoch",
+              "fr": "mur de la halle, à 1,5 m"
+            }
+          },
+          {
+            "id": "p2",
+            "x": 320,
+            "y": 70,
+            "t": {
+              "de": "über Hebebühne 1",
+              "fr": "au-dessus du pont élévateur 1"
+            }
+          },
+          {
+            "id": "p3",
+            "x": 540,
+            "y": 70,
+            "t": {
+              "de": "unter dem Lichtband",
+              "fr": "sous le lanterneau filant"
+            }
+          },
+          {
+            "id": "p4",
+            "x": 120,
+            "y": 360,
+            "t": {
+              "de": "Hallenwand, 3 m hoch",
+              "fr": "mur de la halle, à 3 m"
+            }
+          },
+          {
+            "id": "p5",
+            "x": 240,
+            "y": 470,
+            "t": {
+              "de": "Torzarge, 30 cm hoch",
+              "fr": "dormant de porte, à 30 cm"
+            }
+          },
+          {
+            "id": "p6",
+            "x": 440,
+            "y": 470,
+            "t": {
+              "de": "Torblatt, unten",
+              "fr": "tablier de porte, en bas"
+            }
+          },
+          {
+            "id": "p7",
+            "x": 830,
+            "y": 110,
+            "t": {
+              "de": "Bürodecke",
+              "fr": "plafond du bureau"
+            }
+          },
+          {
+            "id": "p8",
+            "x": 830,
+            "y": 290,
+            "t": {
+              "de": "Kessel 500 l",
+              "fr": "réservoir 500 l"
+            }
+          },
+          {
+            "id": "p9",
+            "x": 830,
+            "y": 390,
+            "t": {
+              "de": "Schaltschrank",
+              "fr": "armoire électrique"
+            }
+          },
+          {
+            "id": "p10",
+            "x": 830,
+            "y": 520,
+            "t": {
+              "de": "Schacht im Hof",
+              "fr": "regard dans la cour"
+            }
+          }
+        ]
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "CO-Messkopf",
+            "fr": "Tête de mesure CO"
+          },
+          "platz": "p1",
+          "warum": {
+            "de": "Kohlenmonoxid ist etwa so schwer wie Luft und wird deshalb im Atembereich in rund 1,5 m Höhe gemessen.",
+            "fr": "Le monoxyde de carbone a une masse volumique environ identique à celle de l'air et est donc mesuré à environ 1,5 m de hauteur, dans la zone respiratoire."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Abgas-Schlauchtrommel",
+            "fr": "Enrouleur de gaine d'échappement"
+          },
+          "platz": "p2",
+          "warum": {
+            "de": "Die Schlauchtrommel hängt über der Hebebühne, damit der Schlauch ohne Stolperfalle zum Auspuff reicht.",
+            "fr": "L'enrouleur est suspendu au-dessus du pont élévateur, de sorte que la gaine atteint le pot d'échappement sans risque de trébucher."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Tageslichtsensor",
+            "fr": "Capteur de lumière du jour"
+          },
+          "platz": "p3",
+          "warum": {
+            "de": "Unter dem Lichtband sieht der Sensor das einfallende Tageslicht und kann die Hallenleuchten passend dimmen.",
+            "fr": "Sous le lanterneau filant, le capteur voit la lumière du jour incidente et peut graduer les luminaires de la halle en conséquence."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Lufterhitzer",
+            "fr": "Aérotherme"
+          },
+          "platz": "p4",
+          "warum": {
+            "de": "Der Lufterhitzer hängt hoch an der Wand nahe dem Tor, wo die meiste kalte Luft einströmt.",
+            "fr": "L'aérotherme est fixé en hauteur sur le mur près de la porte, là où entre la plus grande partie de l'air froid."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Lichtschranke",
+            "fr": "Barrière photoélectrique"
+          },
+          "platz": "p5",
+          "warum": {
+            "de": "Die Lichtschranke sitzt niedrig in der Torzarge, damit sie Personen und Fahrzeuge im Torbereich sicher erkennt.",
+            "fr": "La barrière photoélectrique est placée bas dans le dormant de la porte, afin de détecter de façon sûre les personnes et les véhicules dans la zone de la porte."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Schließkantensicherung",
+            "fr": "Bord de sécurité"
+          },
+          "platz": "p6",
+          "warum": {
+            "de": "Die Sicherheitsleiste gehört an die Unterkante des Torblatts, weil dort beim Schließen die Quetschgefahr liegt.",
+            "fr": "Le bord de sécurité se place au bas du tablier de la porte, car c'est là que se situe le risque d'écrasement à la fermeture."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Präsenzmelder",
+            "fr": "Détecteur de présence"
+          },
+          "platz": "p7",
+          "warum": {
+            "de": "Im Büro schaltet der Präsenzmelder an der Decke das Licht nach Anwesenheit und Helligkeit.",
+            "fr": "Dans le bureau, le détecteur de présence au plafond commande l'éclairage en fonction de l'occupation et de la luminosité."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Drucksensor 0–16 bar",
+            "fr": "Capteur de pression 0–16 bar"
+          },
+          "platz": "p8",
+          "warum": {
+            "de": "Der Drucksensor misst den Druck direkt am Kessel, dem Speicher des ganzen Druckluftnetzes.",
+            "fr": "Le capteur mesure la pression directement sur le réservoir, qui sert de stockage à tout le réseau d'air comprimé."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "LOGO! mit Analogmodul",
+            "fr": "LOGO! avec module analogique"
+          },
+          "platz": "p9",
+          "warum": {
+            "de": "Die Kleinsteuerung sitzt geschützt im Schaltschrank des Technikraums und ist dort per Ethernet mit dem Büro verbunden.",
+            "fr": "Le petit automate est installé à l'abri dans l'armoire électrique du local technique et relié au bureau par Ethernet."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Schichtdickensonde",
+            "fr": "Sonde d'épaisseur de couche"
+          },
+          "platz": "p10",
+          "warum": {
+            "de": "Der Ölabscheider liegt als Schacht im Hof, und die Sonde hängt in ihm auf Höhe der Ölschicht.",
+            "fr": "Le séparateur d'hydrocarbures est un regard enterré dans la cour, et la sonde y est suspendue à la hauteur de la couche d'huile."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Steuern oder Regeln?",
+        "fr": "Commande ou régulation ?"
+      },
+      "auftrag": {
+        "de": "Entscheide für jeden Vorgang in der Werkstatt, ob gesteuert (offene Wirkungskette) oder geregelt (geschlossener Regelkreis mit Rückführung) wird.",
+        "fr": "Pour chaque opération dans l'atelier, détermine s'il s'agit d'une commande (chaîne d'action ouverte) ou d'une régulation (boucle de régulation fermée avec retour d'information)."
+      },
+      "ziele": [
+        {
+          "id": "steuern",
+          "t": {
+            "de": "Steuern",
+            "fr": "Commande"
+          }
+        },
+        {
+          "id": "regeln",
+          "t": {
+            "de": "Regeln",
+            "fr": "Régulation"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Das Rolltor fährt auf Tastendruck in die obere Endlage.",
+            "fr": "La porte enroulable monte en fin de course haute sur appui d'un bouton-poussoir."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Tastbefehl löst die Fahrt aus, ohne dass eine Prozessgröße gemessen und mit einem Sollwert verglichen wird.",
+            "fr": "L'appui sur le bouton-poussoir déclenche le mouvement, sans qu'aucune grandeur de processus ne soit mesurée ni comparée à une consigne."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Die Abgasabsaugung startet, sobald der Schlauch vom Haken genommen wird.",
+            "fr": "L'aspiration des gaz d'échappement démarre dès que la gaine est retirée du crochet."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Ein Endschalter gibt nur den Startbefehl, die Abgaskonzentration wird dabei nicht zurückgemeldet.",
+            "fr": "Un interrupteur de fin de course ne donne que l'ordre de démarrage ; la concentration de gaz d'échappement n'est pas renvoyée."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Die Hallenlüftung hält die CO-Konzentration mit stufenlos verstellter Drehzahl unter 20 ppm.",
+            "fr": "La ventilation de la halle maintient la concentration de CO sous 20 ppm grâce à une vitesse variable en continu."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der CO-Wert wird laufend gemessen, mit dem Sollwert verglichen, und die Drehzahl wirkt auf genau diese Größe zurück.",
+            "fr": "La valeur de CO est mesurée en continu et comparée à la consigne, et la vitesse agit précisément sur cette grandeur."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Der Kompressor hält den Kesseldruck zwischen 6 und 8 bar.",
+            "fr": "Le compresseur maintient la pression du réservoir entre 6 et 8 bar."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Das ist eine Zweipunktregelung: Der Druck wird gemessen, und der Kompressor schaltet abhängig vom Istwert ein und aus.",
+            "fr": "C'est une régulation tout ou rien : la pression est mesurée et le compresseur commute en fonction de la valeur réelle."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Die Hallenheizung hält mit einem Raumfühler 17 °C.",
+            "fr": "Le chauffage de la halle maintient 17 °C à l'aide d'une sonde d'ambiance."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Fühler misst die Temperatur, die von der Heizung beeinflusst wird – der Kreis ist geschlossen.",
+            "fr": "La sonde mesure la température influencée par le chauffage – la boucle est fermée."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Bei offenem Tor schaltet der Torkontakt die Lufterhitzer ab.",
+            "fr": "Lorsque la porte est ouverte, le contact de porte arrête les aérothermes."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Torkontakt gibt einen Sperrbefehl, die Temperatur selbst wird dafür nicht ausgewertet.",
+            "fr": "Le contact de porte donne un ordre de blocage, sans que la température elle-même soit évaluée."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Um 18:30 Uhr schaltet ein Zeitprogramm die Hallenbeleuchtung aus.",
+            "fr": "À 18 h 30, un programme horaire coupe l'éclairage de la halle."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Uhrzeit löst den Befehl aus, ohne Rückmeldung über die tatsächliche Helligkeit.",
+            "fr": "L'heure déclenche l'ordre, sans retour d'information sur la luminosité réelle."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Ein Lichtsensor an der Bürodecke hält 500 lx auf dem Schreibtisch konstant.",
+            "fr": "Un capteur lumineux au plafond du bureau maintient 500 lx constants sur le plan de travail."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Sensor misst das Gesamtlicht im Raum, also auch das Licht der eigenen Leuchten – das ist Konstantlichtregelung.",
+            "fr": "Le capteur mesure la lumière totale dans la pièce, donc aussi celle de ses propres luminaires – c'est une régulation à lumière constante."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Ein Außenlichtsensor auf dem Dach schaltet die Hofbeleuchtung bei Dämmerung ein.",
+            "fr": "Un capteur de lumière extérieure sur le toit allume l'éclairage de la cour à la tombée du jour."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Außensensor sieht nur das Tageslicht und nicht die Wirkung der Hofleuchten – die Kette ist offen.",
+            "fr": "Le capteur extérieur ne voit que la lumière du jour et non l'effet des luminaires de la cour – la chaîne est ouverte."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Das Lastmanagement senkt den Ladestrom, sobald der Hauptzähler mehr als 80 kW misst.",
+            "fr": "La gestion de charge réduit le courant de recharge dès que le compteur principal mesure plus de 80 kW."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Die gemessene Gesamtleistung wird mit der Grenze verglichen, und der veränderte Ladestrom wirkt auf diese Messgröße zurück.",
+            "fr": "La puissance totale mesurée est comparée à la limite, et le courant de recharge modifié agit en retour sur cette grandeur."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Die Hebebühne fährt hoch, solange der Taster gedrückt ist.",
+            "fr": "Le pont élévateur monte tant que le bouton-poussoir est enfoncé."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Bediener gibt den Befehl direkt, eine Messung der Höhe mit Sollwertvergleich findet nicht statt.",
+            "fr": "L'opérateur donne l'ordre directement, aucune mesure de la hauteur avec comparaison à une consigne n'a lieu."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Ein Bewegungsmelder löst nachts die Sirene der Alarmanlage aus.",
+            "fr": "Un détecteur de mouvement déclenche la sirène de l'installation d'alarme anti-intrusion la nuit."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Das Meldesignal löst eine Aktion aus, ohne dass eine Größe auf einen Sollwert gehalten wird.",
+            "fr": "Le signal de détection déclenche une action sans qu'aucune grandeur ne soit maintenue à une valeur de consigne."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Geregelt wird nur, wenn der Sensor genau die Größe misst, auf die das Stellglied wirkt.",
+        "fr": "On régule uniquement si le capteur mesure exactement la grandeur sur laquelle l'organe de réglage agit."
+      }
+    },
+    {
+      "id": "s5",
+      "art": "plan",
+      "feld": "regelung",
+      "titel": {
+        "de": "Regelkreis Kesseldruck",
+        "fr": "Boucle de régulation de la pression du réservoir"
+      },
+      "auftrag": {
+        "de": "Die LOGO! schaltet den Kompressor über ein Schütz als Zweipunktregler: Ein bei 6 bar, Aus bei 8 bar. Lege jedes Glied des Druckluft-Regelkreises auf seinen Platz.",
+        "fr": "La LOGO! commande le compresseur via un contacteur en régulateur tout ou rien : marche à 6 bar, arrêt à 8 bar. Place chaque élément de la boucle de régulation d'air comprimé à sa place."
+      },
+      "plan": {
+        "vorlage": "regelkreis"
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Sollwert 7 bar ± 1 bar",
+            "fr": "Consigne 7 bar ± 1 bar"
+          },
+          "platz": "w",
+          "warum": {
+            "de": "Der gewünschte Druckbereich ist die Führungsgröße w, die von außen vorgegeben wird.",
+            "fr": "La plage de pression souhaitée est la consigne w, imposée de l'extérieur."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Druckdifferenz e = w − x",
+            "fr": "Écart de réglage e = w − x"
+          },
+          "platz": "e",
+          "warum": {
+            "de": "Die Regeldifferenz entsteht aus dem Vergleich von Solldruck und gemessenem Kesseldruck.",
+            "fr": "L'écart de réglage résulte de la comparaison entre la pression de consigne et la pression mesurée dans le réservoir."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "LOGO!, Zweipunkt 6/8 bar",
+            "fr": "LOGO!, tout ou rien 6/8 bar"
+          },
+          "platz": "regler",
+          "warum": {
+            "de": "Die LOGO! wertet die Regeldifferenz mit 2 bar Hysterese aus und entscheidet Ein oder Aus.",
+            "fr": "La LOGO! évalue l'écart de réglage avec 2 bar d'hystérésis et décide marche ou arrêt."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Schaltbefehl Q1 Ein/Aus",
+            "fr": "Ordre de commutation Q1 marche/arrêt"
+          },
+          "platz": "y",
+          "warum": {
+            "de": "Beim Zweipunktregler kennt die Stellgröße y nur zwei Zustände, hier den Ausgang Q1 Ein oder Aus.",
+            "fr": "Avec un régulateur tout ou rien, la grandeur réglante y ne connaît que deux états, ici la sortie Q1 en marche ou à l'arrêt."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Schütz und Kompressor",
+            "fr": "Contacteur et compresseur"
+          },
+          "platz": "stellglied",
+          "warum": {
+            "de": "Schütz und Kompressor setzen den Schaltbefehl in einen Luftstrom in den Kessel um.",
+            "fr": "Le contacteur et le compresseur convertissent l'ordre de commutation en un débit d'air dans le réservoir."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Druckluftkessel 500 l",
+            "fr": "Réservoir d'air comprimé 500 l"
+          },
+          "platz": "strecke",
+          "warum": {
+            "de": "Im Kessel mit dem angeschlossenen Rohrnetz soll der Druck gehalten werden – das ist die Regelstrecke.",
+            "fr": "La pression doit être maintenue dans le réservoir avec le réseau de tuyauterie connecté – c'est le système réglé."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Luftentnahme der Werkzeuge",
+            "fr": "Prise d'air des outils"
+          },
+          "platz": "z",
+          "warum": {
+            "de": "Schlagschrauber und Reifenfüller entnehmen unvorhersehbar Luft und senken den Druck – sie sind die Störgröße z.",
+            "fr": "Les clés à chocs et les gonfleurs de pneus prélèvent de l'air de manière imprévisible et font baisser la pression – ils constituent la grandeur perturbatrice z."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Kesseldruck in bar",
+            "fr": "Pression du réservoir en bar"
+          },
+          "platz": "x",
+          "warum": {
+            "de": "Der tatsächliche Druck im Kessel ist die Regelgröße x.",
+            "fr": "La pression réelle dans le réservoir est la grandeur réglée x."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Drucksensor 4–20 mA",
+            "fr": "Capteur de pression 4–20 mA"
+          },
+          "platz": "messglied",
+          "warum": {
+            "de": "Der Sensor misst den Kesseldruck und meldet ihn als Stromsignal an das Analogmodul zurück.",
+            "fr": "Le capteur mesure la pression du réservoir et la renvoie sous forme de signal de courant au module analogique."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Manometer am Kessel",
+            "fr": "Manomètre sur le réservoir"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Das Zeigermanometer zeigt den Druck nur vor Ort an und liefert kein Signal an die Steuerung.",
+            "fr": "Le manomètre à aiguille n'affiche la pression que sur place et ne fournit aucun signal à la commande."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Kondensatableiter",
+            "fr": "Purgeur de condensat"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Der Kondensatableiter entwässert den Kessel und ist kein Glied des Druck-Regelkreises.",
+            "fr": "Le purgeur de condensat évacue l'eau du réservoir et ne fait pas partie de la boucle de régulation de pression."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Größen in zwei Regelkreisen",
+        "fr": "Grandeurs dans deux boucles de régulation"
+      },
+      "auftrag": {
+        "de": "Ordne die Größen der CO-geführten Hallenlüftung und der Hallenheizung zu: Störgröße z, Führungsgröße w, Regelgröße x oder Stellgröße y.",
+        "fr": "Associe les grandeurs de la ventilation de la halle pilotée par le CO et du chauffage de la halle : grandeur perturbatrice z, consigne w, grandeur réglée x ou grandeur réglante y."
+      },
+      "ziele": [
+        {
+          "id": "z",
+          "t": {
+            "de": "Störgröße z",
+            "fr": "Grandeur perturbatrice z"
+          }
+        },
+        {
+          "id": "w",
+          "t": {
+            "de": "Führungsgröße w",
+            "fr": "Consigne w"
+          }
+        },
+        {
+          "id": "x",
+          "t": {
+            "de": "Regelgröße x",
+            "fr": "Grandeur réglée x"
+          }
+        },
+        {
+          "id": "y",
+          "t": {
+            "de": "Stellgröße y",
+            "fr": "Grandeur réglante y"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Lüftung: CO-Konzentration der Hallenluft in ppm",
+            "fr": "Ventilation : concentration de CO dans l'air de la halle en ppm"
+          },
+          "ziel": "x",
+          "warum": {
+            "de": "Die CO-Konzentration wird gemessen und soll auf dem Sollwert gehalten werden – sie ist die Regelgröße.",
+            "fr": "La concentration de CO est mesurée et doit être maintenue à la valeur de consigne – c'est la grandeur réglée."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Lüftung: Sollwert 15 ppm CO",
+            "fr": "Ventilation : consigne 15 ppm de CO"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Der eingestellte Sollwert gibt vor, welche Konzentration erreicht werden soll.",
+            "fr": "La consigne réglée fixe la concentration à atteindre."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Lüftung: Drehzahlvorgabe 0–10 V an den Umrichter des Ventilators",
+            "fr": "Ventilation : signal de vitesse 0–10 V vers le variateur de fréquence du ventilateur"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Mit diesem Signal greift der Regler über den Umrichter in die Strecke ein – das ist die Stellgröße.",
+            "fr": "Avec ce signal, le régulateur agit sur le système réglé via le variateur de fréquence – c'est la grandeur réglante."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Lüftung: Ein Dieselmotor läuft in der Halle im Leerlauf",
+            "fr": "Ventilation : un moteur diesel tourne au ralenti dans la halle"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Die zusätzlichen Abgase verändern die Regelgröße von außen und ungeplant.",
+            "fr": "Les gaz d'échappement supplémentaires modifient la grandeur réglée de l'extérieur et de façon imprévue."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Lüftung: Durch das offene Tor strömt frische Außenluft ein",
+            "fr": "Ventilation : de l'air extérieur frais entre par la porte ouverte"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Auch eine günstige Einwirkung von außen ist eine Störgröße, weil der Regler sie nicht beeinflusst.",
+            "fr": "Une influence extérieure favorable est aussi une grandeur perturbatrice, car le régulateur ne l'influence pas."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Heizung: Hallentemperatur am Raumfühler",
+            "fr": "Chauffage : température de la halle à la sonde d'ambiance"
+          },
+          "ziel": "x",
+          "warum": {
+            "de": "Die gemessene Hallentemperatur ist die Größe, die auf dem Sollwert gehalten wird.",
+            "fr": "La température mesurée de la halle est la grandeur maintenue à la consigne."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Heizung: Sollwert 17 °C während der Arbeitszeit",
+            "fr": "Chauffage : consigne 17 °C pendant les heures de travail"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Der Temperatursollwert ist die Führungsgröße des Heizungsreglers.",
+            "fr": "La température de consigne est la consigne w du régulateur de chauffage."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Heizung: Nachtabsenkung auf 12 °C laut Zeitprogramm",
+            "fr": "Chauffage : baisse nocturne à 12 °C selon le programme horaire"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Das Zeitprogramm ändert den Sollwert, also die Führungsgröße, und nicht die Strecke.",
+            "fr": "Le programme horaire modifie la valeur de consigne, donc la consigne w, et non le système réglé."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Heizung: Stellsignal 0–100 % an die Lufterhitzer",
+            "fr": "Chauffage : signal de commande 0–100 % vers les aérothermes"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Das Stellsignal bestimmt die Heizleistung und ist damit die Stellgröße.",
+            "fr": "Le signal de commande détermine la puissance de chauffage et constitue donc la grandeur réglante."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Heizung: Rolltor bleibt bei 0 °C Außentemperatur 10 Minuten offen",
+            "fr": "Chauffage : la porte enroulable reste ouverte 10 minutes par 0 °C extérieur"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Die einströmende Kaltluft senkt die Hallentemperatur und stört den Regelkreis.",
+            "fr": "L'air froid entrant abaisse la température de la halle et perturbe la boucle de régulation."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Lüftung: Nennleistung des Ventilators 3 kW",
+            "fr": "Ventilation : puissance nominale du ventilateur 3 kW"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Die Nennleistung ist eine feste Gerätekenngröße und keine veränderliche Größe des Regelkreises.",
+            "fr": "La puissance nominale est une caractéristique fixe de l'appareil et non une grandeur variable de la boucle de régulation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "art": "zuordnen",
+      "feld": "osi",
+      "titel": {
+        "de": "Das Werkstattnetz im ISO/OSI-Modell",
+        "fr": "Le réseau d'atelier dans le modèle ISO/OSI"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Gerät, Protokoll, Kabel und jede Adresse der Werkstatt der passenden Schicht des ISO/OSI-Modells zu.",
+        "fr": "Associe chaque équipement, protocole, câble et adresse de l'atelier à la couche correspondante du modèle ISO/OSI."
+      },
+      "layout": "stapel",
+      "ziele": [
+        {
+          "id": "o7",
+          "t": {
+            "de": "Schicht 7 – Anwendung",
+            "fr": "Couche 7 – application"
+          }
+        },
+        {
+          "id": "o6",
+          "t": {
+            "de": "Schicht 6 – Darstellung",
+            "fr": "Couche 6 – présentation"
+          }
+        },
+        {
+          "id": "o5",
+          "t": {
+            "de": "Schicht 5 – Sitzung",
+            "fr": "Couche 5 – session"
+          }
+        },
+        {
+          "id": "o4",
+          "t": {
+            "de": "Schicht 4 – Transport",
+            "fr": "Couche 4 – transport"
+          }
+        },
+        {
+          "id": "o3",
+          "t": {
+            "de": "Schicht 3 – Vermittlung",
+            "fr": "Couche 3 – réseau"
+          }
+        },
+        {
+          "id": "o2",
+          "t": {
+            "de": "Schicht 2 – Sicherung",
+            "fr": "Couche 2 – liaison de données"
+          }
+        },
+        {
+          "id": "o1",
+          "t": {
+            "de": "Schicht 1 – Bitübertragung",
+            "fr": "Couche 1 – physique"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Web-Oberfläche der Ladepunkt-Verwaltung im Browser",
+            "fr": "Interface web de l'administration des points de recharge dans le navigateur"
+          },
+          "ziel": "o7",
+          "warum": {
+            "de": "Die Bedienoberfläche ist der Dienst, den der Meister direkt nutzt – Anwendungsschicht.",
+            "fr": "L'interface de commande est le service utilisé directement par le chef d'atelier – couche application."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "OCPP-Nachricht „Ladevorgang starten“ zwischen Ladepunkt und Verwaltung",
+            "fr": "Message OCPP « Démarrer le processus de charge » entre le point de recharge et l'administration"
+          },
+          "ziel": "o7",
+          "warum": {
+            "de": "OCPP ist ein Anwendungsprotokoll, das festlegt, was Ladepunkt und Verwaltung einander mitteilen.",
+            "fr": "OCPP est un protocole de niveau application qui définit ce que le point de recharge et l'administration se communiquent."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "TLS-Verschlüsselung des Fernzugangs",
+            "fr": "Chiffrement TLS de l'accès distant"
+          },
+          "ziel": "o6",
+          "warum": {
+            "de": "Ver- und Entschlüsseln der Daten ist im OSI-Modell Aufgabe der Darstellungsschicht.",
+            "fr": "Dans le modèle OSI, le chiffrement et le déchiffrement des données relèvent de la couche présentation."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Messwerte im Datenformat JSON",
+            "fr": "Valeurs mesurées dans un format de données JSON"
+          },
+          "ziel": "o6",
+          "warum": {
+            "de": "Das Datenformat legt fest, wie die Werte kodiert sind, damit beide Seiten sie gleich verstehen.",
+            "fr": "Le format de données définit comment les valeurs sont codées, afin que les deux côtés les comprennent de la même manière."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Anmeldung am Fernzugang, die nach 15 Minuten ohne Eingabe abläuft",
+            "fr": "Connexion à l'accès distant qui expire après 15 minutes sans saisie"
+          },
+          "ziel": "o5",
+          "warum": {
+            "de": "Auf- und Abbau sowie Zeitablauf einer Sitzung gehören zur Sitzungsschicht.",
+            "fr": "L'établissement et la libération d'une session ainsi que la gestion de sa durée relèvent de la couche session."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "TCP-Port 502 von Modbus TCP",
+            "fr": "Port TCP 502 de Modbus TCP"
+          },
+          "ziel": "o4",
+          "warum": {
+            "de": "TCP und seine Portnummern sorgen für die vollständige, geordnete Übergabe an das richtige Programm.",
+            "fr": "TCP et ses numéros de port assurent une transmission complète et ordonnée vers le bon programme."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "IP-Adresse 192.168.20.15 der LOGO!",
+            "fr": "Adresse IP 192.168.20.15 de la LOGO!"
+          },
+          "ziel": "o3",
+          "warum": {
+            "de": "Die IP-Adresse ist eine logische Adresse für die Wegefindung zwischen Netzen.",
+            "fr": "L'adresse IP est une adresse logique servant au routage entre réseaux."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Router zwischen Werkstattnetz und Internet",
+            "fr": "Routeur entre le réseau d'atelier et Internet"
+          },
+          "ziel": "o3",
+          "warum": {
+            "de": "Der Router verbindet verschiedene Netze anhand der IP-Adressen.",
+            "fr": "Le routeur relie différents réseaux sur la base des adresses IP."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "MAC-Adresse eines Ladepunkts",
+            "fr": "Adresse MAC d'un point de recharge"
+          },
+          "ziel": "o2",
+          "warum": {
+            "de": "Die MAC-Adresse ist die lokale Hardwareadresse der Sicherungsschicht.",
+            "fr": "L'adresse MAC est l'adresse matérielle locale de la couche liaison de données."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Switch im Technikraum",
+            "fr": "Switch du local technique"
+          },
+          "ziel": "o2",
+          "warum": {
+            "de": "Der Switch leitet Rahmen anhand der MAC-Adressen weiter und arbeitet damit auf Schicht 2.",
+            "fr": "Le switch transmet les trames en fonction des adresses MAC et travaille ainsi en couche 2."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Patchkabel Cat 6 mit RJ45-Steckern",
+            "fr": "Câble de raccordement Cat 6 avec connecteurs RJ45"
+          },
+          "ziel": "o1",
+          "warum": {
+            "de": "Kabel und Stecker übertragen nur die Bits als elektrische Signale.",
+            "fr": "Les câbles et les connecteurs transmettent uniquement les bits sous forme de signaux électriques."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "WLAN-Funk im 5-GHz-Band im Büro",
+            "fr": "Radio WLAN en bande 5 GHz dans le bureau"
+          },
+          "ziel": "o1",
+          "warum": {
+            "de": "Die Funkwelle ist das physikalische Übertragungsmedium der Bitübertragungsschicht.",
+            "fr": "L'onde radio est le support physique de transmission de la couche physique."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Bei der Fehlersuche immer unten anfangen: Kabel und Funk (Schicht 1), dann Adressen (Schicht 2 und 3).",
+        "fr": "En cas de recherche de panne, toujours commencer par le bas : câbles et radio (couche 1), puis adresses (couches 2 et 3)."
+      }
+    },
+    {
+      "id": "s8",
+      "art": "zuordnen",
+      "feld": "bus",
+      "titel": {
+        "de": "Welche Übertragung passt?",
+        "fr": "Quelle transmission convient ?"
+      },
+      "auftrag": {
+        "de": "Ordne jeder Aufgabe in der Werkstatt die passende Übertragung zu.",
+        "fr": "Associe à chaque tâche de l'atelier la transmission adaptée."
+      },
+      "ziele": [
+        {
+          "id": "ma",
+          "t": "4–20 mA"
+        },
+        {
+          "id": "rtu",
+          "t": {
+            "de": "Modbus RTU (RS-485)",
+            "fr": "Modbus RTU (RS-485)"
+          }
+        },
+        {
+          "id": "lan",
+          "t": {
+            "de": "Ethernet (Twisted Pair)",
+            "fr": "Ethernet (paire torsadée)"
+          }
+        },
+        {
+          "id": "knx",
+          "t": "KNX TP"
+        },
+        {
+          "id": "wlan",
+          "t": "WLAN"
+        },
+        {
+          "id": "kontakt",
+          "t": {
+            "de": "Potentialfreier Kontakt",
+            "fr": "Contact sec (libre de potentiel)"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Drucksensor am Kessel, 25 m Leitung zur LOGO!, Drahtbruch soll auffallen",
+            "fr": "Capteur de pression sur le réservoir, 25 m de câble jusqu'à la LOGO!, la rupture de fil doit être détectée"
+          },
+          "ziel": "ma",
+          "warum": {
+            "de": "Das Stromsignal ist unempfindlich gegen Leitungswiderstand, und 0 mA verrät sofort einen Drahtbruch.",
+            "fr": "Le signal de courant est insensible à la résistance de ligne, et 0 mA révèle immédiatement une rupture de fil."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "CO- und NO2-Messköpfe an die Gaswarnzentrale anschließen",
+            "fr": "Raccorder les têtes de mesure CO et NO2 à la centrale de détection de gaz"
+          },
+          "ziel": "ma",
+          "warum": {
+            "de": "CO- und NO2-Messköpfe liefern ihren Messwert üblicherweise als Signal 4–20 mA mit Drahtbrucherkennung.",
+            "fr": "Les têtes de mesure CO et NO2 fournissent généralement leur valeur sous forme de signal 4–20 mA avec détection de rupture de fil."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Drei Energiezähler im Hauptverteiler an einer Zweidrahtleitung zum Lastmanager",
+            "fr": "Trois compteurs d'énergie du tableau principal sur une ligne bifilaire vers le gestionnaire de charge"
+          },
+          "ziel": "rtu",
+          "warum": {
+            "de": "Modbus RTU verbindet mehrere Zähler als Linie über RS-485, jeder mit eigener Busadresse.",
+            "fr": "Modbus RTU relie plusieurs compteurs en ligne via RS-485, chacun avec sa propre adresse de bus."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Zähler im Ladepunkt meldet seine Leistung an den Lastmanager im Verteiler",
+            "fr": "Le compteur du point de recharge transmet sa puissance au gestionnaire de charge dans le tableau"
+          },
+          "ziel": [
+            "rtu",
+            "lan"
+          ],
+          "warum": {
+            "de": "Viele Ladepunkte geben ihre Zählerwerte über Modbus RTU an den Lastmanager weiter; vernetzte Ladepunkte tun es auch über Ethernet (Modbus TCP).",
+            "fr": "Beaucoup de points de recharge transmettent leurs valeurs de comptage au gestionnaire de charge via Modbus RTU ; les points de recharge en réseau le font aussi via Ethernet (Modbus TCP)."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Ladepunkte an die Ladepunkt-Verwaltung anbinden",
+            "fr": "Raccorder les points de recharge à leur logiciel de supervision"
+          },
+          "ziel": "lan",
+          "warum": {
+            "de": "Die Verwaltung tauscht OCPP-Nachrichten über IP aus, die Ladepunkte hängen dazu per Kabel am Switch.",
+            "fr": "La supervision échange des messages OCPP via IP, les points de recharge étant reliés par câble au switch."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "LOGO! im Technikraum an die Visualisierung auf dem Büro-PC anbinden",
+            "fr": "Raccorder la LOGO! du local technique à la visualisation sur le PC du bureau"
+          },
+          "ziel": "lan",
+          "warum": {
+            "de": "Die LOGO! besitzt eine Ethernet-Schnittstelle und ist darüber im lokalen Netz erreichbar.",
+            "fr": "La LOGO! possède une interface Ethernet et est accessible via le réseau local."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Taster, Präsenzmelder und Jalousieaktor im Büro dezentral verknüpfen",
+            "fr": "Relier de manière décentralisée bouton-poussoir, détecteur de présence et actionneur de store dans le bureau"
+          },
+          "ziel": "knx",
+          "warum": {
+            "de": "KNX TP verbindet Sensoren und Aktoren der Gebäudeinstallation über eine grüne Busleitung dezentral.",
+            "fr": "KNX TP relie de manière décentralisée les capteurs et les actionneurs de l'installation du bâtiment par un câble de bus vert."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Tablet des Meisters mit Auftragsliste in der Halle",
+            "fr": "Tablette du chef d'atelier avec la liste des ordres de réparation dans la halle"
+          },
+          "ziel": "wlan",
+          "warum": {
+            "de": "Ein bewegliches Gerät mit hohem Datenbedarf wird per WLAN angebunden.",
+            "fr": "Un appareil mobile à fort besoin en données est connecté via WLAN."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Diagnose-Laptop am Fahrzeug, lädt Software-Updates herunter",
+            "fr": "Ordinateur portable de diagnostic sur le véhicule, télécharge des mises à jour logicielles"
+          },
+          "ziel": "wlan",
+          "warum": {
+            "de": "Am wechselnden Arbeitsplatz ist kein Kabel möglich, und Updates brauchen eine hohe Datenrate.",
+            "fr": "Le poste de travail change sans cesse, un câble n'est pas possible, et les mises à jour demandent un débit élevé."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Störmeldung „Ölabscheider voll“ an die LOGO!",
+            "fr": "Alarme « séparateur d'hydrocarbures plein » vers la LOGO!"
+          },
+          "ziel": "kontakt",
+          "warum": {
+            "de": "Das Alarmgerät des Abscheiders meldet über ein Relais mit potentialfreiem Kontakt an einen Digitaleingang.",
+            "fr": "L'appareil d'alarme du séparateur signale l'état par un relais à contact sec sur une entrée numérique."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Rückmeldung „Tor geschlossen“ an die Alarmanlage",
+            "fr": "Retour d'information « porte fermée » vers l'installation d'alarme"
+          },
+          "ziel": "kontakt",
+          "warum": {
+            "de": "Ein Endlagenschalter mit potentialfreiem Kontakt reicht für eine einfache Ja-Nein-Meldung.",
+            "fr": "Un interrupteur de fin de course à contact sec suffit pour un simple message oui/non."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "art": "reihenfolge",
+      "feld": "signale",
+      "titel": {
+        "de": "Wirkkette CO-Alarm",
+        "fr": "Chaîne d'action alarme CO"
+      },
+      "auftrag": {
+        "de": "Ein Kunde lässt seinen Diesel in der Halle laufen. Der CO-Messkopf (0–300 ppm, 4–20 mA) meldet an die Gaswarnzentrale, Lüftungsstufe 2 startet ab 50 ppm. Bringe die Wirkkette in die richtige Reihenfolge.",
+        "fr": "Un client laisse tourner son moteur diesel dans la halle. La tête de mesure CO (0–300 ppm, 4–20 mA) transmet à la centrale de détection de gaz, le palier de ventilation 2 démarre à partir de 50 ppm. Remets la chaîne d'action dans le bon ordre."
+      },
+      "glieder": [
+        {
+          "id": "g1",
+          "t": {
+            "de": "Dieselmotor läuft an",
+            "fr": "Le moteur diesel démarre"
+          }
+        },
+        {
+          "id": "g2",
+          "t": {
+            "de": "CO steigt auf 60 ppm",
+            "fr": "Le CO monte à 60 ppm"
+          }
+        },
+        {
+          "id": "g3",
+          "t": {
+            "de": "Messkopf liefert 7,2 mA",
+            "fr": "La tête de mesure délivre 7,2 mA"
+          }
+        },
+        {
+          "id": "g4",
+          "t": {
+            "de": "Zentrale: Schwelle 50 ppm",
+            "fr": "Centrale : seuil 50 ppm"
+          }
+        },
+        {
+          "id": "g5",
+          "t": {
+            "de": "Relais Stufe 2 zieht an",
+            "fr": "Le relais palier 2 s'enclenche"
+          }
+        },
+        {
+          "id": "g6",
+          "t": {
+            "de": "Ventilator auf Stufe 2",
+            "fr": "Ventilateur au palier 2"
+          }
+        },
+        {
+          "id": "g7",
+          "t": {
+            "de": "Frischluft senkt CO-Wert",
+            "fr": "L'air frais fait baisser le CO"
+          }
+        }
+      ],
+      "warum": {
+        "de": "Ursache, Messung, Signal, Auswertung, Befehl, Stellglied und Wirkung folgen aufeinander; 60 ppm von 300 ppm sind 20 % der Messspanne, also 4 mA + 0,2 · 16 mA = 7,2 mA.",
+        "fr": "Cause, mesure, signal, évaluation, ordre, organe de réglage et effet se suivent ; 60 ppm sur 300 ppm correspondent à 20 % de la plage de mesure, soit 4 mA + 0,2 · 16 mA = 7,2 mA."
+      }
+    },
+    {
+      "id": "s10",
+      "art": "mc",
+      "feld": "signale",
+      "titel": {
+        "de": "Rechnen und Entscheiden in der Werkstatt",
+        "fr": "Calculer et décider dans l'atelier"
+      },
+      "auftrag": {
+        "de": "Beantworte jede Frage. Rechne mit dem Nullpunkt 4 mA und dem LOGO!-Rohwert 0…1000.",
+        "fr": "Réponds à chaque question. Calcule avec le point zéro 4 mA et la valeur brute LOGO! 0…1000."
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "daten": {
+            "de": "Drucksensor 0–16 bar, Ausgang 4–20 mA, gemessen 10 mA",
+            "fr": "Capteur de pression 0–16 bar, sortie 4–20 mA, valeur mesurée 10 mA"
+          },
+          "f": {
+            "de": "Welcher Druck herrscht im Kessel?",
+            "fr": "Quelle pression règne dans le réservoir ?"
+          },
+          "a": [
+            "6 bar",
+            "8 bar",
+            "4,8 bar",
+            "10 bar"
+          ],
+          "r": 0,
+          "e": {
+            "de": "(10 mA − 4 mA) / 16 mA = 0,375; 0,375 · 16 bar = 6 bar. Wer den Nullpunkt vergisst, rechnet 10/20 · 16 bar = 8 bar.",
+            "fr": "(10 mA − 4 mA) / 16 mA = 0,375 ; 0,375 · 16 bar = 6 bar. En oubliant le point zéro, on calcule 10/20 · 16 bar = 8 bar."
+          }
+        },
+        {
+          "id": "f2",
+          "daten": {
+            "de": "Derselbe Sensor; der Kompressor soll bei 6 bar ein- und bei 8 bar ausschalten",
+            "fr": "Même capteur ; le compresseur doit démarrer à 6 bar et s'arrêter à 8 bar"
+          },
+          "f": {
+            "de": "Welche Ströme muss man als Einschalt- und Ausschaltpunkt eintragen?",
+            "fr": "Quels courants faut-il saisir comme seuils de marche et d'arrêt ?"
+          },
+          "a": [
+            {
+              "de": "10 mA und 12 mA",
+              "fr": "10 mA et 12 mA"
+            },
+            {
+              "de": "7,5 mA und 10 mA",
+              "fr": "7,5 mA et 10 mA"
+            },
+            {
+              "de": "6 mA und 8 mA",
+              "fr": "6 mA et 8 mA"
+            },
+            {
+              "de": "12 mA und 14 mA",
+              "fr": "12 mA et 14 mA"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Je bar kommen 16 mA / 16 bar = 1 mA hinzu: 4 mA + 6 mA = 10 mA und 4 mA + 8 mA = 12 mA. 7,5 mA und 10 mA entstehen, wenn man ohne Nullpunkt mit 20 mA rechnet.",
+            "fr": "Par bar, on ajoute 16 mA / 16 bar = 1 mA : 4 mA + 6 mA = 10 mA et 4 mA + 8 mA = 12 mA. 7,5 mA et 10 mA proviennent d'un calcul sans point zéro avec 20 mA."
+          }
+        },
+        {
+          "id": "f3",
+          "daten": {
+            "de": "Ein CO-Messumformer 0–300 ppm mit Ausgang 0–10 V hängt an AI1 der LOGO! (Rohwert 0…1000). Lüftungsstufe 2 soll ab 50 ppm laufen.",
+            "fr": "Un transmetteur CO 0–300 ppm avec sortie 0–10 V est raccordé à AI1 de la LOGO! (valeur brute 0…1000). Le palier de ventilation 2 doit fonctionner à partir de 50 ppm."
+          },
+          "f": {
+            "de": "Bei welchem Rohwert muss der Schwellwertschalter einschalten?",
+            "fr": "À quelle valeur brute le comparateur à seuil doit-il enclencher ?"
+          },
+          "a": [
+            "167",
+            "50",
+            "500",
+            "150"
+          ],
+          "r": 0,
+          "e": {
+            "de": "50 ppm / 300 ppm = 0,1667; 0,1667 · 1000 = 166,7, also rund 167 (entspricht 1,67 V).",
+            "fr": "50 ppm / 300 ppm = 0,1667 ; 0,1667 · 1000 = 166,7, soit environ 167 (ce qui correspond à 1,67 V)."
+          }
+        },
+        {
+          "id": "f4",
+          "daten": {
+            "de": "Netzanschluss 3 × 400 V, 125 A; Halle und Büro brauchen gerade 35 kW; vier Ladepunkte laden gleichzeitig",
+            "fr": "Raccordement réseau 3 × 400 V, 125 A ; la halle et le bureau consomment actuellement 35 kW ; quatre points de recharge chargent simultanément"
+          },
+          "f": {
+            "de": "Welche Leistung darf das Lastmanagement jedem Ladepunkt höchstens zuteilen?",
+            "fr": "Quelle puissance le gestionnaire de charge peut-il au maximum attribuer à chaque point de recharge ?"
+          },
+          "a": [
+            {
+              "de": "rund 12,9 kW",
+              "fr": "environ 12,9 kW"
+            },
+            {
+              "de": "22 kW",
+              "fr": "22 kW"
+            },
+            {
+              "de": "rund 21,7 kW",
+              "fr": "environ 21,7 kW"
+            },
+            {
+              "de": "8,75 kW",
+              "fr": "8,75 kW"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "P = √3 · 400 V · 125 A ≈ 86,6 kW; 86,6 kW − 35 kW = 51,6 kW; 51,6 kW / 4 ≈ 12,9 kW. Wer die Grundlast vergisst, erhält 21,7 kW und überlastet den Anschluss.",
+            "fr": "P = √3 · 400 V · 125 A ≈ 86,6 kW ; 86,6 kW − 35 kW = 51,6 kW ; 51,6 kW / 4 ≈ 12,9 kW. En oubliant la charge de base, on obtient 21,7 kW et on surcharge le raccordement."
+          }
+        },
+        {
+          "id": "f5",
+          "daten": {
+            "de": "Kompressor mit Schütz, der Motor kann nur ein- oder ausgeschaltet werden",
+            "fr": "Compresseur avec contacteur, le moteur ne peut être que mis en marche ou arrêté"
+          },
+          "f": {
+            "de": "Welcher Regler ist für den Kesseldruck richtig?",
+            "fr": "Quel régulateur convient pour la pression du réservoir ?"
+          },
+          "a": [
+            {
+              "de": "Zweipunktregler mit Hysterese, z. B. Ein 6 bar, Aus 8 bar",
+              "fr": "Régulateur tout ou rien avec hystérésis, p. ex. marche à 6 bar, arrêt à 8 bar"
+            },
+            {
+              "de": "Zweipunktregler ohne Hysterese, Ein und Aus bei 7 bar",
+              "fr": "Régulateur tout ou rien sans hystérésis, marche et arrêt à 7 bar"
+            },
+            {
+              "de": "PID-Regler mit Stellsignal 0–10 V an das Schütz",
+              "fr": "Régulateur PID avec signal de commande 0–10 V vers le contacteur"
+            },
+            {
+              "de": "P-Regler mit bleibender Regelabweichung",
+              "fr": "Régulateur P avec écart permanent"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Ein Schütz kennt nur Ein und Aus, also passt ein Zweipunktregler; die Hysterese von 2 bar verhindert, dass der Motor ständig taktet und verschleißt.",
+            "fr": "Un contacteur ne connaît que marche et arrêt, donc un régulateur tout ou rien convient ; l'hystérésis de 2 bar empêche le moteur de cycler en permanence et de s'user."
+          }
+        },
+        {
+          "id": "f6",
+          "daten": {
+            "de": "Der Hallenventilator hängt an einem Frequenzumrichter, die CO-Konzentration soll genau und ohne bleibende Abweichung auf 15 ppm gehalten werden",
+            "fr": "Le ventilateur de la halle est alimenté par un variateur de fréquence, la concentration de CO doit être maintenue à 15 ppm avec précision et sans écart permanent"
+          },
+          "f": {
+            "de": "Welcher Regler ist die übliche Wahl?",
+            "fr": "Quel régulateur est le choix habituel ?"
+          },
+          "a": [
+            {
+              "de": "PI-Regler",
+              "fr": "Régulateur PI"
+            },
+            {
+              "de": "P-Regler",
+              "fr": "Régulateur P"
+            },
+            {
+              "de": "Zweipunktregler mit Hysterese",
+              "fr": "Régulateur tout ou rien avec hystérésis"
+            },
+            {
+              "de": "Gar kein Regler, ein Zeitprogramm genügt",
+              "fr": "Aucun régulateur, un programme horaire suffit"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Der stetig verstellbare Umrichter erlaubt einen stetigen Regler; der I-Anteil des PI-Reglers beseitigt die bleibende Regelabweichung, die ein reiner P-Regler hätte.",
+            "fr": "Le variateur réglable en continu permet un régulateur continu ; l'action I du régulateur PI supprime l'écart permanent qu'aurait un régulateur P seul."
+          }
+        },
+        {
+          "id": "f7",
+          "daten": {
+            "de": "Ein neuer Ladepunkt im Hof liegt 120 m Kabelweg vom Switch im Technikraum entfernt",
+            "fr": "Un nouveau point de recharge dans la cour se trouve à 120 m de câble du switch du local technique"
+          },
+          "f": {
+            "de": "Welche Datenleitung ist richtig?",
+            "fr": "Quelle liaison de données est correcte ?"
+          },
+          "a": [
+            {
+              "de": "Glasfaser mit Medienkonverter bzw. Switch mit Glasfaseranschluss",
+              "fr": "Fibre optique avec convertisseur de média ou switch avec port fibre optique"
+            },
+            {
+              "de": "Twisted Pair Cat 6 mit RJ45, 120 m sind zulässig",
+              "fr": "Paire torsadée Cat 6 avec RJ45, 120 m sont admissibles"
+            },
+            {
+              "de": "Koaxialkabel wie bei der Satellitenanlage",
+              "fr": "Câble coaxial comme pour l'installation satellite"
+            },
+            {
+              "de": "WLAN durch die Stahlblechwand der Halle",
+              "fr": "WLAN à travers la paroi en tôle d'acier de la halle"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Ein Twisted-Pair-Segment ist auf 100 m begrenzt; Glasfaser überbrückt die Strecke störsicher, während Stahlblech WLAN stark dämpft.",
+            "fr": "Un segment en paire torsadée est limité à 100 m ; la fibre optique franchit la distance sans perturbations, tandis que la tôle d'acier atténue fortement le WLAN."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1400 @@
+{
+  "id": "regelung",
+  "feld": "regelung",
+  "titel": {
+    "de": "Regelungstechnik",
+    "fr": "Technique de régulation"
+  },
+  "kurz": {
+    "de": "Steuern und Regeln, Größen des Regelkreises, Strecken, Reglerarten und typische Anwendungen in der Gebäudeautomation.",
+    "fr": "Commande et régulation, grandeurs de la boucle de régulation, systèmes réglés, types de régulateurs et applications typiques dans l'automatisation du bâtiment."
+  },
+  "fragen": [
+    {
+      "id": "reg-001",
+      "stufe": 1,
+      "f": {
+        "de": "Was unterscheidet eine Regelung grundsätzlich von einer Steuerung?",
+        "fr": "Qu'est-ce qui distingue fondamentalement une régulation d'une commande ?"
+      },
+      "a": [
+        {
+          "de": "Die Regelung misst die Regelgröße fortlaufend und vergleicht sie mit dem Sollwert (geschlossener Wirkungsablauf).",
+          "fr": "La régulation mesure en continu la grandeur réglée et la compare à la valeur de consigne (chaîne d'action en boucle fermée)."
+        },
+        {
+          "de": "Die Regelung arbeitet immer mit einem Mikrocontroller, die Steuerung mit Relais.",
+          "fr": "La régulation travaille toujours avec un microcontrôleur, la commande avec des relais."
+        },
+        {
+          "de": "Die Regelung schaltet nur ein und aus, die Steuerung arbeitet stufenlos.",
+          "fr": "La régulation ne commute que tout ou rien, la commande travaille en continu."
+        },
+        {
+          "de": "Die Regelung braucht keinen Sensor, weil sie die Wirkung vorausberechnet.",
+          "fr": "La régulation n'a pas besoin de capteur, car elle précalcule l'effet."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Kennzeichen der Regelung ist die Rückführung: x wird gemessen und mit w verglichen. Die Steuerung wirkt offen, ohne Rückmeldung der Wirkung.",
+        "fr": "La caractéristique de la régulation est la rétroaction : x est mesurée et comparée à w. La commande agit en boucle ouverte, sans retour sur l'effet obtenu."
+      }
+    },
+    {
+      "id": "reg-002",
+      "stufe": 1,
+      "f": {
+        "de": "Wie ist die Regeldifferenz e festgelegt?",
+        "fr": "Comment l'écart de réglage e est-il défini ?"
+      },
+      "a": [
+        "e = w − x",
+        "e = x − w",
+        "e = y − x",
+        "e = w − z"
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die Regeldifferenz ist Führungsgröße minus Regelgröße: e = w − x. Ist der Raum zu kalt (x kleiner als w), wird e positiv.",
+        "fr": "L'écart de réglage est la consigne moins la grandeur réglée : e = w − x. Si la pièce est trop froide (x plus petit que w), e est positif."
+      }
+    },
+    {
+      "id": "reg-003",
+      "stufe": 1,
+      "f": {
+        "de": "In einer Raumtemperaturregelung wird ein Fenster geöffnet. Welche Größe des Regelkreises ist das kalte Außenluftvolumen?",
+        "fr": "Dans une régulation de température d'une pièce, on ouvre une fenêtre. Quelle grandeur de la boucle de régulation correspond au volume d'air extérieur froid ?"
+      },
+      "a": [
+        {
+          "de": "Störgröße z",
+          "fr": "Grandeur perturbatrice z"
+        },
+        {
+          "de": "Stellgröße y",
+          "fr": "Grandeur réglante y"
+        },
+        {
+          "de": "Führungsgröße w",
+          "fr": "Consigne w"
+        },
+        {
+          "de": "Regeldifferenz e",
+          "fr": "Écart de réglage e"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Alles, was von außen ungewollt auf die Regelgröße einwirkt, ist eine Störgröße z.",
+        "fr": "Tout ce qui agit de l'extérieur de façon indésirable sur la grandeur réglée est une grandeur perturbatrice z."
+      }
+    },
+    {
+      "id": "reg-004",
+      "stufe": 2,
+      "daten": {
+        "de": "Raumtemperaturregelung mit Heizkörper und thermischem Stellantrieb",
+        "fr": "Régulation de la température ambiante avec radiateur et actionneur thermique"
+      },
+      "f": {
+        "de": "Welche Zuordnung ist richtig?",
+        "fr": "Quelle association est correcte ?"
+      },
+      "a": [
+        {
+          "de": "x = Raumtemperatur, y = Signal an den Stellantrieb, Strecke = Raum mit Heizkörper",
+          "fr": "x = température ambiante, y = signal vers l'actionneur, système réglé = local avec radiateur"
+        },
+        {
+          "de": "x = Vorlauftemperatur, y = Raumtemperatur, Strecke = Stellantrieb",
+          "fr": "x = température de départ, y = température ambiante, système réglé = actionneur"
+        },
+        {
+          "de": "x = Signal an den Stellantrieb, y = Raumtemperatur, Strecke = Regler",
+          "fr": "x = signal vers l'actionneur, y = température ambiante, système réglé = régulateur"
+        },
+        {
+          "de": "x = Sollwert 21 °C, y = Ventilhub, Strecke = Fühler",
+          "fr": "x = valeur de consigne 21 °C, y = course de la vanne, système réglé = sonde"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Geregelt wird die Raumtemperatur (x). Der Regler gibt die Stellgröße y an den Stellantrieb; die Regelstrecke ist der Raum mit dem Heizkörper.",
+        "fr": "C'est la température ambiante (x) qui est régulée. Le régulateur transmet la grandeur réglante y à l'actionneur ; le système réglé est le local avec le radiateur."
+      }
+    },
+    {
+      "id": "reg-005",
+      "stufe": 1,
+      "f": {
+        "de": "Welche Aufgabe hat das Messglied im Blockschaltbild des Regelkreises?",
+        "fr": "Quelle est la fonction de l'organe de mesure dans le schéma bloc de la boucle de régulation ?"
+      },
+      "a": [
+        {
+          "de": "Es erfasst die Regelgröße x und meldet sie an die Regeleinrichtung zurück.",
+          "fr": "Il capte la grandeur réglée x et la renvoie au dispositif de régulation."
+        },
+        {
+          "de": "Es bildet die Regeldifferenz aus w und x.",
+          "fr": "Il forme l'écart de réglage entre w et x."
+        },
+        {
+          "de": "Es verstellt den Massenstrom in der Strecke.",
+          "fr": "Il modifie le débit massique dans le système réglé."
+        },
+        {
+          "de": "Es gibt den Sollwert vor.",
+          "fr": "Il impose la valeur de consigne."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Das Messglied (Fühler mit Messumformer) erfasst x. Den Vergleich w − x übernimmt die Vergleichsstelle der Regeleinrichtung.",
+        "fr": "L'organe de mesure (sonde avec transmetteur) capte x. La comparaison w − x est assurée par le comparateur du dispositif de régulation."
+      }
+    },
+    {
+      "id": "reg-006",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Beispiele sind Steuerungen und keine Regelungen? Mehrere Antworten sind richtig.",
+        "fr": "Quels exemples sont des commandes et non des régulations ? Plusieurs réponses sont correctes."
+      },
+      "a": [
+        {
+          "de": "Treppenhauslicht mit Zeitschalter, 3 Minuten ein",
+          "fr": "Éclairage de cage d'escalier avec minuterie, allumé pendant 3 minutes"
+        },
+        {
+          "de": "Jalousie fährt nach Zeitprogramm um 20 Uhr ab",
+          "fr": "Le store à lamelles descend selon un programme horaire à 20 h"
+        },
+        {
+          "de": "Konstantlichtregelung mit Helligkeitsfühler im Raum",
+          "fr": "Régulation à éclairage constant avec sonde de luminosité dans le local"
+        },
+        {
+          "de": "Raumtemperatur mit Fühler und PI-Regler",
+          "fr": "Température ambiante avec sonde et régulateur PI"
+        }
+      ],
+      "r": [
+        0,
+        1
+      ],
+      "e": {
+        "de": "Zeitschalter und Zeitprogramm wirken ohne Rückmeldung der Wirkung, also offen. Konstantlicht und Raumtemperatur messen die Regelgröße im Raum und sind Regelungen.",
+        "fr": "Le commutateur horaire et le programme horaire agissent sans retour d'information de l'effet, donc en chaîne ouverte. L'éclairage constant et la température ambiante mesurent la grandeur réglée dans le local et sont des régulations."
+      }
+    },
+    {
+      "id": "reg-007",
+      "stufe": 1,
+      "f": {
+        "de": "Was kennzeichnet eine Regelstrecke mit Ausgleich?",
+        "fr": "Qu'est-ce qui caractérise un système réglé avec compensation ?"
+      },
+      "a": [
+        {
+          "de": "Nach einem Stellgrößensprung stellt sich die Regelgröße auf einen neuen festen Endwert ein.",
+          "fr": "Après un échelon de la grandeur réglante, la grandeur réglée s'établit sur une nouvelle valeur finale constante."
+        },
+        {
+          "de": "Die Regelgröße steigt nach einem Stellgrößensprung ohne Grenze weiter.",
+          "fr": "Après un échelon de la grandeur réglante, la grandeur réglée continue d'augmenter sans limite."
+        },
+        {
+          "de": "Die Regelgröße reagiert überhaupt nicht auf die Stellgröße.",
+          "fr": "La grandeur réglée ne réagit pas du tout à la grandeur réglante."
+        },
+        {
+          "de": "Die Strecke gleicht Störgrößen ohne Regler vollständig aus.",
+          "fr": "Le système compense complètement les grandeurs perturbatrices sans régulateur."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Bei der Strecke mit Ausgleich findet die Regelgröße einen neuen Beharrungswert, z. B. ein Raum mit mehr Heizleistung erreicht eine höhere, aber feste Temperatur.",
+        "fr": "Pour le système avec compensation, la grandeur réglée trouve une nouvelle valeur permanente, p. ex. un local avec une puissance de chauffage plus élevée atteint une température plus élevée, mais constante."
+      }
+    },
+    {
+      "id": "reg-008",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Strecke ist eine Strecke ohne Ausgleich?",
+        "fr": "Quel système est un système sans compensation ?"
+      },
+      "a": [
+        {
+          "de": "Füllstand in einem Behälter mit Zulaufpumpe und konstantem Ablauf, der nicht vom Füllstand abhängt",
+          "fr": "Niveau de remplissage dans un réservoir avec pompe d'alimentation et débit de sortie constant, indépendant du niveau de remplissage"
+        },
+        {
+          "de": "Temperatur eines beheizten Raumes",
+          "fr": "Température d'un local chauffé"
+        },
+        {
+          "de": "Helligkeit in einem Raum mit dimmbarer Beleuchtung",
+          "fr": "Luminosité dans un local avec éclairage à gradation"
+        },
+        {
+          "de": "Vorlauftemperatur hinter einem Mischventil",
+          "fr": "Température de départ en aval d'une vanne mélangeuse"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Ist der Zulauf größer als der feste Ablauf, steigt der Füllstand immer weiter, bis der Behälter überläuft: Die Strecke integriert und hat keinen Ausgleich.",
+        "fr": "Si l'entrée est supérieure au débit de sortie constant, le niveau de remplissage augmente sans cesse jusqu'à ce que le réservoir déborde : le système intègre et n'a pas de compensation."
+      }
+    },
+    {
+      "id": "reg-009",
+      "stufe": 1,
+      "f": {
+        "de": "Was gibt die Verzugszeit Tu einer Strecke an?",
+        "fr": "Que représente le temps de retard Tu d'un système réglé ?"
+      },
+      "a": [
+        {
+          "de": "Die Zeit, bis die Strecke nach einem Sprung überhaupt merklich reagiert",
+          "fr": "Le temps jusqu'à ce que le système réglé réagisse de manière perceptible après un échelon"
+        },
+        {
+          "de": "Die Zeit, bis die Regelgröße ihren Endwert vollständig erreicht hat",
+          "fr": "Le temps jusqu'à ce que la grandeur réglée ait entièrement atteint sa valeur finale"
+        },
+        {
+          "de": "Die Zeit, die der Regler zum Rechnen braucht",
+          "fr": "Le temps que le régulateur met à calculer"
+        },
+        {
+          "de": "Die Laufzeit des Stellantriebs von Auf nach Zu",
+          "fr": "Le temps de course du servomoteur d'ouvert à fermé"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Tu ist der Anlaufabschnitt der Sprungantwort, gemessen über die Wendetangente. Danach stellt sich die Strecke in der Ausgleichszeit Tg auf ihren Endwert ein.",
+        "fr": "Tu correspond à la phase de démarrage de la réponse indicielle, déterminée à l'aide de la tangente au point d'inflexion. Ensuite, le système réglé tend vers sa valeur finale pendant le temps de compensation Tg."
+      }
+    },
+    {
+      "id": "reg-010",
+      "stufe": 3,
+      "daten": {
+        "de": "Sprungantwort einer Heizungsstrecke: Tu = 6 min, Tg = 40 min",
+        "fr": "Réponse indicielle d'un système réglé de chauffage : Tu = 6 min, Tg = 40 min"
+      },
+      "f": {
+        "de": "Wie ist die Regelbarkeit nach der Faustregel zu beurteilen?",
+        "fr": "Comment évaluer l'aptitude au réglage d'après la règle empirique ?"
+      },
+      "a": [
+        {
+          "de": "Tu/Tg = 0,15: noch gut bis mittel regelbar",
+          "fr": "Tu/Tg = 0,15 : encore assez facile à moyennement facile à réguler"
+        },
+        {
+          "de": "Tu/Tg = 6,7: sehr schwer regelbar",
+          "fr": "Tu/Tg = 6,7 : très difficile à réguler"
+        },
+        {
+          "de": "Tu/Tg = 0,15: nicht regelbar",
+          "fr": "Tu/Tg = 0,15 : impossible à réguler"
+        },
+        {
+          "de": "Tu/Tg = 0,6: schwierig regelbar",
+          "fr": "Tu/Tg = 0,6 : difficile à réguler"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "6 min / 40 min = 0,15. Unter 0,1 gilt eine Strecke als gut, über 0,3 als schwierig regelbar; 0,15 liegt dazwischen, ist also noch gut beherrschbar.",
+        "fr": "6 min / 40 min = 0,15. En dessous de 0,1, un système réglé est considéré comme facile à réguler, au-dessus de 0,3 comme difficile à réguler ; 0,15 se situe entre les deux et reste donc bien maîtrisable."
+      }
+    },
+    {
+      "id": "reg-011",
+      "stufe": 3,
+      "daten": {
+        "de": "Lüftungsstrecke Tu = 30 s, Tg = 60 s",
+        "fr": "Système réglé de ventilation Tu = 30 s, Tg = 60 s"
+      },
+      "f": {
+        "de": "Welche Aussage trifft zu?",
+        "fr": "Quelle affirmation est correcte ?"
+      },
+      "a": [
+        {
+          "de": "Tu/Tg = 0,5: schwierig regelbar, der Regler muss vorsichtig eingestellt werden.",
+          "fr": "Tu/Tg = 0,5 : difficile à réguler, le régulateur doit être réglé avec prudence."
+        },
+        {
+          "de": "Tu/Tg = 2: sehr gut regelbar, weil beide Zeiten kurz sind.",
+          "fr": "Tu/Tg = 2 : très facile à réguler, car les deux temps sont courts."
+        },
+        {
+          "de": "Tu/Tg = 0,5: gut regelbar, ein reiner P-Regler mit hoher Verstärkung genügt.",
+          "fr": "Tu/Tg = 0,5 : facile à réguler, un simple régulateur P à gain élevé suffit."
+        },
+        {
+          "de": "Die Regelbarkeit hängt nur von Tg ab, Tu spielt keine Rolle.",
+          "fr": "L'aptitude au réglage dépend uniquement de Tg, Tu ne joue aucun rôle."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "30 s / 60 s = 0,5 liegt über 0,3: schwierig regelbar. Entscheidend ist das Verhältnis, nicht die absolute Dauer.",
+        "fr": "30 s / 60 s = 0,5 est supérieur à 0,3 : difficile à réguler. Ce qui compte, c'est le rapport, pas la durée absolue."
+      }
+    },
+    {
+      "id": "reg-012",
+      "stufe": 2,
+      "f": {
+        "de": "Was versteht man unter Totzeit?",
+        "fr": "Qu'entend-on par temps mort ?"
+      },
+      "a": [
+        {
+          "de": "Eine reine Laufzeit, während der die Regelgröße überhaupt nicht auf eine Änderung der Stellgröße reagiert",
+          "fr": "Un pur temps de transport pendant lequel la grandeur réglée ne réagit absolument pas à une modification de la grandeur réglante"
+        },
+        {
+          "de": "Die Zeit, in der der Regler ausgeschaltet ist",
+          "fr": "La durée pendant laquelle le régulateur est hors service"
+        },
+        {
+          "de": "Die Zeit zwischen zwei Abtastungen des Fühlers",
+          "fr": "La durée entre deux échantillonnages de la sonde"
+        },
+        {
+          "de": "Die Zeit, in der die Regelgröße mit größter Steigung ansteigt",
+          "fr": "La durée pendant laquelle la grandeur réglée augmente avec la pente maximale"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Totzeit entsteht z. B. durch lange Rohrleitungen: Das warme Wasser muss erst bis zum Fühler fließen. Sie erschwert jede Regelung.",
+        "fr": "Le temps mort est par ex. dû à de longues canalisations : l'eau chaude doit d'abord parvenir jusqu'à la sonde. Il complique toute régulation."
+      }
+    },
+    {
+      "id": "reg-013",
+      "stufe": 3,
+      "daten": {
+        "de": "Warmwasser fließt mit 0,5 m/s durch eine 15 m lange Leitung vom Mischer bis zum Fühler.",
+        "fr": "De l'eau chaude s'écoule à 0,5 m/s dans une canalisation de 15 m allant du mélangeur à la sonde."
+      },
+      "f": {
+        "de": "Wie groß ist die Totzeit dieser Strecke?",
+        "fr": "Quelle est la valeur du temps mort de ce système réglé ?"
+      },
+      "a": [
+        "30 s",
+        "7,5 s",
+        "3 s",
+        "15 s"
+      ],
+      "r": 0,
+      "e": {
+        "de": "t = s / v = 15 m / 0,5 m/s = 30 s. Erst nach dieser Laufzeit sieht der Fühler eine Änderung am Mischer.",
+        "fr": "t = s / v = 15 m / 0,5 m/s = 30 s. Ce n'est qu'après ce temps de transport que la sonde perçoit une modification au niveau du mélangeur."
+      }
+    },
+    {
+      "id": "reg-014",
+      "stufe": 1,
+      "f": {
+        "de": "Welche typische Eigenschaft hat ein reiner P-Regler an einer Strecke mit Ausgleich?",
+        "fr": "Quelle caractéristique typique présente un régulateur P pur sur un système réglé avec compensation ?"
+      },
+      "a": [
+        {
+          "de": "Es bleibt eine bleibende Regelabweichung.",
+          "fr": "Il subsiste un écart permanent."
+        },
+        {
+          "de": "Die Regelabweichung wird immer vollständig zu null.",
+          "fr": "L'écart de réglage est toujours ramené complètement à zéro."
+        },
+        {
+          "de": "Er reagiert nur auf die Änderungsgeschwindigkeit der Regeldifferenz.",
+          "fr": "Il ne réagit qu'à la vitesse de variation de l'écart de réglage."
+        },
+        {
+          "de": "Er schaltet nur zwischen zwei Zuständen.",
+          "fr": "Il ne commute qu'entre deux états."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der P-Regler braucht eine Restdifferenz e ≠ 0, um überhaupt eine Stellgröße auszugeben (y = Kp · e). Diese Restdifferenz ist die bleibende Regelabweichung.",
+        "fr": "Le régulateur P a besoin d'un écart résiduel e ≠ 0 pour pouvoir émettre une grandeur réglante (y = Kp · e). Cet écart résiduel est l'écart permanent."
+      }
+    },
+    {
+      "id": "reg-015",
+      "stufe": 3,
+      "daten": {
+        "de": "P-Regler, Kp = 20 %/K, w = 21 °C, x = 19,5 °C",
+        "fr": "Régulateur P, Kp = 20 %/K, w = 21 °C, x = 19,5 °C"
+      },
+      "f": {
+        "de": "Welche Stellgröße gibt der Regler aus?",
+        "fr": "Quelle grandeur réglante le régulateur émet-il ?"
+      },
+      "a": [
+        "30 %",
+        "20 %",
+        "1,5 %",
+        "42 %"
+      ],
+      "r": 0,
+      "e": {
+        "de": "e = w − x = 21 °C − 19,5 °C = 1,5 K; y = Kp · e = 20 %/K · 1,5 K = 30 %.",
+        "fr": "e = w − x = 21 °C − 19,5 °C = 1,5 K ; y = Kp · e = 20 %/K · 1,5 K = 30 %."
+      }
+    },
+    {
+      "id": "reg-016",
+      "stufe": 3,
+      "daten": {
+        "de": "P-Regler für die Raumtemperatur: Ventil von 0 % auf 100 % über einen Proportionalbereich Xp = 4 K",
+        "fr": "Régulateur P pour la température ambiante : vanne de 0 % à 100 % avec une bande proportionnelle Xp = 4 K"
+      },
+      "f": {
+        "de": "Wie groß ist die Verstärkung Kp?",
+        "fr": "Quel est le gain Kp ?"
+      },
+      "a": [
+        "25 %/K",
+        "4 %/K",
+        "400 %/K",
+        "0,25 %/K"
+      ],
+      "r": 0,
+      "e": {
+        "de": "Kp = 100 % / Xp = 100 % / 4 K = 25 %/K. Ein kleiner Proportionalbereich bedeutet eine große Verstärkung.",
+        "fr": "Kp = 100 % / Xp = 100 % / 4 K = 25 %/K. Une petite bande proportionnelle signifie un gain élevé."
+      }
+    },
+    {
+      "id": "reg-017",
+      "stufe": 2,
+      "f": {
+        "de": "Was geschieht, wenn man bei einem P-Regler die Verstärkung Kp immer weiter erhöht?",
+        "fr": "Que se passe-t-il si l'on augmente toujours davantage l'gain Kp d'un régulateur P ?"
+      },
+      "a": [
+        {
+          "de": "Die bleibende Regelabweichung wird kleiner, der Regelkreis neigt aber zunehmend zum Schwingen.",
+          "fr": "L'écart permanent devient plus petit, mais la boucle de régulation tend de plus en plus à osciller."
+        },
+        {
+          "de": "Die bleibende Regelabweichung wird größer, der Kreis wird ruhiger.",
+          "fr": "L'écart permanent devient plus grand, la boucle devient plus calme."
+        },
+        {
+          "de": "Die bleibende Regelabweichung verschwindet ganz, ohne Nachteil.",
+          "fr": "L'écart permanent disparaît complètement, sans inconvénient."
+        },
+        {
+          "de": "Der Regler wird träger und reagiert langsamer.",
+          "fr": "Le régulateur devient plus lent et réagit plus lentement."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Hohe Verstärkung verkleinert die bleibende Abweichung, macht den Kreis aber unruhig bis instabil. Ganz zu null wird sie nur mit einem I-Anteil.",
+        "fr": "Un gain élevé réduit l'écart permanent, mais rend la boucle agitée, voire instable. Il ne devient nul que grâce à une composante I."
+      }
+    },
+    {
+      "id": "reg-018",
+      "stufe": 1,
+      "f": {
+        "de": "Wie wirkt ein I-Regler?",
+        "fr": "Comment agit un régulateur I ?"
+      },
+      "a": [
+        {
+          "de": "Er summiert die Regeldifferenz über die Zeit auf und verstellt y so lange, bis e = 0 ist.",
+          "fr": "Il additionne l'écart de réglage au fil du temps et modifie y jusqu'à ce que e = 0."
+        },
+        {
+          "de": "Er gibt eine Stellgröße proportional zur augenblicklichen Regeldifferenz aus.",
+          "fr": "Il délivre une grandeur réglante proportionnelle à l'écart de réglage instantané."
+        },
+        {
+          "de": "Er reagiert nur auf schnelle Änderungen von e.",
+          "fr": "Il ne réagit qu'aux variations rapides de e."
+        },
+        {
+          "de": "Er schaltet bei Erreichen des Sollwerts aus.",
+          "fr": "Il se coupe dès que la valeur de consigne est atteinte."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der I-Anteil integriert e. Solange eine Abweichung besteht, ändert sich y weiter; deshalb verschwindet die bleibende Regelabweichung.",
+        "fr": "La composante I intègre e. Tant qu'un écart persiste, y continue de varier ; c'est pourquoi l'écart permanent disparaît."
+      }
+    },
+    {
+      "id": "reg-019",
+      "stufe": 1,
+      "f": {
+        "de": "Warum ist der PI-Regler in der Gebäudeautomation der Standard für Raum- und Vorlauftemperaturen?",
+        "fr": "Pourquoi le régulateur PI est-il le standard dans l'automatisation du bâtiment pour les températures de locaux et de départ ?"
+      },
+      "a": [
+        {
+          "de": "Der P-Anteil reagiert sofort, der I-Anteil beseitigt die bleibende Regelabweichung.",
+          "fr": "La composante P réagit immédiatement, la composante I supprime l'écart permanent."
+        },
+        {
+          "de": "Er braucht keine Parameter und stellt sich von selbst ein.",
+          "fr": "Il n'a besoin d'aucun paramètre et s'adapte de lui-même."
+        },
+        {
+          "de": "Er kommt ohne Fühler aus.",
+          "fr": "Il se passe de sonde."
+        },
+        {
+          "de": "Er reagiert am stärksten auf Messrauschen und ist deshalb besonders genau.",
+          "fr": "Il réagit le plus fortement au bruit de mesure et est donc particulièrement précis."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "PI verbindet schnelles Eingreifen (P) mit Genauigkeit im Beharrungszustand (I). Thermische Strecken sind langsam, ein D-Anteil bringt dort meist wenig.",
+        "fr": "Le PI combine une intervention rapide (P) et la précision en régime permanent (I). Les systèmes thermiques sont lents, une composante D y apporte généralement peu."
+      }
+    },
+    {
+      "id": "reg-020",
+      "stufe": 2,
+      "f": {
+        "de": "Was bedeutet die Nachstellzeit Tn eines PI-Reglers?",
+        "fr": "Que signifie le temps d'intégration Tn d'un régulateur PI ?"
+      },
+      "a": [
+        {
+          "de": "Die Zeit, nach der der I-Anteil bei konstanter Regeldifferenz dieselbe Stellgrößenänderung erzeugt hat wie der P-Anteil",
+          "fr": "Le temps au bout duquel la composante I, à écart de réglage constant, a produit la même variation de la grandeur réglante que la composante P"
+        },
+        {
+          "de": "Die Zeit, nach der der Regler den Sollwert sicher erreicht hat",
+          "fr": "Le temps au bout duquel le régulateur a atteint la valeur de consigne avec certitude"
+        },
+        {
+          "de": "Die Zeit, um die der D-Anteil dem P-Anteil vorauseilt",
+          "fr": "Le temps d'avance de la composante D sur la composante P"
+        },
+        {
+          "de": "Die Laufzeit des Stellantriebs",
+          "fr": "Le temps de course du servomoteur"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Tn beschreibt die Stärke des I-Anteils: Nach Tn hat der I-Anteil den Sprung des P-Anteils einmal wiederholt. Kleines Tn bedeutet starken I-Anteil.",
+        "fr": "Tn décrit l'intensité de la composante I : après Tn, la composante I a répété une fois le saut de la composante P. Un Tn petit signifie une composante I forte."
+      }
+    },
+    {
+      "id": "reg-021",
+      "stufe": 2,
+      "f": {
+        "de": "Ein PI-Regelkreis schwingt langsam und mit großer Amplitude um den Sollwert. Welche Änderung ist am ehesten sinnvoll?",
+        "fr": "Une boucle de régulation PI oscille lentement et avec une grande amplitude autour de la valeur de consigne. Quelle modification est la plus judicieuse ?"
+      },
+      "a": [
+        {
+          "de": "Nachstellzeit Tn vergrößern (I-Anteil schwächer)",
+          "fr": "Augmenter le temps d'intégration Tn (composante I plus faible)"
+        },
+        {
+          "de": "Nachstellzeit Tn verkleinern (I-Anteil stärker)",
+          "fr": "Réduire le temps d'intégration Tn (composante I plus forte)"
+        },
+        {
+          "de": "Kp deutlich erhöhen",
+          "fr": "Augmenter fortement Kp"
+        },
+        {
+          "de": "Sollwert w erhöhen",
+          "fr": "Augmenter la consigne w"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Ein zu starker I-Anteil (zu kleines Tn) führt zu langsamen, weiten Schwingungen. Ein größeres Tn beruhigt den Kreis.",
+        "fr": "Une composante I trop forte (Tn trop petit) entraîne des oscillations lentes et amples. Un Tn plus grand calme la boucle."
+      }
+    },
+    {
+      "id": "reg-022",
+      "stufe": 3,
+      "daten": {
+        "de": "PI-Regler, Kp = 10 %/K, Tn = 5 min; zum Zeitpunkt 0 springt e auf 2 K und bleibt konstant.",
+        "fr": "Régulateur PI, Kp = 10 %/K, Tn = 5 min ; à l'instant 0, e passe à 2 K et reste constant."
+      },
+      "f": {
+        "de": "Welche Stellgröße liegt nach 5 min an (Anfangswert y = 0 %)?",
+        "fr": "Quelle est la grandeur réglante après 5 min (valeur initiale y = 0 %) ?"
+      },
+      "a": [
+        "40 %",
+        "20 %",
+        "30 %",
+        "100 %"
+      ],
+      "r": 0,
+      "e": {
+        "de": "P-Anteil: 10 %/K · 2 K = 20 % sofort. Nach Tn = 5 min hat der I-Anteil weitere 20 % hinzugefügt: 20 % + 20 % = 40 %.",
+        "fr": "Composante P : 10 %/K · 2 K = 20 % immédiatement. Après Tn = 5 min, la composante I a ajouté 20 % supplémentaires : 20 % + 20 % = 40 %."
+      }
+    },
+    {
+      "id": "reg-023",
+      "stufe": 1,
+      "f": {
+        "de": "Worauf reagiert der D-Anteil eines Reglers?",
+        "fr": "À quoi réagit la composante D d'un régulateur ?"
+      },
+      "a": [
+        {
+          "de": "Auf die Änderungsgeschwindigkeit der Regeldifferenz",
+          "fr": "À la vitesse de variation de l'écart de réglage"
+        },
+        {
+          "de": "Auf die Größe der Regeldifferenz",
+          "fr": "À l'amplitude de l'écart de réglage"
+        },
+        {
+          "de": "Auf die Summe der Regeldifferenz über die Zeit",
+          "fr": "À la somme de l'écart de réglage au fil du temps"
+        },
+        {
+          "de": "Auf den Sollwert allein",
+          "fr": "À la valeur de consigne seule"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der D-Anteil wertet aus, wie schnell sich e ändert, und greift dadurch früh ein. Bleibt e konstant, liefert er nichts.",
+        "fr": "La composante D évalue la vitesse à laquelle e varie et intervient ainsi de manière précoce. Si e reste constant, elle ne fournit rien."
+      }
+    },
+    {
+      "id": "reg-024",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Aussagen zum D-Anteil sind richtig? Mehrere Antworten sind richtig.",
+        "fr": "Quelles affirmations sur la composante D sont correctes ? Plusieurs réponses sont correctes."
+      },
+      "a": [
+        {
+          "de": "Allein ist er nicht verwendbar, weil er bei konstanter Abweichung nichts ausgibt.",
+          "fr": "Il n'est pas utilisable seul, car il ne produit rien en cas d'écart constant."
+        },
+        {
+          "de": "Er verstärkt Messrauschen und kann den Stellantrieb unruhig machen.",
+          "fr": "Il amplifie le bruit de mesure et peut rendre le fonctionnement du servomoteur agité."
+        },
+        {
+          "de": "Er beseitigt die bleibende Regelabweichung.",
+          "fr": "Il supprime l'écart permanent."
+        },
+        {
+          "de": "Seine Stärke wird mit der Vorhaltezeit Tv eingestellt.",
+          "fr": "Son intensité se règle avec le temps de dérivée Tv."
+        }
+      ],
+      "r": [
+        0,
+        1,
+        3
+      ],
+      "e": {
+        "de": "D wertet nur Änderungen aus, reagiert deshalb stark auf Rauschen und ist allein unbrauchbar; eingestellt wird er mit Tv. Die bleibende Abweichung beseitigt der I-Anteil.",
+        "fr": "La composante D n'évalue que les variations ; elle réagit donc fortement au bruit et est inutilisable seule ; elle se règle avec Tv. L'écart permanent est supprimé par la composante I."
+      }
+    },
+    {
+      "id": "reg-025",
+      "stufe": 2,
+      "f": {
+        "de": "Wo bringt ein PD- oder PID-Regler gegenüber PI den größten Vorteil?",
+        "fr": "Où un régulateur PD ou PID apporte-t-il le plus d'avantage par rapport à un PI ?"
+      },
+      "a": [
+        {
+          "de": "Bei Strecken mit großer Verzögerung höherer Ordnung, bei denen früh gegengesteuert werden soll und das Messsignal ruhig ist",
+          "fr": "Pour les systèmes à retard d'ordre élevé, où l'on veut contrer tôt les écarts et où le signal de mesure est peu bruité"
+        },
+        {
+          "de": "Bei verrauschten Messsignalen, etwa einem schwankenden Druck",
+          "fr": "Pour les signaux de mesure bruités, par exemple une pression fluctuante"
+        },
+        {
+          "de": "Bei Strecken ohne jede Verzögerung",
+          "fr": "Pour les systèmes sans aucun retard"
+        },
+        {
+          "de": "Bei Zweipunktregelungen mit Relaisausgang",
+          "fr": "Pour les régulations tout ou rien avec sortie relais"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der D-Anteil wirkt vorausschauend und dämpft Überschwingen träger Strecken. Bei verrauschten Signalen schadet er eher.",
+        "fr": "La composante D agit de manière anticipatrice et amortit le dépassement des systèmes lents. Sur des signaux bruités, elle est plutôt nuisible."
+      }
+    },
+    {
+      "id": "reg-026",
+      "stufe": 1,
+      "f": {
+        "de": "Was ist ein Zweipunktregler?",
+        "fr": "Qu'est-ce qu'un régulateur tout ou rien (deux points) ?"
+      },
+      "a": [
+        {
+          "de": "Ein unstetiger Regler, dessen Stellgröße nur zwei Werte annimmt, z. B. Ein und Aus",
+          "fr": "Un régulateur discontinu dont la grandeur réglante ne prend que deux valeurs, par exemple marche et arrêt"
+        },
+        {
+          "de": "Ein stetiger Regler mit zwei Parametern Kp und Tn",
+          "fr": "Un régulateur continu avec deux paramètres Kp et Tn"
+        },
+        {
+          "de": "Ein Regler mit zwei Fühlern",
+          "fr": "Un régulateur avec deux sondes"
+        },
+        {
+          "de": "Ein Regler mit den Stellungen Auf, Halt und Zu",
+          "fr": "Un régulateur avec les positions Ouverture, Arrêt et Fermeture"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der Zweipunktregler schaltet zwischen zwei Zuständen, etwa Heizstab ein und aus. Auf/Halt/Zu ist ein Dreipunktregler.",
+        "fr": "Le régulateur tout ou rien commute entre deux états, par exemple résistance chauffante en marche ou à l'arrêt. Ouvrir/Arrêt/Fermer correspond à un régulateur trois points."
+      }
+    },
+    {
+      "id": "reg-027",
+      "stufe": 3,
+      "daten": {
+        "de": "Zweipunktregler Warmwasserspeicher: Sollwert 55 °C, Schaltdifferenz (Hysterese) 6 K symmetrisch um den Sollwert",
+        "fr": "Régulateur tout ou rien d'un ballon d'eau chaude : valeur de consigne 55 °C, différentiel de commutation (hystérésis) 6 K symétrique autour de la valeur de consigne"
+      },
+      "f": {
+        "de": "Bei welchen Temperaturen schaltet die Ladung ein und aus?",
+        "fr": "À quelles températures la charge du ballon s'enclenche-t-elle et se coupe-t-elle ?"
+      },
+      "a": [
+        {
+          "de": "Ein bei 52 °C, aus bei 58 °C",
+          "fr": "Enclenchement à 52 °C, coupure à 58 °C"
+        },
+        {
+          "de": "Ein bei 49 °C, aus bei 61 °C",
+          "fr": "Enclenchement à 49 °C, coupure à 61 °C"
+        },
+        {
+          "de": "Ein bei 55 °C, aus bei 61 °C",
+          "fr": "Enclenchement à 55 °C, coupure à 61 °C"
+        },
+        {
+          "de": "Ein bei 58 °C, aus bei 52 °C",
+          "fr": "Enclenchement à 58 °C, coupure à 52 °C"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Symmetrisch heißt 3 K darunter und 3 K darüber: ein bei 55 − 3 = 52 °C, aus bei 55 + 3 = 58 °C.",
+        "fr": "Symétrique signifie 3 K en dessous et 3 K au-dessus : enclenchement à 55 − 3 = 52 °C, coupure à 55 + 3 = 58 °C."
+      }
+    },
+    {
+      "id": "reg-028",
+      "stufe": 2,
+      "f": {
+        "de": "Was passiert, wenn man bei einem Zweipunktregler die Hysterese sehr klein wählt?",
+        "fr": "Que se passe-t-il si l'on choisit une hystérésis très petite sur un régulateur tout ou rien ?"
+      },
+      "a": [
+        {
+          "de": "Die Temperatur schwankt weniger, aber das Stellglied schaltet sehr häufig (Verschleiß, Takten).",
+          "fr": "La température oscille moins, mais l'organe de réglage commute très souvent (usure, cycles courts)."
+        },
+        {
+          "de": "Die Temperatur schwankt stärker und das Stellglied schaltet seltener.",
+          "fr": "La température oscille davantage et l'organe de réglage commute moins souvent."
+        },
+        {
+          "de": "Der Regler wird zum stetigen Regler.",
+          "fr": "Le régulateur devient un régulateur continu."
+        },
+        {
+          "de": "Die Totzeit der Strecke wird kleiner.",
+          "fr": "Le temps mort du système réglé diminue."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Kleine Hysterese bedeutet enge Schwankungsbreite, aber hohe Schalthäufigkeit. Relais, Brenner und Verdichter vertragen häufiges Takten schlecht.",
+        "fr": "Une petite hystérésis signifie une faible amplitude d'oscillation, mais une fréquence de commutation élevée. Les relais, les brûleurs et les compresseurs supportent mal les cycles courts fréquents."
+      }
+    },
+    {
+      "id": "reg-029",
+      "stufe": 2,
+      "f": {
+        "de": "Ein Dreipunktregler für die Raumklimatisierung hat drei Schaltzustände. Welche?",
+        "fr": "Un régulateur trois points pour la climatisation des locaux a trois états de commutation. Quels ?"
+      },
+      "a": [
+        {
+          "de": "Heizen, Aus (neutrale Zone), Kühlen",
+          "fr": "Chauffage, Arrêt (zone neutre), Refroidissement"
+        },
+        {
+          "de": "Ein, Aus, Störung",
+          "fr": "Marche, Arrêt, Défaut"
+        },
+        {
+          "de": "Stufe 1, Stufe 2, Stufe 3 der Heizung",
+          "fr": "Niveau 1, niveau 2, niveau 3 du chauffage"
+        },
+        {
+          "de": "Hand, Automatik, Aus",
+          "fr": "Manuel, Automatique, Arrêt"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Zwischen den Schaltpunkten für Heizen und Kühlen liegt eine neutrale Zone, in der keine Energie aufgewendet wird.",
+        "fr": "Entre les seuils de commutation pour chauffage et refroidissement se trouve une zone neutre où aucune énergie n'est consommée."
+      }
+    },
+    {
+      "id": "reg-030",
+      "stufe": 2,
+      "f": {
+        "de": "Ein motorischer Ventilantrieb wird mit einem Dreipunktsignal angesteuert. Was bedeutet das?",
+        "fr": "Un servomoteur de vanne est commandé par un signal trois points. Qu'est-ce que cela signifie ?"
+      },
+      "a": [
+        {
+          "de": "Der Regler gibt Auf, Halt oder Zu aus; der Motor läuft nur, solange ein Befehl anliegt.",
+          "fr": "Le régulateur délivre Ouvrir, Arrêt ou Fermer ; le moteur ne fonctionne que tant qu'un ordre est présent."
+        },
+        {
+          "de": "Der Antrieb kennt nur drei feste Stellungen: 0 %, 50 %, 100 %.",
+          "fr": "L'actionneur ne connaît que trois positions fixes : 0 %, 50 %, 100 %."
+        },
+        {
+          "de": "Der Antrieb wird mit 0–10 V an drei Adern angesteuert.",
+          "fr": "L'actionneur est commandé en 0–10 V sur trois fils."
+        },
+        {
+          "de": "Der Antrieb schaltet dreimal pro Minute.",
+          "fr": "L'actionneur commute trois fois par minute."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Beim Dreipunkt-Stellantrieb bestimmt die Dauer des Auf- oder Zu-Befehls die Stellung. Ohne Befehl bleibt das Ventil stehen.",
+        "fr": "Sur un servomoteur trois points, la durée de l'ordre Ouvrir ou Fermer détermine la position. Sans ordre, la vanne reste immobile."
+      }
+    },
+    {
+      "id": "reg-031",
+      "stufe": 1,
+      "f": {
+        "de": "Welcher Regler ist ein stetiger Regler?",
+        "fr": "Quel régulateur est un régulateur continu ?"
+      },
+      "a": [
+        {
+          "de": "PI-Regler mit Ausgang 0–10 V",
+          "fr": "Régulateur PI avec sortie 0–10 V"
+        },
+        {
+          "de": "Thermostat mit Bimetall und Schaltkontakt",
+          "fr": "Thermostat à bimétal avec contact de commutation"
+        },
+        {
+          "de": "Dreipunktregler Heizen/Aus/Kühlen",
+          "fr": "Régulateur trois points Chauffage/Arrêt/Refroidissement"
+        },
+        {
+          "de": "Schwimmerschalter an einer Pumpe",
+          "fr": "Interrupteur à flotteur sur une pompe"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Ein stetiger Regler kann jeden Wert im Stellbereich ausgeben, z. B. 0–10 V. Thermostat, Dreipunktregler und Schwimmerschalter schalten nur Stufen.",
+        "fr": "Un régulateur continu peut délivrer n'importe quelle valeur de la plage de réglage, p. ex. 0–10 V. Le thermostat, le régulateur trois points et l'interrupteur à flotteur ne commutent que par paliers."
+      }
+    },
+    {
+      "id": "reg-032",
+      "stufe": 1,
+      "f": {
+        "de": "Was beschreibt das Führungsverhalten eines Regelkreises?",
+        "fr": "Que décrit le comportement en consigne d'une boucle de régulation ?"
+      },
+      "a": [
+        {
+          "de": "Wie die Regelgröße einer Änderung des Sollwerts folgt",
+          "fr": "Comment la grandeur réglée suit un changement de la valeur de consigne"
+        },
+        {
+          "de": "Wie der Regelkreis eine Störung ausgleicht",
+          "fr": "Comment la boucle de régulation compense une perturbation"
+        },
+        {
+          "de": "Wie schnell der Stellantrieb läuft",
+          "fr": "À quelle vitesse le servomoteur fonctionne"
+        },
+        {
+          "de": "Wie genau der Fühler misst",
+          "fr": "Avec quelle précision la sonde mesure"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Führungsverhalten: Reaktion auf eine Änderung von w, z. B. Absenkbetrieb auf Komfort. Störverhalten: Reaktion auf eine Änderung von z.",
+        "fr": "Comportement en consigne : réaction à un changement de w, p. ex. passage du mode absence au mode confort. Comportement en perturbation : réaction à un changement de z."
+      }
+    },
+    {
+      "id": "reg-033",
+      "stufe": 2,
+      "f": {
+        "de": "Am Morgen scheint die Sonne in ein Büro. Welches Verhalten des Regelkreises ist jetzt gefragt?",
+        "fr": "Le matin, le soleil entre dans un bureau. Quel comportement de la boucle de régulation est sollicité maintenant ?"
+      },
+      "a": [
+        {
+          "de": "Störverhalten: Der Regler muss die Wärmezufuhr durch die Sonne ausgleichen.",
+          "fr": "Comportement en perturbation : le régulateur doit compenser l'apport de chaleur par le soleil."
+        },
+        {
+          "de": "Führungsverhalten: Der Sollwert ändert sich durch die Sonne.",
+          "fr": "Comportement en consigne : la valeur de consigne change à cause du soleil."
+        },
+        {
+          "de": "Keines, Sonne wirkt nur auf die Beleuchtung.",
+          "fr": "Aucun, le soleil n'agit que sur l'éclairage."
+        },
+        {
+          "de": "Führungsverhalten, weil die Regelgröße steigt.",
+          "fr": "Comportement en consigne, car la grandeur réglée augmente."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die Sonneneinstrahlung ist eine Störgröße z; der Sollwert bleibt gleich. Gefragt ist also das Störverhalten.",
+        "fr": "Le rayonnement solaire est une grandeur perturbatrice z ; la valeur de consigne reste identique. C'est donc le comportement en perturbation qui est sollicité."
+      }
+    },
+    {
+      "id": "reg-034",
+      "stufe": 2,
+      "daten": {
+        "de": "Sprungantwort in Worten: Nach einem Sollwertsprung steigt x schnell, schießt über den Sollwert hinaus, fällt darunter und pendelt sich nach mehreren, immer kleineren Schwingungen ein.",
+        "fr": "Réponse indicielle décrite en mots : après un échelon de consigne, x monte rapidement, dépasse la consigne, redescend en dessous, puis se stabilise après plusieurs oscillations de plus en plus petites."
+      },
+      "f": {
+        "de": "Wie ist dieses Verhalten zu beurteilen?",
+        "fr": "Comment évaluer ce comportement ?"
+      },
+      "a": [
+        {
+          "de": "Gedämpftes Schwingen mit Überschwingen; der Regler ist eher zu scharf eingestellt.",
+          "fr": "Oscillations amorties avec dépassement ; le régulateur est plutôt réglé trop vif."
+        },
+        {
+          "de": "Aperiodischer Verlauf ohne Überschwingen; ideal für jede Anlage.",
+          "fr": "Évolution apériodique sans dépassement ; idéale pour toute installation."
+        },
+        {
+          "de": "Instabiler Regelkreis mit wachsenden Schwingungen.",
+          "fr": "Boucle de régulation instable avec oscillations croissantes."
+        },
+        {
+          "de": "Bleibende Regelabweichung eines P-Reglers.",
+          "fr": "Écart permanent d'un régulateur P."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Abklingende Schwingungen bedeuten einen stabilen, aber knapp gedämpften Kreis. Kleineres Kp oder größeres Tn verringert das Überschwingen.",
+        "fr": "Des oscillations amorties indiquent une boucle stable mais faiblement amortie. Un Kp plus petit ou un Tn plus grand réduit le dépassement."
+      }
+    },
+    {
+      "id": "reg-035",
+      "stufe": 3,
+      "daten": {
+        "de": "Sprungantwort in Worten: Auf einen Sollwertsprung von 20 °C auf 22 °C steigt die Raumtemperatur ruhig an und bleibt dauerhaft bei 21,4 °C stehen.",
+        "fr": "Réponse indicielle décrite en mots : après un échelon de consigne de 20 °C à 22 °C, la température ambiante monte calmement et reste durablement à 21,4 °C."
+      },
+      "f": {
+        "de": "Welcher Reglertyp ist hier am wahrscheinlichsten eingesetzt?",
+        "fr": "Quel type de régulateur est le plus probablement utilisé ici ?"
+      },
+      "a": [
+        {
+          "de": "P-Regler (bleibende Regelabweichung 0,6 K)",
+          "fr": "Régulateur P (écart permanent de 0,6 K)"
+        },
+        {
+          "de": "PI-Regler",
+          "fr": "Régulateur PI"
+        },
+        {
+          "de": "PID-Regler",
+          "fr": "Régulateur PID"
+        },
+        {
+          "de": "I-Regler",
+          "fr": "Régulateur I"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der Kreis kommt ruhig zur Ruhe, erreicht w aber nicht: 22 °C − 21,4 °C = 0,6 K bleiben. Das ist typisch für einen reinen P-Regler; jeder Regler mit I-Anteil würde e auf null bringen.",
+        "fr": "La boucle se stabilise sans oscillations, mais n'atteint pas w : 22 °C − 21,4 °C = 0,6 K persistent. C'est typique d'un régulateur P pur ; tout régulateur avec une composante I ramènerait e à zéro."
+      }
+    },
+    {
+      "id": "reg-036",
+      "stufe": 2,
+      "daten": {
+        "de": "Sprungantwort in Worten: Die Schwingungen um den Sollwert werden nach einer Sollwertänderung von Mal zu Mal größer.",
+        "fr": "Réponse indicielle décrite en mots : après un changement de consigne, les oscillations autour de la consigne deviennent de plus en plus amples."
+      },
+      "f": {
+        "de": "Was liegt vor?",
+        "fr": "Que constate-t-on ?"
+      },
+      "a": [
+        {
+          "de": "Ein instabiler Regelkreis, z. B. durch viel zu hohe Verstärkung",
+          "fr": "Une boucle de régulation instable, par exemple à cause d'un gain trop élevé"
+        },
+        {
+          "de": "Ein gut eingestellter PI-Regler",
+          "fr": "Un régulateur PI correctement réglé"
+        },
+        {
+          "de": "Ein Zweipunktregler mit großer Hysterese",
+          "fr": "Un régulateur tout ou rien avec une grande hystérésis"
+        },
+        {
+          "de": "Eine Strecke mit Ausgleich ohne Regler",
+          "fr": "Un système réglé avec compensation sans régulateur"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Aufklingende Schwingungen kennzeichnen Instabilität. Abhilfe: Kp verkleinern, Tn vergrößern, Totzeit verringern.",
+        "fr": "Des oscillations croissantes caractérisent une instabilité. Remède : réduire Kp, augmenter Tn, réduire le temps mort."
+      }
+    },
+    {
+      "id": "reg-037",
+      "stufe": 2,
+      "f": {
+        "de": "Wozu dienen Einstellregeln wie Ziegler/Nichols oder Chien/Hrones/Reswick?",
+        "fr": "À quoi servent les règles de réglage comme Ziegler/Nichols ou Chien/Hrones/Reswick ?"
+      },
+      "a": [
+        {
+          "de": "Sie liefern aus Kennwerten der Strecke (z. B. Tu, Tg, Ks) erste Werte für Kp, Tn und Tv.",
+          "fr": "Elles fournissent à partir de caractéristiques du système réglé (p. ex. Tu, Tg, Ks) des premières valeurs pour Kp, Tn et Tv."
+        },
+        {
+          "de": "Sie legen den Sollwert für die Raumtemperatur fest.",
+          "fr": "Elles fixent la valeur de consigne de la température ambiante."
+        },
+        {
+          "de": "Sie bestimmen die Größe des Stellventils.",
+          "fr": "Elles déterminent la dimension de la vanne de réglage."
+        },
+        {
+          "de": "Sie ersetzen die Inbetriebnahme vollständig.",
+          "fr": "Elles remplacent complètement la mise en service."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Einstellregeln geben Startwerte aus der Sprungantwort oder einem Schwingversuch. Feinabstimmung an der Anlage bleibt nötig.",
+        "fr": "Les règles de réglage donnent des valeurs de départ à partir de la réponse indicielle ou d'un essai d'oscillation. Un réglage fin sur l'installation reste nécessaire."
+      }
+    },
+    {
+      "id": "reg-038",
+      "stufe": 2,
+      "f": {
+        "de": "Wie arbeitet eine witterungsgeführte Vorlauftemperaturregelung?",
+        "fr": "Comment fonctionne une régulation de température de départ en fonction de la température extérieure ?"
+      },
+      "a": [
+        {
+          "de": "Aus der Außentemperatur ergibt die Heizkurve den Sollwert der Vorlauftemperatur; ein Regler hält diesen über das Mischventil ein.",
+          "fr": "À partir de la température extérieure, la courbe de chauffe donne la valeur de consigne de la température de départ ; un régulateur la maintient via la vanne mélangeuse."
+        },
+        {
+          "de": "Die Außentemperatur wird direkt als Regelgröße geregelt.",
+          "fr": "La température extérieure est régulée directement comme grandeur réglée."
+        },
+        {
+          "de": "Der Kessel schaltet bei Frost ein und sonst aus.",
+          "fr": "La chaudière se met en service en cas de gel et s'arrête sinon."
+        },
+        {
+          "de": "Die Raumtemperatur bestimmt die Heizkurve, die Außentemperatur wird nicht gemessen.",
+          "fr": "La température ambiante détermine la courbe de chauffe, la température extérieure n'est pas mesurée."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die Außentemperatur ist die Eingangsgröße der Heizkurve; diese bildet daraus die Führungsgröße w für den Vorlauf. Geregelt wird die Vorlauftemperatur. Je kälter es draußen ist, desto höher der Vorlauf-Sollwert.",
+        "fr": "La température extérieure est la grandeur d'entrée de la courbe de chauffe, qui en déduit la consigne w du départ. C'est la température de départ qui est régulée. Plus il fait froid dehors, plus la consigne de départ est élevée."
+      }
+    },
+    {
+      "id": "reg-039",
+      "stufe": 3,
+      "daten": {
+        "de": "Lineare Heizkurve: +20 °C außen → 20 °C Vorlauf, −10 °C außen → 50 °C Vorlauf",
+        "fr": "Courbe de chauffe linéaire : +20 °C extérieur → 20 °C départ, −10 °C extérieur → 50 °C départ"
+      },
+      "f": {
+        "de": "Welchen Vorlauf-Sollwert liefert die Heizkurve bei 0 °C außen?",
+        "fr": "Quelle valeur de consigne de départ la courbe de chauffe donne-t-elle à 0 °C extérieur ?"
+      },
+      "a": [
+        "40 °C",
+        "35 °C",
+        "30 °C",
+        "45 °C"
+      ],
+      "r": 0,
+      "e": {
+        "de": "Steigung: (50 − 20) K / (20 − (−10)) K = 1 K/K. Von +20 °C auf 0 °C sind es 20 K kälter: 20 °C + 20 K = 40 °C.",
+        "fr": "Pente : (50 − 20) K / (20 − (−10)) K = 1 K/K. De +20 °C à 0 °C, il y a 20 K de moins : 20 °C + 20 K = 40 °C."
+      }
+    },
+    {
+      "id": "reg-040",
+      "stufe": 2,
+      "f": {
+        "de": "In einer Wohnung ist es bei allen Außentemperaturen gleichmäßig 2 K zu kalt. Was ist an der Heizkurve anzupassen?",
+        "fr": "Dans un logement, il fait uniformément 2 K trop froid quelle que soit la température extérieure. Que faut-il adapter sur la courbe de chauffe ?"
+      },
+      "a": [
+        {
+          "de": "Die Kurve parallel nach oben verschieben (Niveau anheben)",
+          "fr": "Déplacer la courbe parallèlement vers le haut (élever le niveau)"
+        },
+        {
+          "de": "Die Steilheit der Kurve erhöhen",
+          "fr": "Augmenter la pente de la courbe"
+        },
+        {
+          "de": "Die Steilheit der Kurve verringern",
+          "fr": "Réduire la pente de la courbe"
+        },
+        {
+          "de": "Den Außenfühler auf die Südseite setzen",
+          "fr": "Placer la sonde extérieure côté sud"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Ein gleichbleibender Fehler über alle Außentemperaturen wird mit der Parallelverschiebung behoben. Die Steilheit korrigiert Fehler, die erst bei Kälte auftreten.",
+        "fr": "Une erreur constante sur toutes les températures extérieures est corrigée par un déplacement parallèle. La pente corrige les erreurs qui n'apparaissent qu'avec le froid."
+      }
+    },
+    {
+      "id": "reg-041",
+      "stufe": 1,
+      "f": {
+        "de": "Eine bedarfsgeführte Lüftung regelt die Luftqualität in einem Klassenraum. Was ist hier die Regelgröße?",
+        "fr": "Une ventilation à la demande régule la qualité de l'air dans une salle de classe. Quelle est ici la grandeur réglée ?"
+      },
+      "a": [
+        {
+          "de": "Die CO2-Konzentration im Raum, z. B. Sollwert 1000 ppm",
+          "fr": "La concentration de CO2 dans la salle, p. ex. valeur de consigne 1000 ppm"
+        },
+        {
+          "de": "Die Drehzahl des Ventilators",
+          "fr": "La vitesse du ventilateur"
+        },
+        {
+          "de": "Die Zahl der Personen im Raum",
+          "fr": "Le nombre de personnes dans la salle"
+        },
+        {
+          "de": "Die Außentemperatur",
+          "fr": "La température extérieure"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Geregelt wird die CO2-Konzentration; der Volumenstrom bzw. die Ventilatordrehzahl ist die Stellgröße, die Personen sind Störgrößen.",
+        "fr": "C'est la concentration de CO2 qui est régulée ; le débit d'air ou la vitesse du ventilateur est la grandeur réglante, les personnes sont des grandeurs perturbatrices."
+      }
+    },
+    {
+      "id": "reg-042",
+      "stufe": 1,
+      "f": {
+        "de": "Wie arbeitet eine Konstantlichtregelung im Büro?",
+        "fr": "Comment fonctionne une régulation à lumière constante dans un bureau ?"
+      },
+      "a": [
+        {
+          "de": "Ein Helligkeitsfühler misst die Beleuchtungsstärke am Arbeitsplatz; die Leuchten werden so gedimmt, dass zusammen mit dem Tageslicht z. B. 500 lx erreicht werden.",
+          "fr": "Une sonde de luminosité mesure l'éclairement au poste de travail ; les luminaires sont gradés de manière à atteindre, en combinaison avec la lumière du jour, p. ex. 500 lx."
+        },
+        {
+          "de": "Die Leuchten schalten bei Dunkelheit voll ein und bei Tag aus.",
+          "fr": "Les luminaires s'allument à pleine puissance quand il fait noir et s'éteignent le jour."
+        },
+        {
+          "de": "Die Leuchten laufen nach Zeitprogramm mit fester Helligkeit.",
+          "fr": "Les luminaires fonctionnent selon un programme horaire avec une luminosité fixe."
+        },
+        {
+          "de": "Der Präsenzmelder regelt die Lichtfarbe.",
+          "fr": "Le détecteur de présence régule la teinte de lumière."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Das Tageslicht ist die Störgröße, der Dimmwert die Stellgröße. So wird nur so viel Kunstlicht erzeugt wie nötig.",
+        "fr": "La lumière du jour est la grandeur perturbatrice, la valeur de gradation est la grandeur réglante. Ainsi, on ne produit d'éclairage artificiel que dans la mesure du nécessaire."
+      }
+    },
+    {
+      "id": "reg-043",
+      "stufe": 2,
+      "f": {
+        "de": "Bei einer Schwimmbadanlage wird der pH-Wert mit einer Dosierpumpe für pH-Minus geregelt. Warum wird hier meist ein langsamer, vorsichtig eingestellter Regler mit Dosierpausen verwendet?",
+        "fr": "Sur une installation de piscine, le pH est régulé au moyen d'une pompe de dosage pour pH moins. Pourquoi utilise-t-on ici généralement un régulateur lent, réglé avec prudence, avec des pauses de dosage ?"
+      },
+      "a": [
+        {
+          "de": "Das Becken hat eine große Totzeit und Ausgleichszeit; zu schnelles Dosieren führt zur Überdosierung.",
+          "fr": "Le bassin présente un grand temps mort et un grand temps de compensation ; un dosage trop rapide entraîne un surdosage."
+        },
+        {
+          "de": "Der pH-Wert ändert sich sofort, deshalb genügt ein Zweipunktregler ohne Pause.",
+          "fr": "Le pH change immédiatement, c'est pourquoi un régulateur tout ou rien sans pause suffit."
+        },
+        {
+          "de": "Die Dosierpumpe kann nur einmal am Tag laufen.",
+          "fr": "La pompe de dosage ne peut fonctionner qu'une fois par jour."
+        },
+        {
+          "de": "pH-Messzellen messen nur einmal pro Stunde.",
+          "fr": "Les sondes de mesure de pH ne mesurent qu'une fois par heure."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Bis das Mittel im Becken verteilt ist und an der Messzelle ankommt, vergehen Minuten. Ein scharfer Regler würde weiterdosieren und überschwingen.",
+        "fr": "Il faut plusieurs minutes pour que le produit soit réparti dans le bassin et parvienne à la sonde de mesure. Un régulateur trop vif continuerait à doser et provoquerait un dépassement."
+      }
+    },
+    {
+      "id": "reg-044",
+      "stufe": 3,
+      "daten": {
+        "de": "Nach dem Austausch eines Kühlventils läuft die Raumtemperatur im Sommer immer weiter nach oben, obwohl der Regler Kühlen anfordert; je wärmer es wird, desto weiter schließt das Ventil.",
+        "fr": "Après le remplacement d'une vanne de refroidissement, la température ambiante continue d'augmenter en été, bien que le régulateur demande du froid ; plus il fait chaud, plus la vanne se ferme."
+      },
+      "f": {
+        "de": "Welcher Fehler liegt am wahrscheinlichsten vor?",
+        "fr": "Quelle est l'erreur la plus probable ?"
+      },
+      "a": [
+        {
+          "de": "Vertauschter Wirksinn: Der Regler arbeitet für Heizen statt für Kühlen (oder das Ventil ist umgekehrt angeschlossen).",
+          "fr": "Sens d'action inversé : le régulateur travaille pour le chauffage au lieu du refroidissement (ou la vanne est branchée à l'envers)."
+        },
+        {
+          "de": "Die Nachstellzeit ist zu groß.",
+          "fr": "Le temps d'intégration est trop grand."
+        },
+        {
+          "de": "Die Hysterese ist zu klein.",
+          "fr": "L'hystérésis est trop petite."
+        },
+        {
+          "de": "Der Sollwert ist zu niedrig eingestellt.",
+          "fr": "La valeur de consigne est réglée trop basse."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Beim Kühlen muss das Ventil bei steigender Temperatur öffnen. Schließt es, ist der Wirksinn vertauscht: Die Rückführung wird zur Mitkopplung und der Kreis läuft weg.",
+        "fr": "En mode refroidissement, la vanne doit s'ouvrir quand la température augmente. Si elle se ferme, le sens d'action est inversé : la contre-réaction devient une réaction positive et la boucle diverge."
+      }
+    },
+    {
+      "id": "reg-045",
+      "stufe": 3,
+      "daten": {
+        "de": "Ein Raumfühler hängt direkt über einem Heizkörper. Der Raum wird nie richtig warm, obwohl der Regler 21 °C meldet.",
+        "fr": "Une sonde d'ambiance est fixée directement au-dessus d'un radiateur. La pièce ne devient jamais vraiment chaude, bien que le régulateur affiche 21 °C."
+      },
+      "f": {
+        "de": "Was ist die Ursache und die Abhilfe?",
+        "fr": "Quelle est la cause et quel est le remède ?"
+      },
+      "a": [
+        {
+          "de": "Der Fühler misst die aufsteigende Warmluft und meldet zu früh den Sollwert; Fühler an eine Innenwand in etwa 1,5 m Höhe setzen.",
+          "fr": "La sonde mesure l'air chaud montant et annonce trop tôt la valeur de consigne ; placer la sonde sur un mur intérieur à environ 1,5 m de hauteur."
+        },
+        {
+          "de": "Der Regler hat eine bleibende Regelabweichung; Kp erhöhen.",
+          "fr": "Le régulateur présente un écart permanent ; augmenter Kp."
+        },
+        {
+          "de": "Der Heizkörper ist zu groß; Ventil drosseln.",
+          "fr": "Le radiateur est trop grand ; limiter la vanne."
+        },
+        {
+          "de": "Der Fühler misst zu tief; Sollwert auf 25 °C erhöhen.",
+          "fr": "La sonde mesure trop bas ; augmenter la valeur de consigne à 25 °C."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Ein falsch platzierter Fühler misst nicht die Raumtemperatur, sondern die Wärmequelle. Der Regler arbeitet dann richtig, aber mit falschem x.",
+        "fr": "Une sonde mal placée ne mesure pas la température ambiante mais la source de chaleur. Le régulateur fonctionne alors correctement, mais avec une valeur x fausse."
+      }
+    }
+  ]
+}

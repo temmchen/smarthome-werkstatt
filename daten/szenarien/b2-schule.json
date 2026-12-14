@@ -1,0 +1,1993 @@
+{
+  "id": "b2-schule",
+  "welt": "building",
+  "nr": 2,
+  "titel": {
+    "de": "Schulgebäude (Lycée)",
+    "fr": "Bâtiment scolaire (lycée)"
+  },
+  "kurz": {
+    "de": "Klassenräume mit CO₂-geführter Lüftung, Tageslichtregelung, Optimum Start, Brandmeldeanlage und Schüler-WLAN.",
+    "fr": "Salles de classe avec ventilation pilotée par le CO₂, régulation en fonction de la lumière du jour, Optimum Start, système de détection incendie et WLAN pour les élèves."
+  },
+  "lage": {
+    "de": "Ein Lycée mit 32 Klassenräumen, Fachräumen und einer Elektrowerkstatt wird energetisch saniert. Jeder Klassenraum erhält eine CO₂-geführte Lüftung, eine Raum- und Tafelbeleuchtung mit Tageslichtregelung und eine Einzelraumregelung der Heizung. Zeitprogramme mit Ferienkalender, Optimum Start/Stop und Nachtkühlung sollen Energie sparen, ohne dass der Unterricht leidet. Dazu kommen Pausensignal und Durchsage, eine Brandmeldeanlage, die Beleuchtung des Schulhofs, ein WLAN für die Geräte der Lernenden und der Not-Aus der Werkstatt.",
+    "fr": "Un lycée de 32 salles de classe, avec salles spécialisées et un atelier d'électrotechnique, fait l'objet d'une rénovation énergétique. Chaque salle de classe reçoit une ventilation pilotée par le CO₂, un éclairage de salle et de tableau avec régulation en fonction de la lumière du jour et une régulation du chauffage pièce par pièce. Des programmes horaires avec calendrier des vacances, Optimum Start/Stop et refroidissement nocturne doivent économiser de l'énergie sans pénaliser l'enseignement. S'y ajoutent la sonnerie des pauses et la sonorisation, un système de détection incendie, l'éclairage de la cour, un WLAN pour les appareils des élèves et l'arrêt d'urgence de l'atelier."
+  },
+  "eckdaten": [
+    {
+      "k": {
+        "de": "Klassenräume",
+        "fr": "Salles de classe"
+      },
+      "v": "32"
+    },
+    {
+      "k": {
+        "de": "Lernende",
+        "fr": "Élèves"
+      },
+      "v": {
+        "de": "rund 900",
+        "fr": "environ 900"
+      }
+    },
+    {
+      "k": {
+        "de": "Nutzfläche",
+        "fr": "Surface utile"
+      },
+      "v": "9500 m²"
+    },
+    {
+      "k": {
+        "de": "Wärme",
+        "fr": "Chaleur"
+      },
+      "v": {
+        "de": "Fernwärme-Übergabestation",
+        "fr": "Sous-station de chauffage urbain"
+      }
+    },
+    {
+      "k": {
+        "de": "Raumautomation",
+        "fr": "Automatisation des locaux"
+      },
+      "v": "KNX TP, DALI-2"
+    },
+    {
+      "k": {
+        "de": "Gebäudeleittechnik",
+        "fr": "Gestion technique du bâtiment"
+      },
+      "v": "BACnet/IP"
+    },
+    {
+      "k": {
+        "de": "Unterrichtszeit",
+        "fr": "Heures de cours"
+      },
+      "v": {
+        "de": "Mo–Fr 7:50–17:00 Uhr",
+        "fr": "Lu–ve 7 h 50–17 h 00"
+      }
+    }
+  ],
+  "stationen": [
+    {
+      "id": "s1",
+      "art": "zuordnen",
+      "feld": "sensorik",
+      "titel": {
+        "de": "Geräte im Lycée nach ihrer Rolle",
+        "fr": "Les appareils du lycée selon leur rôle"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Gerät der Schule seiner Rolle zu: Sensor, Aktor, Regel- oder Steuergerät oder Netzwerkgerät.",
+        "fr": "Associe chaque appareil du lycée à son rôle : capteur, actionneur, appareil de régulation ou de commande, ou équipement réseau."
+      },
+      "hinweis": {
+        "de": "Ein Gerät ist nach seiner Aufgabe einzuordnen: erfassen (Sensor), eingreifen (Aktor), verknüpfen und entscheiden (Regel- oder Steuergerät), Daten transportieren (Netzwerkgerät).",
+        "fr": "Un appareil se classe selon sa tâche : saisir (capteur), agir (actionneur), combiner et décider (appareil de régulation ou de commande), transporter des données (équipement réseau)."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "sensor",
+          "t": {
+            "de": "Sensor",
+            "fr": "Capteur"
+          }
+        },
+        {
+          "id": "aktor",
+          "t": {
+            "de": "Aktor",
+            "fr": "Actionneur"
+          }
+        },
+        {
+          "id": "regler",
+          "t": {
+            "de": "Regel- oder Steuergerät",
+            "fr": "Appareil de régulation ou de commande"
+          }
+        },
+        {
+          "id": "netz",
+          "t": {
+            "de": "Netzwerkgerät",
+            "fr": "Équipement réseau"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "CO₂-Fühler an der Innenwand des Klassenraums",
+            "fr": "Sonde CO₂ sur le mur intérieur de la salle de classe"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Er misst den CO₂-Gehalt der Raumluft als Maß für die verbrauchte Luft.",
+            "fr": "Il mesure la teneur en CO₂ de l'air ambiant comme indicateur d'air vicié."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Außentemperaturfühler an der Nordfassade",
+            "fr": "Sonde de température extérieure sur la façade nord"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Er liefert die Außentemperatur für die Heizkurve und für Optimum Start, geschützt vor direkter Sonne.",
+            "fr": "Il fournit la température extérieure pour la courbe de chauffe et pour le démarrage optimal, à l'abri du soleil direct."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Tageslichtsensor an der Klassenraumdecke",
+            "fr": "Capteur de lumière du jour au plafond de la salle de classe"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Er erfasst die Helligkeit im Raum, nach der die Leuchten gedimmt werden.",
+            "fr": "Il détecte la luminosité dans la pièce, d'après laquelle les luminaires sont variés."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Optischer Rauchmelder der BMA im Flur",
+            "fr": "Détecteur de fumée optique du système de détection incendie dans le couloir"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Er erkennt Rauchpartikel nach dem Streulichtprinzip und meldet sie an die Brandmelderzentrale.",
+            "fr": "Il détecte les particules de fumée selon le principe de la lumière diffusée et les signale à la centrale de détection incendie."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Klappenantrieb des Volumenstromreglers",
+            "fr": "Servomoteur du régulateur de débit volumique"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Er verstellt die Luftklappe und verändert so die Frischluftmenge im Klassenraum.",
+            "fr": "Il déplace le clapet d'air et modifie ainsi le débit d'air neuf de la salle de classe."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Stellantrieb am Heizkörperventil",
+            "fr": "Servomoteur sur la vanne du radiateur"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Er öffnet oder schließt das Ventil und verändert damit die Wärmeabgabe des Heizkörpers.",
+            "fr": "Il ouvre ou ferme la vanne et modifie ainsi la puissance émise par le radiateur."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "DALI-2-Treiber der Tafelleuchte",
+            "fr": "Driver DALI-2 du luminaire de tableau"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Er setzt den digitalen Dimmbefehl in den LED-Strom der Leuchte um.",
+            "fr": "Il convertit l'ordre de variation numérique en courant LED pour le luminaire."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Schütz der Schulhofbeleuchtung",
+            "fr": "Contacteur de l'éclairage de la cour d'école"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Das Schütz schaltet den Stromkreis der Mastleuchten und greift damit direkt ein.",
+            "fr": "Le contacteur commute le circuit des lampadaires et agit ainsi directement."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "DDC der Heizzentrale mit Optimum Start",
+            "fr": "Régulateur DDC de la sous-station avec Optimum Start"
+          },
+          "ziel": "regler",
+          "warum": {
+            "de": "Sie verarbeitet Außen- und Raumtemperatur, berechnet Einschaltzeit und Vorlaufsollwert und steuert Pumpen und Ventile.",
+            "fr": "Il traite la température extérieure et les températures ambiantes, calcule l'heure d'enclenchement et la consigne de départ, et commande les circulateurs et les vannes."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Brandmelderzentrale (BMZ)",
+            "fr": "Centrale de détection incendie (CDI)"
+          },
+          "ziel": "regler",
+          "warum": {
+            "de": "Sie wertet die Meldungen aller Melder aus und steuert Alarmierung, Türfeststeller und Lüftungsabschaltung.",
+            "fr": "Elle évalue les messages de tous les détecteurs et commande l'alarme, les ventouses de porte et l'arrêt de la ventilation."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Steuergerät für Pausensignal mit Jahreskalender",
+            "fr": "Appareil de commande de la sonnerie des pauses avec calendrier annuel"
+          },
+          "ziel": "regler",
+          "warum": {
+            "de": "Es löst nach Stundenplan und Ferienkalender die Pausensignale aus und entscheidet damit über den Ablauf.",
+            "fr": "Il déclenche la sonnerie selon l'emploi du temps et le calendrier des vacances et décide ainsi du déroulement."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "WLAN-Access-Point im Klassenraum",
+            "fr": "Point d'accès WLAN dans la salle de classe"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Er verbindet die Tablets und Laptops der Lernenden per Funk mit dem Schulnetz.",
+            "fr": "Il relie par radio les tablettes et les ordinateurs portables des élèves au réseau de l'école."
+          }
+        },
+        {
+          "id": "k13",
+          "t": {
+            "de": "PoE-Switch im Etagenverteiler",
+            "fr": "Switch PoE dans le répartiteur d'étage"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Er verteilt die Datenrahmen an die Access Points und versorgt sie über die Leitung mit Energie.",
+            "fr": "Il distribue les trames aux points d'accès et les alimente en énergie par le câble."
+          }
+        },
+        {
+          "id": "k14",
+          "t": {
+            "de": "Firewall zwischen Schülernetz und Verwaltungsnetz",
+            "fr": "Pare-feu entre le réseau des élèves et le réseau administratif"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Sie kontrolliert den Übergang zwischen den Netzen und schützt Verwaltung und Gebäudetechnik vor Zugriffen aus dem Schülernetz.",
+            "fr": "Il contrôle le passage entre les réseaux et protège l'administration et la technique du bâtiment contre les accès depuis le réseau des élèves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "art": "zuordnen",
+      "feld": "gewerke",
+      "titel": {
+        "de": "Die Gewerke im Lycée",
+        "fr": "Les lots techniques au lycée"
+      },
+      "auftrag": {
+        "de": "Ordne jede Funktion der Schule dem passenden Gewerk zu.",
+        "fr": "Associe chaque fonction du lycée au lot technique correspondant."
+      },
+      "hinweis": {
+        "de": "In der Schule arbeiten die Gewerke über das Zeitprogramm zusammen: Unterrichtsbeginn bedeutet Licht, Wärme und Frischluft, Ferien bedeuten Absenkung in allen Gewerken.",
+        "fr": "À l'école, les lots techniques coopèrent par le programme horaire : le début des cours signifie lumière, chaleur et air neuf, les vacances signifient mode réduit dans tous les lots."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "licht",
+          "t": {
+            "de": "Beleuchtung",
+            "fr": "Éclairage"
+          }
+        },
+        {
+          "id": "heizung",
+          "t": {
+            "de": "Heizung",
+            "fr": "Chauffage"
+          }
+        },
+        {
+          "id": "lueftung",
+          "t": {
+            "de": "Lüftung",
+            "fr": "Ventilation"
+          }
+        },
+        {
+          "id": "sicherheit",
+          "t": {
+            "de": "Sicherheit",
+            "fr": "Sécurité"
+          }
+        },
+        {
+          "id": "netz",
+          "t": {
+            "de": "Netzwerk",
+            "fr": "Réseau"
+          }
+        },
+        {
+          "id": "energie",
+          "t": {
+            "de": "Energie",
+            "fr": "Énergie"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Tafelbeleuchtung getrennt schaltbar",
+            "fr": "Éclairage de tableau commutable séparément"
+          },
+          "ziel": "licht",
+          "warum": {
+            "de": "Die asymmetrische Tafelleuchte gehört zur Beleuchtung des Klassenraums.",
+            "fr": "Le luminaire asymétrique de tableau fait partie de l'éclairage de la salle de classe."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Schulhofleuchten nach Dämmerung und Uhrzeit",
+            "fr": "Éclairage de la cour selon le crépuscule et l'heure"
+          },
+          "ziel": "licht",
+          "warum": {
+            "de": "Die Außenbeleuchtung ist eine Funktion des Gewerks Beleuchtung.",
+            "fr": "L'éclairage extérieur est une fonction du lot éclairage."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Optimum Start: Heizbeginn je nach Außentemperatur",
+            "fr": "Optimum Start : début du chauffage selon la température extérieure"
+          },
+          "ziel": "heizung",
+          "warum": {
+            "de": "Optimum Start berechnet, wann die Heizung einschalten muss, damit um 7:50 Uhr 20 °C erreicht sind.",
+            "fr": "L'Optimum Start calcule quand le chauffage doit démarrer pour que 20 °C soient atteints à 7 h 50."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Ferienkalender senkt auf 12 °C Frostschutzbetrieb",
+            "fr": "Le calendrier des vacances abaisse à 12 °C (mode hors-gel)"
+          },
+          "ziel": "heizung",
+          "warum": {
+            "de": "Der Absenkbetrieb in den Ferien betrifft die Raumtemperatur und gehört zur Heizung.",
+            "fr": "Le mode réduit pendant les vacances concerne la température ambiante et relève du chauffage."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "CO₂-geführte Lüftung der Klassenräume",
+            "fr": "Ventilation des salles de classe pilotée par le CO₂"
+          },
+          "ziel": "lueftung",
+          "warum": {
+            "de": "Die Frischluftzufuhr nach dem CO₂-Gehalt ist Aufgabe der Lüftung.",
+            "fr": "L'apport d'air neuf en fonction de la teneur en CO₂ relève de la ventilation."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Nachtkühlung mit kühler Außenluft im Sommer",
+            "fr": "Refroidissement nocturne par air extérieur frais en été"
+          },
+          "ziel": "lueftung",
+          "warum": {
+            "de": "Die Lüftungsanlage spült das Gebäude nachts mit Außenluft durch und kühlt es ohne Kältemaschine.",
+            "fr": "L'installation de ventilation balaie le bâtiment la nuit avec de l'air extérieur et le refroidit sans machine frigorifique."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Brandmeldeanlage mit Rauch- und Handfeuermeldern",
+            "fr": "Système de détection incendie avec détecteurs de fumée et déclencheurs manuels"
+          },
+          "ziel": "sicherheit",
+          "warum": {
+            "de": "Die BMA erkennt Brände früh und alarmiert; sie ist Kern der Sicherheitstechnik.",
+            "fr": "Le système de détection incendie détecte tôt les incendies et donne l'alarme ; il est au cœur de la technique de sécurité."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Not-Aus in der Elektrowerkstatt",
+            "fr": "Arrêt d'urgence dans l'atelier d'électrotechnique"
+          },
+          "ziel": "sicherheit",
+          "warum": {
+            "de": "Der Not-Aus setzt bei Gefahr alle Maschinen und Arbeitsplätze still und dient dem Personenschutz.",
+            "fr": "L'arrêt d'urgence met à l'arrêt toutes les machines et tous les postes en cas de danger et sert à la protection des personnes."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Sprachdurchsage zur Räumung im Brandfall",
+            "fr": "Annonce vocale d'évacuation en cas d'incendie"
+          },
+          "ziel": "sicherheit",
+          "warum": {
+            "de": "Die Durchsage alarmiert alle Personen und leitet die Räumung; im Brandfall ist sie Sicherheitstechnik.",
+            "fr": "L'annonce alerte toutes les personnes et guide l'évacuation ; en cas d'incendie, elle relève de la technique de sécurité."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "WLAN für die Tablets der Lernenden",
+            "fr": "WLAN pour les tablettes des élèves"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Die Funkanbindung der Endgeräte ist eine Aufgabe der Netzwerktechnik.",
+            "fr": "La connexion radio des terminaux est une tâche de la technique réseau."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Getrennte VLANs für Lernende, Verwaltung und Gebäudetechnik",
+            "fr": "VLAN séparés pour les élèves, l'administration et la technique du bâtiment"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Die logische Trennung der Netze gehört zur Netzwerktechnik und schützt die Gebäudetechnik.",
+            "fr": "La séparation logique des réseaux relève de la technique réseau et protège la technique du bâtiment."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "PV-Anlage auf dem Dach mit Erzeugungszähler",
+            "fr": "Installation photovoltaïque sur le toit avec compteur de production"
+          },
+          "ziel": "energie",
+          "warum": {
+            "de": "Erzeugung und Zählung von Strom gehören zum Gewerk Energie.",
+            "fr": "La production et le comptage de l'électricité font partie du lot énergie."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "art": "plan",
+      "feld": "aktorik",
+      "titel": {
+        "de": "Ein Klassenraum wird ausgestattet",
+        "fr": "Équiper une salle de classe"
+      },
+      "auftrag": {
+        "de": "Lege jedes Gerät auf den richtigen Platz im Grundriss des Klassenraums mit angrenzendem Flur. Eine Karte gehört nicht in diesen Plan.",
+        "fr": "Place chaque appareil au bon endroit sur le plan de la salle de classe et du couloir voisin. Une carte n'a pas sa place dans ce plan."
+      },
+      "hinweis": {
+        "de": "Der CO₂-Fühler gehört in Kopfhöhe an eine Innenwand, weit weg von Fenster und Tür; der Tageslichtsensor an die Decke der Fensterzone, die Tafelleuchte vor die Tafel.",
+        "fr": "La sonde CO₂ se place à hauteur de tête sur un mur intérieur, loin de la fenêtre et de la porte ; le capteur de lumière du jour au plafond de la zone des fenêtres, le luminaire de tableau devant le tableau."
+      },
+      "plan": {
+        "b": 1000,
+        "h": 600,
+        "raeume": [
+          {
+            "x": 20,
+            "y": 50,
+            "w": 960,
+            "h": 360,
+            "t": {
+              "de": "Klassenraum",
+              "fr": "Salle de classe"
+            },
+            "art": "raum"
+          },
+          {
+            "x": 20,
+            "y": 430,
+            "w": 960,
+            "h": 150,
+            "t": {
+              "de": "Flur",
+              "fr": "Couloir"
+            },
+            "art": "raum"
+          },
+          {
+            "x": 25,
+            "y": 150,
+            "w": 30,
+            "h": 200,
+            "t": {
+              "de": "Tafel",
+              "fr": "Tableau"
+            },
+            "art": "geraet"
+          }
+        ],
+        "linien": [
+          {
+            "p": [
+              [
+                40,
+                128
+              ],
+              [
+                960,
+                128
+              ]
+            ],
+            "art": "rohr",
+            "t": {
+              "de": "Heizung",
+              "fr": "Chauffage"
+            }
+          },
+          {
+            "p": [
+              [
+                980,
+                500
+              ],
+              [
+                730,
+                500
+              ]
+            ],
+            "art": "rohr",
+            "t": {
+              "de": "Zuluft",
+              "fr": "Air soufflé"
+            }
+          },
+          {
+            "p": [
+              [
+                650,
+                472
+              ],
+              [
+                650,
+                410
+              ]
+            ],
+            "art": "rohr"
+          },
+          {
+            "p": [
+              [
+                40,
+                565
+              ],
+              [
+                960,
+                565
+              ]
+            ],
+            "art": "bus",
+            "t": "KNX TP"
+          }
+        ],
+        "texte": [
+          {
+            "x": 500,
+            "y": 25,
+            "t": {
+              "de": "Fensterfront Süd",
+              "fr": "Façade vitrée sud"
+            }
+          }
+        ],
+        "plaetze": [
+          {
+            "id": "p1",
+            "x": 500,
+            "y": 85,
+            "t": {
+              "de": "Fensterflügel",
+              "fr": "Ouvrant de fenêtre"
+            }
+          },
+          {
+            "id": "p2",
+            "x": 750,
+            "y": 85,
+            "t": {
+              "de": "Heizkörper am Fenster",
+              "fr": "Radiateur sous la fenêtre"
+            }
+          },
+          {
+            "id": "p3",
+            "x": 420,
+            "y": 170,
+            "t": {
+              "de": "Decke, Fensterzone",
+              "fr": "Plafond, zone fenêtre"
+            }
+          },
+          {
+            "id": "p4",
+            "x": 600,
+            "y": 250,
+            "t": {
+              "de": "Decke, Raummitte",
+              "fr": "Plafond, centre de la salle"
+            }
+          },
+          {
+            "id": "p5",
+            "x": 180,
+            "y": 300,
+            "t": {
+              "de": "Decke vor der Tafel",
+              "fr": "Plafond devant le tableau"
+            }
+          },
+          {
+            "id": "p6",
+            "x": 860,
+            "y": 200,
+            "t": {
+              "de": "Innenwand, Kopfhöhe",
+              "fr": "Mur intérieur, à hauteur de tête"
+            }
+          },
+          {
+            "id": "p7",
+            "x": 860,
+            "y": 340,
+            "t": {
+              "de": "Rückwand, oben",
+              "fr": "Mur du fond, en haut"
+            }
+          },
+          {
+            "id": "p8",
+            "x": 400,
+            "y": 370,
+            "t": {
+              "de": "Wand neben der Tür",
+              "fr": "Mur à côté de la porte"
+            }
+          },
+          {
+            "id": "p9",
+            "x": 200,
+            "y": 500,
+            "t": {
+              "de": "Flurdecke",
+              "fr": "Plafond du couloir"
+            }
+          },
+          {
+            "id": "p10",
+            "x": 650,
+            "y": 500,
+            "t": {
+              "de": "Kanal über dem Flur",
+              "fr": "Conduit au-dessus du couloir"
+            }
+          }
+        ]
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Fensterkontakt",
+            "fr": "Contact de fenêtre"
+          },
+          "platz": "p1",
+          "warum": {
+            "de": "Er sitzt am Fensterflügel und meldet ein geöffnetes Fenster, damit Heizung und Lüftung zurückfahren.",
+            "fr": "Il est fixé sur l'ouvrant et signale une fenêtre ouverte, afin que le chauffage et la ventilation réduisent leur puissance."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Stellantrieb Heizventil",
+            "fr": "Servomoteur de vanne de chauffage"
+          },
+          "platz": "p2",
+          "warum": {
+            "de": "Der Stellantrieb sitzt auf dem Ventil des Heizkörpers unter dem Fenster.",
+            "fr": "Le servomoteur est monté sur la vanne du radiateur sous la fenêtre."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Tageslichtsensor",
+            "fr": "Capteur de lumière du jour"
+          },
+          "platz": "p3",
+          "warum": {
+            "de": "Über der Fensterzone erfasst er, wie viel Tageslicht hereinkommt, und die Fensterreihe der Leuchten wird zuerst gedimmt.",
+            "fr": "Au-dessus de la zone des fenêtres, il mesure la quantité de lumière du jour qui entre ; la rangée de luminaires côté fenêtre est baissée en premier."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Präsenzmelder",
+            "fr": "Détecteur de présence"
+          },
+          "platz": "p4",
+          "warum": {
+            "de": "In der Raummitte an der Decke erfasst er alle Sitzplätze und schaltet Licht und Lüftung nach Belegung.",
+            "fr": "Au plafond, au centre de la pièce, il couvre toutes les places et commande la lumière et la ventilation selon l'occupation."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Tafelleuchte DALI-2",
+            "fr": "Luminaire de tableau DALI-2"
+          },
+          "platz": "p5",
+          "warum": {
+            "de": "Die asymmetrische Tafelleuchte hängt an der Decke vor der Tafel und strahlt sie blendfrei an.",
+            "fr": "Le luminaire asymétrique de tableau est suspendu au plafond devant le tableau et l'éclaire sans éblouissement."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "CO₂-Fühler",
+            "fr": "Sonde de CO₂"
+          },
+          "platz": "p6",
+          "warum": {
+            "de": "In Kopfhöhe an einer Innenwand misst er die Atemluft der Lernenden, ohne von Fenster oder Tür verfälscht zu werden.",
+            "fr": "À hauteur de tête sur un mur intérieur, elle mesure l'air respiré par les élèves, sans être faussée par la fenêtre ou la porte."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Lautsprecher Durchsage",
+            "fr": "Haut-parleur d'annonce"
+          },
+          "platz": "p7",
+          "warum": {
+            "de": "Oben an der Rückwand ist die Durchsage im ganzen Raum gut verständlich.",
+            "fr": "En haut du mur arrière, l'annonce est bien intelligible dans toute la salle."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Taster Tafellicht",
+            "fr": "Bouton-poussoir lumière du tableau"
+          },
+          "platz": "p8",
+          "warum": {
+            "de": "Bedienelemente gehören gut erreichbar neben die Tür, damit die Lehrkraft beim Eintreten schalten kann.",
+            "fr": "Les éléments de commande se placent près de la porte, bien accessibles, pour que l'enseignant puisse allumer en entrant."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Optischer Rauchmelder",
+            "fr": "Détecteur de fumée optique"
+          },
+          "platz": "p9",
+          "warum": {
+            "de": "Der Rauchmelder der BMA sitzt an der Flurdecke, denn Rauch steigt auf und sammelt sich unter der Decke des Fluchtwegs.",
+            "fr": "Le détecteur du système de détection incendie est fixé au plafond du couloir, car la fumée monte et s'accumule sous le plafond du chemin d'évacuation."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Volumenstromregler VAV",
+            "fr": "Régulateur de débit VAV"
+          },
+          "platz": "p10",
+          "warum": {
+            "de": "Der Volumenstromregler sitzt im Zuluftkanal über der Flurdecke, vor dem Eintritt in den Klassenraum.",
+            "fr": "Le régulateur de débit se trouve dans le conduit d'air soufflé au-dessus du plafond du couloir, avant l'entrée dans la salle de classe."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Dämmerungsschalter außen",
+            "fr": "Interrupteur crépusculaire extérieur"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Der Dämmerungsschalter gehört zur Schulhofbeleuchtung im Freien und nicht in den Klassenraum.",
+            "fr": "L'interrupteur crépusculaire appartient à l'éclairage de la cour, à l'extérieur, et non à la salle de classe."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Steuern oder Regeln im Lycée?",
+        "fr": "Commande ou régulation au lycée ?"
+      },
+      "auftrag": {
+        "de": "Entscheide für jeden Vorgang in der Schule, ob gesteuert oder geregelt wird.",
+        "fr": "Pour chaque processus du lycée, décide s'il s'agit d'une commande ou d'une régulation."
+      },
+      "hinweis": {
+        "de": "Ein gemessener Wert allein macht noch keine Regelung: Entscheidend ist, ob die beeinflusste Größe selbst zurückgemeldet wird.",
+        "fr": "Une valeur mesurée seule ne fait pas encore une régulation : ce qui compte, c'est que la grandeur influencée soit elle-même renvoyée."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "steuern",
+          "t": {
+            "de": "Steuern",
+            "fr": "Commande"
+          }
+        },
+        {
+          "id": "regeln",
+          "t": {
+            "de": "Regeln",
+            "fr": "Régulation"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Die Lüftung hält im Klassenraum höchstens 1000 ppm CO₂",
+            "fr": "La ventilation maintient au plus 1000 ppm de CO₂ dans la salle de classe"
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der CO₂-Fühler misst genau die Größe, die der Volumenstrom verändert, und führt sie auf den Regler zurück.",
+            "fr": "La sonde CO₂ mesure précisément la grandeur que le débit modifie et la renvoie au régulateur."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Ein Zeitprogramm startet die Lüftung Mo–Fr um 7:00 Uhr",
+            "fr": "Un programme horaire démarre la ventilation du lundi au vendredi à 7 h 00"
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Uhrzeit löst den Befehl aus, ohne dass eine Größe gemessen und zurückgeführt wird.",
+            "fr": "L'heure déclenche l'ordre sans qu'aucune grandeur ne soit mesurée ni renvoyée."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Der Ferienkalender schaltet alle Räume auf Absenkbetrieb",
+            "fr": "Le calendrier des vacances passe toutes les salles en mode réduit"
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Kalender gibt nur die Betriebsart vor; die Raumtemperatur wird dabei nicht zurückgemeldet.",
+            "fr": "Le calendrier impose seulement le mode de fonctionnement ; la température ambiante n'est pas renvoyée."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Der Heizkörper hält den Klassenraum auf 20 °C",
+            "fr": "Le radiateur maintient la salle de classe à 20 °C"
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Raumfühler misst die Temperatur, der Regler vergleicht sie mit dem Sollwert und verstellt das Ventil.",
+            "fr": "La sonde d'ambiance mesure la température, le régulateur la compare à la consigne et ajuste la vanne."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Die Vorlauftemperatur folgt der Heizkurve nach der Außentemperatur",
+            "fr": "La température de départ suit la courbe de chauffe selon la température extérieure"
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Außentemperatur wird zwar gemessen, aber die Heizung verändert sie nicht; es ist eine offene Kette ohne Rückmeldung aus dem Raum.",
+            "fr": "La température extérieure est bien mesurée, mais le chauffage ne la modifie pas ; c'est une chaîne ouverte, sans retour depuis la pièce."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Die Raumleuchten halten mit Tageslicht 500 lx am Tisch",
+            "fr": "Avec la lumière du jour, les luminaires maintiennent 500 lx sur les tables"
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Lichtsensor misst die Helligkeit, zu der das Kunstlicht selbst beiträgt, und der Dimmwert wird nachgeführt.",
+            "fr": "Le capteur de lumière mesure la luminosité, à laquelle la lumière artificielle contribue elle-même, et la valeur de variation est corrigée."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Die Lehrkraft schaltet das Tafellicht per Taster ein",
+            "fr": "L'enseignant allume la lumière du tableau avec un bouton-poussoir"
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Taster gibt einen einmaligen Befehl ohne Rückführung einer Messgröße.",
+            "fr": "Le bouton-poussoir donne un ordre unique sans retour d'une grandeur mesurée."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Das Pausensignal ertönt um 9:40 Uhr",
+            "fr": "La sonnerie de la pause retentit à 9 h 40"
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Das Signal folgt dem Stundenplan, es gibt keine Regelgröße.",
+            "fr": "La sonnerie suit l'emploi du temps ; il n'y a pas de grandeur réglée."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Die Schulhofleuchten gehen unter 20 lx an",
+            "fr": "Les luminaires de la cour s'allument sous 20 lx"
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Dämmerungssensor misst das Tageslicht, das die Leuchten nicht verändern; also wird gesteuert, nicht geregelt.",
+            "fr": "Le capteur crépusculaire mesure la lumière du jour, que les luminaires ne modifient pas ; il s'agit donc d'une commande, pas d'une régulation."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Der Warmwasserspeicher lädt zwischen 48 °C und 55 °C nach",
+            "fr": "Le ballon d'eau chaude se recharge entre 48 °C et 55 °C"
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Speicherfühler meldet die Temperatur zurück, die die Ladepumpe verändert; das ist eine Zweipunktregelung mit Hysterese.",
+            "fr": "La sonde du ballon renvoie la température que la pompe de charge modifie ; c'est une régulation tout ou rien avec hystérésis."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Der Not-Aus setzt alle Werkstattmaschinen still",
+            "fr": "L'arrêt d'urgence arrête toutes les machines de l'atelier"
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Not-Aus löst eine feste Abschaltung aus, ohne einen Sollwert einzuhalten.",
+            "fr": "L'arrêt d'urgence déclenche une coupure fixe, sans maintenir de consigne."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "art": "plan",
+      "feld": "regelung",
+      "titel": {
+        "de": "Regelkreis Raumtemperatur im Klassenraum",
+        "fr": "Boucle de régulation de la température ambiante en salle de classe"
+      },
+      "auftrag": {
+        "de": "Baue den Regelkreis der Raumtemperatur eines Klassenraums auf: Lege jede Karte auf den passenden Platz. Eine Karte gehört nicht in diesen Regelkreis.",
+        "fr": "Construis la boucle de régulation de la température ambiante d'une salle de classe : place chaque carte au bon endroit. Une carte n'appartient pas à cette boucle."
+      },
+      "hinweis": {
+        "de": "Im Klassenraum ist die Wärme der Lernenden eine große Störgröße: 28 Personen geben zusammen rund 2 kW Wärme ab, ein großer Teil der Heizlast des Raums.",
+        "fr": "En salle de classe, la chaleur des élèves est une forte grandeur perturbatrice : 28 personnes dégagent ensemble environ 2 kW, une grande partie des besoins de chauffage de la salle."
+      },
+      "plan": {
+        "vorlage": "regelkreis"
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Sollwert 20 °C Unterricht",
+            "fr": "Consigne 20 °C pendant les cours"
+          },
+          "platz": "w",
+          "warum": {
+            "de": "Die vorgegebene Raumtemperatur während der Unterrichtszeit ist die Führungsgröße.",
+            "fr": "La température ambiante imposée pendant les heures de cours est la grandeur de consigne."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "20 °C minus Istwert",
+            "fr": "20 °C moins la valeur réelle"
+          },
+          "platz": "e",
+          "warum": {
+            "de": "Die Regeldifferenz e = w − x ist der Unterschied zwischen Sollwert und gemessener Raumtemperatur.",
+            "fr": "L'écart de réglage e = w − x est la différence entre la valeur de consigne et la température ambiante mesurée."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "PI-Regler, Raumcontroller",
+            "fr": "Régulateur PI, contrôleur d'ambiance"
+          },
+          "platz": "regler",
+          "warum": {
+            "de": "Der Regler bildet aus der Regeldifferenz die Stellgröße für das Heizkörperventil.",
+            "fr": "Le régulateur calcule à partir de l'écart de réglage la grandeur réglante pour la vanne du radiateur."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Ventilstellsignal 0–100 %",
+            "fr": "Signal de réglage de la vanne 0–100 %"
+          },
+          "platz": "y",
+          "warum": {
+            "de": "Das Ausgangssignal des Reglers ist die Stellgröße, mit der der Stellantrieb angesteuert wird.",
+            "fr": "Le signal de sortie du régulateur est la grandeur réglante qui commande le servomoteur."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Heizkörperventil, Antrieb",
+            "fr": "Vanne de radiateur et servomoteur"
+          },
+          "platz": "stellglied",
+          "warum": {
+            "de": "Das Ventil mit Stellantrieb verändert den Heizwasserdurchfluss und damit die Wärmezufuhr.",
+            "fr": "La vanne avec servomoteur modifie le débit d'eau de chauffage et donc l'apport de chaleur."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Klassenraum mit Heizkörper",
+            "fr": "Salle de classe avec radiateur"
+          },
+          "platz": "strecke",
+          "warum": {
+            "de": "Raum und Heizkörper bilden die Regelstrecke, deren Temperatur verändert wird.",
+            "fr": "La pièce et le radiateur forment le système réglé dont la température est modifiée."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Wärme von 28 Lernenden",
+            "fr": "Chaleur de 28 élèves"
+          },
+          "platz": "z",
+          "warum": {
+            "de": "Die Körperwärme erhöht die Raumtemperatur von außen und muss vom Regler ausgeglichen werden.",
+            "fr": "La chaleur corporelle augmente la température ambiante de l'extérieur de la boucle et doit être compensée par le régulateur."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Raumlufttemperatur",
+            "fr": "Température de l'air ambiant"
+          },
+          "platz": "x",
+          "warum": {
+            "de": "Die tatsächliche Lufttemperatur im Raum ist die Regelgröße.",
+            "fr": "La température réelle de l'air dans la pièce est la grandeur réglée."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Temperaturfühler im Raum",
+            "fr": "Sonde de température ambiante"
+          },
+          "platz": "messglied",
+          "warum": {
+            "de": "Der Fühler misst den Istwert und führt ihn auf den Regler zurück.",
+            "fr": "La sonde mesure la valeur réelle et la renvoie au régulateur."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Außenfühler Nordfassade",
+            "fr": "Sonde extérieure, façade nord"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Der Außenfühler gehört zur witterungsgeführten Vorlaufsteuerung in der Heizzentrale, nicht zum Regelkreis des einzelnen Raums.",
+            "fr": "La sonde extérieure sert à la commande du départ en fonction de la température extérieure dans la sous-station, pas à la boucle de régulation de chaque pièce."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Größen der Lüftung und der Warmwasserbereitung",
+        "fr": "Grandeurs de la ventilation et de l'eau chaude sanitaire"
+      },
+      "auftrag": {
+        "de": "Ordne die Größen der CO₂-geführten Lüftung eines Klassenraums und der Warmwasserbereitung der Umkleiden zu: Störgröße z, Führungsgröße w, Regelgröße x oder Stellgröße y. Eine Karte ist keine Regelkreisgröße.",
+        "fr": "Associe les grandeurs de la ventilation pilotée par le CO₂ d'une salle de classe et de la production d'eau chaude des vestiaires : grandeur perturbatrice z, grandeur de consigne w, grandeur réglée x ou grandeur réglante y. Une carte n'est pas une grandeur de boucle de régulation."
+      },
+      "hinweis": {
+        "de": "Auch beim Zweipunktregler gibt es alle Größen: Die Stellgröße kennt dort nur die Werte EIN und AUS.",
+        "fr": "Même pour le régulateur tout ou rien, toutes les grandeurs existent : la grandeur réglante n'y connaît que les valeurs MARCHE et ARRÊT."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "z",
+          "t": {
+            "de": "Störgröße z",
+            "fr": "Grandeur perturbatrice z"
+          }
+        },
+        {
+          "id": "w",
+          "t": {
+            "de": "Führungsgröße w",
+            "fr": "Grandeur de consigne w"
+          }
+        },
+        {
+          "id": "x",
+          "t": {
+            "de": "Regelgröße x",
+            "fr": "Grandeur réglée x"
+          }
+        },
+        {
+          "id": "y",
+          "t": {
+            "de": "Stellgröße y",
+            "fr": "Grandeur réglante y"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Ausatemluft von 28 Lernenden",
+            "fr": "Air expiré par 28 élèves"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Die Lernenden geben CO₂ ab und treiben die Regelgröße von außen nach oben.",
+            "fr": "Les élèves dégagent du CO₂ et font monter la grandeur réglée de l'extérieur."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Gekippte Fenster in der Pause",
+            "fr": "Fenêtres basculées pendant la pause"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Durch die Fenster kommt ungeregelt Außenluft herein und senkt den CO₂-Gehalt, ohne dass der Regler eingreift.",
+            "fr": "Par les fenêtres entre de l'air extérieur non régulé qui abaisse la teneur en CO₂, sans que le régulateur intervienne."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "CO₂-Sollwert 1000 ppm",
+            "fr": "Consigne de CO₂ 1 000 ppm"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Der vorgegebene Höchstwert für die Luftqualität ist die Führungsgröße.",
+            "fr": "La valeur maximale imposée pour la qualité de l'air est la grandeur de consigne."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "CO₂-Gehalt im Klassenraum",
+            "fr": "Teneur en CO₂ dans la salle de classe"
+          },
+          "ziel": "x",
+          "warum": {
+            "de": "Er wird gemessen und soll den Sollwert nicht überschreiten, ist also die Regelgröße.",
+            "fr": "Elle est mesurée et ne doit pas dépasser la consigne ; c'est donc la grandeur réglée."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Klappenstellung des VAV-Reglers in %",
+            "fr": "Position du clapet du régulateur VAV en %"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Die Klappenstellung kommt aus dem Regler und verändert den Frischluftstrom, sie ist die Stellgröße.",
+            "fr": "La position du clapet vient du régulateur et modifie le débit d'air neuf ; c'est la grandeur réglante."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Duschen nach dem Sportunterricht",
+            "fr": "Douches après le cours de sport"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Die Zapfung entnimmt warmes Wasser, kaltes strömt nach und senkt die Speichertemperatur von außen.",
+            "fr": "Le soutirage prélève de l'eau chaude, de l'eau froide la remplace et abaisse la température du ballon de l'extérieur."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Speichersollwert 55 °C, Schaltdifferenz 7 K",
+            "fr": "Consigne du ballon 55 °C, différentiel de commutation 7 K"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Der eingestellte Sollwert mit Hysterese ist die Führungsgröße der Zweipunktregelung.",
+            "fr": "La consigne réglée avec son hystérésis est la grandeur de consigne de la régulation tout ou rien."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Wassertemperatur im oberen Speicherdrittel",
+            "fr": "Température de l'eau dans le tiers supérieur du ballon"
+          },
+          "ziel": "x",
+          "warum": {
+            "de": "Die gemessene Speichertemperatur ist die Regelgröße der Warmwasserbereitung.",
+            "fr": "La température mesurée du ballon est la grandeur réglée de la production d'eau chaude."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Ladepumpe EIN oder AUS",
+            "fr": "Pompe de charge MARCHE ou ARRÊT"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Beim Zweipunktregler ist das Schaltsignal der Ladepumpe die Stellgröße.",
+            "fr": "Avec un régulateur tout ou rien, le signal de commutation de la pompe de charge est la grandeur réglante."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "IP-Adresse des Raumcontrollers",
+            "fr": "Adresse IP du contrôleur d'ambiance"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Eine Netzadresse dient nur der Kommunikation und ist keine Größe eines Regelkreises.",
+            "fr": "Une adresse réseau sert uniquement à la communication et n'est pas une grandeur d'une boucle de régulation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "art": "zuordnen",
+      "feld": "osi",
+      "titel": {
+        "de": "Das Schulnetz im ISO/OSI-Modell",
+        "fr": "Le réseau de l'école dans le modèle ISO/OSI"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Gerät, Protokoll, jede Adresse und Leitung des Schulnetzes der ISO/OSI-Schicht zu, auf der es hauptsächlich arbeitet.",
+        "fr": "Associe chaque appareil, protocole, chaque adresse et chaque câble du réseau de l'école à la couche ISO/OSI sur laquelle il travaille principalement."
+      },
+      "hinweis": {
+        "de": "Die WLAN-Verschlüsselung WPA3 sitzt auf Schicht 2, die TLS-Verschlüsselung einer Webseite nach OSI auf Schicht 6: Verschlüsselung kann auf verschiedenen Schichten stattfinden.",
+        "fr": "Le chiffrement WLAN WPA3 se situe sur la couche 2, le chiffrement TLS d'une page web, selon le modèle OSI, sur la couche 6 : le chiffrement peut se faire sur différentes couches."
+      },
+      "layout": "stapel",
+      "ziele": [
+        {
+          "id": "s7",
+          "t": {
+            "de": "Schicht 7 – Anwendung",
+            "fr": "Couche 7 – application"
+          }
+        },
+        {
+          "id": "s6",
+          "t": {
+            "de": "Schicht 6 – Darstellung",
+            "fr": "Couche 6 – présentation"
+          }
+        },
+        {
+          "id": "s5",
+          "t": {
+            "de": "Schicht 5 – Sitzung",
+            "fr": "Couche 5 – session"
+          }
+        },
+        {
+          "id": "s4",
+          "t": {
+            "de": "Schicht 4 – Transport",
+            "fr": "Couche 4 – transport"
+          }
+        },
+        {
+          "id": "s3",
+          "t": {
+            "de": "Schicht 3 – Vermittlung",
+            "fr": "Couche 3 – réseau"
+          }
+        },
+        {
+          "id": "s2",
+          "t": {
+            "de": "Schicht 2 – Sicherung",
+            "fr": "Couche 2 – liaison de données"
+          }
+        },
+        {
+          "id": "s1",
+          "t": {
+            "de": "Schicht 1 – Bitübertragung",
+            "fr": "Couche 1 – physique"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Lernplattform im Browser (HTTP)",
+            "fr": "Plateforme d'apprentissage dans le navigateur (HTTP)"
+          },
+          "ziel": "s7",
+          "warum": {
+            "de": "HTTP und die Webanwendung sind Dienste der Anwendungsschicht, mit denen die Lernenden arbeiten.",
+            "fr": "HTTP et l'application web sont des services de la couche application, avec lesquels les élèves travaillent."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "DHCP-Server vergibt Adressen an die Tablets",
+            "fr": "Le serveur DHCP attribue des adresses aux tablettes"
+          },
+          "ziel": "s7",
+          "warum": {
+            "de": "DHCP ist ein Anwendungsprotokoll, auch wenn es Adressen der Schicht 3 verteilt.",
+            "fr": "DHCP est un protocole de la couche application, même s'il distribue des adresses de la couche 3."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "TLS-Verschlüsselung (HTTPS)",
+            "fr": "Chiffrement TLS (HTTPS)"
+          },
+          "ziel": "s6",
+          "warum": {
+            "de": "Ver- und Entschlüsseln der Inhalte ordnet das OSI-Modell der Darstellungsschicht zu.",
+            "fr": "Le modèle OSI range le chiffrement et le déchiffrement des contenus dans la couche présentation."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Angemeldet am Schulportal bis zum Abmelden",
+            "fr": "Connecté au portail scolaire jusqu'à la déconnexion"
+          },
+          "ziel": "s5",
+          "warum": {
+            "de": "Die Sitzungsschicht baut den Dialog auf, hält ihn aufrecht und beendet ihn.",
+            "fr": "La couche session établit le dialogue, le maintient et le termine."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "TCP-Verbindung mit Quittung auf Port 443",
+            "fr": "Connexion TCP avec acquittement sur le port 443"
+          },
+          "ziel": "s4",
+          "warum": {
+            "de": "TCP sorgt für vollständige, geordnete Übertragung und nutzt Ports; das ist Aufgabe der Transportschicht.",
+            "fr": "TCP assure une transmission complète et ordonnée et utilise des ports ; c'est le rôle de la couche transport."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Schülernetz 10.50.0.0/16",
+            "fr": "Réseau des élèves 10.50.0.0/16"
+          },
+          "ziel": "s3",
+          "warum": {
+            "de": "IP-Netze und ihre Adressbereiche gehören zur Vermittlungsschicht.",
+            "fr": "Les réseaux IP et leurs plages d'adresses appartiennent à la couche réseau."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Layer-3-Switch leitet zwischen Schüler- und Verwaltungsnetz",
+            "fr": "Un switch de couche 3 route entre le réseau des élèves et celui de l'administration"
+          },
+          "ziel": "s3",
+          "warum": {
+            "de": "Die Weiterleitung zwischen IP-Netzen ist Routing und damit Schicht 3.",
+            "fr": "L'acheminement entre réseaux IP est du routage, donc de la couche 3."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "WPA3-Verschlüsselung im Schüler-WLAN",
+            "fr": "Chiffrement WPA3 dans le WLAN des élèves"
+          },
+          "ziel": "s2",
+          "warum": {
+            "de": "WPA3 sichert die Funkrahmen zwischen Tablet und Access Point und arbeitet auf der Sicherungsschicht.",
+            "fr": "WPA3 protège les trames radio entre la tablette et le point d'accès et travaille sur la couche liaison de données."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "VLAN 50 für die Geräte der Lernenden",
+            "fr": "VLAN 50 pour les appareils des élèves"
+          },
+          "ziel": "s2",
+          "warum": {
+            "de": "Die VLAN-Kennung steht im Ethernet-Rahmen und gehört zur Sicherungsschicht.",
+            "fr": "L'identifiant VLAN se trouve dans la trame Ethernet et appartient à la couche liaison de données."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "MAC-Adresse eines Tablets",
+            "fr": "Adresse MAC d'une tablette"
+          },
+          "ziel": "s2",
+          "warum": {
+            "de": "Die MAC-Adresse ist die Hardware-Adresse der Sicherungsschicht.",
+            "fr": "L'adresse MAC est l'adresse matérielle de la couche liaison de données."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Funkkanal 36 im 5-GHz-Band",
+            "fr": "Canal radio 36 en bande 5 GHz"
+          },
+          "ziel": "s1",
+          "warum": {
+            "de": "Frequenz und Funkkanal beschreiben das physikalische Übertragungsmedium der Schicht 1.",
+            "fr": "La fréquence et le canal radio décrivent le support de transmission physique de la couche 1."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Cat-6A-Leitung zum Access Point",
+            "fr": "Câble Cat 6A vers le point d'accès"
+          },
+          "ziel": "s1",
+          "warum": {
+            "de": "Die Kupferleitung ist Übertragungsmedium und gehört zur Bitübertragungsschicht.",
+            "fr": "Le câble en cuivre est un support de transmission et appartient à la couche physique."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "art": "zuordnen",
+      "feld": "bus",
+      "titel": {
+        "de": "Welche Übertragung für welche Aufgabe in der Schule?",
+        "fr": "Quelle transmission pour quelle tâche à l'école ?"
+      },
+      "auftrag": {
+        "de": "Ordne jeder Aufgabe im Lycée das passende Bussystem oder die passende Übertragung zu.",
+        "fr": "Associe à chaque tâche du lycée le système de bus ou la transmission adaptée."
+      },
+      "hinweis": {
+        "de": "Die Brandmeldeanlage ist ein eigenständiges System mit eigener, überwachter Ringleitung; an die GLT meldet sie nur über eine Schnittstelle.",
+        "fr": "Le système de détection incendie est un système autonome avec sa propre boucle surveillée ; il ne transmet à la GTB que par une interface."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "knx",
+          "t": "KNX TP"
+        },
+        {
+          "id": "dali",
+          "t": "DALI-2"
+        },
+        {
+          "id": "bacnet",
+          "t": "BACnet/IP"
+        },
+        {
+          "id": "wlan",
+          "t": {
+            "de": "WLAN",
+            "fr": "WLAN"
+          }
+        },
+        {
+          "id": "bma",
+          "t": {
+            "de": "Ringleitung der BMA",
+            "fr": "Boucle de détection incendie"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Taster, Fensterkontakte und Raumcontroller im Klassenraum",
+            "fr": "Boutons-poussoirs, contacts de fenêtre et contrôleurs d'ambiance de la salle de classe"
+          },
+          "ziel": "knx",
+          "warum": {
+            "de": "KNX vernetzt die raumnahen Sensoren und Aktoren und ist der Standard der Raumautomation.",
+            "fr": "KNX relie les capteurs et actionneurs de la pièce et est le standard de l'automatisation des locaux."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Präsenzmelder schaltet Licht und Lüftung zugleich",
+            "fr": "Le détecteur de présence commande l'éclairage et la ventilation en même temps"
+          },
+          "ziel": "knx",
+          "warum": {
+            "de": "Über eine KNX-Gruppenadresse wirkt ein Präsenzsignal gewerkeübergreifend auf mehrere Aktoren.",
+            "fr": "Par une adresse de groupe KNX, un signal de présence agit sur plusieurs actionneurs de différents lots techniques."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Tafelleuchte und Raumleuchten getrennt dimmen",
+            "fr": "Faire varier séparément le luminaire de tableau et les luminaires de la salle"
+          },
+          "ziel": "dali",
+          "warum": {
+            "de": "DALI-2 adressiert jeden LED-Treiber einzeln und erlaubt getrennte Gruppen für Tafel, Fenster- und Wandreihe.",
+            "fr": "DALI-2 adresse chaque driver LED individuellement et permet des groupes séparés pour le tableau, la rangée côté fenêtre et la rangée côté mur."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Tageslichtsensor direkt am Leuchtenbus",
+            "fr": "Capteur de lumière du jour directement sur le bus d'éclairage"
+          },
+          "ziel": "dali",
+          "warum": {
+            "de": "DALI-2 normt auch Lichtsensoren als Eingabegeräte, sodass die Tageslichtregelung im Lichtsystem läuft.",
+            "fr": "DALI-2 normalise aussi les capteurs de lumière comme appareils d'entrée, de sorte que la régulation en fonction de la lumière du jour fonctionne dans le système d'éclairage."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Heizzentrale und Lüftungsgeräte an die GLT anbinden",
+            "fr": "Raccorder la sous-station de chauffage et les centrales de traitement d'air à la GTB"
+          },
+          "ziel": "bacnet",
+          "warum": {
+            "de": "BACnet/IP ist der herstellerneutrale Standard für HLK-Anlagen und Gebäudeleittechnik.",
+            "fr": "BACnet/IP est le standard indépendant des fabricants pour les installations CVC et la gestion technique du bâtiment."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Ein Ferienkalender für alle Automationsstationen",
+            "fr": "Un calendrier des vacances pour toutes les stations d'automatisation"
+          },
+          "ziel": "bacnet",
+          "warum": {
+            "de": "BACnet kennt Calendar- und Schedule-Objekte, mit denen Ferien zentral für alle Stationen gepflegt werden.",
+            "fr": "BACnet dispose d'objets Calendar et Schedule, avec lesquels les vacances sont gérées de façon centralisée pour toutes les stations."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Tablets der Lernenden im Unterricht",
+            "fr": "Tablettes des élèves en cours"
+          },
+          "ziel": "wlan",
+          "warum": {
+            "de": "Mobile Endgeräte werden kabellos über WLAN eingebunden.",
+            "fr": "Les terminaux mobiles sont intégrés sans fil via WLAN."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Laptop der Lehrkraft für die Beamer-Präsentation",
+            "fr": "Ordinateur portable de l'enseignant pour la présentation sur vidéoprojecteur"
+          },
+          "ziel": "wlan",
+          "warum": {
+            "de": "Das Gerät wechselt den Raum und wird deshalb über WLAN angebunden.",
+            "fr": "L'appareil change de salle et est donc raccordé par WLAN."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Rauchmelder in Klassenräumen und Fluren",
+            "fr": "Détecteurs de fumée dans les salles de classe et les couloirs"
+          },
+          "ziel": "bma",
+          "warum": {
+            "de": "Brandmelder hängen an der überwachten Ringleitung der BMA, die bei einer Unterbrechung von beiden Seiten weiter versorgt wird.",
+            "fr": "Les détecteurs sont raccordés à la boucle surveillée du système de détection incendie, qui reste alimentée des deux côtés en cas de coupure."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Handfeuermelder am Treppenhaus",
+            "fr": "Déclencheur manuel d'alarme dans la cage d'escalier"
+          },
+          "ziel": "bma",
+          "warum": {
+            "de": "Auch Handfeuermelder sind Melder der Brandmeldeanlage und gehören auf deren Ringleitung.",
+            "fr": "Les déclencheurs manuels sont aussi des points de détection du système de détection incendie et se raccordent sur sa boucle."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "art": "reihenfolge",
+      "feld": "gewerke",
+      "titel": {
+        "de": "Vom Plan zur laufenden Anlage",
+        "fr": "Du plan à l'installation en fonctionnement"
+      },
+      "auftrag": {
+        "de": "Bringe die Phasen des Sanierungsprojekts der Gebäudeautomation im Lycée in die richtige Reihenfolge.",
+        "fr": "Range les phases du projet de rénovation de l'automatisation du bâtiment du lycée dans le bon ordre."
+      },
+      "glieder": [
+        {
+          "id": "g1",
+          "t": {
+            "de": "Funktions- und I/O-Liste",
+            "fr": "Liste des fonctions et des E/S"
+          }
+        },
+        {
+          "id": "g2",
+          "t": {
+            "de": "Leistungsumfang festlegen",
+            "fr": "Définir l'étendue des prestations"
+          }
+        },
+        {
+          "id": "g3",
+          "t": {
+            "de": "Montage und Verkabelung",
+            "fr": "Montage et câblage"
+          }
+        },
+        {
+          "id": "g4",
+          "t": {
+            "de": "Inbetriebnahme",
+            "fr": "Paramétrage et mise en service"
+          }
+        },
+        {
+          "id": "g5",
+          "t": {
+            "de": "Datenpunkttest Feld/GLT",
+            "fr": "Test des points de données terrain/GTB"
+          }
+        },
+        {
+          "id": "g6",
+          "t": {
+            "de": "Abnahme und Schulung",
+            "fr": "Réception et formation"
+          }
+        },
+        {
+          "id": "g7",
+          "t": {
+            "de": "Saisonale Einregulierung",
+            "fr": "Réglage fin saisonnier"
+          }
+        }
+      ],
+      "warum": {
+        "de": "Aus der Funktionsliste der Klassenräume ergeben sich die Datenpunkte und damit der Leistungsumfang; erst nach Montage, Inbetriebnahme mit Parametrierung und Datenpunkttest im Feld und an der GLT wird abgenommen. Weil die Schule im Sommer anders läuft als im Winter (Nachtkühlung statt Optimum Start), wird im ersten Betriebsjahr saisonal nachjustiert.",
+        "fr": "La liste des fonctions des salles de classe donne les points de données et donc l'étendue des prestations ; la réception n'a lieu qu'après le montage, la mise en service avec paramétrage et le test des points de données sur le terrain et à la GTB. Comme l'école fonctionne autrement en été qu'en hiver (refroidissement nocturne au lieu d'Optimum Start), on réajuste selon les saisons pendant la première année d'exploitation."
+      }
+    },
+    {
+      "id": "s10",
+      "art": "mc",
+      "feld": "signale",
+      "titel": {
+        "de": "Rechnen und Entscheiden im Lycée",
+        "fr": "Calculer et décider au lycée"
+      },
+      "auftrag": {
+        "de": "Beantworte jede Frage. Rechne mit den angegebenen Daten und prüfe dein Ergebnis auf Plausibilität.",
+        "fr": "Réponds à chaque question. Calcule avec les données indiquées et vérifie la plausibilité de ton résultat."
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "daten": {
+            "de": "Helligkeitssensor im Schulhof 0–200 lx, Ausgang 0–10 V an AI1 einer LOGO! (Rohwert 0…1000)",
+            "fr": "Capteur de luminosité de la cour 0–200 lx, sortie 0–10 V sur AI1 d'un LOGO! (valeur brute 0…1000)"
+          },
+          "f": {
+            "de": "Bei welchem Rohwert muss der Schwellwertschalter liegen, damit die Hofleuchten unter 20 lx einschalten?",
+            "fr": "Sur quelle valeur brute faut-il régler le comparateur à seuil pour que les luminaires de la cour s'allument sous 20 lx ?"
+          },
+          "a": [
+            "100",
+            "20",
+            "200",
+            "10"
+          ],
+          "r": 0,
+          "e": {
+            "de": "20 lx / 200 lx = 0,1; das entspricht 1 V und dem Rohwert 0,1 · 1000 = 100. Wer die Luxzahl direkt einträgt, setzt fälschlich 20.",
+            "fr": "20 lx / 200 lx = 0,1 ; cela correspond à 1 V et à la valeur brute 0,1 · 1000 = 100. Qui saisit directement la valeur en lux règle à tort 20."
+          }
+        },
+        {
+          "id": "f2",
+          "daten": {
+            "de": "CO₂-Fühler 0–2000 ppm, Ausgang 4–20 mA, gemessen 11,2 mA",
+            "fr": "Sonde CO₂ 0–2000 ppm, sortie 4–20 mA, valeur mesurée 11,2 mA"
+          },
+          "f": {
+            "de": "Welcher CO₂-Gehalt herrscht im Klassenraum?",
+            "fr": "Quelle est la teneur en CO₂ dans la salle de classe ?"
+          },
+          "a": [
+            "900 ppm",
+            "1120 ppm",
+            "1400 ppm",
+            "1000 ppm"
+          ],
+          "r": 0,
+          "e": {
+            "de": "(11,2 mA − 4 mA) / 16 mA = 0,45; 0,45 · 2000 ppm = 900 ppm. 1120 ppm erhält, wer den Nullpunkt vergisst (11,2/20), 1400 ppm, wer durch 16 teilt, aber 4 mA nicht abzieht.",
+            "fr": "(11,2 mA − 4 mA) / 16 mA = 0,45 ; 0,45 · 2000 ppm = 900 ppm. On obtient 1120 ppm en oubliant le point zéro (11,2/20), 1400 ppm en divisant par 16 sans soustraire 4 mA."
+          }
+        },
+        {
+          "id": "f3",
+          "daten": {
+            "de": "Außentemperaturfühler −20 °C … +40 °C an einem 10-Bit-Analog-Digital-Umsetzer",
+            "fr": "Sonde de température extérieure −20 °C … +40 °C sur un convertisseur analogique-numérique 10 bit"
+          },
+          "f": {
+            "de": "Wie groß ist die kleinste unterscheidbare Temperaturänderung?",
+            "fr": "Quelle est la plus petite variation de température discernable ?"
+          },
+          "a": [
+            "0,06 K",
+            "0,04 K",
+            "0,23 K",
+            "0,6 K"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Messspanne 40 °C − (−20 °C) = 60 K; 10 Bit ergeben 2¹⁰ = 1024 Stufen; 60 K / 1024 = 0,0586 K, also rund 0,06 K. 0,04 K entsteht, wenn man nur 40 K ansetzt, 0,23 K bei 8 Bit.",
+            "fr": "Étendue de mesure 40 °C − (−20 °C) = 60 K ; 10 bit donnent 2¹⁰ = 1024 pas ; 60 K / 1024 = 0,0586 K, soit environ 0,06 K. On obtient 0,04 K en ne prenant que 40 K, et 0,23 K avec 8 bit."
+          }
+        },
+        {
+          "id": "f4",
+          "daten": {
+            "de": "Ventilatoren des Lüftungsgeräts 7,5 kW; bisher Dauerbetrieb 24 h an 365 Tagen, künftig per Zeitprogramm 10 h an 180 Schultagen",
+            "fr": "Ventilateurs de la centrale de traitement d'air 7,5 kW ; jusqu'ici en marche continue 24 h sur 365 jours, à l'avenir 10 h sur 180 jours de classe grâce au programme horaire"
+          },
+          "f": {
+            "de": "Wie viel elektrische Energie spart das Zeitprogramm im Jahr?",
+            "fr": "Quelle quantité d'énergie électrique le programme horaire permet-il d'économiser par an ?"
+          },
+          "a": [
+            "52 200 kWh",
+            "13 500 kWh",
+            "65 700 kWh",
+            "18 900 kWh"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Bisher 7,5 kW · 24 h · 365 = 65 700 kWh, künftig 7,5 kW · 10 h · 180 = 13 500 kWh; die Einsparung beträgt 65 700 kWh − 13 500 kWh = 52 200 kWh. 18 900 kWh erhält, wer auch den bisherigen Dauerbetrieb nur an 180 Tagen rechnet (7,5 kW · 24 h · 180 = 32 400 kWh).",
+            "fr": "Jusqu'ici 7,5 kW · 24 h · 365 = 65 700 kWh, à l'avenir 7,5 kW · 10 h · 180 = 13 500 kWh ; l'économie est de 65 700 kWh − 13 500 kWh = 52 200 kWh. On obtient 18 900 kWh en comptant aussi l'ancienne marche continue sur 180 jours seulement (7,5 kW · 24 h · 180 = 32 400 kWh)."
+          }
+        },
+        {
+          "id": "f5",
+          "daten": {
+            "de": "Warmwasserspeicher der Umkleiden mit Ladepumpe, die nur EIN oder AUS kennt",
+            "fr": "Ballon d'eau chaude des vestiaires avec pompe de charge qui ne connaît que MARCHE ou ARRÊT"
+          },
+          "f": {
+            "de": "Welcher Regler passt?",
+            "fr": "Quel régulateur convient ?"
+          },
+          "a": [
+            {
+              "de": "Zweipunktregler mit Hysterese, EIN bei 48 °C, AUS bei 55 °C",
+              "fr": "Régulateur tout ou rien avec hystérésis, MARCHE à 48 °C, ARRÊT à 55 °C"
+            },
+            {
+              "de": "Zweipunktregler ohne Hysterese bei 55 °C",
+              "fr": "Régulateur tout ou rien sans hystérésis à 55 °C"
+            },
+            {
+              "de": "PID-Regler mit stetigem Ausgang 0–10 V",
+              "fr": "Régulateur PID avec sortie continue 0–10 V"
+            },
+            {
+              "de": "P-Regler mit bleibender Abweichung",
+              "fr": "Régulateur P avec écart permanent"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Ein schaltendes Stellglied verlangt einen Zweipunktregler; die Hysterese von 7 K verhindert, dass die Pumpe ständig taktet, und die träge Speicherstrecke verträgt die Schwankung gut.",
+            "fr": "Un organe de réglage tout ou rien demande un régulateur tout ou rien ; l'hystérésis de 7 K évite que la pompe démarre et s'arrête sans cesse, et le ballon, système lent, supporte bien ces variations."
+          }
+        },
+        {
+          "id": "f6",
+          "daten": {
+            "de": "Die Elektrowerkstatt liegt in einem Nebengebäude, 250 m Erdkabeltrasse vom Hauptgebäude; gefordert sind 10 Gbit/s",
+            "fr": "L'atelier d'électrotechnique se trouve dans un bâtiment annexe, relié au bâtiment principal par une tranchée de câbles de 250 m ; 10 Gbit/s sont exigés"
+          },
+          "f": {
+            "de": "Welches Medium ist für die Netzverbindung richtig?",
+            "fr": "Quel support convient pour la liaison réseau ?"
+          },
+          "a": [
+            {
+              "de": "Glasfaser OM4 im Schutzrohr",
+              "fr": "Fibre optique OM4 sous gaine"
+            },
+            {
+              "de": "Cat 6A als Erdkabel",
+              "fr": "Cat 6A en câble souterrain"
+            },
+            {
+              "de": "WLAN-Mesh über den Schulhof",
+              "fr": "WLAN maillé à travers la cour"
+            },
+            "KNX TP"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Kupfer ist auf 100 m begrenzt und verbindet die Erdpotentiale zweier Gebäude; Glasfaser überbrückt 250 m mit 10 Gbit/s und trennt die Gebäude galvanisch.",
+            "fr": "Le cuivre est limité à 100 m et relie les potentiels de terre des deux bâtiments ; la fibre optique franchit 250 m à 10 Gbit/s et sépare galvaniquement les bâtiments."
+          }
+        },
+        {
+          "id": "f7",
+          "daten": {
+            "de": "KNX-TP-Linie im 2. OG: Abstand Spannungsversorgung – entferntester Teilnehmer 380 m, Gesamtlänge 820 m, eine Spannungsversorgung",
+            "fr": "Ligne KNX TP au 2e étage : distance alimentation – abonné le plus éloigné 380 m, longueur totale 820 m, une seule alimentation"
+          },
+          "f": {
+            "de": "Was gilt für diese Linie?",
+            "fr": "Qu'en est-il de cette ligne ?"
+          },
+          "a": [
+            {
+              "de": "Die 350-m-Regel ist verletzt; eine zweite Spannungsversorgung mindestens 200 m entfernt oder eine Teilung der Linie ist nötig",
+              "fr": "La règle des 350 m n'est pas respectée ; il faut une deuxième alimentation à au moins 200 m de la première ou diviser la ligne"
+            },
+            {
+              "de": "Alles in Ordnung, denn die Gesamtlänge liegt unter 1000 m",
+              "fr": "Tout est correct, car la longueur totale reste inférieure à 1000 m"
+            },
+            {
+              "de": "Die Linie ist zu lang, weil höchstens 700 m Gesamtlänge erlaubt sind",
+              "fr": "La ligne est trop longue, car la longueur totale autorisée est de 700 m au maximum"
+            },
+            {
+              "de": "Ein Ring schließt das Problem, weil er zwei Wege zur Versorgung bietet",
+              "fr": "Un anneau résout le problème, car il offre deux chemins vers l'alimentation"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Zwischen Spannungsversorgung und jedem Teilnehmer dürfen höchstens 350 m liegen; 1000 m gelten für die Gesamtlänge und 700 m für den Abstand zweier Teilnehmer, ein Ring ist bei KNX TP unzulässig.",
+            "fr": "Entre l'alimentation et chaque abonné, il ne doit pas y avoir plus de 350 m ; 1000 m s'appliquent à la longueur totale et 700 m à la distance entre deux abonnés ; un anneau n'est pas autorisé en KNX TP."
+          }
+        }
+      ]
+    }
+  ]
+}

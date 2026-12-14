@@ -1,0 +1,2171 @@
+{
+  "id": "h4-mehrfamilienhaus",
+  "welt": "home",
+  "nr": 4,
+  "titel": {
+    "de": "Mehrfamilienhaus mit 12 Wohnungen",
+    "fr": "Immeuble collectif de 12 logements"
+  },
+  "kurz": {
+    "de": "Zählerfernauslesung über M-Bus und wireless M-Bus, witterungsgeführte Heizzentrale, Treppenhauslicht, Tiefgarage und IP-Türsprechanlage.",
+    "fr": "Relevé à distance des compteurs par M-Bus et wireless M-Bus, chaufferie avec régulation en fonction de la température extérieure, éclairage de la cage d'escalier, parking souterrain et interphone vidéo IP."
+  },
+  "lage": {
+    "de": "Ein Mehrfamilienhaus mit 12 Wohnungen auf vier Geschossen und einer Tiefgarage wird von einer Hausverwaltung betreut. Wärme-, Wasser- und Stromzähler sollen ohne Ablesetermin ausgelesen werden: Zähler mit Leitungsweg über den drahtgebundenen M-Bus, die Wasserzähler in den Bädern über wireless M-Bus. Die Heizzentrale regelt die Vorlauftemperatur witterungsgeführt mit Außenfühler, Mischer und Heizkreispumpe. Treppenhaus- und Außenbeleuchtung laufen über KNX TP mit Präsenzmeldern und Dämmerungssensor; dazu kommen ein Tiefgaragentor mit Lichtschranke, eine Video-Türsprechanlage über IP, Rauchwarnmelder und ein Aufzugsnotruf.",
+    "fr": "Un immeuble collectif de 12 logements sur quatre niveaux, avec parking souterrain, est géré par un syndic. Les compteurs de chaleur, d'eau et d'électricité doivent être relevés sans rendez-vous sur place : les compteurs accessibles par câble via le M-Bus filaire, les compteurs d'eau des salles de bains via wireless M-Bus. La chaufferie régule la température de départ en fonction de la température extérieure avec une sonde extérieure, une vanne mélangeuse et un circulateur. L'éclairage de la cage d'escalier et l'éclairage extérieur fonctionnent en KNX TP avec des détecteurs de présence et un capteur crépusculaire ; s'y ajoutent une porte de parking avec barrière photoélectrique, un interphone vidéo sur IP, des détecteurs de fumée et un système d'appel d'urgence de l'ascenseur."
+  },
+  "eckdaten": [
+    {
+      "k": {
+        "de": "Wohnungen",
+        "fr": "Logements"
+      },
+      "v": {
+        "de": "12 auf vier Geschossen",
+        "fr": "12 sur quatre niveaux"
+      }
+    },
+    {
+      "k": {
+        "de": "Wärmeerzeuger",
+        "fr": "Générateur de chaleur"
+      },
+      "v": {
+        "de": "Brennwertkessel 90 kW, ein Heizkreis mit Mischer",
+        "fr": "Chaudière à condensation 90 kW, un circuit de chauffage avec vanne mélangeuse"
+      }
+    },
+    {
+      "k": {
+        "de": "Zähler",
+        "fr": "Compteurs"
+      },
+      "v": {
+        "de": "M-Bus drahtgebunden und wireless M-Bus 868 MHz",
+        "fr": "M-Bus filaire et wireless M-Bus 868 MHz"
+      }
+    },
+    {
+      "k": {
+        "de": "Beleuchtung",
+        "fr": "Éclairage"
+      },
+      "v": {
+        "de": "KNX TP, Präsenzmelder, Dämmerungssensor",
+        "fr": "KNX TP, détecteurs de présence, capteur crépusculaire"
+      }
+    },
+    {
+      "k": {
+        "de": "Tiefgarage",
+        "fr": "Parking souterrain"
+      },
+      "v": {
+        "de": "14 Stellplätze, Sektionaltor mit Lichtschranke",
+        "fr": "14 places de parking, porte sectionnelle avec barrière photoélectrique"
+      }
+    },
+    {
+      "k": {
+        "de": "Türkommunikation",
+        "fr": "Communication de porte"
+      },
+      "v": {
+        "de": "Video-Türsprechanlage über IP mit PoE",
+        "fr": "Interphone vidéo sur IP avec PoE"
+      }
+    }
+  ],
+  "stationen": [
+    {
+      "id": "s1",
+      "art": "zuordnen",
+      "feld": "sensorik",
+      "titel": {
+        "de": "Rollen im Mehrfamilienhaus",
+        "fr": "Les rôles dans l'immeuble collectif"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Gerät des Mehrfamilienhauses seiner Rolle zu: Sensor, Aktor, Regel- oder Steuergerät oder Netzwerkgerät. Ein Teil bleibt im Vorrat.",
+        "fr": "Associe chaque appareil de l'immeuble à son rôle : capteur, actionneur, appareil de régulation ou de commande, ou équipement réseau. Un élément reste dans la réserve."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "sensor",
+          "t": {
+            "de": "Sensor",
+            "fr": "Capteur"
+          }
+        },
+        {
+          "id": "aktor",
+          "t": {
+            "de": "Aktor",
+            "fr": "Actionneur"
+          }
+        },
+        {
+          "id": "regel",
+          "t": {
+            "de": "Regel- oder Steuergerät",
+            "fr": "Appareil de régulation ou de commande"
+          }
+        },
+        {
+          "id": "netz",
+          "t": {
+            "de": "Netzwerkgerät",
+            "fr": "Équipement réseau"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Außentemperaturfühler an der Nordfassade",
+            "fr": "Sonde de température extérieure sur la façade nord"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Der Außenfühler misst die Außentemperatur, aus der der Heizungsregler über die Heizkurve den Vorlaufsollwert bildet.",
+            "fr": "La sonde extérieure mesure la température extérieure, à partir de laquelle le régulateur de chauffage calcule la consigne de départ par la courbe de chauffe."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Anlegefühler am Vorlauf nach dem Mischer",
+            "fr": "Sonde d'applique sur le départ après la vanne mélangeuse"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Der Anlegefühler misst die Vorlauftemperatur und liefert den Istwert der Vorlaufregelung.",
+            "fr": "La sonde d'applique mesure la température de départ et fournit la valeur réelle de la régulation de départ."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Präsenzmelder im Treppenhaus, 2. Obergeschoss",
+            "fr": "Détecteur de présence dans la cage d'escalier, 2e étage"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Der Präsenzmelder erfasst Personen auf dem Treppenabsatz und meldet sie an den Bus.",
+            "fr": "Le détecteur de présence détecte les personnes sur le palier et le signale au bus."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Rauchwarnmelder im Flur der Wohnung 3.1",
+            "fr": "Détecteur de fumée dans le couloir de l'appartement 3.1"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Der Rauchwarnmelder erkennt Rauch und löst einen Alarm aus.",
+            "fr": "Le détecteur de fumée reconnaît la fumée et déclenche une alarme."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Mischerantrieb 0–10 V am 3-Wege-Mischer",
+            "fr": "Servomoteur 0–10 V de la vanne mélangeuse 3 voies"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Der Antrieb verdreht den Mischer und verändert so das Mischungsverhältnis von Kesselvorlauf und Rücklauf.",
+            "fr": "Le servomoteur fait tourner la vanne mélangeuse et modifie ainsi la proportion de mélange entre le départ chaudière et le retour."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Drehzahlgeregelte Heizkreispumpe",
+            "fr": "Circulateur de chauffage à vitesse variable"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Die Pumpe fördert das Heizwasser zu den Wohnungen und setzt den Pumpbefehl in eine Bewegung um.",
+            "fr": "Le circulateur fait circuler l'eau de chauffage vers les logements et transforme l'ordre de marche en mouvement."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Torantrieb des Tiefgaragentors",
+            "fr": "Motorisation de la porte du parking souterrain"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Der Torantrieb wandelt den Fahrbefehl in die Bewegung des Tors um.",
+            "fr": "La motorisation transforme l'ordre de manœuvre en mouvement de la porte."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Türöffner an der Hauseingangstür",
+            "fr": "Gâche électrique de la porte d'entrée de l'immeuble"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Der Türöffner gibt die Falle frei, wenn er von der Sprechstelle angesteuert wird.",
+            "fr": "La gâche électrique libère le pêne lorsqu'elle est activée par l'interphone."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Witterungsgeführter Heizungsregler (DDC) in der Heizzentrale",
+            "fr": "Régulateur de chauffage en fonction de la température extérieure (DDC) dans la chaufferie"
+          },
+          "ziel": "regel",
+          "warum": {
+            "de": "Der Heizungsregler bildet aus der Außentemperatur den Sollwert und regelt Mischer und Pumpe.",
+            "fr": "Le régulateur de chauffage déduit la consigne de la température extérieure et commande la vanne mélangeuse et le circulateur."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Torsteuerung mit Lichtschranken-Auswertung",
+            "fr": "Commande de porte avec surveillance de la barrière photoélectrique"
+          },
+          "ziel": "regel",
+          "warum": {
+            "de": "Die Torsteuerung verknüpft Handsender, Schlüsseltaster und Lichtschranke und gibt danach die Fahrbefehle aus.",
+            "fr": "La commande de porte combine télécommande, contacteur à clé et barrière photoélectrique et émet ensuite les ordres de manœuvre."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "M-Bus-Pegelwandler im Technikraum",
+            "fr": "Convertisseur de niveau M-Bus dans le local technique"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Der Pegelwandler ist der Master der M-Bus-Leitung, speist sie und setzt die Zählerdaten auf eine Datenschnittstelle um.",
+            "fr": "Le convertisseur de niveau est le maître de la ligne M-Bus ; il l'alimente et transfère les données des compteurs vers une interface de données."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "wM-Bus-Datensammler im Treppenhaus",
+            "fr": "Collecteur de données wM-Bus dans la cage d'escalier"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Der Datensammler empfängt die Funktelegramme der Zähler und gibt sie über das Netzwerk weiter, ohne selbst zu messen.",
+            "fr": "Le collecteur de données reçoit les télégrammes radio des compteurs et les transmet par le réseau, sans mesurer lui-même."
+          }
+        },
+        {
+          "id": "k13",
+          "t": {
+            "de": "Switch mit PoE für die Video-Innenstationen",
+            "fr": "Switch PoE pour les postes intérieurs vidéo"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Der Switch verteilt die Daten der Türsprechanlage und versorgt die Innenstationen über das Netzwerkkabel.",
+            "fr": "Le switch distribue les données de l'interphone et alimente les postes intérieurs par le câble réseau."
+          }
+        },
+        {
+          "id": "k14",
+          "t": {
+            "de": "Briefkastenanlage im Eingang",
+            "fr": "Boîtes aux lettres à l'entrée"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Die Briefkastenanlage ist ein rein mechanisches Bauteil und hat keine Rolle in der Gebäudeautomation.",
+            "fr": "Les boîtes aux lettres sont un élément purement mécanique et n'ont aucun rôle dans l'automatisation du bâtiment."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "art": "zuordnen",
+      "feld": "gewerke",
+      "titel": {
+        "de": "Gewerke im Mehrfamilienhaus",
+        "fr": "Lots techniques de l'immeuble collectif"
+      },
+      "auftrag": {
+        "de": "Ordne jede Anlage und Funktion dem passenden Gewerk zu.",
+        "fr": "Associe chaque installation et fonction au lot technique correspondant."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "licht",
+          "t": {
+            "de": "Beleuchtung",
+            "fr": "Éclairage"
+          }
+        },
+        {
+          "id": "heizung",
+          "t": {
+            "de": "Heizung",
+            "fr": "Chauffage"
+          }
+        },
+        {
+          "id": "energie",
+          "t": {
+            "de": "Energie",
+            "fr": "Énergie"
+          }
+        },
+        {
+          "id": "sicherheit",
+          "t": {
+            "de": "Sicherheit",
+            "fr": "Sécurité"
+          }
+        },
+        {
+          "id": "netz",
+          "t": {
+            "de": "Netzwerk",
+            "fr": "Réseau"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Präsenzmelder schaltet das Treppenhauslicht",
+            "fr": "Le détecteur de présence commute l'éclairage de la cage d'escalier"
+          },
+          "ziel": "licht",
+          "warum": {
+            "de": "Der Präsenzmelder schaltet hier das Licht im Treppenhaus und gehört zur Beleuchtung.",
+            "fr": "Le détecteur de présence commute ici la lumière de la cage d'escalier et appartient à l'éclairage."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Dämmerungsschalter für die Außenbeleuchtung",
+            "fr": "Interrupteur crépusculaire pour l'éclairage extérieur"
+          },
+          "ziel": "licht",
+          "warum": {
+            "de": "Der Dämmerungsschalter schaltet die Außenleuchten nach Helligkeit und ist eine Lichtfunktion.",
+            "fr": "L'interrupteur crépusculaire commute les luminaires extérieurs selon la luminosité ; c'est une fonction d'éclairage."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "3-Wege-Mischer im Heizkreis",
+            "fr": "Vanne mélangeuse 3 voies dans le circuit de chauffage"
+          },
+          "ziel": "heizung",
+          "warum": {
+            "de": "Der Mischer stellt die Vorlauftemperatur des Heizkreises ein.",
+            "fr": "La vanne mélangeuse règle la température de départ du circuit de chauffage."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Außenfühler für die Heizkurve",
+            "fr": "Sonde extérieure pour la courbe de chauffe"
+          },
+          "ziel": "heizung",
+          "warum": {
+            "de": "Der Außenfühler liefert den Eingangswert für die witterungsgeführte Vorlauftemperatur.",
+            "fr": "La sonde extérieure fournit la valeur d'entrée pour la température de départ en fonction de la température extérieure."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Wohnungs-Wärmezähler mit M-Bus",
+            "fr": "Compteur de chaleur du logement avec M-Bus"
+          },
+          "ziel": "energie",
+          "warum": {
+            "de": "Die Erfassung des Wärmeverbrauchs je Wohnung dient der Verbrauchsabrechnung und gehört zur Energie.",
+            "fr": "Le relevé de la consommation de chaleur de chaque logement sert à la facturation et relève du lot énergie."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Funk-Wasserzähler in den Bädern",
+            "fr": "Compteurs d'eau radio dans les salles de bains"
+          },
+          "ziel": "energie",
+          "warum": {
+            "de": "Die Wasserzähler erfassen den Verbrauch je Wohnung für die Abrechnung.",
+            "fr": "Les compteurs d'eau relèvent la consommation par logement pour la facturation."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Stromzähler Allgemeinstrom (M-Bus)",
+            "fr": "Compteur d'électricité des services généraux (M-Bus)"
+          },
+          "ziel": "energie",
+          "warum": {
+            "de": "Der Zähler erfasst den Strom für Treppenhaus, Aufzug und Heizzentrale und gehört zur Energie.",
+            "fr": "Le compteur mesure l'électricité de la cage d'escalier, de l'ascenseur et de la chaufferie et relève du lot énergie."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Vernetzte Rauchwarnmelder in den Wohnungen",
+            "fr": "Détecteurs de fumée interconnectés dans les logements"
+          },
+          "ziel": "sicherheit",
+          "warum": {
+            "de": "Rauchwarnmelder schützen Leben und gehören zur Sicherheit.",
+            "fr": "Les détecteurs de fumée protègent des vies et relèvent de la sécurité."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Aufzugsnotruf zur Notrufzentrale",
+            "fr": "Appel d'urgence de l'ascenseur vers le centre de secours"
+          },
+          "ziel": "sicherheit",
+          "warum": {
+            "de": "Der Notruf holt Hilfe für eingeschlossene Personen und ist eine Sicherheitsfunktion.",
+            "fr": "L'appel d'urgence fait venir de l'aide pour les personnes bloquées ; c'est une fonction de sécurité."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Video-Türsprechanlage mit Türöffner",
+            "fr": "Interphone vidéo avec gâche électrique"
+          },
+          "ziel": "sicherheit",
+          "warum": {
+            "de": "Die Türsprechanlage zeigt, wer Einlass verlangt, und regelt den Zutritt.",
+            "fr": "L'interphone montre qui demande à entrer et contrôle l'accès."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Lichtschranke am Tiefgaragentor",
+            "fr": "Barrière photoélectrique sur la porte du parking souterrain"
+          },
+          "ziel": "sicherheit",
+          "warum": {
+            "de": "Die Lichtschranke verhindert, dass das Tor Personen oder Fahrzeuge einklemmt.",
+            "fr": "La barrière photoélectrique évite que la porte ne coince des personnes ou des véhicules."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Switch mit PoE im Technikraum",
+            "fr": "Switch PoE dans le local technique"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Der Switch verteilt die Daten im Gebäudenetz und ist ein Netzwerkgerät.",
+            "fr": "Le switch distribue les données dans le réseau du bâtiment ; c'est un équipement réseau."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "art": "plan",
+      "feld": "aktorik",
+      "titel": {
+        "de": "Heizzentrale und Zähler",
+        "fr": "Chaufferie et compteurs"
+      },
+      "auftrag": {
+        "de": "Lege jedes Gerät auf seinen Platz im Anlagenschema der Heizzentrale und der Zählerauslesung.",
+        "fr": "Place chaque appareil à sa place dans le schéma de la chaufferie et du relevé des compteurs."
+      },
+      "plan": {
+        "b": 1000,
+        "h": 600,
+        "raeume": [
+          {
+            "x": 20,
+            "y": 20,
+            "w": 200,
+            "h": 120,
+            "t": {
+              "de": "Nordfassade",
+              "fr": "Façade nord"
+            },
+            "art": "aussen"
+          },
+          {
+            "x": 240,
+            "y": 20,
+            "w": 740,
+            "h": 420,
+            "t": {
+              "de": "Heizzentrale",
+              "fr": "Chaufferie"
+            },
+            "art": "technik"
+          },
+          {
+            "x": 20,
+            "y": 460,
+            "w": 960,
+            "h": 120,
+            "t": {
+              "de": "Treppenhaus und Wohnungen",
+              "fr": "Cage d'escalier et logements"
+            },
+            "art": "raum"
+          }
+        ],
+        "linien": [
+          {
+            "p": [
+              [
+                340,
+                302
+              ],
+              [
+                340,
+                130
+              ],
+              [
+                420,
+                130
+              ]
+            ],
+            "art": "rohr",
+            "t": {
+              "de": "Vorlauf",
+              "fr": "Départ"
+            }
+          },
+          {
+            "p": [
+              [
+                580,
+                130
+              ],
+              [
+                620,
+                130
+              ]
+            ],
+            "art": "rohr"
+          },
+          {
+            "p": [
+              [
+                780,
+                130
+              ],
+              [
+                800,
+                130
+              ]
+            ],
+            "art": "rohr"
+          },
+          {
+            "p": [
+              [
+                960,
+                130
+              ],
+              [
+                970,
+                130
+              ],
+              [
+                970,
+                470
+              ]
+            ],
+            "art": "rohr"
+          },
+          {
+            "p": [
+              [
+                940,
+                470
+              ],
+              [
+                940,
+                358
+              ]
+            ],
+            "art": "rohr",
+            "t": {
+              "de": "Rücklauf",
+              "fr": "Retour"
+            }
+          },
+          {
+            "p": [
+              [
+                880,
+                358
+              ],
+              [
+                880,
+                405
+              ],
+              [
+                340,
+                405
+              ],
+              [
+                340,
+                358
+              ]
+            ],
+            "art": "rohr"
+          },
+          {
+            "p": [
+              [
+                200,
+                80
+              ],
+              [
+                255,
+                80
+              ],
+              [
+                255,
+                250
+              ],
+              [
+                420,
+                250
+              ]
+            ],
+            "art": "signal",
+            "t": {
+              "de": "Außentemperatur",
+              "fr": "Température extérieure"
+            }
+          },
+          {
+            "p": [
+              [
+                760,
+                250
+              ],
+              [
+                880,
+                250
+              ],
+              [
+                880,
+                302
+              ]
+            ],
+            "art": "bus",
+            "t": "M-Bus"
+          },
+          {
+            "p": [
+              [
+                680,
+                278
+              ],
+              [
+                680,
+                430
+              ],
+              [
+                200,
+                430
+              ],
+              [
+                200,
+                492
+              ]
+            ],
+            "art": "bus"
+          },
+          {
+            "p": [
+              [
+                580,
+                520
+              ],
+              [
+                720,
+                520
+              ]
+            ],
+            "art": "funk",
+            "t": "868 MHz"
+          }
+        ],
+        "texte": [],
+        "plaetze": [
+          {
+            "id": "p1",
+            "x": 120,
+            "y": 80,
+            "t": {
+              "de": "schattige Wand",
+              "fr": "Mur à l'ombre"
+            }
+          },
+          {
+            "id": "p2",
+            "x": 340,
+            "y": 330,
+            "t": {
+              "de": "Wärmeerzeugung",
+              "fr": "Production de chaleur"
+            }
+          },
+          {
+            "id": "p3",
+            "x": 500,
+            "y": 130,
+            "t": {
+              "de": "Vorlauf, Abzweig",
+              "fr": "Départ, dérivation"
+            }
+          },
+          {
+            "id": "p4",
+            "x": 700,
+            "y": 130,
+            "t": {
+              "de": "Vorlauf, Mitte",
+              "fr": "Départ, milieu"
+            }
+          },
+          {
+            "id": "p5",
+            "x": 880,
+            "y": 130,
+            "t": {
+              "de": "Vorlauf, Ende",
+              "fr": "Départ, extrémité"
+            }
+          },
+          {
+            "id": "p6",
+            "x": 500,
+            "y": 250,
+            "t": {
+              "de": "Schaltschrank",
+              "fr": "Armoire électrique"
+            }
+          },
+          {
+            "id": "p7",
+            "x": 880,
+            "y": 330,
+            "t": {
+              "de": "im Rücklauf",
+              "fr": "Sur le retour"
+            }
+          },
+          {
+            "id": "p8",
+            "x": 680,
+            "y": 250,
+            "t": {
+              "de": "Wandgehäuse",
+              "fr": "Boîtier mural"
+            }
+          },
+          {
+            "id": "p9",
+            "x": 200,
+            "y": 520,
+            "t": {
+              "de": "Schacht, je Geschoss",
+              "fr": "Gaine, à chaque étage"
+            }
+          },
+          {
+            "id": "p10",
+            "x": 500,
+            "y": 520,
+            "t": {
+              "de": "Bad, Vorwand",
+              "fr": "Salle de bains, cloison"
+            }
+          },
+          {
+            "id": "p11",
+            "x": 800,
+            "y": 520,
+            "t": {
+              "de": "Treppenhaus oben",
+              "fr": "Cage d'escalier, en haut"
+            }
+          }
+        ]
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Außentemperaturfühler",
+            "fr": "Sonde de température extérieure"
+          },
+          "platz": "p1",
+          "warum": {
+            "de": "Der Außenfühler gehört an die Nordfassade, damit die Sonne den Messwert nicht verfälscht.",
+            "fr": "La sonde extérieure se place sur la façade nord, afin que le soleil ne fausse pas la valeur mesurée."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Brennwertkessel 90 kW",
+            "fr": "Chaudière à condensation 90 kW"
+          },
+          "platz": "p2",
+          "warum": {
+            "de": "Der Kessel erzeugt die Wärme; von ihm geht der Vorlauf ab und zu ihm kehrt der Rücklauf zurück.",
+            "fr": "La chaudière produit la chaleur ; le départ en provient et le retour y revient."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "3-Wege-Mischer mit Antrieb",
+            "fr": "Vanne mélangeuse 3 voies avec servomoteur"
+          },
+          "platz": "p3",
+          "warum": {
+            "de": "Der Mischer sitzt am Beginn des Heizkreises und mischt Rücklaufwasser in den heißen Kesselvorlauf.",
+            "fr": "La vanne mélangeuse se trouve au début du circuit de chauffage et mélange de l'eau de retour au départ chaud de la chaudière."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Heizkreispumpe",
+            "fr": "Circulateur de chauffage"
+          },
+          "platz": "p4",
+          "warum": {
+            "de": "Die Pumpe sitzt nach dem Mischer im Vorlauf und fördert das gemischte Wasser zu den Wohnungen.",
+            "fr": "Le circulateur se trouve après la vanne mélangeuse sur le départ et fait circuler l'eau mélangée vers les logements."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Vorlauffühler (Anlege)",
+            "fr": "Sonde de départ (d'applique)"
+          },
+          "platz": "p5",
+          "warum": {
+            "de": "Der Vorlauffühler sitzt mit Abstand hinter Mischer und Pumpe, wo das Wasser gut durchmischt ist.",
+            "fr": "La sonde de départ est placée à distance, après la vanne mélangeuse et le circulateur, là où l'eau est bien mélangée."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Heizungsregler (DDC)",
+            "fr": "Régulateur de chauffage (DDC)"
+          },
+          "platz": "p6",
+          "warum": {
+            "de": "Der Heizungsregler sitzt im Schaltschrank und erhält dort das Signal des Außenfühlers.",
+            "fr": "Le régulateur de chauffage se trouve dans l'armoire électrique et y reçoit le signal de la sonde extérieure."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Wärmezähler Gesamt",
+            "fr": "Compteur de chaleur global"
+          },
+          "platz": "p7",
+          "warum": {
+            "de": "Der Gesamt-Wärmezähler misst im Rücklauf und hängt an der M-Bus-Leitung.",
+            "fr": "Le compteur de chaleur général mesure sur le retour et est raccordé à la ligne M-Bus."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "M-Bus-Pegelwandler",
+            "fr": "Convertisseur de niveau M-Bus"
+          },
+          "platz": "p8",
+          "warum": {
+            "de": "Der Pegelwandler ist der Master der M-Bus-Leitung, an der Gesamt- und Wohnungszähler hängen.",
+            "fr": "Le convertisseur de niveau est le maître de la ligne M-Bus, sur laquelle sont raccordés le compteur général et les compteurs des logements."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Wohnungs-Wärmezähler",
+            "fr": "Compteur de chaleur du logement"
+          },
+          "platz": "p9",
+          "warum": {
+            "de": "Die Wohnungs-Wärmezähler sitzen in den Schächten des Treppenhauses und sind per M-Bus-Leitung angeschlossen.",
+            "fr": "Les compteurs de chaleur des logements se trouvent dans les gaines de la cage d'escalier et sont raccordés par la ligne M-Bus."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Funk-Wasserzähler",
+            "fr": "Compteur d'eau radio"
+          },
+          "platz": "p10",
+          "warum": {
+            "de": "Die Wasserzähler sitzen in der Vorwand des Bades, wohin keine Datenleitung führt; sie senden per Funk.",
+            "fr": "Les compteurs d'eau se trouvent dans la cloison de la salle de bains, où n'arrive aucun câble de données ; ils émettent par radio."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "wM-Bus-Datensammler",
+            "fr": "Collecteur de données wM-Bus"
+          },
+          "platz": "p11",
+          "warum": {
+            "de": "Der Datensammler empfängt im Treppenhaus die 868-MHz-Telegramme der Wasserzähler.",
+            "fr": "Le collecteur de données reçoit dans la cage d'escalier les télégrammes 868 MHz des compteurs d'eau."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Den Vorlauffühler mit Abstand hinter Mischer und Pumpe setzen; direkt am Mischer misst er ungemischtes, schwankendes Wasser.",
+        "fr": "Placer la sonde de départ à distance, après la vanne mélangeuse et le circulateur ; juste après la vanne, elle mesure une eau mal mélangée et fluctuante."
+      }
+    },
+    {
+      "id": "s4",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Steuern oder Regeln im Mehrfamilienhaus?",
+        "fr": "Commande ou régulation dans l'immeuble collectif ?"
+      },
+      "auftrag": {
+        "de": "Entscheide für jeden Vorgang im Gebäude, ob gesteuert oder geregelt wird.",
+        "fr": "Pour chaque processus dans le bâtiment, décide s'il s'agit d'une commande ou d'une régulation."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "steuern",
+          "t": {
+            "de": "Steuern (offene Wirkungskette)",
+            "fr": "Commande (chaîne d'action ouverte)"
+          }
+        },
+        {
+          "id": "regeln",
+          "t": {
+            "de": "Regeln (geschlossene Wirkungskette)",
+            "fr": "Régulation (boucle fermée)"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Der Mischer hält die Vorlauftemperatur auf dem Sollwert; dazu misst der Vorlauffühler laufend.",
+            "fr": "La vanne mélangeuse maintient la température de départ à la consigne ; pour cela, la sonde de départ mesure en permanence."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Vorlauffühler meldet die Wirkung des Mischers zurück, der Kreis ist geschlossen.",
+            "fr": "La sonde de départ renvoie l'effet de la vanne mélangeuse ; la boucle est fermée."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Die Heizkreispumpe hält den Differenzdruck auf 0,3 bar, auch wenn Thermostatventile schließen.",
+            "fr": "Le circulateur maintient la pression différentielle à 0,3 bar, même quand les robinets thermostatiques se ferment."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Die Pumpe misst den Differenzdruck, den sie selbst erzeugt, und führt ihre Drehzahl nach.",
+            "fr": "Le circulateur mesure la pression différentielle qu'il produit lui-même et adapte sa vitesse."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Das Thermostatventil am Heizkörper der Wohnung 2.3 drosselt, wenn der Raum wärmer wird.",
+            "fr": "Le robinet thermostatique du radiateur de l'appartement 2.3 se ferme quand la pièce se réchauffe."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Fühler im Thermostatkopf misst die Raumtemperatur, die das Ventil selbst beeinflusst – eine Regelung ohne Hilfsenergie.",
+            "fr": "L'élément sensible de la tête thermostatique mesure la température ambiante, que la vanne influence elle-même – une régulation sans énergie auxiliaire."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Die Heizkurve bildet aus der Außentemperatur den Vorlaufsollwert.",
+            "fr": "La courbe de chauffe calcule la consigne de départ à partir de la température extérieure."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Außentemperatur wird von der Heizung nicht beeinflusst und die Raumtemperatur nicht gemessen; das ist der Steuerungsanteil.",
+            "fr": "La température extérieure n'est pas influencée par le chauffage et la température ambiante n'est pas mesurée ; c'est la part de commande."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Von 22 bis 5 Uhr senkt das Zeitprogramm den Vorlaufsollwert um 10 K ab.",
+            "fr": "De 22 h à 5 h, le programme horaire abaisse la consigne de départ de 10 K."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Absenkung erfolgt nach der Uhr, ohne eine Größe zurückzuführen.",
+            "fr": "L'abaissement se fait selon l'heure, sans ramener aucune grandeur."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Der Präsenzmelder schaltet das Treppenhauslicht ein und nach 3 min ohne Bewegung aus.",
+            "fr": "Le détecteur de présence allume l'éclairage de la cage d'escalier et l'éteint après 3 min sans mouvement."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Es wird nach Bewegung geschaltet; die Helligkeit wird nicht nachgeführt.",
+            "fr": "La commutation dépend du mouvement ; la luminosité n'est pas prise en compte."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Unter 80 lx schaltet der Dämmerungsschalter die Außenbeleuchtung ein.",
+            "fr": "En dessous de 80 lx, l'interrupteur crépusculaire allume l'éclairage extérieur."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Außenleuchten verändern das Tageslicht am Sensor nicht, deshalb gibt es keine Rückkopplung.",
+            "fr": "Les luminaires extérieurs ne modifient pas la lumière du jour au niveau du capteur, il n'y a donc pas de rétroaction."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Ein Handsender öffnet das Tiefgaragentor.",
+            "fr": "Une télécommande ouvre la porte du parking souterrain."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Befehl des Handsenders löst eine Fahrt aus, ohne dass eine Größe geregelt wird.",
+            "fr": "L'ordre de la télécommande déclenche une manœuvre sans qu'aucune grandeur ne soit régulée."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Wird die Lichtschranke unterbrochen, stoppt das Tor und fährt wieder auf.",
+            "fr": "Si la barrière photoélectrique est interrompue, la porte s'arrête et se rouvre."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Lichtschranke löst eine feste Sicherheitsreaktion aus; die Torbewegung wirkt nicht auf eine geregelte Größe zurück.",
+            "fr": "La barrière photoélectrique déclenche une réaction de sécurité fixe ; le mouvement de la porte n'agit pas en retour sur une grandeur régulée."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Die Sprechstelle in Wohnung 1.2 öffnet die Haustür.",
+            "fr": "Le poste intérieur de l'appartement 1.2 ouvre la porte d'entrée."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Türöffner wird für eine feste Zeit angesteuert, ohne Messung und Rückführung.",
+            "fr": "La gâche électrique est activée pendant une durée fixe, sans mesure ni retour."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Die witterungsgeführte Heizung verbindet beides: Die Heizkurve steuert den Sollwert, der Mischer regelt die Vorlauftemperatur.",
+        "fr": "Le chauffage en fonction de la température extérieure combine les deux : la courbe de chauffe commande la consigne, la vanne mélangeuse régule la température de départ."
+      }
+    },
+    {
+      "id": "s5",
+      "art": "plan",
+      "feld": "regelung",
+      "titel": {
+        "de": "Regelkreis Vorlauftemperatur",
+        "fr": "Boucle de régulation de la température de départ"
+      },
+      "auftrag": {
+        "de": "Der Heizungsregler hält die Vorlauftemperatur des Heizkreises bei −5 °C außen auf 55 °C. Lege jede Karte auf den richtigen Platz; zwei Karten gehören nicht dazu.",
+        "fr": "Le régulateur de chauffage maintient la température de départ du circuit à 55 °C par −5 °C à l'extérieur. Place chaque carte au bon endroit ; deux cartes n'en font pas partie."
+      },
+      "plan": {
+        "vorlage": "regelkreis"
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Vorlaufsollwert 55 °C",
+            "fr": "Consigne de départ 55 °C"
+          },
+          "platz": "w",
+          "warum": {
+            "de": "Der Vorlaufsollwert aus der Heizkurve ist die Führungsgröße w.",
+            "fr": "La consigne de départ issue de la courbe de chauffe est la grandeur de consigne w."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "e = 55 °C − 51 °C",
+            "fr": "e = 55 °C − 51 °C"
+          },
+          "platz": "e",
+          "warum": {
+            "de": "Die Regeldifferenz e = w − x beträgt 4 K.",
+            "fr": "L'écart de réglage e = w − x vaut 4 K."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "PI-Regler (DDC)",
+            "fr": "Régulateur PI (DDC)"
+          },
+          "platz": "regler",
+          "warum": {
+            "de": "Der PI-Regler im DDC-Heizungsregler bildet aus e die Stellgröße.",
+            "fr": "Le régulateur PI du régulateur de chauffage DDC calcule la grandeur réglante à partir de e."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Stellsignal 0–10 V",
+            "fr": "Signal de réglage 0–10 V"
+          },
+          "platz": "y",
+          "warum": {
+            "de": "Das 0–10-V-Signal an den Mischerantrieb ist die Stellgröße y.",
+            "fr": "Le signal 0–10 V vers le servomoteur de la vanne mélangeuse est la grandeur réglante y."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "3-Wege-Mischer mit Antrieb",
+            "fr": "Vanne mélangeuse 3 voies avec servomoteur"
+          },
+          "platz": "stellglied",
+          "warum": {
+            "de": "Der Mischer mit Antrieb verändert das Mischungsverhältnis und ist das Stellglied.",
+            "fr": "La vanne mélangeuse avec son servomoteur modifie le ratio de mélange et constitue l'organe de réglage."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Heizkreis-Vorlauf",
+            "fr": "Départ du circuit de chauffage"
+          },
+          "platz": "strecke",
+          "warum": {
+            "de": "Das Wasser im Vorlauf zwischen Mischer und Fühler ist die Regelstrecke.",
+            "fr": "L'eau du départ entre la vanne mélangeuse et la sonde constitue le système réglé."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Kalter Rücklauf am Morgen",
+            "fr": "Retour froid le matin"
+          },
+          "platz": "z",
+          "warum": {
+            "de": "Nach der Nachtabsenkung kommt kaltes Rücklaufwasser zurück und senkt die Vorlauftemperatur – eine Störgröße.",
+            "fr": "Après l'abaissement nocturne, de l'eau de retour froide revient et abaisse la température de départ – une grandeur perturbatrice."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Vorlauftemperatur 51 °C",
+            "fr": "Température de départ 51 °C"
+          },
+          "platz": "x",
+          "warum": {
+            "de": "Die gemessene Vorlauftemperatur ist die Regelgröße x.",
+            "fr": "La température de départ mesurée est la grandeur réglée x."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Anlegefühler am Vorlauf",
+            "fr": "Sonde d'applique sur le départ"
+          },
+          "platz": "messglied",
+          "warum": {
+            "de": "Der Anlegefühler misst die Vorlauftemperatur und meldet sie an den Regler.",
+            "fr": "La sonde d'applique mesure la température de départ et la transmet au régulateur."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Präsenzmelder Treppenhaus",
+            "fr": "Détecteur de présence cage d'escalier"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Der Präsenzmelder gehört zur Beleuchtung und hat in der Vorlaufregelung keine Aufgabe.",
+            "fr": "Le détecteur de présence appartient à l'éclairage et n'a aucun rôle dans la régulation de départ."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "M-Bus-Pegelwandler",
+            "fr": "Convertisseur de niveau M-Bus"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Der Pegelwandler dient der Zählerauslesung und ist kein Glied dieses Regelkreises.",
+            "fr": "Le convertisseur de niveau sert au relevé des compteurs et ne fait pas partie de cette boucle de régulation."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Der PI-Regler ist in der Heizungstechnik Standard: Er regelt ohne bleibende Abweichung und bleibt gut beherrschbar.",
+        "fr": "Le régulateur PI est la norme en technique de chauffage : il régule sans écart permanent et reste facile à maîtriser."
+      }
+    },
+    {
+      "id": "s6",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Größen in Heizzentrale und Wohnung",
+        "fr": "Grandeurs de la chaufferie et du logement"
+      },
+      "auftrag": {
+        "de": "Ordne die Größen der Vorlaufregelung und der Regelung durch ein Thermostatventil in einer Wohnung zu. Zwei Angaben sind keine Regelkreisgrößen.",
+        "fr": "Associe les grandeurs de la régulation de départ et de la régulation par robinet thermostatique dans un logement aux notions correspondantes. Deux indications ne sont pas des grandeurs de boucle de régulation."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "z",
+          "t": {
+            "de": "Störgröße z",
+            "fr": "Grandeur perturbatrice z"
+          }
+        },
+        {
+          "id": "w",
+          "t": {
+            "de": "Führungsgröße w",
+            "fr": "Grandeur de consigne w"
+          }
+        },
+        {
+          "id": "x",
+          "t": {
+            "de": "Regelgröße x",
+            "fr": "Grandeur réglée x"
+          }
+        },
+        {
+          "id": "y",
+          "t": {
+            "de": "Stellgröße y",
+            "fr": "Grandeur réglante y"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Vorlaufsollwert 55 °C aus der Heizkurve",
+            "fr": "Consigne de départ 55 °C issue de la courbe de chauffe"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Der Sollwert aus der Heizkurve ist die Führungsgröße der Vorlaufregelung.",
+            "fr": "La consigne issue de la courbe de chauffe est la grandeur de consigne de la régulation de départ."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Gemessene Vorlauftemperatur 51 °C",
+            "fr": "Température de départ mesurée 51 °C"
+          },
+          "ziel": "x",
+          "warum": {
+            "de": "Die gemessene Vorlauftemperatur ist die Regelgröße.",
+            "fr": "La température de départ mesurée est la grandeur réglée."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Mischerstellung 70 %",
+            "fr": "Position de la vanne mélangeuse 70 %"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Die Mischerstellung ist der Eingriff des Reglers über das Stellglied, also die Stellgröße.",
+            "fr": "La position de la vanne mélangeuse est l'action du régulateur sur l'organe de réglage, donc la grandeur réglante."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Kalter Rücklauf nach der Nachtabsenkung",
+            "fr": "Retour froid après l'abaissement nocturne"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Der kalte Rücklauf senkt die Vorlauftemperatur von außen und ist eine Störgröße.",
+            "fr": "Le retour froid abaisse la température de départ de l'extérieur et constitue une grandeur perturbatrice."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Thermostatkopf auf Stufe 3 (etwa 20 °C)",
+            "fr": "Tête thermostatique sur la position 3 (environ 20 °C)"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Mit der Stufe am Thermostatkopf gibt der Bewohner den Sollwert vor – die Führungsgröße.",
+            "fr": "Par la position de la tête thermostatique, l'occupant fixe la valeur de consigne – la grandeur de consigne."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Raumtemperatur am Fühlerelement 21,5 °C",
+            "fr": "Température ambiante à l'élément sensible : 21,5 °C"
+          },
+          "ziel": "x",
+          "warum": {
+            "de": "Die Temperatur am Fühlerelement des Thermostatkopfs ist die Regelgröße.",
+            "fr": "La température à l'élément sensible de la tête thermostatique est la grandeur réglée."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Ventilhub am Heizkörper 0,2 mm",
+            "fr": "Course de la vanne du radiateur 0,2 mm"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Der Ventilhub ist die Stellgröße, mit der der Heizwasserstrom verändert wird.",
+            "fr": "La course de la vanne est la grandeur réglante qui modifie le débit d'eau de chauffage."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Wärme von sechs Gästen",
+            "fr": "Chaleur dégagée par six invités"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Die Gäste geben Wärme ab und verändern die Raumtemperatur von außen.",
+            "fr": "Les invités dégagent de la chaleur et modifient la température ambiante de l'extérieur."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Sonne in den Südwohnungen",
+            "fr": "Soleil dans les logements côté sud"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Die Sonneneinstrahlung erwärmt die Räume zusätzlich und ist eine Störgröße.",
+            "fr": "Le rayonnement solaire chauffe les pièces en plus ; c'est une grandeur perturbatrice."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "M-Bus-Primäradresse 14",
+            "fr": "Adresse primaire M-Bus 14"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Die Primäradresse dient der Zählerauslesung und ist keine Regelkreisgröße.",
+            "fr": "L'adresse primaire sert au relevé des compteurs et n'est pas une grandeur de boucle de régulation."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Stellplatz Nr. 7 in der Tiefgarage",
+            "fr": "Place de parking n° 7 dans le parking souterrain"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Die Stellplatznummer hat mit keinem Regelkreis zu tun.",
+            "fr": "Le numéro de place de parking n'a rien à voir avec une boucle de régulation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "art": "zuordnen",
+      "feld": "osi",
+      "titel": {
+        "de": "Zähler und Türsprechanlage im ISO/OSI-Modell",
+        "fr": "Compteurs et interphone dans le modèle ISO/OSI"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Gerät, Protokoll, Medium und jede Adresse des Mehrfamilienhauses der ISO/OSI-Schicht zu, auf der es hauptsächlich arbeitet.",
+        "fr": "Associe chaque appareil, protocole, support et chaque adresse de l'immeuble à la couche ISO/OSI sur laquelle il travaille principalement."
+      },
+      "layout": "stapel",
+      "ziele": [
+        {
+          "id": "s7",
+          "t": {
+            "de": "Schicht 7 – Anwendung",
+            "fr": "Couche 7 – application"
+          }
+        },
+        {
+          "id": "s6",
+          "t": {
+            "de": "Schicht 6 – Darstellung",
+            "fr": "Couche 6 – présentation"
+          }
+        },
+        {
+          "id": "s5",
+          "t": {
+            "de": "Schicht 5 – Sitzung",
+            "fr": "Couche 5 – session"
+          }
+        },
+        {
+          "id": "s4",
+          "t": {
+            "de": "Schicht 4 – Transport",
+            "fr": "Couche 4 – transport"
+          }
+        },
+        {
+          "id": "s3",
+          "t": {
+            "de": "Schicht 3 – Vermittlung",
+            "fr": "Couche 3 – réseau"
+          }
+        },
+        {
+          "id": "s2",
+          "t": {
+            "de": "Schicht 2 – Sicherung",
+            "fr": "Couche 2 – liaison de données"
+          }
+        },
+        {
+          "id": "s1",
+          "t": {
+            "de": "Schicht 1 – Bitübertragung",
+            "fr": "Couche 1 – physique"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Webportal der Hausverwaltung mit den Monatswerten",
+            "fr": "Portail web du syndic avec les valeurs mensuelles"
+          },
+          "ziel": "s7",
+          "warum": {
+            "de": "Das Portal ist die Anwendung, mit der die Hausverwaltung arbeitet – Schicht 7.",
+            "fr": "Le portail est l'application avec laquelle travaille le syndic – couche 7."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "SIP-Anruf von der Türstation zur Innenstation",
+            "fr": "Appel SIP du poste extérieur vers le poste intérieur"
+          },
+          "ziel": "s7",
+          "warum": {
+            "de": "SIP baut als Anwendungsprotokoll den Ruf zwischen Tür- und Innenstation auf.",
+            "fr": "SIP, protocole d'application, établit l'appel entre le poste extérieur et le poste intérieur."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Verschlüsselung der wM-Bus-Telegramme (AES-128)",
+            "fr": "Chiffrement des télégrammes wM-Bus (AES-128)"
+          },
+          "ziel": "s6",
+          "warum": {
+            "de": "Das Skript ordnet Ver- und Entschlüsseln der Darstellungsschicht zu.",
+            "fr": "Le cours range le chiffrement et le déchiffrement dans la couche présentation."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Kompression des Videobilds der Türkamera",
+            "fr": "Compression de l'image vidéo de la caméra de l'interphone"
+          },
+          "ziel": "s6",
+          "warum": {
+            "de": "Die Kompression verändert die Darstellung der Daten und gehört zu Schicht 6.",
+            "fr": "La compression modifie la représentation des données et relève de la couche 6."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Angemeldete Sitzung der Hausverwaltung am Portal",
+            "fr": "Session ouverte du syndic sur le portail"
+          },
+          "ziel": "s5",
+          "warum": {
+            "de": "Die Anmeldung, die bis zum Abmelden besteht, ist eine Sitzung – Schicht 5.",
+            "fr": "La connexion, qui dure jusqu'à la déconnexion, est une session – couche 5."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "UDP transportiert Sprache und Bild der Türstation",
+            "fr": "UDP transporte la voix et l'image du poste extérieur"
+          },
+          "ziel": "s4",
+          "warum": {
+            "de": "UDP ist ein Transportprotokoll der Schicht 4; es verzichtet auf Wiederholungen, damit Sprache ohne Verzögerung ankommt.",
+            "fr": "UDP est un protocole de transport de la couche 4 ; il renonce aux répétitions pour que la voix arrive sans retard."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "IP-Adresse 10.0.20.11 der Video-Innenstation",
+            "fr": "Adresse IP 10.0.20.11 du poste intérieur vidéo"
+          },
+          "ziel": "s3",
+          "warum": {
+            "de": "Die IP-Adresse ist eine logische Adresse für die Wegefindung – Schicht 3.",
+            "fr": "L'adresse IP est une adresse logique pour le routage – couche 3."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Router zwischen Gebäudenetz und Internet",
+            "fr": "Routeur entre le réseau du bâtiment et Internet"
+          },
+          "ziel": "s3",
+          "warum": {
+            "de": "Der Router vermittelt zwischen zwei Netzen – Schicht 3.",
+            "fr": "Le routeur achemine les paquets entre deux réseaux – couche 3."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "M-Bus-Primäradresse 14 im Telegrammrahmen",
+            "fr": "Adresse primaire M-Bus 14 dans la trame"
+          },
+          "ziel": "s2",
+          "warum": {
+            "de": "Die Primäradresse steht im Rahmen der M-Bus-Sicherungsschicht und spricht einen Zähler auf der gemeinsamen Leitung an.",
+            "fr": "L'adresse primaire figure dans la trame de la couche liaison de données du M-Bus et désigne un compteur sur la ligne commune."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Switch leitet nach MAC-Adresse weiter",
+            "fr": "Le switch commute en fonction de l'adresse MAC"
+          },
+          "ziel": "s2",
+          "warum": {
+            "de": "Der Switch arbeitet mit Rahmen und MAC-Adressen – Schicht 2.",
+            "fr": "Le switch travaille avec des trames et des adresses MAC – couche 2."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "M-Bus-Leitung: Spannungspegel vom Master, Strompegel vom Zähler",
+            "fr": "Ligne M-Bus : niveaux de tension du maître, niveaux de courant du compteur"
+          },
+          "ziel": "s1",
+          "warum": {
+            "de": "Wie die Bits als Spannungs- und Stromänderung auf der Leitung übertragen werden, legt die Bitübertragungsschicht fest.",
+            "fr": "La manière dont les bits sont transmis sur la ligne sous forme de variations de tension et de courant est définie par la couche physique."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Funk im 868-MHz-Band der Wasserzähler",
+            "fr": "Radio dans la bande 868 MHz des compteurs d'eau"
+          },
+          "ziel": "s1",
+          "warum": {
+            "de": "Die Funkwelle ist das Medium des wireless M-Bus – Schicht 1.",
+            "fr": "L'onde radio est le support du wireless M-Bus – couche 1."
+          }
+        },
+        {
+          "id": "k13",
+          "t": {
+            "de": "Cat-6-Leitung mit PoE zur Innenstation",
+            "fr": "Câble Cat 6 avec PoE vers le poste intérieur"
+          },
+          "ziel": "s1",
+          "warum": {
+            "de": "Die Netzwerkleitung ist das physikalische Medium – Schicht 1.",
+            "fr": "Le câble réseau est le support physique – couche 1."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "art": "zuordnen",
+      "feld": "bus",
+      "titel": {
+        "de": "Die richtige Übertragung im Mehrfamilienhaus",
+        "fr": "La bonne transmission dans l'immeuble collectif"
+      },
+      "auftrag": {
+        "de": "Ordne jede Aufgabe der Übertragung zu, mit der sie im Gebäude gelöst wird.",
+        "fr": "Associe chaque tâche à la transmission qui la réalise dans le bâtiment."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "mbus",
+          "t": {
+            "de": "M-Bus",
+            "fr": "M-Bus"
+          }
+        },
+        {
+          "id": "wmbus",
+          "t": {
+            "de": "wireless M-Bus",
+            "fr": "wireless M-Bus"
+          }
+        },
+        {
+          "id": "ip",
+          "t": {
+            "de": "Ethernet/IP",
+            "fr": "Ethernet/IP"
+          }
+        },
+        {
+          "id": "lte",
+          "t": {
+            "de": "Mobilfunk (LTE)",
+            "fr": "Réseau mobile (LTE)"
+          }
+        },
+        {
+          "id": "knx",
+          "t": {
+            "de": "KNX TP",
+            "fr": "KNX TP"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Wohnungs-Wärmezähler in den Schächten, Leitung vorhanden",
+            "fr": "Compteurs de chaleur des logements dans les gaines, câble disponible"
+          },
+          "ziel": "mbus",
+          "warum": {
+            "de": "Wo eine Leitung liegt, wird der Zähler über den drahtgebundenen M-Bus gespeist und ausgelesen.",
+            "fr": "Là où un câble est posé, le compteur est alimenté et lu par le M-Bus filaire."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Stromzähler Allgemeinstrom im Zählerraum",
+            "fr": "Compteur d'électricité des services généraux dans le local des compteurs"
+          },
+          "ziel": "mbus",
+          "warum": {
+            "de": "Der Zähler im Technikbereich ist über die M-Bus-Leitung an den Pegelwandler angeschlossen.",
+            "fr": "Le compteur du local technique est raccordé au convertisseur de niveau par la ligne M-Bus."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Wasserzähler in den Bädern, keine Leitung vorhanden",
+            "fr": "Compteurs d'eau dans les salles de bains, aucun câble disponible"
+          },
+          "ziel": "wmbus",
+          "warum": {
+            "de": "Ohne Leitung senden die batteriebetriebenen Zähler ihre Werte per Funk.",
+            "fr": "Sans câble, les compteurs alimentés par pile envoient leurs valeurs par radio."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Nachgerüsteter Wärmezähler im Dachgeschoss ohne Leerrohr",
+            "fr": "Compteur de chaleur ajouté sous les combles, sans gaine"
+          },
+          "ziel": "wmbus",
+          "warum": {
+            "de": "Für einen nachgerüsteten Zähler ohne Leitungsweg ist wireless M-Bus die einfache Lösung.",
+            "fr": "Pour un compteur ajouté après coup sans passage de câble, le wireless M-Bus est la solution simple."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Video-Innenstationen in den 12 Wohnungen",
+            "fr": "Postes intérieurs vidéo dans les 12 logements"
+          },
+          "ziel": "ip",
+          "warum": {
+            "de": "Die Innenstationen arbeiten im IP-Netz und erhalten über PoE Daten und Energie mit einem Kabel.",
+            "fr": "Les postes intérieurs fonctionnent sur le réseau IP et reçoivent données et énergie par un seul câble grâce au PoE."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Datensammler schickt die Monatswerte über den Internetanschluss an das Abrechnungsunternehmen",
+            "fr": "Le collecteur de données envoie les valeurs mensuelles à la société de facturation par l'accès Internet"
+          },
+          "ziel": "ip",
+          "warum": {
+            "de": "Der Datensammler hängt am Gebäudenetz und überträgt die Werte über den Router ins Internet.",
+            "fr": "Le collecteur de données est raccordé au réseau du bâtiment et transmet les valeurs vers Internet via le routeur."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Aufzugsnotruf zur ständig besetzten Notrufzentrale, unabhängig vom Gebäudenetz",
+            "fr": "Appel d'urgence de l'ascenseur vers un centre de secours permanent, indépendant du réseau du bâtiment"
+          },
+          "ziel": "lte",
+          "warum": {
+            "de": "Der Notruf soll auch bei Ausfall des Gebäudenetzes funktionieren und läuft deshalb über ein eigenes Mobilfunkmodul.",
+            "fr": "L'appel d'urgence doit fonctionner même en cas de panne du réseau du bâtiment ; il passe donc par un module de téléphonie mobile dédié."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Störmeldung der Heizzentrale per SMS an den Wartungsdienst",
+            "fr": "Message de défaut de la chaufferie par SMS au service de maintenance"
+          },
+          "ziel": "lte",
+          "warum": {
+            "de": "Eine SMS wird über das Mobilfunknetz verschickt.",
+            "fr": "Un SMS est envoyé par le réseau de téléphonie mobile."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Präsenzmelder und Schaltaktoren der Treppenhausbeleuchtung",
+            "fr": "Détecteurs de présence et actionneurs de commutation de l'éclairage de la cage d'escalier"
+          },
+          "ziel": "knx",
+          "warum": {
+            "de": "Treppenhaus- und Außenbeleuchtung laufen in diesem Gebäude über KNX TP mit Präsenzmeldern und Schaltaktoren.",
+            "fr": "Dans ce bâtiment, l'éclairage de la cage d'escalier et l'éclairage extérieur fonctionnent en KNX TP avec des détecteurs de présence et des actionneurs de commutation."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Helligkeitssensor auf dem Dach für die Außenbeleuchtung",
+            "fr": "Capteur de luminosité sur le toit pour l'éclairage extérieur"
+          },
+          "ziel": "knx",
+          "warum": {
+            "de": "Der Helligkeitssensor sendet seinen Messwert als KNX-Telegramm an die Schaltaktoren der Außenleuchten.",
+            "fr": "Le capteur de luminosité envoie sa valeur mesurée sous forme de télégramme KNX aux actionneurs de commutation des luminaires extérieurs."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Kabel, wo es eine Leitung gibt (M-Bus), Funk, wo keine liegt (wireless M-Bus), und eine eigene Mobilfunkverbindung für den Notruf.",
+        "fr": "Du câble là où une ligne existe (M-Bus), de la radio là où il n'y en a pas (wireless M-Bus), et une liaison mobile propre pour l'appel d'urgence."
+      }
+    },
+    {
+      "id": "s9",
+      "art": "reihenfolge",
+      "feld": "netz",
+      "titel": {
+        "de": "Der Weg eines Zählerwerts zur Abrechnung",
+        "fr": "Le chemin d'une valeur de compteur jusqu'à la facturation"
+      },
+      "auftrag": {
+        "de": "Der Wasserzähler im Bad der Wohnung 3.2 schickt seinen Monatswert zur Abrechnung. Bringe die Stationen in die richtige Reihenfolge.",
+        "fr": "Le compteur d'eau de la salle de bains de l'appartement 3.2 envoie sa valeur mensuelle pour la facturation. Range les étapes dans le bon ordre."
+      },
+      "glieder": [
+        {
+          "id": "g1",
+          "t": {
+            "de": "Wasserzähler Wohnung 3.2",
+            "fr": "Compteur d'eau appartement 3.2"
+          }
+        },
+        {
+          "id": "g2",
+          "t": {
+            "de": "Funk wM-Bus 868 MHz",
+            "fr": "Radio wM-Bus 868 MHz"
+          }
+        },
+        {
+          "id": "g3",
+          "t": {
+            "de": "Datensammler Treppenhaus",
+            "fr": "Collecteur de données cage d'escalier"
+          }
+        },
+        {
+          "id": "g4",
+          "t": {
+            "de": "Ethernet zum Switch",
+            "fr": "Ethernet vers le switch"
+          }
+        },
+        {
+          "id": "g5",
+          "t": {
+            "de": "Router mit Firewall",
+            "fr": "Routeur avec pare-feu"
+          }
+        },
+        {
+          "id": "g6",
+          "t": {
+            "de": "Internetanschluss",
+            "fr": "Accès Internet"
+          }
+        },
+        {
+          "id": "g7",
+          "t": {
+            "de": "Abrechnungsportal",
+            "fr": "Portail de facturation"
+          }
+        }
+      ],
+      "warum": {
+        "de": "Der Zähler sendet sein verschlüsseltes Telegramm per Funk an den Datensammler; dieser gibt es über das Gebäudenetz und den Router ins Internet zum Portal des Abrechnungsunternehmens weiter.",
+        "fr": "Le compteur envoie son télégramme chiffré par radio au collecteur de données ; celui-ci le transmet par le réseau du bâtiment et le routeur, via Internet, au portail de la société de facturation."
+      },
+      "hinweis": {
+        "de": "Funkzähler senden in festen Abständen von sich aus; der Datensammler muss sie nicht abfragen.",
+        "fr": "Les compteurs radio émettent d'eux-mêmes à intervalles fixes ; le collecteur de données n'a pas besoin de les interroger."
+      }
+    },
+    {
+      "id": "s10",
+      "art": "mc",
+      "feld": "signale",
+      "titel": {
+        "de": "Rechnen und entscheiden im Mehrfamilienhaus",
+        "fr": "Calculer et décider dans l'immeuble collectif"
+      },
+      "auftrag": {
+        "de": "Beantworte die Fragen zum Mehrfamilienhaus.",
+        "fr": "Réponds aux questions sur l'immeuble collectif."
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "daten": {
+            "de": "Außenfühler −30 … +50 °C mit Ausgang 4–20 mA, gemessen 7,2 mA",
+            "fr": "Sonde extérieure −30 … +50 °C avec sortie 4–20 mA, valeur mesurée 7,2 mA"
+          },
+          "f": {
+            "de": "Welche Außentemperatur wird gemessen?",
+            "fr": "Quelle température extérieure est mesurée ?"
+          },
+          "a": [
+            {
+              "de": "−14 °C",
+              "fr": "−14 °C"
+            },
+            {
+              "de": "16 °C",
+              "fr": "16 °C"
+            },
+            {
+              "de": "−1,2 °C",
+              "fr": "−1,2 °C"
+            },
+            {
+              "de": "14 °C",
+              "fr": "14 °C"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "(7,2 mA − 4 mA) / 16 mA = 0,2; 0,2 · 80 K = 16 K über −30 °C, also −14 °C. 16 °C erhält, wer den Anfangswert −30 °C vergisst, −1,2 °C, wer den Nullpunkt 4 mA vergisst.",
+            "fr": "(7,2 mA − 4 mA) / 16 mA = 0,2 ; 0,2 · 80 K = 16 K au-dessus de −30 °C, soit −14 °C. On obtient 16 °C en oubliant le début d'échelle −30 °C, −1,2 °C en oubliant le point zéro 4 mA."
+          }
+        },
+        {
+          "id": "f2",
+          "daten": {
+            "de": "Vereinfachte Heizkurve: ϑVL = 20 °C + 1,4 · (20 °C − ϑA); Außentemperatur ϑA = −5 °C",
+            "fr": "Courbe de chauffe simplifiée : ϑVL = 20 °C + 1,4 · (20 °C − ϑA) ; température extérieure ϑA = −5 °C"
+          },
+          "f": {
+            "de": "Welchen Vorlaufsollwert bildet der Regler?",
+            "fr": "Quelle consigne de départ le régulateur calcule-t-il ?"
+          },
+          "a": [
+            {
+              "de": "55 °C",
+              "fr": "55 °C"
+            },
+            {
+              "de": "41 °C",
+              "fr": "41 °C"
+            },
+            {
+              "de": "35 °C",
+              "fr": "35 °C"
+            },
+            {
+              "de": "27 °C",
+              "fr": "27 °C"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "20 °C − (−5 °C) = 25 K; 1,4 · 25 K = 35 K; 20 °C + 35 K = 55 °C. 41 °C erhält, wer das Vorzeichen falsch setzt und mit 15 K rechnet.",
+            "fr": "20 °C − (−5 °C) = 25 K ; 1,4 · 25 K = 35 K ; 20 °C + 35 K = 55 °C. On obtient 41 °C en se trompant de signe et en calculant avec 15 K."
+          }
+        },
+        {
+          "id": "f3",
+          "daten": {
+            "de": "M-Bus-Pegelwandler für höchstens 20 Standardlasten (je 1,5 mA); angeschlossen sind 14 Zähler mit je einer Standardlast, 8 weitere sollen dazukommen",
+            "fr": "Convertisseur de niveau M-Bus pour 20 charges unitaires au maximum (1,5 mA chacune) ; 14 compteurs d'une charge unitaire chacun sont raccordés, 8 autres doivent s'y ajouter"
+          },
+          "f": {
+            "de": "Reicht der Pegelwandler?",
+            "fr": "Le convertisseur de niveau suffit-il ?"
+          },
+          "a": [
+            {
+              "de": "Nein: 22 Lasten ergeben 33 mA, zulässig sind 30 mA",
+              "fr": "Non : 22 charges donnent 33 mA, la limite admissible est de 30 mA"
+            },
+            {
+              "de": "Ja: 22 mA liegen unter 30 mA",
+              "fr": "Oui : 22 mA sont inférieurs à 30 mA"
+            },
+            {
+              "de": "Ja: es zählen nur die 8 neuen Zähler mit 12 mA",
+              "fr": "Oui : seuls les 8 nouveaux compteurs comptent, soit 12 mA"
+            },
+            {
+              "de": "Nein: 22 · 20 mA = 440 mA",
+              "fr": "Non : 22 · 20 mA = 440 mA"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "14 + 8 = 22 Standardlasten; 22 · 1,5 mA = 33 mA. Zulässig sind 20 · 1,5 mA = 30 mA, also wird ein größerer Pegelwandler gebraucht.",
+            "fr": "14 + 8 = 22 charges unitaires ; 22 · 1,5 mA = 33 mA. La limite est de 20 · 1,5 mA = 30 mA ; il faut donc un convertisseur de niveau plus puissant."
+          }
+        },
+        {
+          "id": "f4",
+          "daten": {
+            "de": "Helligkeitssensor 0–2000 lx → 0–10 V an AI1 der LOGO! (Rohwert 0 … 1000); die Außenbeleuchtung soll unter 80 lx einschalten",
+            "fr": "Capteur de luminosité 0–2000 lx → 0–10 V sur AI1 du LOGO! (valeur brute 0 … 1000) ; l'éclairage extérieur doit s'allumer en dessous de 80 lx"
+          },
+          "f": {
+            "de": "Welchen Rohwert trägt man als Einschaltschwelle ein?",
+            "fr": "Quelle valeur brute saisit-on comme seuil d'enclenchement ?"
+          },
+          "a": [
+            {
+              "de": "40",
+              "fr": "40"
+            },
+            {
+              "de": "80",
+              "fr": "80"
+            },
+            {
+              "de": "400",
+              "fr": "400"
+            },
+            {
+              "de": "4",
+              "fr": "4"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "80 lx / 2000 lx = 0,04; 0,04 · 10 V = 0,4 V; das entspricht dem Rohwert 0,04 · 1000 = 40. Für die Ausschaltschwelle wird zur Hysterese ein höherer Wert gewählt, z. B. 60 für 120 lx.",
+            "fr": "80 lx / 2000 lx = 0,04 ; 0,04 · 10 V = 0,4 V ; cela correspond à la valeur brute 0,04 · 1000 = 40. Pour le seuil de déclenchement, on choisit une valeur plus élevée afin d'avoir une hystérésis, par exemple 60 pour 120 lx."
+          }
+        },
+        {
+          "id": "f5",
+          "f": {
+            "de": "Welcher Regler ist für die Vorlauftemperatur mit stetigem 0–10-V-Mischerantrieb die übliche Wahl?",
+            "fr": "Quel régulateur choisit-on habituellement pour la température de départ avec un servomoteur de vanne mélangeuse 0–10 V continu ?"
+          },
+          "a": [
+            {
+              "de": "PI-Regler",
+              "fr": "Régulateur PI"
+            },
+            {
+              "de": "Zweipunktregler mit Hysterese",
+              "fr": "Régulateur tout ou rien avec hystérésis"
+            },
+            {
+              "de": "P-Regler",
+              "fr": "Régulateur P"
+            },
+            {
+              "de": "reine Steuerung nach Heizkurve ohne Vorlauffühler",
+              "fr": "commande pure selon la courbe de chauffe sans sonde de départ"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Der PI-Regler regelt ohne bleibende Abweichung und ist der Standard der Heizungstechnik; ein Zweipunktregler ließe den Mischer pendeln, ein P-Regler eine bleibende Abweichung.",
+            "fr": "Le régulateur PI régule sans écart permanent et constitue la norme en technique de chauffage ; un régulateur tout ou rien ferait osciller la vanne mélangeuse, un régulateur P laisserait un écart permanent."
+          }
+        },
+        {
+          "id": "f6",
+          "f": {
+            "de": "Auf welcher Ebene der Gebäudeautomation arbeitet der Heizungsregler (DDC) in der Heizzentrale?",
+            "fr": "À quel niveau de l'automatisation du bâtiment travaille le régulateur de chauffage (DDC) de la chaufferie ?"
+          },
+          "a": [
+            {
+              "de": "Automationsebene",
+              "fr": "Niveau automatisation"
+            },
+            {
+              "de": "Feldebene",
+              "fr": "Niveau terrain"
+            },
+            {
+              "de": "Managementebene",
+              "fr": "Niveau gestion"
+            },
+            {
+              "de": "Sitzungsschicht",
+              "fr": "Couche session"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "DDC-Regler mit der Funktions- und Anlagenlogik bilden die Automationsebene; Fühler und Antriebe sind Feldebene, das Portal der Hausverwaltung ist Managementebene.",
+            "fr": "Les régulateurs DDC, avec la logique de fonctionnement des installations, forment le niveau automatisation ; les sondes et les servomoteurs appartiennent au niveau terrain, le portail du syndic au niveau gestion."
+          }
+        },
+        {
+          "id": "f7",
+          "f": {
+            "de": "Welche Leitung und Verlegung ist für den drahtgebundenen M-Bus richtig?",
+            "fr": "Quel câble et quelle pose conviennent pour le M-Bus filaire ?"
+          },
+          "a": [
+            {
+              "de": "Zweiadrige Fernmeldeleitung, z. B. J-Y(St)Y 2×2×0,8; Polung beliebig, Linie, Stern oder Baum möglich",
+              "fr": "Câble de télécommunication à deux conducteurs, p. ex. J-Y(St)Y 2×2×0,8 ; polarité indifférente, ligne, étoile ou arbre possibles"
+            },
+            {
+              "de": "Geschirmte verdrillte Leitung mit 120-Ω-Abschluss an beiden Enden",
+              "fr": "Câble torsadé blindé avec terminaison 120 Ω aux deux extrémités"
+            },
+            {
+              "de": "Cat-6-Leitung, nur sternförmig",
+              "fr": "Câble Cat 6, uniquement en étoile"
+            },
+            {
+              "de": "NYM-J 5×1,5 mm² mit Netzspannung in derselben Leitung",
+              "fr": "NYM-J 5×1,5 mm² avec la tension du réseau dans le même câble"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Der M-Bus ist verpolungssicher und kommt mit einer einfachen Zweidrahtleitung aus; die Topologie ist frei, Abschlusswiderstände wie bei RS-485 braucht er nicht.",
+            "fr": "Le M-Bus est insensible à l'inversion de polarité et se contente d'une simple paire de conducteurs ; la topologie est libre, et il n'a pas besoin de résistances de terminaison comme RS-485."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Bei Fühlern mit negativem Anfangswert: Anteil der Spanne berechnen und zum Anfangswert addieren.",
+        "fr": "Pour les sondes dont le début d'échelle est négatif : calculer la part de l'étendue et l'ajouter au début d'échelle."
+      }
+    }
+  ]
+}

@@ -1,0 +1,2594 @@
+{
+  "id": "h3-energiehaus",
+  "welt": "home",
+  "nr": 3,
+  "titel": {
+    "de": "Energiehaus mit PV, Speicher und Wärmepumpe",
+    "fr": "Maison avec PV, batterie et pompe à chaleur"
+  },
+  "kurz": {
+    "de": "PV-Anlage, Batteriespeicher, Wärmepumpe mit SG-Ready und Wallbox – gesteuert von einem Energiemanager am smarty.",
+    "fr": "Installation PV, batterie, pompe à chaleur SG-Ready et borne de recharge – pilotées par un gestionnaire d'énergie raccordé au smarty."
+  },
+  "lage": {
+    "de": "Ein Einfamilienhaus erzeugt seinen Strom zu einem großen Teil selbst: 9,6 kWp PV auf dem Süddach, ein Hybrid-Wechselrichter und ein Batteriespeicher mit 10 kWh. Die Luft-Wasser-Wärmepumpe heizt über die Fußbodenheizung und lädt einen Warmwasserspeicher mit Legionellenschaltung; über SG-Ready kann sie Überschuss aufnehmen. Die Wallbox soll das Elektroauto mit PV-Überschuss laden, ohne den Hausanschluss zu überlasten. Ein Energiemanager liest den smarty über die P1-Schnittstelle und spricht über Modbus TCP und Modbus RTU mit Wechselrichter, Wallbox und Wärmepumpe.",
+    "fr": "Une maison individuelle produit elle-même une grande partie de son électricité : 9,6 kWc de PV sur le toit sud, un onduleur hybride et une batterie de 10 kWh. La pompe à chaleur air-eau chauffe par le plancher chauffant et charge un ballon d'eau chaude avec fonction anti-légionelles ; grâce à SG-Ready, elle peut absorber le surplus. La borne de recharge doit charger la voiture électrique avec le surplus PV, sans surcharger le raccordement au réseau. Un gestionnaire d'énergie lit le smarty par l'interface P1 et communique en Modbus TCP et Modbus RTU avec l'onduleur, la borne de recharge et la pompe à chaleur."
+  },
+  "eckdaten": [
+    {
+      "k": {
+        "de": "PV-Anlage",
+        "fr": "Installation PV"
+      },
+      "v": "9,6 kWp"
+    },
+    {
+      "k": {
+        "de": "Batteriespeicher",
+        "fr": "Batterie"
+      },
+      "v": "10 kWh"
+    },
+    {
+      "k": {
+        "de": "Wärmepumpe",
+        "fr": "Pompe à chaleur"
+      },
+      "v": {
+        "de": "Luft-Wasser, 8 kW, SG-Ready",
+        "fr": "Air-eau, 8 kW, SG-Ready"
+      }
+    },
+    {
+      "k": {
+        "de": "Wallbox",
+        "fr": "Borne de recharge"
+      },
+      "v": {
+        "de": "11 kW, dreiphasig 6–16 A",
+        "fr": "11 kW, triphasé 6–16 A"
+      }
+    },
+    {
+      "k": {
+        "de": "Warmwasserspeicher",
+        "fr": "Ballon d'eau chaude"
+      },
+      "v": "300 l"
+    },
+    {
+      "k": {
+        "de": "Hausanschluss",
+        "fr": "Raccordement au réseau"
+      },
+      "v": "3 × 40 A, 230/400 V"
+    }
+  ],
+  "stationen": [
+    {
+      "id": "s1",
+      "art": "zuordnen",
+      "feld": "sensorik",
+      "titel": {
+        "de": "Rollen im Energiehaus",
+        "fr": "Les rôles dans la maison productrice d'énergie"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Gerät des Energiehauses seiner Rolle zu: Sensor, Aktor, Regel- oder Steuergerät oder Netzwerkgerät. Ein Teil bleibt im Vorrat.",
+        "fr": "Associe chaque appareil de la maison à son rôle : capteur, actionneur, appareil de régulation ou de commande, ou équipement réseau. Un élément reste dans la réserve."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "sensor",
+          "t": {
+            "de": "Sensor",
+            "fr": "Capteur"
+          }
+        },
+        {
+          "id": "aktor",
+          "t": {
+            "de": "Aktor",
+            "fr": "Actionneur"
+          }
+        },
+        {
+          "id": "regel",
+          "t": {
+            "de": "Regel- oder Steuergerät",
+            "fr": "Appareil de régulation ou de commande"
+          }
+        },
+        {
+          "id": "netz",
+          "t": {
+            "de": "Netzwerkgerät",
+            "fr": "Équipement réseau"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Smart Meter „smarty“ am Hausanschluss",
+            "fr": "Compteur intelligent « smarty » au raccordement"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Der smarty misst Bezug und Einspeisung am Netzanschlusspunkt und stellt die Werte über die P1-Schnittstelle bereit.",
+            "fr": "Le smarty mesure le soutirage et l'injection au point de raccordement au réseau et met les valeurs à disposition sur l'interface P1."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Außentemperaturfühler der Wärmepumpe an der Nordwand",
+            "fr": "Sonde extérieure de la pompe à chaleur au mur nord"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Der Außenfühler misst die Außentemperatur, aus der die Heizkurve den Vorlaufsollwert bildet.",
+            "fr": "La sonde extérieure mesure la température extérieure, à partir de laquelle la courbe de chauffe calcule la consigne de départ."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Speicherfühler in der Tauchhülse des Warmwasserspeichers",
+            "fr": "Sonde du ballon dans le doigt de gant du ballon d'eau chaude"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Der Speicherfühler misst die Wassertemperatur im Speicher und liefert den Istwert für die Warmwasserladung.",
+            "fr": "La sonde du ballon mesure la température de l'eau dans le ballon et fournit la valeur réelle pour la charge d'eau chaude."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "MID-Energiezähler in der Wallbox",
+            "fr": "Compteur d'énergie MID dans la borne de recharge"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Der geeichte Zähler misst die Ladeleistung und die geladene Energie und meldet sie an die Wallbox-Steuerung.",
+            "fr": "Le compteur certifié mesure la puissance et l'énergie de charge et les transmet à la commande de la borne."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Relais für den SG-Ready-Eingang der Wärmepumpe",
+            "fr": "Relais pour l'entrée SG-Ready de la pompe à chaleur"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Das Relais schaltet die beiden SG-Ready-Kontakte und gibt der Wärmepumpe so den Betriebszustand vor.",
+            "fr": "Le relais commute les deux contacts SG-Ready et impose ainsi l'état de fonctionnement à la pompe à chaleur."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Ladeschütz in der Wallbox",
+            "fr": "Contacteur de charge dans la borne de recharge"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Das Schütz schaltet die drei Außenleiter zum Fahrzeug zu oder trennt sie.",
+            "fr": "Le contacteur connecte les trois phases au véhicule ou les déconnecte."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "3-Wege-Umschaltventil Heizung/Warmwasser",
+            "fr": "Vanne d'inversion 3 voies chauffage/eau chaude"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Das Umschaltventil lenkt das Heizwasser der Wärmepumpe entweder in die Fußbodenheizung oder in den Speicher.",
+            "fr": "La vanne d'inversion envoie l'eau de chauffage de la pompe à chaleur soit vers le plancher chauffant, soit vers le ballon."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Energiemanager auf der Hutschiene",
+            "fr": "Gestionnaire d'énergie sur rail DIN"
+          },
+          "ziel": "regel",
+          "warum": {
+            "de": "Der Energiemanager wertet smarty, Wechselrichter und Speicher aus und gibt Wallbox und Wärmepumpe ihre Vorgaben.",
+            "fr": "Le gestionnaire d'énergie exploite les données du smarty, de l'onduleur et de la batterie et donne leurs consignes à la borne de recharge et à la pompe à chaleur."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Wärmepumpenregler mit Heizkurve",
+            "fr": "Régulateur de pompe à chaleur avec courbe de chauffe"
+          },
+          "ziel": "regel",
+          "warum": {
+            "de": "Der Wärmepumpenregler berechnet den Vorlaufsollwert und regelt Verdichter, Pumpe und Umschaltventil.",
+            "fr": "Le régulateur de la pompe à chaleur calcule la consigne de départ et commande le compresseur, le circulateur et la vanne d'inversion."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Router mit Firewall",
+            "fr": "Routeur avec pare-feu"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Der Router verbindet das Hausnetz mit dem Internet, zum Beispiel für die Wetterprognose des Energiemanagers.",
+            "fr": "Le routeur relie le réseau domestique à Internet, par exemple pour la prévision météo du gestionnaire d'énergie."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Switch im Medienverteiler",
+            "fr": "Switch dans le coffret multimédia"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Der Switch verbindet Energiemanager, Wechselrichter und Wallbox im LAN.",
+            "fr": "Le switch relie le gestionnaire d'énergie, l'onduleur et la borne de recharge dans le LAN."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Gateway Modbus RTU/Modbus TCP",
+            "fr": "Passerelle Modbus RTU/Modbus TCP"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Das Gateway übersetzt zwischen der RS-485-Leitung und dem Ethernet-Netz, ohne selbst zu messen oder zu regeln.",
+            "fr": "La passerelle fait la traduction entre la ligne RS-485 et le réseau Ethernet, sans mesurer ni réguler elle-même."
+          }
+        },
+        {
+          "id": "k13",
+          "t": {
+            "de": "Solarleitung 6 mm² vom Dach",
+            "fr": "Câble solaire 6 mm² venant du toit"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Die Solarleitung überträgt nur Energie vom Generator zum Wechselrichter und hat keine Rolle in der Automation.",
+            "fr": "Le câble solaire transporte uniquement l'énergie du générateur vers l'onduleur et n'a aucun rôle dans l'automatisation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "art": "zuordnen",
+      "feld": "gewerke",
+      "titel": {
+        "de": "Gewerke im Energiehaus",
+        "fr": "Lots techniques de la maison productrice d'énergie"
+      },
+      "auftrag": {
+        "de": "Ordne jede Anlage und Funktion dem passenden Gewerk zu.",
+        "fr": "Associe chaque installation et fonction au lot technique correspondant."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "energie",
+          "t": {
+            "de": "Energie",
+            "fr": "Énergie"
+          }
+        },
+        {
+          "id": "heizung",
+          "t": {
+            "de": "Heizung",
+            "fr": "Chauffage"
+          }
+        },
+        {
+          "id": "klima",
+          "t": {
+            "de": "Klima",
+            "fr": "Climatisation"
+          }
+        },
+        {
+          "id": "sicherheit",
+          "t": {
+            "de": "Sicherheit",
+            "fr": "Sécurité"
+          }
+        },
+        {
+          "id": "netz",
+          "t": {
+            "de": "Netzwerk",
+            "fr": "Réseau"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Hybrid-Wechselrichter 8 kW",
+            "fr": "Onduleur hybride 8 kW"
+          },
+          "ziel": "energie",
+          "warum": {
+            "de": "Der Wechselrichter wandelt den Gleichstrom der PV-Anlage in Wechselstrom für das Hausnetz um.",
+            "fr": "L'onduleur convertit le courant continu de l'installation PV en courant alternatif pour le réseau de la maison."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Batteriespeicher 10 kWh",
+            "fr": "Batterie 10 kWh"
+          },
+          "ziel": "energie",
+          "warum": {
+            "de": "Der Batteriespeicher verschiebt PV-Energie vom Tag in den Abend und gehört zum Energiemanagement.",
+            "fr": "La batterie décale l'énergie PV de la journée vers la soirée et fait partie de la gestion de l'énergie."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "smarty mit P1-Schnittstelle",
+            "fr": "smarty avec interface P1"
+          },
+          "ziel": "energie",
+          "warum": {
+            "de": "Der Smart Meter misst den Energiefluss am Netzanschluss und liefert die Grundlage für das Energiemanagement.",
+            "fr": "Le compteur intelligent mesure le flux d'énergie au raccordement au réseau et fournit la base de la gestion de l'énergie."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Wallbox mit Lastmanagement",
+            "fr": "Borne de recharge avec gestion de charge"
+          },
+          "ziel": "energie",
+          "warum": {
+            "de": "Das Lastmanagement teilt die verfügbare Anschlussleistung auf und ist eine Energiefunktion.",
+            "fr": "La gestion de charge répartit la puissance de raccordement disponible ; c'est une fonction du lot énergie."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Wärmepumpe im Heizbetrieb für die Fußbodenheizung",
+            "fr": "Pompe à chaleur en mode chauffage pour le plancher chauffant"
+          },
+          "ziel": "heizung",
+          "warum": {
+            "de": "Im Winter erzeugt die Wärmepumpe die Wärme für die Räume.",
+            "fr": "En hiver, la pompe à chaleur produit la chaleur pour les pièces."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Warmwasserspeicher 300 l mit Legionellenschaltung",
+            "fr": "Ballon d'eau chaude 300 l avec fonction anti-légionelles"
+          },
+          "ziel": "heizung",
+          "warum": {
+            "de": "Die Trinkwassererwärmung wird von der Wärmepumpe versorgt und gehört zur Heizungsanlage.",
+            "fr": "La production d'eau chaude sanitaire est assurée par la pompe à chaleur et fait partie de l'installation de chauffage."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Außenfühler für die Heizkurve",
+            "fr": "Sonde extérieure pour la courbe de chauffe"
+          },
+          "ziel": "heizung",
+          "warum": {
+            "de": "Der Außenfühler liefert den Eingangswert für die witterungsgeführte Vorlauftemperatur.",
+            "fr": "La sonde extérieure fournit la valeur d'entrée de la température de départ en fonction des conditions extérieures."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Kühlen über die Fußbodenheizung im Sommer",
+            "fr": "Refroidissement par le plancher chauffant en été"
+          },
+          "ziel": "klima",
+          "warum": {
+            "de": "Wird die Wärmepumpe umgekehrt betrieben, kühlt sie die Räume – eine Klimafunktion.",
+            "fr": "Fonctionnant en sens inverse, la pompe à chaleur refroidit les pièces – une fonction de climatisation."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Taupunktwächter am Vorlauf im Kühlbetrieb",
+            "fr": "Contrôleur de point de rosée sur le départ en mode froid"
+          },
+          "ziel": "klima",
+          "warum": {
+            "de": "Der Taupunktwächter verhindert beim Kühlen Tauwasser auf Rohren und Boden und gehört deshalb zur Klimatisierung.",
+            "fr": "Le contrôleur de point de rosée évite la condensation sur les tuyaux et le sol en mode froid et appartient donc à la climatisation."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Rauchwarnmelder im Technikraum beim Batteriespeicher",
+            "fr": "Détecteur de fumée dans le local technique près de la batterie"
+          },
+          "ziel": "sicherheit",
+          "warum": {
+            "de": "Der Rauchwarnmelder schützt vor Brandfolgen und gehört zur Sicherheit.",
+            "fr": "Le détecteur de fumée protège des conséquences d'un incendie et appartient à la sécurité."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Router mit Firewall",
+            "fr": "Routeur avec pare-feu"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Der Router verbindet das Hausnetz mit dem Internet und ist ein Netzwerkgerät.",
+            "fr": "Le routeur relie le réseau de la maison à Internet ; c'est un équipement réseau."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Switch für Modbus TCP und Energiemanager",
+            "fr": "Switch pour Modbus TCP et gestionnaire d'énergie"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Der Switch verteilt die Datenpakete im LAN und gehört zum Netzwerk.",
+            "fr": "Le switch distribue les paquets de données dans le LAN et appartient au réseau."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "art": "plan",
+      "feld": "energie",
+      "titel": {
+        "de": "Anlagenschema des Energiehauses",
+        "fr": "Schéma de l'installation de la maison"
+      },
+      "auftrag": {
+        "de": "Lege jede Anlage auf ihren Platz im Schema. Die Linien zeigen Energiefluss, Datenwege und Heizwasser.",
+        "fr": "Place chaque installation à sa place dans le schéma. Les lignes représentent le flux d'énergie, les liaisons de données et l'eau de chauffage."
+      },
+      "plan": {
+        "b": 1000,
+        "h": 600,
+        "raeume": [
+          {
+            "x": 20,
+            "y": 20,
+            "w": 300,
+            "h": 90,
+            "t": {
+              "de": "Dach",
+              "fr": "Toit"
+            },
+            "art": "aussen"
+          },
+          {
+            "x": 20,
+            "y": 130,
+            "w": 580,
+            "h": 330,
+            "t": {
+              "de": "Technikraum",
+              "fr": "Local technique"
+            },
+            "art": "technik"
+          },
+          {
+            "x": 620,
+            "y": 130,
+            "w": 360,
+            "h": 150,
+            "t": {
+              "de": "Garage",
+              "fr": "Garage"
+            },
+            "art": "raum"
+          },
+          {
+            "x": 620,
+            "y": 300,
+            "w": 360,
+            "h": 160,
+            "t": {
+              "de": "Garten",
+              "fr": "Jardin"
+            },
+            "art": "aussen"
+          },
+          {
+            "x": 20,
+            "y": 480,
+            "w": 960,
+            "h": 100,
+            "t": {
+              "de": "Straße, Netz",
+              "fr": "Rue, réseau"
+            },
+            "art": "aussen"
+          }
+        ],
+        "linien": [
+          {
+            "p": [
+              [
+                130,
+                93
+              ],
+              [
+                130,
+                167
+              ]
+            ],
+            "art": "strom",
+            "t": "DC"
+          },
+          {
+            "p": [
+              [
+                130,
+                223
+              ],
+              [
+                130,
+                282
+              ]
+            ],
+            "art": "strom"
+          },
+          {
+            "p": [
+              [
+                130,
+                560
+              ],
+              [
+                130,
+                448
+              ]
+            ],
+            "art": "strom",
+            "t": "400 V"
+          },
+          {
+            "p": [
+              [
+                210,
+                420
+              ],
+              [
+                250,
+                420
+              ]
+            ],
+            "art": "strom"
+          },
+          {
+            "p": [
+              [
+                210,
+                240
+              ],
+              [
+                230,
+                240
+              ],
+              [
+                230,
+                400
+              ],
+              [
+                250,
+                400
+              ]
+            ],
+            "art": "strom"
+          },
+          {
+            "p": [
+              [
+                330,
+                438
+              ],
+              [
+                330,
+                470
+              ],
+              [
+                610,
+                470
+              ],
+              [
+                610,
+                205
+              ],
+              [
+                720,
+                205
+              ]
+            ],
+            "art": "strom"
+          },
+          {
+            "p": [
+              [
+                610,
+                395
+              ],
+              [
+                720,
+                395
+              ]
+            ],
+            "art": "strom"
+          },
+          {
+            "p": [
+              [
+                330,
+                382
+              ],
+              [
+                330,
+                223
+              ]
+            ],
+            "art": "signal",
+            "t": "P1"
+          },
+          {
+            "p": [
+              [
+                250,
+                180
+              ],
+              [
+                210,
+                180
+              ]
+            ],
+            "art": "bus",
+            "t": {
+              "de": "Modbus",
+              "fr": "Modbus"
+            }
+          },
+          {
+            "p": [
+              [
+                410,
+                160
+              ],
+              [
+                700,
+                160
+              ],
+              [
+                700,
+                365
+              ],
+              [
+                720,
+                365
+              ]
+            ],
+            "art": "bus",
+            "t": {
+              "de": "Modbus",
+              "fr": "Modbus"
+            }
+          },
+          {
+            "p": [
+              [
+                720,
+                380
+              ],
+              [
+                640,
+                380
+              ],
+              [
+                640,
+                300
+              ],
+              [
+                600,
+                300
+              ]
+            ],
+            "art": "rohr",
+            "t": {
+              "de": "Heizwasser",
+              "fr": "Eau de chauffage"
+            }
+          }
+        ],
+        "texte": [],
+        "plaetze": [
+          {
+            "id": "p1",
+            "x": 170,
+            "y": 65,
+            "t": {
+              "de": "Dachfläche Süd",
+              "fr": "Pan de toit sud"
+            }
+          },
+          {
+            "id": "p2",
+            "x": 130,
+            "y": 195,
+            "t": {
+              "de": "Wand links",
+              "fr": "Mur de gauche"
+            }
+          },
+          {
+            "id": "p3",
+            "x": 130,
+            "y": 310,
+            "t": {
+              "de": "Boden daneben",
+              "fr": "Sol à côté"
+            }
+          },
+          {
+            "id": "p4",
+            "x": 330,
+            "y": 195,
+            "t": {
+              "de": "Hutschiene",
+              "fr": "Rail DIN"
+            }
+          },
+          {
+            "id": "p5",
+            "x": 330,
+            "y": 410,
+            "t": {
+              "de": "Zählerschrank",
+              "fr": "Armoire de comptage"
+            }
+          },
+          {
+            "id": "p6",
+            "x": 520,
+            "y": 195,
+            "t": {
+              "de": "Tauchhülse oben",
+              "fr": "Doigt de gant en haut"
+            }
+          },
+          {
+            "id": "p7",
+            "x": 520,
+            "y": 310,
+            "t": {
+              "de": "Mitte",
+              "fr": "Centre"
+            }
+          },
+          {
+            "id": "p8",
+            "x": 520,
+            "y": 420,
+            "t": {
+              "de": "Muffe unten",
+              "fr": "Manchon en bas"
+            }
+          },
+          {
+            "id": "p9",
+            "x": 800,
+            "y": 205,
+            "t": {
+              "de": "Garagenwand",
+              "fr": "Mur du garage"
+            }
+          },
+          {
+            "id": "p10",
+            "x": 800,
+            "y": 380,
+            "t": {
+              "de": "Sockel im Garten",
+              "fr": "Socle dans le jardin"
+            }
+          },
+          {
+            "id": "p11",
+            "x": 130,
+            "y": 420,
+            "t": {
+              "de": "Hauseinführung",
+              "fr": "Entrée du câble réseau"
+            }
+          }
+        ]
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "PV-Generator 9,6 kWp",
+            "fr": "Générateur PV 9,6 kWc"
+          },
+          "platz": "p1",
+          "warum": {
+            "de": "Die PV-Module liegen auf der Süddachfläche und liefern Gleichstrom zum Wechselrichter.",
+            "fr": "Les modules PV sont posés sur le pan de toit sud et fournissent du courant continu à l'onduleur."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Hybrid-Wechselrichter",
+            "fr": "Onduleur hybride"
+          },
+          "platz": "p2",
+          "warum": {
+            "de": "Der Wechselrichter hängt an der Wand, nimmt den Gleichstrom vom Dach auf und speist ins Hausnetz.",
+            "fr": "L'onduleur est fixé au mur, reçoit le courant continu du toit et injecte dans le réseau de la maison."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Batteriespeicher 10 kWh",
+            "fr": "Batterie 10 kWh"
+          },
+          "platz": "p3",
+          "warum": {
+            "de": "Der Batteriespeicher steht am Boden direkt neben dem Hybrid-Wechselrichter, an dessen Batterieeingang er hängt.",
+            "fr": "La batterie est posée au sol juste à côté de l'onduleur hybride, sur l'entrée batterie duquel elle est raccordée."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Energiemanager",
+            "fr": "Gestionnaire d'énergie"
+          },
+          "platz": "p4",
+          "warum": {
+            "de": "Der Energiemanager sitzt auf der Hutschiene; er liest den smarty über P1 und spricht über Modbus mit Wechselrichter und Wärmepumpe.",
+            "fr": "Le gestionnaire d'énergie est monté sur rail DIN ; il lit le smarty par P1 et communique en Modbus avec l'onduleur et la pompe à chaleur."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "smarty",
+            "fr": "smarty"
+          },
+          "platz": "p5",
+          "warum": {
+            "de": "Der Smart Meter sitzt im Zählerschrank hinter dem Hausanschlusskasten.",
+            "fr": "Le compteur intelligent se trouve dans l'armoire de comptage, derrière le coffret de branchement."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Speicherfühler",
+            "fr": "Sonde du ballon"
+          },
+          "platz": "p6",
+          "warum": {
+            "de": "Der Speicherfühler steckt in der oberen Tauchhülse, wo das entnommene Warmwasser liegt.",
+            "fr": "La sonde du ballon est insérée dans le doigt de gant supérieur, là où se trouve l'eau chaude soutirée."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Warmwasserspeicher 300 l",
+            "fr": "Ballon d'eau chaude 300 l"
+          },
+          "platz": "p7",
+          "warum": {
+            "de": "Der Speicher steht im Technikraum und wird über das Heizwasser der Wärmepumpe geladen.",
+            "fr": "Le ballon se trouve dans le local technique et est chargé par l'eau de chauffage de la pompe à chaleur."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Elektroheizstab 3 kW",
+            "fr": "Résistance électrique 3 kW"
+          },
+          "platz": "p8",
+          "warum": {
+            "de": "Der Heizstab sitzt in einer Muffe im unteren Teil des Speichers und übernimmt bei Bedarf die Legionellenschaltung.",
+            "fr": "La résistance est vissée dans un manchon en bas du ballon et assure au besoin la fonction anti-légionelles."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Wallbox 11 kW",
+            "fr": "Borne de recharge 11 kW"
+          },
+          "platz": "p9",
+          "warum": {
+            "de": "Die Wallbox hängt an der Garagenwand beim Stellplatz des Fahrzeugs.",
+            "fr": "La borne de recharge est fixée au mur du garage, près de la place de stationnement du véhicule."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Wärmepumpe, Außengerät",
+            "fr": "Pompe à chaleur, unité extérieure"
+          },
+          "platz": "p10",
+          "warum": {
+            "de": "Das Außengerät der Luft-Wasser-Wärmepumpe steht auf einem Sockel im Garten, weil es Außenluft ansaugt.",
+            "fr": "L'unité extérieure de la pompe à chaleur air-eau est posée sur un socle dans le jardin, car elle aspire l'air extérieur."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Hausanschlusskasten",
+            "fr": "Coffret de branchement"
+          },
+          "platz": "p11",
+          "warum": {
+            "de": "Der Hausanschlusskasten sitzt dort, wo die Netzleitung von der Straße ins Haus kommt.",
+            "fr": "Le coffret de branchement se trouve là où le câble du réseau entre dans la maison depuis la rue."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Energie fließt vom Netz über Hausanschlusskasten und smarty ins Haus; der Energiemanager sieht über P1, ob gerade eingespeist oder bezogen wird.",
+        "fr": "L'énergie entre dans la maison depuis le réseau via le coffret de branchement et le smarty ; par P1, le gestionnaire d'énergie voit si l'on injecte ou si l'on soutire."
+      }
+    },
+    {
+      "id": "s4",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Steuern oder Regeln im Energiehaus?",
+        "fr": "Commande ou régulation dans la maison productrice d'énergie ?"
+      },
+      "auftrag": {
+        "de": "Entscheide für jeden Vorgang, ob gesteuert oder geregelt wird.",
+        "fr": "Pour chaque processus, décide s'il s'agit d'une commande ou d'une régulation."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "steuern",
+          "t": {
+            "de": "Steuern (offene Wirkungskette)",
+            "fr": "Commande (chaîne d'action ouverte)"
+          }
+        },
+        {
+          "id": "regeln",
+          "t": {
+            "de": "Regeln (geschlossene Wirkungskette)",
+            "fr": "Régulation (boucle fermée)"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Überschussladen: Der Ladestrom wird so eingestellt, dass der smarty etwa 0 W misst.",
+            "fr": "Charge sur surplus : le courant de charge est réglé de sorte que le smarty mesure environ 0 W."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Die Netzleistung wird gemessen, und jede Änderung des Ladestroms wirkt auf diesen Messwert zurück – ein geschlossener Kreis.",
+            "fr": "La puissance au point de raccordement est mesurée, et chaque modification du courant de charge agit en retour sur cette valeur mesurée – une boucle fermée."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Die Batterie lädt und entlädt so, dass am Netzanschluss etwa 0 W fließen.",
+            "fr": "La batterie se charge et se décharge de sorte qu'environ 0 W passe au point de raccordement."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Batteriewechselrichter führt seine Leistung nach der gemessenen Netzleistung nach, die er selbst verändert.",
+            "fr": "L'onduleur de la batterie adapte sa puissance à la puissance réseau mesurée, qu'il modifie lui-même."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Der Warmwasserspeicher wird bei 45 °C nachgeladen und bei 50 °C gestoppt.",
+            "fr": "Le ballon d'eau chaude est rechargé à 45 °C et la charge s'arrête à 50 °C."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Speicherfühler misst die Temperatur, die durch die Ladung steigt; das ist eine Zweipunktregelung mit Hysterese.",
+            "fr": "La sonde du ballon mesure la température qui monte pendant la charge ; c'est une régulation tout ou rien avec hystérésis."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Bei der Legionellenschaltung heizt der Heizstab, bis der Speicherfühler 60 °C meldet.",
+            "fr": "Pour la fonction anti-légionelles, la résistance chauffe jusqu'à ce que la sonde du ballon indique 60 °C."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Heizstab wird so lange eingeschaltet, bis die gemessene Temperatur den Sollwert erreicht – die Wirkung wird zurückgeführt.",
+            "fr": "La résistance reste enclenchée jusqu'à ce que la température mesurée atteigne la consigne – l'effet est ramené à l'entrée."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Die Wärmepumpe hält die Vorlauftemperatur mit dem Vorlauffühler auf dem Sollwert.",
+            "fr": "La pompe à chaleur maintient la température de départ à la valeur de consigne grâce à la sonde de départ."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Vorlauffühler meldet die Wirkung der Verdichterleistung zurück, der Kreis ist geschlossen.",
+            "fr": "La sonde de départ renvoie l'effet de la puissance du compresseur ; la boucle est fermée."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Dynamisches Lastmanagement: Die Wallbox drosselt, sobald am Hausanschluss 40 A gemessen werden.",
+            "fr": "Gestion de charge dynamique : la borne de recharge réduit le courant dès que 40 A sont mesurés au raccordement."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Strom am Hausanschluss wird gemessen und enthält den Ladestrom, den die Wallbox selbst verändert.",
+            "fr": "Le courant au raccordement est mesuré et contient le courant de charge que la borne modifie elle-même."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Die Heizkurve legt aus der Außentemperatur den Vorlaufsollwert fest.",
+            "fr": "La courbe de chauffe fixe la consigne de départ à partir de la température extérieure."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Außentemperatur wird gemessen, aber nicht von der Heizung beeinflusst; die Raumtemperatur wird dabei nicht zurückgeführt.",
+            "fr": "La température extérieure est mesurée, mais n'est pas influencée par le chauffage ; la température ambiante n'est pas ramenée à l'entrée."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Die Warmwasserladung ist auf das Zeitfenster 11–15 Uhr gelegt.",
+            "fr": "La charge d'eau chaude est placée dans la plage horaire 11–15 h."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Das Zeitfenster gibt nur nach der Uhr frei, ohne eine Größe zurückzuführen.",
+            "fr": "La plage horaire autorise la charge uniquement selon l'heure, sans ramener aucune grandeur."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Der Netzbetreiber sperrt die Wärmepumpe über den SG-Ready-Zustand 1.",
+            "fr": "Le gestionnaire de réseau bloque la pompe à chaleur via l'état SG-Ready 1."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Das Sperrsignal wird von außen vorgegeben, die Wärmepumpe meldet keine Größe an den Netzbetreiber zurück.",
+            "fr": "Le signal de blocage est imposé de l'extérieur ; la pompe à chaleur ne renvoie aucune grandeur au gestionnaire de réseau."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Statisches Lastmanagement: Die Wallbox ist fest auf höchstens 16 A eingestellt.",
+            "fr": "Gestion de charge statique : la borne de recharge est réglée à 16 A au maximum."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die feste Grenze wird ohne Messung am Hausanschluss vorgegeben – eine offene Wirkungskette.",
+            "fr": "La limite fixe est imposée sans mesure au raccordement – une chaîne d'action ouverte."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Die Wallbox startet um 23:00 Uhr mit fester Ladeleistung 11 kW.",
+            "fr": "La borne de recharge démarre à 23 h avec une puissance de charge fixe de 11 kW."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Ladung beginnt nach der Uhr mit einem festen Wert, ohne Rückführung einer gemessenen Größe.",
+            "fr": "La charge démarre selon l'heure avec une valeur fixe, sans retour d'une grandeur mesurée."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Statisches Lastmanagement steuert mit einer festen Grenze, dynamisches Lastmanagement regelt nach dem gemessenen Strom am Hausanschluss.",
+        "fr": "La gestion de charge statique commande avec une limite fixe, la gestion de charge dynamique régule d'après le courant mesuré au raccordement au réseau."
+      }
+    },
+    {
+      "id": "s5",
+      "art": "plan",
+      "feld": "regelung",
+      "titel": {
+        "de": "Regelkreis Warmwasserspeicher",
+        "fr": "Boucle de régulation du ballon d'eau chaude"
+      },
+      "auftrag": {
+        "de": "Die Wärmepumpe hält den Warmwasserspeicher mit einer Zweipunktregelung auf 50 °C (Ladung ein unter 45 °C). Lege jede Karte auf den richtigen Platz; zwei Karten gehören nicht dazu.",
+        "fr": "La pompe à chaleur maintient le ballon d'eau chaude à 50 °C par une régulation tout ou rien (charge enclenchée sous 45 °C). Place chaque carte au bon endroit ; deux cartes n'en font pas partie."
+      },
+      "plan": {
+        "vorlage": "regelkreis"
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Sollwert 50 °C",
+            "fr": "Valeur de consigne 50 °C"
+          },
+          "platz": "w",
+          "warum": {
+            "de": "Der Sollwert 50 °C ist die Führungsgröße w der Warmwasserladung.",
+            "fr": "La consigne de 50 °C est la grandeur de consigne w de la charge d'eau chaude."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "e = 50 °C − 44 °C",
+            "fr": "e = 50 °C − 44 °C"
+          },
+          "platz": "e",
+          "warum": {
+            "de": "Die Regeldifferenz e = w − x beträgt 6 K; die Schaltschwelle von 45 °C ist unterschritten.",
+            "fr": "L'écart de réglage e = w − x vaut 6 K ; la température est passée sous le seuil de commutation de 45 °C."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Zweipunktregler (WP)",
+            "fr": "Régulateur tout ou rien (PAC)"
+          },
+          "platz": "regler",
+          "warum": {
+            "de": "Der Zweipunktregler im Wärmepumpenregler vergleicht und schaltet die Ladung ein oder aus.",
+            "fr": "Le régulateur tout ou rien intégré au régulateur de la pompe à chaleur compare et enclenche ou arrête la charge."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Schaltbefehl „Ladung EIN“",
+            "fr": "Ordre « Charge ON »"
+          },
+          "platz": "y",
+          "warum": {
+            "de": "Der Schaltbefehl ist die Stellgröße y; beim Zweipunktregler kennt sie nur EIN und AUS.",
+            "fr": "L'ordre de commutation est la grandeur réglante y ; avec un régulateur tout ou rien, elle ne connaît que MARCHE et ARRÊT."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "3-Wege-Umschaltventil",
+            "fr": "Vanne d'inversion 3 voies"
+          },
+          "platz": "stellglied",
+          "warum": {
+            "de": "Das Umschaltventil lenkt das Heizwasser der Wärmepumpe in den Speicher und ist das Stellglied.",
+            "fr": "La vanne d'inversion envoie l'eau de chauffage de la pompe à chaleur vers le ballon ; c'est l'organe de réglage."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Warmwasserspeicher 300 l",
+            "fr": "Ballon d'eau chaude 300 l"
+          },
+          "platz": "strecke",
+          "warum": {
+            "de": "Der Speicher ist die Regelstrecke; die große Wassermasse macht sie träge, aber gutmütig mit Ausgleich.",
+            "fr": "Le ballon est le système réglé ; la grande masse d'eau le rend lent, mais facile à régler, avec autoréglage (avec compensation)."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Zapfung beim Duschen",
+            "fr": "Soutirage pendant la douche"
+          },
+          "platz": "z",
+          "warum": {
+            "de": "Beim Duschen strömt kaltes Wasser nach und senkt die Speichertemperatur – eine Störgröße.",
+            "fr": "Pendant la douche, de l'eau froide entre et abaisse la température du ballon – une grandeur perturbatrice."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Speichertemperatur 44 °C",
+            "fr": "Température du ballon 44 °C"
+          },
+          "platz": "x",
+          "warum": {
+            "de": "Die gemessene Speichertemperatur ist die Regelgröße x.",
+            "fr": "La température mesurée du ballon est la grandeur réglée x."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Speicherfühler oben",
+            "fr": "Sonde du ballon en haut"
+          },
+          "platz": "messglied",
+          "warum": {
+            "de": "Der Fühler in der Tauchhülse misst die Speichertemperatur und meldet sie an den Regler.",
+            "fr": "La sonde dans le doigt de gant mesure la température du ballon et la transmet au régulateur."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Ladestrom der Wallbox 16 A",
+            "fr": "Courant de charge de la borne 16 A"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Der Ladestrom gehört zur Wallbox und hat mit dem Speicherregelkreis nichts zu tun.",
+            "fr": "Le courant de charge concerne la borne de recharge et n'a rien à voir avec la boucle de régulation du ballon."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Batterieladezustand 80 %",
+            "fr": "État de charge de la batterie 80 %"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Der Ladezustand der Batterie ist keine Größe der Warmwasserregelung.",
+            "fr": "L'état de charge de la batterie n'est pas une grandeur de la régulation d'eau chaude."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Die Hysterese von 5 K sorgt dafür, dass der Verdichter nicht ständig taktet; das schont die Wärmepumpe.",
+        "fr": "L'hystérésis de 5 K évite que le compresseur démarre et s'arrête sans cesse ; cela ménage la pompe à chaleur."
+      }
+    },
+    {
+      "id": "s6",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Größen beim Überschussladen und beim Vorlauf",
+        "fr": "Grandeurs de la charge sur surplus et de la régulation de départ"
+      },
+      "auftrag": {
+        "de": "Ordne die Größen der Überschussladung und der Vorlaufregelung der Wärmepumpe zu. Zwei Angaben sind keine Regelkreisgrößen.",
+        "fr": "Associe les grandeurs de la charge sur surplus et de la régulation de la température de départ de la pompe à chaleur aux notions correspondantes. Deux indications ne sont pas des grandeurs de boucle de régulation."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "z",
+          "t": {
+            "de": "Störgröße z",
+            "fr": "Grandeur perturbatrice z"
+          }
+        },
+        {
+          "id": "w",
+          "t": {
+            "de": "Führungsgröße w",
+            "fr": "Grandeur de consigne w"
+          }
+        },
+        {
+          "id": "x",
+          "t": {
+            "de": "Regelgröße x",
+            "fr": "Grandeur réglée x"
+          }
+        },
+        {
+          "id": "y",
+          "t": {
+            "de": "Stellgröße y",
+            "fr": "Grandeur réglante y"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Sollwert Netzleistung am Anschlusspunkt 0 W",
+            "fr": "Consigne de puissance au point de raccordement : 0 W"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Beim Überschussladen soll am Netzanschluss weder bezogen noch eingespeist werden; 0 W ist die Führungsgröße.",
+            "fr": "Lors de la charge sur surplus, on ne doit ni soutirer ni injecter au point de raccordement ; 0 W est la grandeur de consigne."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Vom smarty gemessene Einspeisung 1,2 kW",
+            "fr": "Injection mesurée par le smarty 1,2 kW"
+          },
+          "ziel": "x",
+          "warum": {
+            "de": "Die gemessene Netzleistung ist die Regelgröße, die auf 0 W gebracht werden soll.",
+            "fr": "La puissance réseau mesurée est la grandeur réglée, qui doit être ramenée à 0 W."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Ladestromvorgabe an das Fahrzeug 10 A",
+            "fr": "Consigne de courant de charge vers le véhicule : 10 A"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Mit der Ladestromvorgabe greift der Energiemanager in die Strecke ein; sie ist die Stellgröße.",
+            "fr": "Par la consigne de courant de charge, le gestionnaire d'énergie agit sur le système réglé ; c'est la grandeur réglante."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Wolke verringert die PV-Leistung um 3 kW",
+            "fr": "Un nuage réduit la puissance PV de 3 kW"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Die Wolke verändert die Netzleistung von außen und ist eine Störgröße.",
+            "fr": "Le nuage modifie la puissance au point de raccordement de l'extérieur ; c'est une grandeur perturbatrice."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Backofen mit 2,5 kW wird eingeschaltet",
+            "fr": "Le four de 2,5 kW est mis en marche"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Der zusätzliche Verbraucher verändert die Netzleistung, ohne dass der Regler es will.",
+            "fr": "Le consommateur supplémentaire modifie la puissance au point de raccordement sans que le régulateur le veuille."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Vorlaufsollwert 32 °C aus der Heizkurve",
+            "fr": "Consigne de départ 32 °C issue de la courbe de chauffe"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Der von der Heizkurve gebildete Vorlaufsollwert ist die Führungsgröße der Vorlaufregelung.",
+            "fr": "La consigne de départ calculée par la courbe de chauffe est la grandeur de consigne de la régulation de départ."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Vorlauftemperatur 30,5 °C am Vorlauffühler",
+            "fr": "Température de départ 30,5 °C à la sonde de départ"
+          },
+          "ziel": "x",
+          "warum": {
+            "de": "Die gemessene Vorlauftemperatur ist die Regelgröße.",
+            "fr": "La température de départ mesurée est la grandeur réglée."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Verdichterdrehzahl 60 %",
+            "fr": "Vitesse du compresseur 60 %"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Die Verdichterdrehzahl ist die Stellgröße, mit der die Wärmepumpe ihre Heizleistung verändert.",
+            "fr": "La vitesse du compresseur est la grandeur réglante avec laquelle la pompe à chaleur modifie sa puissance de chauffe."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Kaltes Rücklaufwasser, wenn alle Heizkreise öffnen",
+            "fr": "Eau de retour froide lorsque tous les circuits de chauffage s'ouvrent"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Der kalte Rücklauf senkt die Vorlauftemperatur von außen und ist eine Störgröße.",
+            "fr": "Le retour froid abaisse la température de départ de l'extérieur de la boucle ; c'est une grandeur perturbatrice."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Modulfläche 48 m²",
+            "fr": "Surface des modules 48 m²"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Die Modulfläche ist eine feste Anlagenangabe und keine veränderliche Größe eines Regelkreises.",
+            "fr": "La surface des modules est une donnée fixe de l'installation et non une grandeur variable d'une boucle de régulation."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Zählernummer des smarty",
+            "fr": "Numéro de compteur du smarty"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Die Zählernummer ist ein Kennzeichen und keine Regelkreisgröße.",
+            "fr": "Le numéro de compteur est un identifiant et non une grandeur de boucle de régulation."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Die Außentemperatur wirkt bei der Vorlaufregelung über die Heizkurve auf den Sollwert, also auf die Führungsgröße.",
+        "fr": "Dans la régulation de départ, la température extérieure agit via la courbe de chauffe sur la valeur de consigne, donc sur la grandeur de consigne."
+      }
+    },
+    {
+      "id": "s7",
+      "art": "zuordnen",
+      "feld": "osi",
+      "titel": {
+        "de": "Modbus, P1 und LAN im ISO/OSI-Modell",
+        "fr": "Modbus, P1 et LAN dans le modèle ISO/OSI"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Protokoll, jede Adresse und jede Leitung des Energiehauses der ISO/OSI-Schicht zu, auf der es hauptsächlich arbeitet.",
+        "fr": "Associe chaque protocole, chaque adresse et chaque câble de la maison à la couche ISO/OSI sur laquelle il travaille principalement."
+      },
+      "layout": "stapel",
+      "ziele": [
+        {
+          "id": "s7",
+          "t": {
+            "de": "Schicht 7 – Anwendung",
+            "fr": "Couche 7 – application"
+          }
+        },
+        {
+          "id": "s6",
+          "t": {
+            "de": "Schicht 6 – Darstellung",
+            "fr": "Couche 6 – présentation"
+          }
+        },
+        {
+          "id": "s5",
+          "t": {
+            "de": "Schicht 5 – Sitzung",
+            "fr": "Couche 5 – session"
+          }
+        },
+        {
+          "id": "s4",
+          "t": {
+            "de": "Schicht 4 – Transport",
+            "fr": "Couche 4 – transport"
+          }
+        },
+        {
+          "id": "s3",
+          "t": {
+            "de": "Schicht 3 – Vermittlung",
+            "fr": "Couche 3 – réseau"
+          }
+        },
+        {
+          "id": "s2",
+          "t": {
+            "de": "Schicht 2 – Sicherung",
+            "fr": "Couche 2 – liaison de données"
+          }
+        },
+        {
+          "id": "s1",
+          "t": {
+            "de": "Schicht 1 – Bitübertragung",
+            "fr": "Couche 1 – physique"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "App zeigt Eigenverbrauchsquote 72 %",
+            "fr": "L'application affiche un taux d'autoconsommation de 72 %"
+          },
+          "ziel": "s7",
+          "warum": {
+            "de": "Die App ist die Anwendung, die der Bewohner sieht – Schicht 7.",
+            "fr": "L'application est le programme que l'occupant voit – couche 7."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Modbus-Funktionscode 03 „Read Holding Registers“",
+            "fr": "Code de fonction Modbus 03 « Read Holding Registers »"
+          },
+          "ziel": "s7",
+          "warum": {
+            "de": "Der Funktionscode legt fest, welcher Dienst ausgeführt wird; Modbus selbst ist ein Protokoll der Anwendungsschicht.",
+            "fr": "Le code de fonction détermine quel service est exécuté ; Modbus est lui-même un protocole de la couche application."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Registerwert 2350 mit Faktor 0,1 als 235,0 V gedeutet",
+            "fr": "Valeur de registre 2350 avec facteur 0,1 interprétée comme 235,0 V"
+          },
+          "ziel": "s6",
+          "warum": {
+            "de": "Die Festlegung, wie ein Rohwert zu deuten ist, betrifft die Darstellung der Daten – Schicht 6.",
+            "fr": "La définition de la manière d'interpréter une valeur brute concerne la présentation des données – couche 6."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Entschlüsselung des P1-Telegramms des smarty",
+            "fr": "Déchiffrement du télégramme P1 du smarty"
+          },
+          "ziel": "s6",
+          "warum": {
+            "de": "Der smarty verschlüsselt seine P1-Daten; das Entschlüsseln ordnet das Skript der Darstellungsschicht zu.",
+            "fr": "Le smarty chiffre ses données P1 ; le cours range le déchiffrement dans la couche présentation."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Anmeldung an der Weboberfläche des Wechselrichters",
+            "fr": "Connexion à l'interface web de l'onduleur"
+          },
+          "ziel": "s5",
+          "warum": {
+            "de": "Die Anmeldung, die bis zum Abmelden besteht, ist eine Sitzung – Schicht 5.",
+            "fr": "La connexion, qui dure jusqu'à la déconnexion, est une session – couche 5."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "TCP-Port 502 für Modbus TCP",
+            "fr": "Port TCP 502 pour Modbus TCP"
+          },
+          "ziel": "s4",
+          "warum": {
+            "de": "TCP mit Portnummer ist ein Transportprotokoll der Schicht 4.",
+            "fr": "TCP avec numéro de port est un protocole de transport de la couche 4."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "IP-Adresse 192.168.1.50 des Wechselrichters",
+            "fr": "Adresse IP 192.168.1.50 de l'onduleur"
+          },
+          "ziel": "s3",
+          "warum": {
+            "de": "Die IP-Adresse ist eine logische Adresse für die Wegefindung – Schicht 3.",
+            "fr": "L'adresse IP est une adresse logique pour le routage – couche 3."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Router holt die Wetterprognose aus dem Internet",
+            "fr": "Le routeur récupère la prévision météo depuis Internet"
+          },
+          "ziel": "s3",
+          "warum": {
+            "de": "Der Router vermittelt zwischen Hausnetz und Internet anhand der IP-Adressen.",
+            "fr": "Le routeur achemine les paquets entre le réseau de la maison et Internet d'après les adresses IP."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Modbus-RTU-Rahmen mit CRC-Prüfsumme",
+            "fr": "Trame Modbus RTU avec somme de contrôle CRC"
+          },
+          "ziel": "s2",
+          "warum": {
+            "de": "Rahmenbildung und Fehlererkennung mit Prüfsumme sind Aufgaben der Sicherungsschicht.",
+            "fr": "La formation de trame et la détection d'erreurs par somme de contrôle relèvent de la couche liaison de données."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Slave-Adresse 3 der Wärmepumpe am RS-485-Bus",
+            "fr": "Adresse esclave 3 de la pompe à chaleur sur le bus RS-485"
+          },
+          "ziel": "s2",
+          "warum": {
+            "de": "Die Slave-Adresse ist eine lokale Adresse im Rahmen auf dem gemeinsamen Medium und gehört zu Schicht 2.",
+            "fr": "L'adresse esclave est une adresse locale dans la trame sur le support commun et appartient à la couche 2."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Switch im Medienverteiler",
+            "fr": "Switch dans le coffret multimédia"
+          },
+          "ziel": "s2",
+          "warum": {
+            "de": "Der Switch leitet Ethernet-Rahmen anhand der MAC-Adresse weiter – Schicht 2.",
+            "fr": "Le switch achemine les trames Ethernet sur la base de l'adresse MAC – couche 2."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "RS-485-Zweidrahtleitung mit 120-Ω-Abschluss",
+            "fr": "Ligne RS-485 à deux fils avec terminaison 120 Ω"
+          },
+          "ziel": "s1",
+          "warum": {
+            "de": "Leitung, Pegel und Abschlusswiderstand gehören zur physikalischen Übertragung – Schicht 1.",
+            "fr": "La ligne, le niveau et la résistance de terminaison relèvent de la transmission physique – couche 1."
+          }
+        },
+        {
+          "id": "k13",
+          "t": {
+            "de": "P1-Buchse RJ12 mit serieller Datenleitung",
+            "fr": "Prise P1 RJ12 avec ligne de données série"
+          },
+          "ziel": "s1",
+          "warum": {
+            "de": "Stecker und Signalleitung der P1-Schnittstelle sind die Bitübertragungsschicht.",
+            "fr": "La fiche et la ligne de signal de l'interface P1 constituent la couche physique."
+          }
+        },
+        {
+          "id": "k14",
+          "t": {
+            "de": "Cat-6-Leitung zur Wallbox",
+            "fr": "Câble Cat 6 vers la borne de recharge"
+          },
+          "ziel": "s1",
+          "warum": {
+            "de": "Die Netzwerkleitung ist das physikalische Medium – Schicht 1.",
+            "fr": "Le câble réseau est le support physique – couche 1."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Bei Modbus RTU fehlen die Schichten 3 bis 6: Auf die Leitung (1) und den Rahmen mit Adresse und Prüfsumme (2) folgt direkt die Anwendung (7).",
+        "fr": "Avec Modbus RTU, les couches 3 à 6 manquent : après la ligne (1) et la trame avec adresse et somme de contrôle (2) vient directement l'application (7)."
+      }
+    },
+    {
+      "id": "s8",
+      "art": "zuordnen",
+      "feld": "bus",
+      "titel": {
+        "de": "Welche Schnittstelle für welche Aufgabe?",
+        "fr": "Quelle interface pour quelle fonction ?"
+      },
+      "auftrag": {
+        "de": "Ordne jede Aufgabe des Energiehauses der Schnittstelle bzw. Übertragung zu, über die sie läuft.",
+        "fr": "Associe chaque tâche de la maison à l'interface ou à la transmission qu'elle utilise."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "rtu",
+          "t": {
+            "de": "Modbus RTU (RS-485)",
+            "fr": "Modbus RTU (RS-485)"
+          }
+        },
+        {
+          "id": "tcp",
+          "t": {
+            "de": "Modbus TCP",
+            "fr": "Modbus TCP"
+          }
+        },
+        {
+          "id": "p1",
+          "t": {
+            "de": "P1-Schnittstelle",
+            "fr": "Interface P1"
+          }
+        },
+        {
+          "id": "sg",
+          "t": {
+            "de": "SG-Ready-Kontakte",
+            "fr": "Contacts SG-Ready"
+          }
+        },
+        {
+          "id": "plc",
+          "t": {
+            "de": "PLC (G3-PLC)",
+            "fr": "CPL (G3-PLC)"
+          }
+        },
+        {
+          "id": "wlan",
+          "t": {
+            "de": "WLAN",
+            "fr": "WLAN"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Wärmepumpenregler mit Klemmen A, B und GND",
+            "fr": "Régulateur de pompe à chaleur avec bornes A, B et GND"
+          },
+          "ziel": "rtu",
+          "warum": {
+            "de": "Die Klemmen A, B und GND zeigen eine RS-485-Schnittstelle, über die Modbus RTU läuft.",
+            "fr": "Les bornes A, B et GND présentent une interface RS-485 sur laquelle circule Modbus RTU."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Unterzähler der Wärmepumpe auf der Hutschiene mit RS-485",
+            "fr": "Sous-compteur de la pompe à chaleur sur rail DIN avec RS-485"
+          },
+          "ziel": "rtu",
+          "warum": {
+            "de": "Hutschienenzähler mit RS-485 werden über Modbus RTU ausgelesen.",
+            "fr": "Les compteurs sur rail DIN avec RS-485 sont lus via Modbus RTU."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Hybrid-Wechselrichter im LAN, Register über Port 502",
+            "fr": "Onduleur hybride sur le LAN, registres via le port 502"
+          },
+          "ziel": "tcp",
+          "warum": {
+            "de": "Port 502 ist der Standardport von Modbus TCP im Ethernet-Netz.",
+            "fr": "Le port 502 est le port standard de Modbus TCP sur le réseau Ethernet."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Wallbox im LAN, Ladestrom per Register vorgeben",
+            "fr": "Borne de recharge sur le LAN, courant de charge imposé par registre"
+          },
+          "ziel": "tcp",
+          "warum": {
+            "de": "Die Wallbox hängt am Netzwerk und nimmt ihre Ladestromvorgabe als Modbus-TCP-Register entgegen.",
+            "fr": "La borne de recharge est raccordée au réseau et reçoit sa consigne de courant de charge sous forme de registre Modbus TCP."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Momentanleistung von Bezug und Einspeisung alle 10 s im Haus lesen",
+            "fr": "Lire dans la maison la puissance instantanée soutirée et injectée toutes les 10 s"
+          },
+          "ziel": "p1",
+          "warum": {
+            "de": "Die Kundenschnittstelle P1 des smarty gibt die aktuellen Zählerwerte alle 10 s im Haus aus.",
+            "fr": "L'interface client P1 du smarty délivre dans la maison les valeurs actuelles du compteur toutes les 10 s."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Einfache Freigabe „verstärkter Betrieb“ an die Wärmepumpe ohne Datenprotokoll",
+            "fr": "Simple autorisation « fonctionnement renforcé » vers la pompe à chaleur, sans protocole de données"
+          },
+          "ziel": "sg",
+          "warum": {
+            "de": "SG-Ready gibt vier Betriebszustände über zwei potenzialfreie Kontakte vor, ganz ohne Datenprotokoll.",
+            "fr": "SG-Ready impose quatre états de fonctionnement par deux contacts secs, sans aucun protocole de données."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Sperre der Wärmepumpe durch den Netzbetreiber (Zustand 1)",
+            "fr": "Blocage de la pompe à chaleur par le gestionnaire de réseau (état 1)"
+          },
+          "ziel": "sg",
+          "warum": {
+            "de": "Der Sperrzustand ist einer der vier SG-Ready-Zustände, die über die beiden Kontakte geschaltet werden.",
+            "fr": "L'état de blocage est l'un des quatre états SG-Ready commutés par les deux contacts."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Zählerstände des smarty an den Netzbetreiber übertragen",
+            "fr": "Transmettre les index du smarty au gestionnaire de réseau"
+          },
+          "ziel": "plc",
+          "warum": {
+            "de": "Der smarty sendet seine Daten über das Stromnetz (G3-PLC) zum Datenkonzentrator des Netzbetreibers, nicht über das Internet des Hauses.",
+            "fr": "Le smarty envoie ses données par le réseau électrique (G3-PLC) au concentrateur de données du gestionnaire de réseau, et non par l'accès Internet de la maison."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Smartphone-App der Bewohner im Haus",
+            "fr": "Application smartphone des habitants dans la maison"
+          },
+          "ziel": "wlan",
+          "warum": {
+            "de": "Das Smartphone verbindet sich über WLAN mit dem Hausnetz und dem Energiemanager.",
+            "fr": "Le smartphone se connecte par WLAN au réseau de la maison et au gestionnaire d'énergie."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Tablet im Flur zeigt den Energiefluss",
+            "fr": "Une tablette dans le couloir affiche le flux d'énergie"
+          },
+          "ziel": "wlan",
+          "warum": {
+            "de": "Das Wandtablet ist ohne Netzwerkleitung montiert und nutzt das WLAN.",
+            "fr": "La tablette murale est montée sans câble réseau et utilise le WLAN."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Der smarty hat zwei getrennte Wege: PLC zum Netzbetreiber und P1 für die Geräte im Haus.",
+        "fr": "Le smarty dispose de deux voies séparées : le CPL (PLC) vers le gestionnaire de réseau et P1 pour les appareils de la maison."
+      }
+    },
+    {
+      "id": "s9",
+      "art": "plan",
+      "feld": "bus",
+      "titel": {
+        "de": "Kommunikationstopologie",
+        "fr": "Topologie de communication"
+      },
+      "auftrag": {
+        "de": "Lege die Geräte in das Schema aus LAN, P1-Verbindung und Modbus-RTU-Linie. Ein Gerät gehört nicht in dieses Haus.",
+        "fr": "Place les appareils dans le schéma composé du LAN, de la liaison P1 et de la ligne Modbus RTU. Un appareil n'a pas sa place dans cette maison."
+      },
+      "plan": {
+        "b": 1000,
+        "h": 600,
+        "raeume": [
+          {
+            "x": 30,
+            "y": 20,
+            "w": 940,
+            "h": 110,
+            "t": {
+              "de": "Medienverteiler und Garage",
+              "fr": "Coffret multimédia et garage"
+            },
+            "art": "technik"
+          },
+          {
+            "x": 30,
+            "y": 150,
+            "w": 940,
+            "h": 110,
+            "t": {
+              "de": "Technikraum",
+              "fr": "Local technique"
+            },
+            "art": "technik"
+          },
+          {
+            "x": 30,
+            "y": 345,
+            "w": 940,
+            "h": 110,
+            "t": {
+              "de": "Modbus-RTU-Linie",
+              "fr": "Ligne Modbus RTU"
+            },
+            "art": "raum"
+          }
+        ],
+        "linien": [
+          {
+            "p": [
+              [
+                230,
+                70
+              ],
+              [
+                420,
+                70
+              ]
+            ],
+            "art": "lan",
+            "t": "LAN"
+          },
+          {
+            "p": [
+              [
+                580,
+                70
+              ],
+              [
+                770,
+                70
+              ]
+            ],
+            "art": "lan"
+          },
+          {
+            "p": [
+              [
+                460,
+                98
+              ],
+              [
+                460,
+                125
+              ],
+              [
+                150,
+                125
+              ],
+              [
+                150,
+                172
+              ]
+            ],
+            "art": "lan"
+          },
+          {
+            "p": [
+              [
+                500,
+                98
+              ],
+              [
+                500,
+                172
+              ]
+            ],
+            "art": "lan"
+          },
+          {
+            "p": [
+              [
+                770,
+                200
+              ],
+              [
+                580,
+                200
+              ]
+            ],
+            "art": "signal",
+            "t": "P1"
+          },
+          {
+            "p": [
+              [
+                50,
+                315
+              ],
+              [
+                950,
+                315
+              ]
+            ],
+            "art": "bus",
+            "t": {
+              "de": "Modbus RTU, RS-485",
+              "fr": "Modbus RTU, RS-485"
+            }
+          },
+          {
+            "p": [
+              [
+                500,
+                228
+              ],
+              [
+                500,
+                315
+              ]
+            ],
+            "art": "bus"
+          },
+          {
+            "p": [
+              [
+                130,
+                315
+              ],
+              [
+                130,
+                372
+              ]
+            ],
+            "art": "bus"
+          },
+          {
+            "p": [
+              [
+                390,
+                315
+              ],
+              [
+                390,
+                372
+              ]
+            ],
+            "art": "bus"
+          },
+          {
+            "p": [
+              [
+                650,
+                315
+              ],
+              [
+                650,
+                372
+              ]
+            ],
+            "art": "bus"
+          },
+          {
+            "p": [
+              [
+                870,
+                315
+              ],
+              [
+                870,
+                372
+              ]
+            ],
+            "art": "bus"
+          }
+        ],
+        "texte": [],
+        "plaetze": [
+          {
+            "id": "p1",
+            "x": 150,
+            "y": 70,
+            "t": {
+              "de": "Medienverteiler links",
+              "fr": "Coffret multimédia, gauche"
+            }
+          },
+          {
+            "id": "p2",
+            "x": 500,
+            "y": 70,
+            "t": {
+              "de": "Medienverteiler Mitte",
+              "fr": "Coffret multimédia, milieu"
+            }
+          },
+          {
+            "id": "p3",
+            "x": 850,
+            "y": 70,
+            "t": {
+              "de": "Garage",
+              "fr": "Garage"
+            }
+          },
+          {
+            "id": "p4",
+            "x": 150,
+            "y": 200,
+            "t": {
+              "de": "an der DC-Seite",
+              "fr": "Côté courant continu"
+            }
+          },
+          {
+            "id": "p5",
+            "x": 500,
+            "y": 200,
+            "t": {
+              "de": "Hutschiene",
+              "fr": "Rail DIN"
+            }
+          },
+          {
+            "id": "p6",
+            "x": 850,
+            "y": 200,
+            "t": {
+              "de": "Zählerschrank",
+              "fr": "Armoire de comptage"
+            }
+          },
+          {
+            "id": "p7",
+            "x": 130,
+            "y": 400,
+            "t": {
+              "de": "Leitungsende links",
+              "fr": "Extrémité gauche de la ligne"
+            }
+          },
+          {
+            "id": "p8",
+            "x": 390,
+            "y": 400,
+            "t": {
+              "de": "Heizungsbereich",
+              "fr": "Zone chauffage"
+            }
+          },
+          {
+            "id": "p9",
+            "x": 650,
+            "y": 400,
+            "t": {
+              "de": "Unterverteilung",
+              "fr": "Tableau divisionnaire"
+            }
+          },
+          {
+            "id": "p10",
+            "x": 870,
+            "y": 400,
+            "t": {
+              "de": "Leitungsende rechts",
+              "fr": "Extrémité droite de la ligne"
+            }
+          }
+        ]
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Internet-Router",
+            "fr": "Routeur Internet"
+          },
+          "platz": "p1",
+          "warum": {
+            "de": "Der Router ist der Übergang vom LAN ins Internet.",
+            "fr": "Le routeur est le passage du LAN vers Internet."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Switch 8 Port",
+            "fr": "Switch 8 ports"
+          },
+          "platz": "p2",
+          "warum": {
+            "de": "Der Switch ist der Sternpunkt, an dem alle LAN-Geräte hängen.",
+            "fr": "Le switch est le centre de l'étoile auquel sont raccordés tous les appareils du LAN."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Wallbox 11 kW",
+            "fr": "Borne de recharge 11 kW"
+          },
+          "platz": "p3",
+          "warum": {
+            "de": "Die Wallbox in der Garage ist per LAN angebunden und erhält ihre Ladestromvorgabe über Modbus TCP.",
+            "fr": "La borne de recharge dans le garage est raccordée en LAN et reçoit sa consigne de courant de charge via Modbus TCP."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Hybrid-Wechselrichter",
+            "fr": "Onduleur hybride"
+          },
+          "platz": "p4",
+          "warum": {
+            "de": "Der Wechselrichter hängt per LAN am Switch und wird über Modbus TCP abgefragt.",
+            "fr": "L'onduleur est raccordé au switch en LAN et est interrogé via Modbus TCP."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Energiemanager",
+            "fr": "Gestionnaire d'énergie"
+          },
+          "platz": "p5",
+          "warum": {
+            "de": "Der Energiemanager ist im LAN, liest den smarty über P1 und ist Master der Modbus-RTU-Linie.",
+            "fr": "Le gestionnaire d'énergie est dans le LAN, lit le smarty par P1 et est le maître de la ligne Modbus RTU."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "smarty",
+            "fr": "smarty"
+          },
+          "platz": "p6",
+          "warum": {
+            "de": "Der smarty im Zählerschrank liefert seine Daten über die P1-Schnittstelle an den Energiemanager.",
+            "fr": "Le smarty de l'armoire de comptage transmet ses données au gestionnaire d'énergie par l'interface P1."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Abschluss 120 Ω",
+            "fr": "Terminaison 120 Ω"
+          },
+          "platz": [
+            "p7",
+            "p10"
+          ],
+          "warum": {
+            "de": "Eine RS-485-Linie wird an beiden Enden mit 120 Ω abgeschlossen, damit keine Reflexionen entstehen.",
+            "fr": "Une ligne RS-485 est terminée par 120 Ω aux deux extrémités afin d'éviter toute réflexion."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Abschluss 120 Ω",
+            "fr": "Terminaison 120 Ω"
+          },
+          "platz": [
+            "p7",
+            "p10"
+          ],
+          "warum": {
+            "de": "Eine RS-485-Linie wird an beiden Enden mit 120 Ω abgeschlossen, damit keine Reflexionen entstehen.",
+            "fr": "Une ligne RS-485 est terminée par 120 Ω aux deux extrémités afin d'éviter toute réflexion."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Wärmepumpenregler",
+            "fr": "Régulateur de pompe à chaleur"
+          },
+          "platz": "p8",
+          "warum": {
+            "de": "Der Wärmepumpenregler ist Slave an der Modbus-RTU-Linie und sitzt im Heizungsbereich.",
+            "fr": "Le régulateur de la pompe à chaleur est esclave sur la ligne Modbus RTU et se trouve dans la zone chauffage."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Unterzähler Wärmepumpe",
+            "fr": "Sous-compteur de la pompe à chaleur"
+          },
+          "platz": "p9",
+          "warum": {
+            "de": "Der Unterzähler in der Unterverteilung misst den Verbrauch der Wärmepumpe und wird über Modbus RTU gelesen.",
+            "fr": "Le sous-compteur dans le tableau divisionnaire mesure la consommation de la pompe à chaleur et est lu via Modbus RTU."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "DALI-Gateway",
+            "fr": "Passerelle DALI"
+          },
+          "platz": null,
+          "warum": {
+            "de": "In diesem Haus gibt es keine DALI-Beleuchtung; ein DALI-Gateway hat in der Energietopologie keinen Platz.",
+            "fr": "Cette maison n'a pas d'éclairage DALI ; une passerelle DALI n'a pas sa place dans cette topologie."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Modbus RTU ist eine Linie mit einem Master und Abschlusswiderständen an beiden Enden, Ethernet ein Stern um den Switch.",
+        "fr": "Modbus RTU est une ligne avec un maître et des résistances de terminaison aux deux extrémités, Ethernet est une étoile autour du switch."
+      }
+    },
+    {
+      "id": "s10",
+      "art": "mc",
+      "feld": "signale",
+      "titel": {
+        "de": "Rechnen und entscheiden im Energiehaus",
+        "fr": "Calculer et décider dans la maison productrice d'énergie"
+      },
+      "auftrag": {
+        "de": "Beantworte die Fragen zum Energiehaus.",
+        "fr": "Réponds aux questions sur la maison productrice d'énergie."
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "daten": {
+            "de": "Messumformer für den Speicher: 0–100 °C → 0–10 V an AI1 der LOGO!, angezeigter Rohwert 615",
+            "fr": "Convertisseur de mesure du ballon : 0–100 °C → 0–10 V sur AI1 du LOGO!, valeur brute affichée 615"
+          },
+          "f": {
+            "de": "Welche Speichertemperatur liegt an?",
+            "fr": "Quelle est la température du ballon ?"
+          },
+          "a": [
+            {
+              "de": "61,5 °C",
+              "fr": "61,5 °C"
+            },
+            {
+              "de": "6,2 °C",
+              "fr": "6,2 °C"
+            },
+            {
+              "de": "51,9 °C",
+              "fr": "51,9 °C"
+            },
+            {
+              "de": "38,5 °C",
+              "fr": "38,5 °C"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Rohwert 615 entspricht 6,15 V; 6,15 V / 10 V · 100 °C = 61,5 °C. Die Legionellenschaltung hat damit 60 °C erreicht. 51,9 °C erhält, wer fälschlich einen Nullpunkt von 2 V annimmt.",
+            "fr": "La valeur brute 615 correspond à 6,15 V ; 6,15 V / 10 V · 100 °C = 61,5 °C. La fonction anti-légionelles a donc atteint 60 °C. On obtient 51,9 °C en supposant à tort un point zéro de 2 V."
+          }
+        },
+        {
+          "id": "f2",
+          "daten": {
+            "de": "Messumformer für die Netzleistung: −10 kW (Einspeisung) … +10 kW (Bezug) → 4–20 mA, gemessen 9,6 mA",
+            "fr": "Convertisseur de mesure de la puissance réseau : −10 kW (injection) … +10 kW (soutirage) → 4–20 mA, valeur mesurée 9,6 mA"
+          },
+          "f": {
+            "de": "Welche Leistung fließt am Netzanschluss?",
+            "fr": "Quelle puissance passe au point de raccordement ?"
+          },
+          "a": [
+            {
+              "de": "3 kW Einspeisung",
+              "fr": "3 kW injectés"
+            },
+            {
+              "de": "3 kW Bezug",
+              "fr": "3 kW soutirés"
+            },
+            {
+              "de": "7 kW Bezug",
+              "fr": "7 kW soutirés"
+            },
+            {
+              "de": "4,8 kW Bezug",
+              "fr": "4,8 kW soutirés"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "(9,6 mA − 4 mA) / 16 mA = 0,35; 0,35 · 20 kW = 7 kW über dem Anfangswert −10 kW, also −3 kW = 3 kW Einspeisung. 7 kW erhält, wer den Anfangswert −10 kW vergisst.",
+            "fr": "(9,6 mA − 4 mA) / 16 mA = 0,35 ; 0,35 · 20 kW = 7 kW au-dessus du début d'échelle −10 kW, donc −3 kW = 3 kW injectés. On obtient 7 kW en oubliant le début d'échelle −10 kW."
+          }
+        },
+        {
+          "id": "f3",
+          "daten": {
+            "de": "Wallbox 11 kW; das Fahrzeug soll 30 kWh in die Batterie laden; Wirkungsgrad der Ladung 90 %",
+            "fr": "Borne de recharge 11 kW ; le véhicule doit stocker 30 kWh dans sa batterie ; rendement de charge 90 %"
+          },
+          "f": {
+            "de": "Wie lange dauert die Ladung mindestens?",
+            "fr": "Quelle est la durée minimale de charge ?"
+          },
+          "a": [
+            {
+              "de": "etwa 3,0 h",
+              "fr": "environ 3,0 h"
+            },
+            {
+              "de": "etwa 2,7 h",
+              "fr": "environ 2,7 h"
+            },
+            {
+              "de": "etwa 3,3 h",
+              "fr": "environ 3,3 h"
+            },
+            {
+              "de": "etwa 2,5 h",
+              "fr": "environ 2,5 h"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Aus dem Netz werden 30 kWh / 0,9 = 33,3 kWh gebraucht; t = 33,3 kWh / 11 kW ≈ 3,0 h. 2,7 h gilt nur ohne Ladeverluste.",
+            "fr": "Il faut prélever sur le réseau 30 kWh / 0,9 = 33,3 kWh ; t = 33,3 kWh / 11 kW ≈ 3,0 h. 2,7 h n'est valable que sans pertes de charge."
+          }
+        },
+        {
+          "id": "f4",
+          "daten": {
+            "de": "Hausanschluss 3 × 40 A, 230/400 V; übrige Hauslast 17,25 kW, gleichmäßig auf drei Außenleiter verteilt; Wallbox dreiphasig 6–16 A",
+            "fr": "Raccordement 3 × 40 A, 230/400 V ; reste de la charge de la maison 17,25 kW, réparti uniformément sur les trois phases ; borne de recharge triphasée 6–16 A"
+          },
+          "f": {
+            "de": "Welchen Ladestrom darf das dynamische Lastmanagement höchstens freigeben?",
+            "fr": "Quel courant de charge la gestion de charge dynamique peut-elle autoriser au maximum ?"
+          },
+          "a": [
+            {
+              "de": "15 A",
+              "fr": "15 A"
+            },
+            {
+              "de": "16 A",
+              "fr": "16 A"
+            },
+            {
+              "de": "25 A",
+              "fr": "25 A"
+            },
+            {
+              "de": "keine Ladung möglich",
+              "fr": "pas de charge possible"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Je Außenleiter: 17 250 W / 3 = 5750 W; 5750 W / 230 V = 25 A. Frei bleiben 40 A − 25 A = 15 A, das liegt im Bereich der Wallbox. „Keine Ladung“ erhält, wer 17 250 W / 400 V = 43 A rechnet und die drei Außenleiter vergisst.",
+            "fr": "Par phase : 17 250 W / 3 = 5750 W ; 5750 W / 230 V = 25 A. Il reste 40 A − 25 A = 15 A, ce qui se situe dans la plage de la borne. On obtient « pas de charge possible » en calculant 17 250 W / 400 V = 43 A et en oubliant les trois phases."
+          }
+        },
+        {
+          "id": "f5",
+          "f": {
+            "de": "Welche Reglerart passt für die Warmwasserladung der Wärmepumpe?",
+            "fr": "Quel type de régulateur convient pour la charge d'eau chaude de la pompe à chaleur ?"
+          },
+          "a": [
+            {
+              "de": "Zweipunktregler mit Hysterese, z. B. ein bei 45 °C, aus bei 50 °C",
+              "fr": "Régulateur tout ou rien avec hystérésis, p. ex. marche à 45 °C, arrêt à 50 °C"
+            },
+            {
+              "de": "Zweipunktregler ohne Hysterese bei 50 °C",
+              "fr": "Régulateur tout ou rien sans hystérésis à 50 °C"
+            },
+            {
+              "de": "PID-Regler mit großem D-Anteil",
+              "fr": "Régulateur PID avec forte composante D"
+            },
+            {
+              "de": "P-Regler ohne Schaltschwellen",
+              "fr": "Régulateur P sans seuil de commutation"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Die Ladung wird ein- und ausgeschaltet; der träge Speicher verträgt das gut. Die Hysterese verhindert, dass der Verdichter um den Schaltpunkt herum ständig taktet.",
+            "fr": "La charge est enclenchée et arrêtée ; le ballon, lent, le supporte bien. L'hystérésis évite que le compresseur démarre et s'arrête sans cesse autour du point de commutation."
+          }
+        },
+        {
+          "id": "f6",
+          "f": {
+            "de": "Zu welcher Ebene der Gebäudeautomation gehören Speicherfühler und SG-Ready-Relais?",
+            "fr": "À quel niveau de l'automatisation du bâtiment appartiennent la sonde du ballon et le relais SG-Ready ?"
+          },
+          "a": [
+            {
+              "de": "Feldebene",
+              "fr": "Niveau terrain"
+            },
+            {
+              "de": "Automationsebene",
+              "fr": "Niveau automatisation"
+            },
+            {
+              "de": "Managementebene",
+              "fr": "Niveau gestion"
+            },
+            {
+              "de": "Transportschicht",
+              "fr": "Couche transport"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Fühler und Relais sitzen direkt am Prozess und bilden die Feldebene; Regler und Energiemanager arbeiten auf der Automationsebene.",
+            "fr": "Les sondes et les relais se trouvent directement sur le processus et forment le niveau terrain ; le régulateur et le gestionnaire d'énergie travaillent au niveau automatisation."
+          }
+        },
+        {
+          "id": "f7",
+          "f": {
+            "de": "Welche Leitung und Verdrahtung ist für die Modbus-RTU-Linie richtig?",
+            "fr": "Quel câble et quel câblage conviennent pour la ligne Modbus RTU ?"
+          },
+          "a": [
+            {
+              "de": "Geschirmte, paarweise verdrillte Leitung, als Linie verlegt, an beiden Enden 120 Ω",
+              "fr": "Câble blindé à paires torsadées, posé en ligne, 120 Ω aux deux extrémités"
+            },
+            {
+              "de": "NYM-J 3×1,5 mm², sternförmig verlegt",
+              "fr": "NYM-J 3×1,5 mm², posé en étoile"
+            },
+            {
+              "de": "Cat-6-Leitung sternförmig ohne Abschluss",
+              "fr": "Câble Cat 6 en étoile sans terminaison"
+            },
+            {
+              "de": "Koaxialkabel mit 75 Ω",
+              "fr": "Câble coaxial 75 Ω"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "RS-485 braucht ein verdrilltes, geschirmtes Adernpaar mit etwa 120 Ω Wellenwiderstand; die Teilnehmer hängen an einer Linie, deren beide Enden abgeschlossen werden.",
+            "fr": "RS-485 exige une paire torsadée blindée d'impédance caractéristique d'environ 120 Ω ; les abonnés sont raccordés sur une ligne dont les deux extrémités sont terminées."
+          }
+        }
+      ]
+    }
+  ]
+}

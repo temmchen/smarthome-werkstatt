@@ -1,0 +1,914 @@
+{
+  "id": "signale",
+  "feld": "signale",
+  "titel": {
+    "de": "Signale und Messwerte",
+    "fr": "Signaux et valeurs mesurées"
+  },
+  "kurz": {
+    "de": "Analog, digital, binär, genormte Einheitssignale, Umrechnungen, LOGO!-Skalierung, AD-Umsetzer und PWM.",
+    "fr": "Analogique, numérique, binaire, signaux normalisés, conversions, mise à l'échelle LOGO!, convertisseur analogique-numérique et PWM."
+  },
+  "fragen": [
+    {
+      "id": "sig-001",
+      "stufe": 1,
+      "f": {
+        "de": "Welches Signal ist ein binäres Signal?",
+        "fr": "Quel signal est un signal binaire ?"
+      },
+      "a": [
+        {
+          "de": "Fensterkontakt: offen oder geschlossen",
+          "fr": "Contact de fenêtre : ouvert ou fermé"
+        },
+        {
+          "de": "Temperaturfühler mit 0–10 V",
+          "fr": "Sonde de température avec 0–10 V"
+        },
+        {
+          "de": "Zählerstand eines Energiezählers in kWh",
+          "fr": "Index d'un compteur d'énergie en kWh"
+        },
+        {
+          "de": "Helligkeitswert in 1024 Stufen",
+          "fr": "Valeur de luminosité en 1024 niveaux"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Ein binäres Signal kennt nur zwei Zustände. 0–10 V ist analog, Zählerstand und 1024 Stufen sind digital (mehrstufig).",
+        "fr": "Un signal binaire ne connaît que deux états. 0–10 V est analogique, l'index du compteur et les 1024 niveaux sont numériques (à plusieurs niveaux)."
+      }
+    },
+    {
+      "id": "sig-002",
+      "stufe": 1,
+      "f": {
+        "de": "Was kennzeichnet ein analoges Signal?",
+        "fr": "Qu'est-ce qui caractérise un signal analogique ?"
+      },
+      "a": [
+        {
+          "de": "Es kann innerhalb seines Bereichs jeden beliebigen Wert annehmen.",
+          "fr": "Il peut prendre n'importe quelle valeur dans sa plage."
+        },
+        {
+          "de": "Es kennt nur die Werte 0 und 1.",
+          "fr": "Il ne connaît que les valeurs 0 et 1."
+        },
+        {
+          "de": "Es besteht aus einer festen Zahl von Stufen.",
+          "fr": "Il se compose d'un nombre fixe de niveaux."
+        },
+        {
+          "de": "Es wird immer über einen Bus übertragen.",
+          "fr": "Il est toujours transmis via un bus."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Analog heißt stufenlos, z. B. 0–10 V oder 4–20 mA. Digitale Signale sind in Stufen eingeteilt, binäre haben genau zwei.",
+        "fr": "Analogique signifie continu, par ex. 0–10 V ou 4–20 mA. Les signaux numériques sont répartis en niveaux, les binaires n'en ont que deux."
+      }
+    },
+    {
+      "id": "sig-003",
+      "stufe": 1,
+      "f": {
+        "de": "Warum beginnt das Einheitssignal 4–20 mA nicht bei 0 mA?",
+        "fr": "Pourquoi le signal normalisé 4–20 mA ne commence-t-il pas à 0 mA ?"
+      },
+      "a": [
+        {
+          "de": "Damit ein Drahtbruch (0 mA) vom Messbereichsanfang (4 mA) unterschieden werden kann",
+          "fr": "Pour pouvoir distinguer une rupture de fil (0 mA) du début de la plage de mesure (4 mA)"
+        },
+        {
+          "de": "Weil Kupferleitungen unter 4 mA keinen Strom leiten",
+          "fr": "Parce que les conducteurs en cuivre ne conduisent pas de courant en dessous de 4 mA"
+        },
+        {
+          "de": "Damit der Messwert genauer wird als bei 0–20 mA",
+          "fr": "Pour que la valeur mesurée soit plus précise qu'avec 0–20 mA"
+        },
+        {
+          "de": "Weil 4 mA der höchste zulässige Strom für Fühler ist",
+          "fr": "Parce que 4 mA est le courant maximal admissible pour la sonde"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der lebende Nullpunkt 4 mA bedeutet Messbereichsanfang. Fließt gar kein Strom, ist die Leitung unterbrochen oder der Fühler defekt.",
+        "fr": "Le zéro vivant à 4 mA correspond au début de la plage de mesure. S'il ne circule aucun courant, la ligne est coupée ou la sonde est défectueuse."
+      }
+    },
+    {
+      "id": "sig-004",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Vorteile hat 4–20 mA gegenüber 0–10 V? Mehrere Antworten sind richtig.",
+        "fr": "Quels avantages présente 4–20 mA par rapport à 0–10 V ? Plusieurs réponses sont correctes."
+      },
+      "a": [
+        {
+          "de": "Der Leitungswiderstand verfälscht den Messwert nicht, solange die Speisespannung reicht.",
+          "fr": "La résistance de la ligne n'altère pas la valeur mesurée, tant que la tension d'alimentation suffit."
+        },
+        {
+          "de": "Drahtbruch ist erkennbar.",
+          "fr": "La rupture de fil est détectable."
+        },
+        {
+          "de": "Störfester gegen eingekoppelte Spannungen, geeignet für lange Leitungen",
+          "fr": "Meilleure immunité aux tensions parasites induites, adapté aux longues lignes"
+        },
+        {
+          "de": "Man braucht grundsätzlich keine Hilfsenergie.",
+          "fr": "On n'a en principe pas besoin d'alimentation auxiliaire."
+        }
+      ],
+      "r": [
+        0,
+        1,
+        2
+      ],
+      "e": {
+        "de": "Ein Stromsignal ist in der ganzen Schleife gleich groß, Spannungsabfälle stören nicht, eingekoppelte Spannungen kaum. Hilfsenergie braucht auch der Zweileiter-Messumformer, er bezieht sie nur aus der Schleife selbst.",
+        "fr": "Un signal en courant est identique dans toute la boucle : les chutes de tension ne gênent pas et les tensions parasites induites n'ont guère d'effet. Le transmetteur 2 fils a lui aussi besoin d'une alimentation auxiliaire ; il la prélève simplement dans la boucle elle-même."
+      }
+    },
+    {
+      "id": "sig-005",
+      "stufe": 2,
+      "f": {
+        "de": "Was bedeutet Zweileitertechnik bei einem 4–20-mA-Messumformer?",
+        "fr": "Que signifie la technique 2 fils pour un transmetteur de mesure 4–20 mA ?"
+      },
+      "a": [
+        {
+          "de": "Versorgung und Messsignal laufen über dieselben zwei Adern; der Umformer versorgt sich aus dem Grundstrom von mindestens 4 mA.",
+          "fr": "L'alimentation et le signal de mesure passent par les deux mêmes fils ; le transmetteur s'alimente avec le courant de base d'au moins 4 mA."
+        },
+        {
+          "de": "Das Signal wird doppelt übertragen, um Fehler zu erkennen.",
+          "fr": "Le signal est transmis en double pour détecter les défauts."
+        },
+        {
+          "de": "Der Fühler hat zwei getrennte Ausgänge, einen für Spannung und einen für Strom.",
+          "fr": "La sonde possède deux sorties séparées, une pour la tension et une pour le courant."
+        },
+        {
+          "de": "Zwei Fühler teilen sich eine Leitung.",
+          "fr": "Deux sondes partagent une ligne."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der Umformer zieht je nach Messwert 4 bis 20 mA aus der Schleife und lebt vom Grundstrom. Deshalb reichen zwei Adern.",
+        "fr": "Selon la valeur mesurée, le transmetteur prélève 4 à 20 mA dans la boucle et s'alimente avec le courant de base. C'est pourquoi deux fils suffisent."
+      }
+    },
+    {
+      "id": "sig-006",
+      "stufe": 1,
+      "f": {
+        "de": "Warum ist bei 0–10 V und langen Leitungen Vorsicht geboten?",
+        "fr": "Pourquoi faut-il être prudent avec le 0–10 V sur de longues lignes ?"
+      },
+      "a": [
+        {
+          "de": "Ein Spannungsabfall auf der Leitung und eingekoppelte Störspannungen verfälschen den Messwert direkt.",
+          "fr": "Une chute de tension sur la ligne et des tensions parasites induites faussent directement la valeur mesurée."
+        },
+        {
+          "de": "Bei Spannungssignalen fließt immer 20 mA, die Leitung wird warm.",
+          "fr": "Avec un signal de tension, il circule en permanence 20 mA et la ligne chauffe."
+        },
+        {
+          "de": "0–10 V darf laut Norm nur 1 m weit übertragen werden.",
+          "fr": "Selon la norme, le 0–10 V ne peut être transmis que sur 1 m maximum."
+        },
+        {
+          "de": "Bei langen Leitungen wird das Signal automatisch binär.",
+          "fr": "Sur les longues lignes, le signal devient automatiquement binaire."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die Auswertung misst die ankommende Spannung; jeder Verlust oder jede Störung erscheint als falscher Messwert. Ein Stromsignal ist dagegen unempfindlich.",
+        "fr": "L'entrée mesure la tension qui lui arrive ; toute perte ou perturbation apparaît comme une valeur mesurée fausse. Un signal en courant y est en revanche insensible."
+      }
+    },
+    {
+      "id": "sig-007",
+      "stufe": 3,
+      "daten": {
+        "de": "Temperaturfühler 0…100 °C, Ausgang 4–20 mA, gemessen 8 mA",
+        "fr": "Sonde de température 0…100 °C, sortie 4–20 mA, mesuré 8 mA"
+      },
+      "f": {
+        "de": "Welche Temperatur liegt an?",
+        "fr": "Quelle température est mesurée ?"
+      },
+      "a": [
+        "25 °C",
+        "40 °C",
+        "8 °C",
+        "50 °C"
+      ],
+      "r": 0,
+      "e": {
+        "de": "(8 mA − 4 mA) / 16 mA = 0,25; 0,25 · 100 °C = 25 °C. 40 °C ergibt sich, wenn man den Nullpunkt 4 mA vergisst (8/20).",
+        "fr": "(8 mA − 4 mA) / 16 mA = 0,25 ; 0,25 · 100 °C = 25 °C. On obtient 40 °C en oubliant le point zéro à 4 mA (8/20)."
+      }
+    },
+    {
+      "id": "sig-008",
+      "stufe": 3,
+      "daten": {
+        "de": "Außenfühler −20…+80 °C, Ausgang 4–20 mA, gemessen 14 mA",
+        "fr": "Sonde extérieure −20…+80 °C, sortie 4–20 mA, mesuré 14 mA"
+      },
+      "f": {
+        "de": "Welche Außentemperatur liegt an?",
+        "fr": "Quelle température extérieure est mesurée ?"
+      },
+      "a": [
+        "42,5 °C",
+        "62,5 °C",
+        "50 °C",
+        "22,5 °C"
+      ],
+      "r": 0,
+      "e": {
+        "de": "(14 − 4) mA / 16 mA = 0,625; 0,625 · 100 K = 62,5 K; −20 °C + 62,5 K = 42,5 °C. 62,5 °C vergisst den Bereichsanfang −20 °C.",
+        "fr": "(14 − 4) mA / 16 mA = 0,625 ; 0,625 · 100 K = 62,5 K ; −20 °C + 62,5 K = 42,5 °C. 62,5 °C résulte de l'oubli du début de plage −20 °C."
+      }
+    },
+    {
+      "id": "sig-009",
+      "stufe": 3,
+      "daten": {
+        "de": "Drucksensor 0…16 bar, Ausgang 0–10 V, gemessen 6 V",
+        "fr": "Capteur de pression 0…16 bar, sortie 0–10 V, mesuré 6 V"
+      },
+      "f": {
+        "de": "Welcher Druck liegt an?",
+        "fr": "Quelle pression est mesurée ?"
+      },
+      "a": [
+        "9,6 bar",
+        "6 bar",
+        "3,75 bar",
+        "10 bar"
+      ],
+      "r": 0,
+      "e": {
+        "de": "6 V / 10 V = 0,6; 0,6 · 16 bar = 9,6 bar.",
+        "fr": "6 V / 10 V = 0,6 ; 0,6 · 16 bar = 9,6 bar."
+      }
+    },
+    {
+      "id": "sig-010",
+      "stufe": 3,
+      "daten": {
+        "de": "Fühler 0…50 °C, Ausgang 4–20 mA, Temperatur 30 °C",
+        "fr": "Sonde 0…50 °C, sortie 4–20 mA, température 30 °C"
+      },
+      "f": {
+        "de": "Welcher Strom fließt in der Schleife?",
+        "fr": "Quel courant circule dans la boucle ?"
+      },
+      "a": [
+        "13,6 mA",
+        "12 mA",
+        "9,6 mA",
+        "16 mA"
+      ],
+      "r": 0,
+      "e": {
+        "de": "30 °C / 50 °C = 0,6; I = 4 mA + 0,6 · 16 mA = 13,6 mA. 12 mA entsteht ohne Nullpunkt (0,6 · 20 mA).",
+        "fr": "30 °C / 50 °C = 0,6 ; I = 4 mA + 0,6 · 16 mA = 13,6 mA. On obtient 12 mA en oubliant le zéro à 4 mA (0,6 · 20 mA)."
+      }
+    },
+    {
+      "id": "sig-011",
+      "stufe": 3,
+      "daten": {
+        "de": "CO2-Fühler 0…2000 ppm, Ausgang 0–10 V, Raumluft 1200 ppm",
+        "fr": "Sonde CO₂ 0…2000 ppm, sortie 0–10 V, air ambiant 1200 ppm"
+      },
+      "f": {
+        "de": "Welche Ausgangsspannung liefert der Fühler?",
+        "fr": "Quelle tension de sortie fournit la sonde ?"
+      },
+      "a": [
+        "6 V",
+        "1,2 V",
+        "12 V",
+        "5 V"
+      ],
+      "r": 0,
+      "e": {
+        "de": "1200 ppm / 2000 ppm = 0,6; 0,6 · 10 V = 6 V.",
+        "fr": "1200 ppm / 2000 ppm = 0,6 ; 0,6 · 10 V = 6 V."
+      }
+    },
+    {
+      "id": "sig-012",
+      "stufe": 3,
+      "daten": {
+        "de": "Feuchtefühler 0…100 % r. F., Ausgang 4–20 mA, gemessen 15,2 mA",
+        "fr": "Sonde d'humidité 0…100 % h. r., sortie 4–20 mA, mesuré 15,2 mA"
+      },
+      "f": {
+        "de": "Welche relative Feuchte liegt an?",
+        "fr": "Quelle humidité relative est mesurée ?"
+      },
+      "a": [
+        "70 % r. F.",
+        "76 % r. F.",
+        "60 % r. F.",
+        "15,2 % r. F."
+      ],
+      "r": 0,
+      "e": {
+        "de": "(15,2 − 4) mA / 16 mA = 11,2 / 16 = 0,7 → 70 % r. F. 76 % entsteht mit 15,2 / 20.",
+        "fr": "(15,2 − 4) mA / 16 mA = 11,2 / 16 = 0,7 → 70 % h. r. On obtient 76 % avec 15,2 / 20."
+      }
+    },
+    {
+      "id": "sig-013",
+      "stufe": 1,
+      "f": {
+        "de": "Wozu dient eine Bürde (Messwiderstand) an einem 4–20-mA-Eingang?",
+        "fr": "À quoi sert une résistance de charge (résistance de mesure) sur une entrée 4–20 mA ?"
+      },
+      "a": [
+        {
+          "de": "Sie wandelt den Schleifenstrom in eine Spannung um, die eine Spannungs-Auswertung messen kann.",
+          "fr": "Elle convertit le courant de boucle en une tension qu'une entrée en tension peut mesurer."
+        },
+        {
+          "de": "Sie begrenzt die Versorgungsspannung des Fühlers auf 4 V.",
+          "fr": "Elle limite la tension d'alimentation de la sonde à 4 V."
+        },
+        {
+          "de": "Sie schützt den Fühler vor Blitzeinschlag.",
+          "fr": "Elle protège la sonde de la foudre."
+        },
+        {
+          "de": "Sie verstärkt den Strom auf 20 mA.",
+          "fr": "Elle amplifie le courant à 20 mA."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Nach U = R · I erzeugt der Strom an der Bürde eine proportionale Spannung, z. B. 1–5 V an 250 Ω.",
+        "fr": "D'après U = R · I, le courant crée aux bornes de la résistance de charge une tension proportionnelle, p. ex. 1–5 V sur 250 Ω."
+      }
+    },
+    {
+      "id": "sig-014",
+      "stufe": 3,
+      "daten": {
+        "de": "4–20-mA-Signal an einer Bürde von 250 Ω, Strom 12 mA",
+        "fr": "Signal 4–20 mA sur une résistance de charge de 250 Ω, courant 12 mA"
+      },
+      "f": {
+        "de": "Welche Spannung fällt an der Bürde ab?",
+        "fr": "Quelle tension chute aux bornes de la résistance de charge ?"
+      },
+      "a": [
+        "3 V",
+        "2 V",
+        "5 V",
+        "12 V"
+      ],
+      "r": 0,
+      "e": {
+        "de": "U = R · I = 250 Ω · 0,012 A = 3 V. Der Bereich 4–20 mA wird so zu 1–5 V.",
+        "fr": "U = R · I = 250 Ω · 0,012 A = 3 V. La plage 4–20 mA devient ainsi 1–5 V."
+      }
+    },
+    {
+      "id": "sig-015",
+      "stufe": 3,
+      "daten": {
+        "de": "4–20-mA-Signal an einer Bürde von 500 Ω",
+        "fr": "Signal 4–20 mA sur une résistance de charge de 500 Ω"
+      },
+      "f": {
+        "de": "Welcher Spannungsbereich ergibt sich?",
+        "fr": "Quelle plage de tension obtient-on ?"
+      },
+      "a": [
+        "2–10 V",
+        "0–10 V",
+        "1–5 V",
+        "4–20 V"
+      ],
+      "r": 0,
+      "e": {
+        "de": "500 Ω · 4 mA = 2 V; 500 Ω · 20 mA = 10 V. Der Bereich beginnt also bei 2 V, nicht bei 0 V.",
+        "fr": "500 Ω · 4 mA = 2 V ; 500 Ω · 20 mA = 10 V. La plage commence donc à 2 V, pas à 0 V."
+      }
+    },
+    {
+      "id": "sig-016",
+      "stufe": 3,
+      "f": {
+        "de": "Ein Fühler mit 0–20 mA soll an einen 0–10-V-Eingang angeschlossen werden. Wie groß muss die Bürde sein?",
+        "fr": "Une sonde 0–20 mA doit être raccordée à une entrée 0–10 V. Quelle doit être la valeur de la résistance de charge ?"
+      },
+      "a": [
+        "500 Ω",
+        "250 Ω",
+        "50 Ω",
+        "2 kΩ"
+      ],
+      "r": 0,
+      "e": {
+        "de": "R = U / I = 10 V / 0,02 A = 500 Ω.",
+        "fr": "R = U / I = 10 V / 0,02 A = 500 Ω."
+      }
+    },
+    {
+      "id": "sig-017",
+      "stufe": 3,
+      "daten": {
+        "de": "4–20-mA-Fühler über 500 Ω an einem 0–10-V-Eingang, Messbereich 0…100 %, gemessen 6 V",
+        "fr": "Sonde 4–20 mA sur 500 Ω à une entrée 0–10 V, plage de mesure 0…100 %, tension mesurée 6 V"
+      },
+      "f": {
+        "de": "Welcher Messwert liegt an?",
+        "fr": "Quelle valeur est mesurée ?"
+      },
+      "a": [
+        "50 %",
+        "60 %",
+        "40 %",
+        "75 %"
+      ],
+      "r": 0,
+      "e": {
+        "de": "6 V / 500 Ω = 12 mA; (12 − 4) mA / 16 mA = 0,5 → 50 %. Gleichwertig: (6 V − 2 V) / 8 V = 0,5. 60 % entsteht, wenn man 6 V / 10 V rechnet.",
+        "fr": "6 V / 500 Ω = 12 mA ; (12 − 4) mA / 16 mA = 0,5 → 50 %. Équivalent : (6 V − 2 V) / 8 V = 0,5. On obtient 60 % en calculant 6 V / 10 V."
+      }
+    },
+    {
+      "id": "sig-018",
+      "stufe": 3,
+      "daten": {
+        "de": "Zweileiter-Schleife: Speisung 24 V, Messumformer braucht mindestens 12 V, Bürde 250 Ω, größter Strom 20 mA",
+        "fr": "Boucle 2 fils : alimentation 24 V, le transmetteur a besoin d'au moins 12 V, résistance de charge 250 Ω, courant maximal 20 mA"
+      },
+      "f": {
+        "de": "Wie groß darf der gesamte Leitungswiderstand (Hin- und Rückleiter) höchstens sein?",
+        "fr": "Quelle est la valeur maximale de la résistance totale de ligne (aller et retour) ?"
+      },
+      "a": [
+        "350 Ω",
+        "600 Ω",
+        "850 Ω",
+        "100 Ω"
+      ],
+      "r": 0,
+      "e": {
+        "de": "An der Bürde fallen 250 Ω · 0,02 A = 5 V ab. Für die Leitung bleiben 24 V − 12 V − 5 V = 7 V; R = 7 V / 0,02 A = 350 Ω.",
+        "fr": "Aux bornes de la résistance de charge chutent 250 Ω · 0,02 A = 5 V. Il reste pour la ligne 24 V − 12 V − 5 V = 7 V ; R = 7 V / 0,02 A = 350 Ω."
+      }
+    },
+    {
+      "id": "sig-019",
+      "stufe": 1,
+      "f": {
+        "de": "Welchen Rohwert bildet die LOGO! aus einer Spannung von 0–10 V am Analogeingang?",
+        "fr": "Quelle valeur brute la LOGO! forme-t-elle à partir d'une tension de 0–10 V sur l'entrée analogique ?"
+      },
+      "a": [
+        "0…1000",
+        "0…255",
+        "0…4095",
+        "0…10"
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die LOGO! stellt 0–10 V als Rohwert 0…1000 dar, also 1 Einheit je 10 mV.",
+        "fr": "La LOGO! représente 0–10 V par la valeur brute 0…1000, soit 1 unité pour 10 mV."
+      }
+    },
+    {
+      "id": "sig-020",
+      "stufe": 3,
+      "f": {
+        "de": "Die LOGO! zeigt an AI1 (0–10 V) den Rohwert 750. Welche Spannung liegt an?",
+        "fr": "La LOGO! affiche sur AI1 (0–10 V) la valeur brute 750. Quelle tension est appliquée ?"
+      },
+      "a": [
+        "7,5 V",
+        "0,75 V",
+        "75 V",
+        "7,0 V"
+      ],
+      "r": 0,
+      "e": {
+        "de": "1000 entspricht 10 V; 750 / 1000 · 10 V = 7,5 V.",
+        "fr": "1000 correspond à 10 V ; 750 / 1000 · 10 V = 7,5 V."
+      }
+    },
+    {
+      "id": "sig-021",
+      "stufe": 3,
+      "daten": {
+        "de": "Temperaturfühler 0…50 °C an 0–10 V, LOGO!-Analogverstärker mit Gain 0,05 und Offset 0, Rohwert 460",
+        "fr": "Sonde de température 0…50 °C en 0–10 V, amplificateur analogique LOGO! avec gain 0,05 et offset 0, valeur brute 460"
+      },
+      "f": {
+        "de": "Welche Temperatur zeigt der Baustein an?",
+        "fr": "Quelle température affiche le bloc ?"
+      },
+      "a": [
+        "23 °C",
+        "46 °C",
+        "4,6 °C",
+        "21 °C"
+      ],
+      "r": 0,
+      "e": {
+        "de": "Anzeige = Rohwert · Gain + Offset = 460 · 0,05 + 0 = 23 °C. Kontrolle: 4,6 V von 10 V sind 46 % von 50 °C = 23 °C.",
+        "fr": "Affichage = valeur brute · gain + offset = 460 · 0,05 + 0 = 23 °C. Vérification : 4,6 V sur 10 V, c'est 46 % de 50 °C = 23 °C."
+      }
+    },
+    {
+      "id": "sig-022",
+      "stufe": 3,
+      "daten": {
+        "de": "CO2-Fühler 0…2000 ppm an 0–10 V an der LOGO!; die Anzeige soll direkt in ppm erfolgen.",
+        "fr": "Sonde CO2 0…2000 ppm en 0–10 V sur la LOGO! ; l'affichage doit se faire directement en ppm."
+      },
+      "f": {
+        "de": "Welcher Gain ist einzustellen (Offset 0)?",
+        "fr": "Quel gain faut-il régler (offset 0) ?"
+      },
+      "a": [
+        "2",
+        "0,5",
+        "20",
+        "0,2"
+      ],
+      "r": 0,
+      "e": {
+        "de": "Rohwert 1000 soll 2000 ppm ergeben: Gain = 2000 / 1000 = 2.",
+        "fr": "La valeur brute 1000 doit donner 2000 ppm : gain = 2000 / 1000 = 2."
+      }
+    },
+    {
+      "id": "sig-023",
+      "stufe": 3,
+      "daten": {
+        "de": "Außenfühler −30…+70 °C an 0–10 V an der LOGO!, Analogverstärker Gain 0,1, Offset −30, Rohwert 550",
+        "fr": "Sonde extérieure −30…+70 °C en 0–10 V sur la LOGO!, amplificateur analogique gain 0,1, offset −30, valeur brute 550"
+      },
+      "f": {
+        "de": "Welche Temperatur wird angezeigt?",
+        "fr": "Quelle température est affichée ?"
+      },
+      "a": [
+        "25 °C",
+        "55 °C",
+        "85 °C",
+        "−5 °C"
+      ],
+      "r": 0,
+      "e": {
+        "de": "550 · 0,1 + (−30) = 55 − 30 = 25 °C. Ohne Offset käme fälschlich 55 °C heraus.",
+        "fr": "550 · 0,1 + (−30) = 55 − 30 = 25 °C. Sans offset, on obtiendrait à tort 55 °C."
+      }
+    },
+    {
+      "id": "sig-024",
+      "stufe": 3,
+      "daten": {
+        "de": "Helligkeitssensor 0…2000 lx an 0–10 V an der LOGO!; das Licht soll unter 300 lx einschalten. Der Schwellwertschalter arbeitet direkt mit dem Rohwert.",
+        "fr": "Capteur d'éclairement 0…2000 lx en 0–10 V sur la LOGO! ; la lumière doit s'allumer en dessous de 300 lx. Le commutateur à seuil travaille directement avec la valeur brute."
+      },
+      "f": {
+        "de": "Welcher Rohwert ist als Einschaltschwelle einzutragen?",
+        "fr": "Quelle valeur brute faut-il saisir comme seuil d'enclenchement ?"
+      },
+      "a": [
+        "150",
+        "300",
+        "600",
+        "30"
+      ],
+      "r": 0,
+      "e": {
+        "de": "300 lx / 2000 lx = 0,15; 0,15 · 1000 = 150. Der Rohwert ist nur bei einem Sensor 0…1000 lx gleich dem Luxwert.",
+        "fr": "300 lx / 2000 lx = 0,15 ; 0,15 · 1000 = 150. La valeur brute n'est égale à la valeur en lux que pour un capteur 0…1000 lx."
+      }
+    },
+    {
+      "id": "sig-025",
+      "stufe": 2,
+      "daten": {
+        "de": "Dämmerungsschaltung: Licht ein unter 100 lx, aus über 150 lx",
+        "fr": "Interrupteur crépusculaire : allumage en dessous de 100 lx, extinction au-dessus de 150 lx"
+      },
+      "f": {
+        "de": "Wozu dient der Abstand zwischen den beiden Schwellen?",
+        "fr": "À quoi sert l'écart entre les deux seuils ?"
+      },
+      "a": [
+        {
+          "de": "Er ist eine Hysterese von 50 lx und verhindert, dass die Leuchte in der Dämmerung ständig ein- und ausschaltet.",
+          "fr": "C'est une hystérésis de 50 lx qui empêche le luminaire de s'allumer et de s'éteindre sans cesse au crépuscule."
+        },
+        {
+          "de": "Er gleicht den Messfehler des Sensors aus, der immer 50 lx beträgt.",
+          "fr": "Il compense l'erreur de mesure du capteur, qui est toujours de 50 lx."
+        },
+        {
+          "de": "Er sorgt dafür, dass das Licht 50 Sekunden verzögert einschaltet.",
+          "fr": "Il retarde l'allumage de l'éclairage de 50 secondes."
+        },
+        {
+          "de": "Er ist unnötig; beide Schwellen sollten gleich sein.",
+          "fr": "Il est inutile ; les deux seuils devraient être identiques."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Ohne Hysterese würde das Licht bei Werten um 100 lx flackern. Mit 50 lx Abstand bleibt der Schaltzustand stabil.",
+        "fr": "Sans hystérésis, l'éclairage clignoterait pour des valeurs proches de 100 lx. Avec un écart de 50 lx, l'état de commutation reste stable."
+      }
+    },
+    {
+      "id": "sig-026",
+      "stufe": 1,
+      "f": {
+        "de": "Wie viele Stufen kann ein Analog-Digital-Umsetzer mit 8 Bit unterscheiden?",
+        "fr": "Combien de niveaux un convertisseur analogique-numérique 8 bits peut-il distinguer ?"
+      },
+      "a": [
+        "256",
+        "8",
+        "128",
+        "1024"
+      ],
+      "r": 0,
+      "e": {
+        "de": "2 hoch 8 = 256 Stufen (Werte 0 bis 255).",
+        "fr": "2 puissance 8 = 256 niveaux (valeurs de 0 à 255)."
+      }
+    },
+    {
+      "id": "sig-027",
+      "stufe": 3,
+      "f": {
+        "de": "Ein 10-Bit-AD-Umsetzer wandelt 0–10 V. Wie groß ist eine Stufe (Auflösung) etwa?",
+        "fr": "Un convertisseur A/N 10 bits convertit 0–10 V. Quelle est environ la valeur d'un pas (résolution) ?"
+      },
+      "a": [
+        "9,8 mV",
+        "39 mV",
+        "2,4 mV",
+        "1 mV"
+      ],
+      "r": 0,
+      "e": {
+        "de": "2 hoch 10 = 1024 Stufen; 10 V / 1024 ≈ 9,8 mV. 39 mV gilt für 8 Bit, 2,4 mV für 12 Bit.",
+        "fr": "2 puissance 10 = 1024 niveaux ; 10 V / 1024 ≈ 9,8 mV. 39 mV correspond à 8 bits, 2,4 mV à 12 bits."
+      }
+    },
+    {
+      "id": "sig-028",
+      "stufe": 3,
+      "daten": {
+        "de": "Fühler 0…100 °C, gewandelt mit einem 12-Bit-AD-Umsetzer über den ganzen Bereich",
+        "fr": "Sonde 0…100 °C, convertie par un convertisseur A/N 12 bits sur toute la plage"
+      },
+      "f": {
+        "de": "Welche Temperaturauflösung ergibt sich etwa?",
+        "fr": "Quelle résolution de température obtient-on environ ?"
+      },
+      "a": [
+        "0,024 °C",
+        "0,39 °C",
+        "0,1 °C",
+        "8,3 °C"
+      ],
+      "r": 0,
+      "e": {
+        "de": "2 hoch 12 = 4096 Stufen; 100 K / 4096 ≈ 0,024 K. 0,39 K ergäbe ein 8-Bit-Umsetzer (100 / 256).",
+        "fr": "2 puissance 12 = 4096 niveaux ; 100 K / 4096 ≈ 0,024 K. 0,39 K résulterait d'un convertisseur 8 bits (100 / 256)."
+      }
+    },
+    {
+      "id": "sig-029",
+      "stufe": 2,
+      "f": {
+        "de": "Ein Messwert ändert sich höchstens mit 5 Hz. Wie oft muss mindestens abgetastet werden, damit der Verlauf richtig erfasst wird?",
+        "fr": "Une valeur mesurée varie au plus à 5 Hz. À quelle fréquence minimale faut-il échantillonner pour acquérir correctement son évolution ?"
+      },
+      "a": [
+        {
+          "de": "Mehr als 10-mal pro Sekunde",
+          "fr": "Plus de 10 fois par seconde"
+        },
+        {
+          "de": "5-mal pro Sekunde",
+          "fr": "5 fois par seconde"
+        },
+        {
+          "de": "2,5-mal pro Sekunde",
+          "fr": "2,5 fois par seconde"
+        },
+        {
+          "de": "Einmal pro Sekunde",
+          "fr": "Une fois par seconde"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Nach dem Abtasttheorem muss die Abtastfrequenz mehr als doppelt so groß sein wie die höchste Signalfrequenz: über 2 · 5 Hz = 10 Hz.",
+        "fr": "D'après le théorème d'échantillonnage, la fréquence d'échantillonnage doit être plus de deux fois supérieure à la fréquence maximale du signal : plus de 2 · 5 Hz = 10 Hz."
+      }
+    },
+    {
+      "id": "sig-030",
+      "stufe": 3,
+      "daten": {
+        "de": "PWM-Signal, Amplitude 24 V, Tastgrad 25 %",
+        "fr": "Signal PWM, amplitude 24 V, rapport cyclique 25 %"
+      },
+      "f": {
+        "de": "Welcher Mittelwert der Spannung ergibt sich?",
+        "fr": "Quelle est la valeur moyenne de la tension ?"
+      },
+      "a": [
+        "6 V",
+        "18 V",
+        "24 V",
+        "0,25 V"
+      ],
+      "r": 0,
+      "e": {
+        "de": "Mittelwert = Tastgrad · Amplitude = 0,25 · 24 V = 6 V.",
+        "fr": "Valeur moyenne = rapport cyclique · amplitude = 0,25 · 24 V = 6 V."
+      }
+    },
+    {
+      "id": "sig-031",
+      "stufe": 3,
+      "daten": {
+        "de": "PWM für einen thermischen Stellantrieb: Periodendauer 10 min, davon 3 min eingeschaltet",
+        "fr": "PWM pour une tête thermostatique électrothermique : période 10 min, dont 3 min enclenchée"
+      },
+      "f": {
+        "de": "Wie groß ist der Tastgrad?",
+        "fr": "Quel est le rapport cyclique ?"
+      },
+      "a": [
+        "30 %",
+        "3 %",
+        "70 %",
+        "33 %"
+      ],
+      "r": 0,
+      "e": {
+        "de": "Tastgrad = Einschaltdauer / Periodendauer = 3 min / 10 min = 0,3 = 30 %.",
+        "fr": "Rapport cyclique = durée d'enclenchement / période = 3 min / 10 min = 0,3 = 30 %."
+      }
+    },
+    {
+      "id": "sig-032",
+      "stufe": 3,
+      "daten": {
+        "de": "Temperaturfühler mit linearer Kennlinie: 0 °C → 0 V, 40 °C → 10 V",
+        "fr": "Sonde de température à caractéristique linéaire : 0 °C → 0 V, 40 °C → 10 V"
+      },
+      "f": {
+        "de": "Wie groß ist die Empfindlichkeit, und welche Spannung liegt bei 22 °C an?",
+        "fr": "Quelle est la sensibilité, et quelle tension trouve-t-on à 22 °C ?"
+      },
+      "a": [
+        {
+          "de": "0,25 V/K; 5,5 V",
+          "fr": "0,25 V/K ; 5,5 V"
+        },
+        {
+          "de": "4 V/K; 88 V",
+          "fr": "4 V/K ; 88 V"
+        },
+        {
+          "de": "0,25 V/K; 2,2 V",
+          "fr": "0,25 V/K ; 2,2 V"
+        },
+        {
+          "de": "0,4 V/K; 8,8 V",
+          "fr": "0,4 V/K ; 8,8 V"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Empfindlichkeit = 10 V / 40 K = 0,25 V/K; U = 0,25 V/K · 22 K = 5,5 V.",
+        "fr": "Sensibilité = 10 V / 40 K = 0,25 V/K ; U = 0,25 V/K · 22 K = 5,5 V."
+      }
+    },
+    {
+      "id": "sig-033",
+      "stufe": 2,
+      "f": {
+        "de": "Was gibt die Empfindlichkeit eines Sensors an?",
+        "fr": "Qu'indique la sensibilité d'un capteur ?"
+      },
+      "a": [
+        {
+          "de": "Die Änderung des Ausgangssignals je Änderung der Messgröße (Steigung der Kennlinie)",
+          "fr": "La variation du signal de sortie par variation de la grandeur mesurée (pente de la caractéristique)"
+        },
+        {
+          "de": "Den kleinsten und größten messbaren Wert",
+          "fr": "La plus petite et la plus grande valeur mesurable"
+        },
+        {
+          "de": "Wie schnell der Sensor reagiert",
+          "fr": "La rapidité de réaction du capteur"
+        },
+        {
+          "de": "Den Wert des Ausgangssignals am Messbereichsanfang",
+          "fr": "La valeur du signal de sortie en début de plage de mesure"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die Empfindlichkeit ist die Steigung der Kennlinie, z. B. 0,25 V/K. Der Messbereich ist eine andere Kenngröße.",
+        "fr": "La sensibilité est la pente de la caractéristique, p. ex. 0,25 V/K. La plage de mesure est une autre caractéristique."
+      }
+    },
+    {
+      "id": "sig-034",
+      "stufe": 2,
+      "daten": {
+        "de": "4–20-mA-Eingang nach NAMUR NE 43",
+        "fr": "Entrée 4–20 mA selon NAMUR NE 43"
+      },
+      "f": {
+        "de": "Welche Messwerte zeigen einen Fehler an? Mehrere Antworten sind richtig.",
+        "fr": "Quelles valeurs mesurées signalent un défaut ? Plusieurs réponses sont correctes."
+      },
+      "a": [
+        "2,1 mA",
+        "21,8 mA",
+        "4,0 mA",
+        "19,9 mA"
+      ],
+      "r": [
+        0,
+        1
+      ],
+      "e": {
+        "de": "Nach NE 43 gelten Ströme unter 3,6 mA (z. B. Drahtbruch) und über 21 mA (z. B. Kurzschluss) als Fehler. 4,0 mA und 19,9 mA sind gültige Messwerte.",
+        "fr": "Selon NE 43, les courants inférieurs à 3,6 mA (p. ex. rupture de fil) et supérieurs à 21 mA (p. ex. court-circuit) sont considérés comme un défaut. 4,0 mA et 19,9 mA sont des valeurs mesurées valides."
+      }
+    },
+    {
+      "id": "sig-035",
+      "stufe": 2,
+      "daten": {
+        "de": "Ein Fühler mit 0–20 mA liefert 0 mA, ein Fühler mit 4–20 mA ebenfalls 0 mA.",
+        "fr": "Une sonde 0–20 mA délivre 0 mA, une sonde 4–20 mA également 0 mA."
+      },
+      "f": {
+        "de": "Was lässt sich daraus schließen?",
+        "fr": "Que peut-on en conclure ?"
+      },
+      "a": [
+        {
+          "de": "Beim 4–20-mA-Fühler liegt sicher ein Fehler vor; beim 0–20-mA-Fühler kann es auch ein gültiger Messwert am Bereichsanfang sein.",
+          "fr": "Avec la sonde 4–20 mA, il y a assurément un défaut ; avec la sonde 0–20 mA, cela peut aussi être une valeur mesurée valide en début de plage."
+        },
+        {
+          "de": "Beide Fühler messen den Bereichsanfang.",
+          "fr": "Les deux sondes mesurent le début de plage."
+        },
+        {
+          "de": "Beide Fühler sind sicher defekt.",
+          "fr": "Les deux sondes sont assurément défectueuses."
+        },
+        {
+          "de": "Beim 0–20-mA-Fühler liegt sicher ein Drahtbruch vor, der andere misst den Anfang.",
+          "fr": "Avec la sonde 0–20 mA, il y a assurément une rupture de fil ; l'autre mesure le début de plage."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Bei 0–20 mA bedeutet 0 mA auch Bereichsanfang, ein Drahtbruch ist nicht erkennbar. Bei 4–20 mA ist 0 mA unterhalb von 3,6 mA und damit ein Fehler.",
+        "fr": "Avec 0–20 mA, 0 mA signifie aussi début de plage, une rupture de fil n'est pas détectable. Avec 4–20 mA, 0 mA est inférieur à 3,6 mA et constitue donc un défaut."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1594 @@
+{
+  "id": "bus",
+  "feld": "bus",
+  "titel": {
+    "de": "Bussysteme",
+    "fr": "Systèmes de bus"
+  },
+  "kurz": {
+    "de": "Grundbegriffe, Buszugriff und Adressierung, KNX, DALI, Modbus, M-Bus, BACnet, Funkstandards, Industriebusse, PLC und Gateways.",
+    "fr": "Notions de base, accès au bus et adressage, KNX, DALI, Modbus, M-Bus, BACnet, normes radio, bus industriels, API et passerelles."
+  },
+  "fragen": [
+    {
+      "id": "bus-001",
+      "stufe": 1,
+      "f": {
+        "de": "Was ist ein Bus in der Gebäudeautomation?",
+        "fr": "Qu'est-ce qu'un bus dans l'automatisation du bâtiment ?"
+      },
+      "a": [
+        {
+          "de": "Eine gemeinsame Leitung, über die viele Teilnehmer Daten austauschen",
+          "fr": "Une ligne commune sur laquelle de nombreux participants échangent des données"
+        },
+        {
+          "de": "Eine Energieleitung mit 230 V für alle Verbraucher",
+          "fr": "Une ligne d'énergie 230 V pour tous les consommateurs"
+        },
+        {
+          "de": "Ein einzelnes Kabel zwischen genau zwei Geräten",
+          "fr": "Un seul câble entre exactement deux appareils"
+        },
+        {
+          "de": "Ein Verteilerschrank",
+          "fr": "Une armoire de répartition"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Alle Teilnehmer teilen sich ein Übertragungsmedium; Regeln legen fest, wer wann sendet.",
+        "fr": "Tous les participants partagent un même support de transmission ; des règles déterminent qui émet quand."
+      }
+    },
+    {
+      "id": "bus-002",
+      "stufe": 2,
+      "f": {
+        "de": "Was unterscheidet Protokoll und Interface?",
+        "fr": "Quelle est la différence entre un protocole et une interface ?"
+      },
+      "a": [
+        {
+          "de": "Das Protokoll legt die Regeln der Verständigung fest, das Interface ist die Schnittstelle, über die ein Gerät angeschlossen wird.",
+          "fr": "Le protocole définit les règles de communication, l'interface est le point de raccordement par lequel un appareil est connecté."
+        },
+        {
+          "de": "Beides bezeichnet dasselbe Kabel.",
+          "fr": "Les deux désignent le même câble."
+        },
+        {
+          "de": "Das Interface legt die Regeln fest, das Protokoll ist der Stecker.",
+          "fr": "L'interface définit les règles, le protocole est la prise."
+        },
+        {
+          "de": "Das Protokoll ist nur die Datenrate.",
+          "fr": "Le protocole n'est que le débit."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Das Protokoll ist die gemeinsame Sprache, das Interface der Anschlusspunkt – z. B. ein USB-KNX-Interface für die ETS.",
+        "fr": "Le protocole est le langage commun, l'interface est le point de connexion – p. ex. une interface USB-KNX pour l'ETS."
+      }
+    },
+    {
+      "id": "bus-003",
+      "stufe": 2,
+      "f": {
+        "de": "Welches Zugriffsverfahren nutzt KNX TP?",
+        "fr": "Quel mécanisme d'accès utilise KNX TP ?"
+      },
+      "a": [
+        "CSMA/CD",
+        "CSMA/CA",
+        {
+          "de": "Token-Passing",
+          "fr": "Passage de jeton"
+        },
+        {
+          "de": "Master/Slave",
+          "fr": "Maître/esclave"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "KNX hört vor dem Senden und löst Kollisionen ohne Datenverlust: Das Telegramm mit höherer Priorität setzt sich durch (Collision Avoidance).",
+        "fr": "KNX écoute avant d'émettre et gère les collisions sans perte de données : le télégramme de priorité supérieure l'emporte (Collision Avoidance)."
+      }
+    },
+    {
+      "id": "bus-004",
+      "stufe": 2,
+      "f": {
+        "de": "Wie funktioniert CSMA/CD im klassischen Ethernet?",
+        "fr": "Comment fonctionne CSMA/CD dans l'Ethernet classique ?"
+      },
+      "a": [
+        {
+          "de": "Ein Master fragt alle Teilnehmer der Reihe nach ab.",
+          "fr": "Un maître interroge tous les participants à tour de rôle."
+        },
+        {
+          "de": "Teilnehmer hören vor dem Senden; erkennen sie eine Kollision, brechen sie ab und senden nach zufälliger Wartezeit erneut.",
+          "fr": "Les participants écoutent avant d'émettre ; s'ils détectent une collision, ils interrompent l'émission et émettent à nouveau après un temps d'attente aléatoire."
+        },
+        {
+          "de": "Ein Token wandert reihum.",
+          "fr": "Un jeton circule de participant en participant."
+        },
+        {
+          "de": "Jeder Teilnehmer hat ein festes Zeitfenster.",
+          "fr": "Chaque participant dispose d'une fenêtre de temps fixe."
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Collision Detection: Die Kollision wird erkannt und beide Sender wiederholen. Heutiges Switch-Ethernet mit Vollduplex braucht das kaum noch.",
+        "fr": "Collision Detection : la collision est détectée et les deux émetteurs répètent l'émission. L'Ethernet commuté actuel en full-duplex n'en a pratiquement plus besoin."
+      }
+    },
+    {
+      "id": "bus-005",
+      "stufe": 1,
+      "f": {
+        "de": "Was kennzeichnet das Master/Slave-Verfahren?",
+        "fr": "Qu'est-ce qui caractérise la méthode maître/esclave ?"
+      },
+      "a": [
+        {
+          "de": "Jeder darf jederzeit senden.",
+          "fr": "Chacun peut émettre à tout moment."
+        },
+        {
+          "de": "Nur der Master fragt an; Slaves antworten nur auf Anfrage.",
+          "fr": "Seul le maître interroge ; les esclaves ne répondent que sur demande."
+        },
+        {
+          "de": "Die Sendeberechtigung wandert reihum.",
+          "fr": "L'autorisation d'émission tourne de participant en participant."
+        },
+        {
+          "de": "Alle Teilnehmer sind gleichberechtigt.",
+          "fr": "Tous les participants sont à égalité de droits."
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Beispiele: Modbus RTU und M-Bus. Es gibt keine Kollisionen, aber der Master ist ein Einzelfehlerpunkt.",
+        "fr": "Exemples : Modbus RTU et M-Bus. Il n'y a pas de collisions, mais le maître constitue un point de défaillance unique."
+      }
+    },
+    {
+      "id": "bus-006",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Busse arbeiten mit Token-Passing?",
+        "fr": "Quels bus fonctionnent avec le jeton (Token-Passing) ?"
+      },
+      "a": [
+        {
+          "de": "BACnet MS/TP und PROFIBUS (zwischen den Mastern)",
+          "fr": "BACnet MS/TP et PROFIBUS (entre les maîtres)"
+        },
+        {
+          "de": "KNX TP und EnOcean",
+          "fr": "KNX TP et EnOcean"
+        },
+        "DALI und SMI",
+        "1-Wire und IO-Link"
+      ],
+      "r": 0,
+      "e": {
+        "de": "Nur wer das Token hält, darf senden; danach gibt er es weiter.",
+        "fr": "Seul celui qui détient le jeton peut émettre ; ensuite il le transmet au suivant."
+      }
+    },
+    {
+      "id": "bus-007",
+      "stufe": 1,
+      "f": {
+        "de": "Wie ist die physikalische Adresse eines KNX-Geräts aufgebaut?",
+        "fr": "Comment est structurée l'adresse physique d'un appareil KNX ?"
+      },
+      "a": [
+        {
+          "de": "Bereich.Linie.Teilnehmer, z. B. 1.2.5",
+          "fr": "Zone.Ligne.Participant, p. ex. 1.2.5"
+        },
+        {
+          "de": "Hauptgruppe/Mittelgruppe/Untergruppe, z. B. 1/2/5",
+          "fr": "Groupe principal/groupe moyen/sous-groupe, p. ex. 1/2/5"
+        },
+        {
+          "de": "Vier Zahlen wie eine IP-Adresse",
+          "fr": "Quatre nombres comme une adresse IP"
+        },
+        {
+          "de": "Sechs Hexadezimal-Paare",
+          "fr": "Six paires hexadécimales"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die physikalische Adresse mit Punkten beschreibt den Einbauort in der Topologie; sie wird einmalig mit der ETS vergeben.",
+        "fr": "L'adresse physique avec des points décrit l'emplacement dans la topologie ; elle est attribuée une seule fois avec l'ETS."
+      }
+    },
+    {
+      "id": "bus-008",
+      "stufe": 2,
+      "f": {
+        "de": "Wozu dienen KNX-Gruppenadressen?",
+        "fr": "À quoi servent les adresses de groupe KNX ?"
+      },
+      "a": [
+        {
+          "de": "Sie identifizieren den Einbauort eines Geräts.",
+          "fr": "Elles identifient le lieu d'installation d'un appareil."
+        },
+        {
+          "de": "Sie verbinden Funktionen: Ein Sensor sendet auf eine Gruppe, alle Aktoren dieser Gruppe reagieren.",
+          "fr": "Elles relient des fonctions : un capteur émet vers un groupe, tous les actionneurs de ce groupe réagissent."
+        },
+        {
+          "de": "Sie ersetzen die IP-Adresse.",
+          "fr": "Elles remplacent l'adresse IP."
+        },
+        {
+          "de": "Sie legen die Busspannung fest.",
+          "fr": "Elles fixent la tension du bus."
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Die Gruppenadresse (mit Schrägstrichen, z. B. 1/2/25) beschreibt die Funktion, z. B. „Licht Wohnen schalten“.",
+        "fr": "L'adresse de groupe (avec barres obliques, p. ex. 1/2/25) décrit la fonction, p. ex. « Commutation éclairage salon »."
+      }
+    },
+    {
+      "id": "bus-009",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Angabe ist eine Gruppenadresse in der 3-Ebenen-Darstellung?",
+        "fr": "Quelle indication constitue une adresse de groupe dans la représentation à 3 niveaux ?"
+      },
+      "a": [
+        "1.1.12",
+        "2/3/15",
+        "2/15",
+        "192.168.1.15"
+      ],
+      "r": 1,
+      "e": {
+        "de": "Drei Zahlen mit Schrägstrich: Hauptgruppe/Mittelgruppe/Untergruppe. 2/15 ist zweistufig, 1.1.12 eine physikalische Adresse.",
+        "fr": "Trois nombres séparés par des barres obliques : groupe principal/groupe moyen/sous-groupe. 2/15 est à deux niveaux, 1.1.12 est une adresse physique."
+      }
+    },
+    {
+      "id": "bus-010",
+      "stufe": 3,
+      "f": {
+        "de": "Ein Taster schaltet zwei Leuchten verschiedener Aktoren gemeinsam. Wie wird das in KNX gelöst?",
+        "fr": "Un bouton-poussoir commande ensemble deux luminaires raccordés à des actionneurs différents. Comment réalise-t-on cela en KNX ?"
+      },
+      "a": [
+        {
+          "de": "Beide Aktorkanäle bekommen dieselbe physikalische Adresse.",
+          "fr": "Les deux canaux d'actionneur reçoivent la même adresse physique."
+        },
+        {
+          "de": "Taster und beide Aktorkanäle werden mit derselben Gruppenadresse verknüpft.",
+          "fr": "Le bouton-poussoir et les deux canaux d'actionneur sont reliés à la même adresse de groupe."
+        },
+        {
+          "de": "Der Taster wird parallel an beide Aktoren verdrahtet.",
+          "fr": "Le bouton-poussoir est câblé en parallèle aux deux actionneurs."
+        },
+        {
+          "de": "Es braucht für jede Leuchte einen eigenen Taster.",
+          "fr": "Il faut un bouton-poussoir propre pour chaque luminaire."
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Physikalische Adressen müssen eindeutig sein; gemeinsames Schalten entsteht durch die gemeinsame Gruppenadresse.",
+        "fr": "Les adresses physiques doivent être uniques ; la commutation commune est réalisée par l'adresse de groupe commune."
+      }
+    },
+    {
+      "id": "bus-011",
+      "stufe": 2,
+      "f": {
+        "de": "Was kennzeichnet den Manchester-Code?",
+        "fr": "Qu'est-ce qui caractérise le code de Manchester ?"
+      },
+      "a": [
+        {
+          "de": "In jeder Bitmitte liegt ein Pegelwechsel; die Richtung der Flanke bestimmt 0 oder 1.",
+          "fr": "Au milieu de chaque bit se produit un changement de niveau ; le sens du front détermine 0 ou 1."
+        },
+        {
+          "de": "Eine 1 ist hoher Pegel, eine 0 niedriger Pegel, ohne Flanken.",
+          "fr": "Un 1 est un niveau haut, un 0 un niveau bas, sans fronts."
+        },
+        {
+          "de": "Jedes Bit wird zweimal gesendet.",
+          "fr": "Chaque bit est envoyé deux fois."
+        },
+        {
+          "de": "Er überträgt nur Buchstaben.",
+          "fr": "Il ne transmet que des lettres."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Durch die Flanke in jeder Bitmitte kann der Empfänger den Takt aus dem Signal gewinnen; DALI arbeitet z. B. mit Manchester-Codierung.",
+        "fr": "Grâce au front au milieu de chaque bit, le récepteur peut extraire l'horloge du signal ; DALI travaille par ex. avec un codage Manchester."
+      }
+    },
+    {
+      "id": "bus-012",
+      "stufe": 1,
+      "f": {
+        "de": "Mit welcher Datenrate arbeitet KNX TP?",
+        "fr": "Avec quel débit KNX TP fonctionne-t-il ?"
+      },
+      "a": [
+        "1200 bit/s",
+        "9600 bit/s",
+        "100 Mbit/s",
+        {
+          "de": "250 kbit/s",
+          "fr": "250 kbit/s"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "KNX TP überträgt 9600 bit/s; ein Telegramm mit Quittung dauert rund 20 ms. 1200 bit/s hat DALI.",
+        "fr": "KNX TP transmet à 9600 bit/s ; un télégramme avec acquittement dure environ 20 ms. DALI a un débit de 1200 bit/s."
+      }
+    },
+    {
+      "id": "bus-013",
+      "stufe": 1,
+      "f": {
+        "de": "Mit welcher Spannung wird eine KNX-TP-Linie versorgt?",
+        "fr": "Avec quelle tension une ligne KNX TP est-elle alimentée ?"
+      },
+      "a": [
+        "230 V AC",
+        "29 V DC (SELV)",
+        "16 V AC",
+        {
+          "de": "12 V DC über Batterie",
+          "fr": "12 V CC par batterie"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Die KNX-Spannungsversorgung mit Drossel liefert 29 V Gleichspannung; Daten und Energie laufen über dasselbe Aderpaar.",
+        "fr": "L'alimentation KNX avec bobine de self fournit 29 V en courant continu ; données et énergie circulent sur la même paire de conducteurs."
+      }
+    },
+    {
+      "id": "bus-014",
+      "stufe": 2,
+      "f": {
+        "de": "Wie viele Teilnehmer darf ein KNX-TP-Liniensegment höchstens haben?",
+        "fr": "Combien de participants au maximum peut comporter un segment de ligne KNX TP ?"
+      },
+      "a": [
+        "32",
+        "64",
+        "128",
+        "250"
+      ],
+      "r": 1,
+      "e": {
+        "de": "Ein Liniensegment trägt bis zu 64 Teilnehmer; mit Linienverstärkern lässt sich eine Linie erweitern.",
+        "fr": "Un segment de ligne supporte jusqu'à 64 participants ; avec des amplificateurs de ligne, on peut étendre une ligne."
+      }
+    },
+    {
+      "id": "bus-015",
+      "stufe": 1,
+      "f": {
+        "de": "Welche Leitungslängen gelten in einem KNX-TP-Liniensegment?",
+        "fr": "Quelles longueurs de ligne sont admises dans un segment de ligne KNX TP ?"
+      },
+      "a": [
+        {
+          "de": "Gesamtlänge 1000 m, Spannungsversorgung bis Teilnehmer 350 m, Teilnehmer bis Teilnehmer 700 m",
+          "fr": "Longueur totale 1000 m, alimentation jusqu'au participant 350 m, participant à participant 700 m"
+        },
+        {
+          "de": "Gesamtlänge 700 m, Versorgung bis Teilnehmer 1000 m, Teilnehmer bis Teilnehmer 350 m",
+          "fr": "Longueur totale 700 m, alimentation jusqu'au participant 1000 m, participant à participant 350 m"
+        },
+        {
+          "de": "Gesamtlänge 100 m wie bei Ethernet",
+          "fr": "Longueur totale 100 m comme pour Ethernet"
+        },
+        {
+          "de": "Gesamtlänge 300 m wie bei DALI",
+          "fr": "Longueur totale 300 m comme pour DALI"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die Grenzen folgen aus Spannungsfall und Signallaufzeit: 1000 m gesamt, 350 m ab Versorgung, 700 m zwischen zwei Teilnehmern.",
+        "fr": "Les limites découlent de la chute de tension et du temps de propagation du signal : 1000 m au total, 350 m depuis l'alimentation, 700 m entre deux participants."
+      }
+    },
+    {
+      "id": "bus-016",
+      "stufe": 2,
+      "f": {
+        "de": "Wozu dient ein Linienkoppler in KNX?",
+        "fr": "À quoi sert un coupleur de ligne dans KNX ?"
+      },
+      "a": [
+        {
+          "de": "Er verbindet eine Linie mit der Hauptlinie, trennt sie galvanisch und filtert Telegramme nach Gruppenadressen.",
+          "fr": "Il relie une ligne à la ligne principale, la sépare galvaniquement et filtre les télégrammes selon les adresses de groupe."
+        },
+        {
+          "de": "Er versorgt die Linie mit 230 V.",
+          "fr": "Il alimente la ligne en 230 V."
+        },
+        {
+          "de": "Er wandelt KNX in DALI.",
+          "fr": "Il convertit KNX en DALI."
+        },
+        {
+          "de": "Er ersetzt die Spannungsversorgung.",
+          "fr": "Il remplace l'alimentation de tension."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Mit der Filtertabelle lässt der Koppler nur Telegramme durch, die außerhalb der Linie gebraucht werden; das senkt die Buslast.",
+        "fr": "Grâce à la table de filtrage, le coupleur ne laisse passer que les télégrammes nécessaires en dehors de la ligne ; cela réduit la charge du bus."
+      }
+    },
+    {
+      "id": "bus-017",
+      "stufe": 1,
+      "f": {
+        "de": "Mit welcher Software werden KNX-Anlagen geplant und programmiert?",
+        "fr": "Avec quel logiciel planifie-t-on et programme-t-on les installations KNX ?"
+      },
+      "a": [
+        "ETS",
+        {
+          "de": "LOGO! Soft Comfort",
+          "fr": "LOGO! Soft Comfort"
+        },
+        {
+          "de": "TIA Portal",
+          "fr": "TIA Portal"
+        },
+        {
+          "de": "Ein Webbrowser ohne Zusatzsoftware",
+          "fr": "Un navigateur web sans logiciel supplémentaire"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die ETS (Engineering Tool Software) ist das herstellerübergreifende Werkzeug für KNX.",
+        "fr": "L'ETS (Engineering Tool Software) est l'outil indépendant des fabricants pour KNX."
+      }
+    },
+    {
+      "id": "bus-018",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Übertragungsmedien kennt KNX? Mehrere Antworten sind richtig.",
+        "fr": "Quels supports de transmission KNX utilise-t-il ? Plusieurs réponses sont correctes."
+      },
+      "a": [
+        {
+          "de": "TP (Twisted Pair)",
+          "fr": "TP (paire torsadée)"
+        },
+        "RF (Funk)",
+        {
+          "de": "IP (Ethernet)",
+          "fr": "IP (Ethernet)"
+        },
+        "DMX"
+      ],
+      "r": [
+        0,
+        1,
+        2
+      ],
+      "e": {
+        "de": "KNX läuft über verdrillte Busleitung, Funk (868 MHz) und IP; DMX ist ein eigenes Protokoll für Bühnenlicht.",
+        "fr": "KNX fonctionne sur câble de bus à paire torsadée, par radio (868 MHz) et sur IP ; DMX est un protocole distinct pour l'éclairage scénique."
+      }
+    },
+    {
+      "id": "bus-019",
+      "stufe": 1,
+      "f": {
+        "de": "Wie viele Betriebsgeräte können an einer DALI-Linie adressiert werden?",
+        "fr": "Combien d'appareils de commande peuvent être adressés sur une ligne DALI ?"
+      },
+      "a": [
+        "16",
+        "32",
+        "64",
+        "255"
+      ],
+      "r": 2,
+      "e": {
+        "de": "DALI vergibt bis zu 64 Kurzadressen je Linie; dazu kommen 16 Gruppen und 16 Szenen.",
+        "fr": "DALI attribue jusqu'à 64 adresses courtes par ligne ; s'y ajoutent 16 groupes et 16 scènes."
+      }
+    },
+    {
+      "id": "bus-020",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Kennwerte gehören zu DALI?",
+        "fr": "Quelles caractéristiques appartiennent à DALI ?"
+      },
+      "a": [
+        {
+          "de": "1200 bit/s, bis 300 m Leitungslänge, 16 Gruppen, 16 Szenen",
+          "fr": "1200 bit/s, jusqu'à 300 m de longueur de ligne, 16 groupes, 16 scènes"
+        },
+        {
+          "de": "9600 bit/s, 1000 m, 64 Gruppen, 8 Szenen",
+          "fr": "9600 bit/s, 1000 m, 64 groupes, 8 scènes"
+        },
+        {
+          "de": "100 Mbit/s, 100 m, 4 Gruppen",
+          "fr": "100 Mbit/s, 100 m, 4 groupes"
+        },
+        {
+          "de": "250 kbit/s, 30 m, keine Gruppen",
+          "fr": "250 kbit/s, 30 m, pas de groupes"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "DALI ist langsam, aber für Licht völlig ausreichend; die Leitungslänge ist durch den Spannungsfall auf 300 m begrenzt.",
+        "fr": "DALI est lent, mais totalement suffisant pour l'éclairage ; la longueur de ligne est limitée à 300 m par la chute de tension."
+      }
+    },
+    {
+      "id": "bus-021",
+      "stufe": 2,
+      "f": {
+        "de": "Was ist bei der Installation der DALI-Steuerleitung besonders praktisch?",
+        "fr": "Qu'est-ce qui est particulièrement pratique lors de l'installation de la ligne de commande DALI ?"
+      },
+      "a": [
+        {
+          "de": "Sie ist polaritätsunabhängig und darf mit den Netzadern in einer Mantelleitung geführt werden (z. B. 5-adrig).",
+          "fr": "Elle est indépendante de la polarité et peut être posée avec les conducteurs du réseau dans un même câble (p. ex. câble à 5 conducteurs)."
+        },
+        {
+          "de": "Sie muss immer als Glasfaser verlegt werden.",
+          "fr": "Elle doit toujours être réalisée en fibre optique."
+        },
+        {
+          "de": "Sie braucht an beiden Enden 120-Ω-Widerstände.",
+          "fr": "Elle nécessite des résistances de 120 Ω aux deux extrémités."
+        },
+        {
+          "de": "Sie muss in Ringform verlegt werden.",
+          "fr": "Elle doit être posée en boucle."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die beiden DALI-Adern sind vertauschbar; sie sind basisisoliert und dürfen deshalb mit L, N und PE in einer Leitung laufen, gelten aber nicht als SELV.",
+        "fr": "Les deux conducteurs DALI sont interchangeables ; ils ont une isolation principale et peuvent donc passer dans un même câble avec L, N et PE, mais ne sont pas considérés comme TBTS (SELV)."
+      }
+    },
+    {
+      "id": "bus-022",
+      "stufe": 2,
+      "f": {
+        "de": "Was bringen DALI-2 und D4i gegenüber dem ersten DALI?",
+        "fr": "Qu'apportent DALI-2 et D4i par rapport au premier DALI ?"
+      },
+      "a": [
+        {
+          "de": "DALI-2 normt auch Steuergeräte wie Taster und Sensoren und prüft die Austauschbarkeit; D4i ergänzt Leuchten- und Energiedaten für die Leuchte.",
+          "fr": "DALI-2 normalise aussi les appareils de commande tels que boutons-poussoirs et capteurs et vérifie l'interchangeabilité ; D4i ajoute des données de luminaire et d'énergie propres au luminaire."
+        },
+        {
+          "de": "Beide verdoppeln die Zahl der Adressen auf 128.",
+          "fr": "Les deux doublent le nombre d'adresses à 128."
+        },
+        {
+          "de": "Beide ersetzen die Leitung durch WLAN.",
+          "fr": "Les deux remplacent la ligne par le WLAN."
+        },
+        {
+          "de": "Beide sind nur neue Namen ohne Änderungen.",
+          "fr": "Les deux sont de simples noms nouveaux sans modification."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "DALI-2 macht Geräte verschiedener Hersteller besser kombinierbar; D4i liefert z. B. Betriebsstunden und Energieverbrauch der Leuchte.",
+        "fr": "DALI-2 facilite la combinaison d'appareils de fabricants différents ; D4i fournit p. ex. les heures de fonctionnement et la consommation d'énergie du luminaire."
+      }
+    },
+    {
+      "id": "bus-023",
+      "stufe": 1,
+      "f": {
+        "de": "Auf welcher Schnittstelle arbeitet Modbus RTU?",
+        "fr": "Sur quelle interface Modbus RTU travaille-t-il ?"
+      },
+      "a": [
+        "RS-485",
+        {
+          "de": "Ethernet",
+          "fr": "Ethernet"
+        },
+        "USB",
+        {
+          "de": "Glasfaser",
+          "fr": "Fibre optique"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Modbus RTU nutzt die symmetrische Zweidraht-Schnittstelle RS-485; Modbus TCP läuft über Ethernet.",
+        "fr": "Modbus RTU utilise l'interface symétrique deux fils RS-485 ; Modbus TCP fonctionne sur Ethernet."
+      }
+    },
+    {
+      "id": "bus-024",
+      "stufe": 2,
+      "f": {
+        "de": "Wie viele Slave-Adressen stehen bei Modbus zur Verfügung?",
+        "fr": "Combien d'adresses esclave sont disponibles avec Modbus ?"
+      },
+      "a": [
+        "64",
+        "127",
+        "247",
+        "250"
+      ],
+      "r": 2,
+      "e": {
+        "de": "Adressen 1 bis 247 sind für Slaves vorgesehen; 0 ist Broadcast. Elektrisch begrenzt die RS-485-Last die Zahl je Segment zusätzlich.",
+        "fr": "Les adresses 1 à 247 sont réservées aux esclaves ; 0 est le broadcast. Électriquement, la charge RS-485 limite en plus le nombre d'esclaves par segment."
+      }
+    },
+    {
+      "id": "bus-025",
+      "stufe": 3,
+      "f": {
+        "de": "Eine Modbus-RTU-Leitung zu fünf Zählern liefert sporadisch Fehler. Was ist zuerst zu prüfen?",
+        "fr": "Une ligne Modbus RTU vers cinq compteurs présente des erreurs sporadiques. Que faut-il vérifier en premier ?"
+      },
+      "a": [
+        {
+          "de": "Abschlusswiderstände von 120 Ω an beiden Enden der Linie und Linientopologie ohne lange Stichleitungen",
+          "fr": "Terminaisons de 120 Ω aux deux extrémités de la ligne et topologie de ligne sans longues dérivations"
+        },
+        {
+          "de": "Ob die Zähler eine IP-Adresse haben",
+          "fr": "Si les compteurs ont une adresse IP"
+        },
+        {
+          "de": "Ob die Leitung grün ist",
+          "fr": "Si la ligne est verte"
+        },
+        {
+          "de": "Ob DHCP aktiviert ist",
+          "fr": "Si DHCP est activé"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "RS-485 braucht eine Linie mit Abschluss an beiden Enden; fehlende Abschlüsse und Stichleitungen erzeugen Reflexionen.",
+        "fr": "RS-485 exige une topologie en ligne avec terminaison aux deux extrémités ; les terminaisons manquantes et les dérivations engendrent des réflexions."
+      }
+    },
+    {
+      "id": "bus-026",
+      "stufe": 2,
+      "f": {
+        "de": "Wodurch unterscheidet sich Modbus TCP von Modbus RTU?",
+        "fr": "Qu'est-ce qui distingue Modbus TCP de Modbus RTU ?"
+      },
+      "a": [
+        {
+          "de": "Modbus TCP verpackt dieselben Modbus-Daten in TCP/IP über Ethernet (Port 502), Modbus RTU überträgt sie seriell über RS-485.",
+          "fr": "Modbus TCP encapsule les mêmes données Modbus dans TCP/IP sur Ethernet (port 502), Modbus RTU les transmet en série sur RS-485."
+        },
+        {
+          "de": "Modbus TCP ist ein Funkstandard, Modbus RTU ein Kabelstandard.",
+          "fr": "Modbus TCP est une norme radio, Modbus RTU une norme filaire."
+        },
+        {
+          "de": "Beide nutzen RS-485; Modbus TCP erlaubt nur mehr Adressen.",
+          "fr": "Les deux utilisent RS-485 ; Modbus TCP permet seulement davantage d'adresses."
+        },
+        {
+          "de": "Modbus RTU nutzt Glasfaser und ist deshalb schneller.",
+          "fr": "Modbus RTU utilise la fibre optique et est donc plus rapide."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Funktionscodes und Register bleiben gleich, nur der Transport ändert sich: RTU sichert jedes Telegramm mit einer CRC auf der seriellen Leitung, Modbus TCP überlässt die Sicherung TCP. Ein Gateway verbindet beide Welten.",
+        "fr": "Les codes de fonction et les registres restent identiques, seul le transport change : RTU protège chaque trame par un CRC sur la ligne série, Modbus TCP confie cette protection à TCP. Une passerelle relie les deux mondes."
+      }
+    },
+    {
+      "id": "bus-027",
+      "stufe": 1,
+      "f": {
+        "de": "Wofür wird der M-Bus vor allem eingesetzt?",
+        "fr": "À quoi sert principalement le M-Bus ?"
+      },
+      "a": [
+        {
+          "de": "Jalousieantriebe",
+          "fr": "Motorisations de stores à lamelles"
+        },
+        {
+          "de": "Auslesen von Zählern (Wärme, Wasser, Gas, Strom)",
+          "fr": "Lecture de compteurs (chaleur, eau, gaz, électricité)"
+        },
+        {
+          "de": "Bühnenbeleuchtung",
+          "fr": "Éclairage de scène"
+        },
+        {
+          "de": "Brandmelder",
+          "fr": "Détecteurs d'incendie"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Der Meter-Bus (EN 13757) liest Verbrauchszähler aus, z. B. für die Heizkostenabrechnung.",
+        "fr": "Le M-Bus (EN 13757) lit les compteurs de consommation, p. ex. pour la répartition des charges de chauffage."
+      }
+    },
+    {
+      "id": "bus-028",
+      "stufe": 2,
+      "f": {
+        "de": "Was trifft auf den M-Bus zu?",
+        "fr": "Qu'est-ce qui est vrai pour le M-Bus ?"
+      },
+      "a": [
+        {
+          "de": "Bis zu 250 Zähler je Segment, Master/Slave, wireless M-Bus funkt im 868-MHz-Band",
+          "fr": "Jusqu'à 250 compteurs par segment, maître/esclave, le M-Bus radio (wireless M-Bus) fonctionne dans la bande 868 MHz"
+        },
+        {
+          "de": "Bis zu 64 Zähler, CSMA/CA, Funk im 2,4-GHz-Band",
+          "fr": "Jusqu'à 64 compteurs, CSMA/CA, radio dans la bande 2,4 GHz"
+        },
+        {
+          "de": "Nur ein Zähler je Leitung",
+          "fr": "Un seul compteur par ligne"
+        },
+        {
+          "de": "Ausschließlich über Glasfaser",
+          "fr": "Exclusivement via fibre optique"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der Master versorgt den Bus und fragt die Zähler ab; per Funk (wireless M-Bus) lassen sich Zähler an schwer zugänglichen Stellen erreichen.",
+        "fr": "Le maître alimente le bus et interroge les compteurs ; par radio (wireless M-Bus), on peut atteindre des compteurs placés dans des endroits difficilement accessibles."
+      }
+    },
+    {
+      "id": "bus-029",
+      "stufe": 2,
+      "f": {
+        "de": "Wodurch zeichnet sich BACnet aus?",
+        "fr": "Qu'est-ce qui caractérise BACnet ?"
+      },
+      "a": [
+        {
+          "de": "Ein objektorientiertes Protokoll für die Automations- und Managementebene; Daten sind Objekte mit Eigenschaften, z. B. Analog Input mit Present Value",
+          "fr": "Un protocole orienté objet pour le niveau automatisation et le niveau gestion ; les données sont des objets avec des propriétés, p. ex. Analog Input avec Present Value"
+        },
+        {
+          "de": "Ein Funkprotokoll für Batterietaster",
+          "fr": "Un protocole radio pour boutons-poussoir sur pile"
+        },
+        {
+          "de": "Ein Bus nur für Leuchten",
+          "fr": "Un bus réservé aux luminaires"
+        },
+        {
+          "de": "Ein reines Zählerprotokoll",
+          "fr": "Un protocole destiné uniquement aux compteurs"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "BACnet (EN ISO 16484-5) verbindet DDC-Stationen verschiedener Hersteller mit der GLT.",
+        "fr": "BACnet (EN ISO 16484-5) relie des stations DDC de différents fabricants à la GTC."
+      }
+    },
+    {
+      "id": "bus-030",
+      "stufe": 2,
+      "f": {
+        "de": "Was ist der Unterschied zwischen BACnet/IP und BACnet MS/TP?",
+        "fr": "Quelle est la différence entre BACnet/IP et BACnet MS/TP ?"
+      },
+      "a": [
+        {
+          "de": "BACnet/IP läuft über UDP/IP im Ethernet, MS/TP über RS-485 mit Master-Slave/Token-Passing auf der Feldebene.",
+          "fr": "BACnet/IP fonctionne sur UDP/IP dans l'Ethernet, MS/TP sur RS-485 avec maître-esclave/passage de jeton au niveau terrain."
+        },
+        {
+          "de": "BACnet/IP ist Funk, MS/TP ist Glasfaser.",
+          "fr": "BACnet/IP est de la radio, MS/TP est de la fibre optique."
+        },
+        {
+          "de": "MS/TP ist schneller als BACnet/IP.",
+          "fr": "MS/TP est plus rapide que BACnet/IP."
+        },
+        {
+          "de": "Es gibt keinen Unterschied.",
+          "fr": "Il n'y a aucune différence."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Dieselben Objekte und Dienste laufen über verschiedene Medien; ein BACnet-Router verbindet beide.",
+        "fr": "Les mêmes objets et services transitent sur des médias différents ; un routeur BACnet relie les deux."
+      }
+    },
+    {
+      "id": "bus-031",
+      "stufe": 1,
+      "f": {
+        "de": "Was ist das Besondere an EnOcean-Tastern?",
+        "fr": "Qu'y a-t-il de particulier dans les boutons-poussoirs EnOcean ?"
+      },
+      "a": [
+        {
+          "de": "Sie brauchen eine 230-V-Zuleitung.",
+          "fr": "Ils nécessitent une alimentation 230 V."
+        },
+        {
+          "de": "Sie sind energieautark: Die Energie stammt aus dem Tastendruck, aus Licht oder Wärme.",
+          "fr": "Ils sont autonomes en énergie : l'énergie provient de l'appui sur la touche, de la lumière ou de la chaleur."
+        },
+        {
+          "de": "Sie arbeiten nur über Glasfaser.",
+          "fr": "Ils ne travaillent qu'en fibre optique."
+        },
+        {
+          "de": "Sie brauchen alle zwei Wochen neue Batterien.",
+          "fr": "Il faut changer leurs piles toutes les deux semaines."
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Ein kleiner Generator im Taster erzeugt beim Drücken genug Energie für ein kurzes Funktelegramm im 868-MHz-Band.",
+        "fr": "Un petit générateur intégré au bouton-poussoir produit, à chaque appui, assez d'énergie pour un court télégramme radio dans la bande 868 MHz."
+      }
+    },
+    {
+      "id": "bus-032",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Aussage über LON trifft zu?",
+        "fr": "Quelle affirmation concernant LON est correcte ?"
+      },
+      "a": [
+        {
+          "de": "Ein dezentrales Bussystem, bei dem die Teilnehmer gleichberechtigt über Netzwerkvariablen kommunizieren; heute vor allem in Bestandsanlagen",
+          "fr": "Un système de bus décentralisé où les participants communiquent à égalité via des variables de réseau ; aujourd'hui principalement dans les installations existantes"
+        },
+        {
+          "de": "Ein Funkstandard für Wearables",
+          "fr": "Une norme radio pour les objets portés"
+        },
+        {
+          "de": "Ein Zählerbus nach EN 13757",
+          "fr": "Un bus de comptage selon EN 13757"
+        },
+        {
+          "de": "Ein Protokoll nur für Jalousien",
+          "fr": "Un protocole réservé aux stores à lamelles"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "LON (Local Operating Network) war in der Gebäudeautomation verbreitet; in neuen Anlagen wird meist KNX oder BACnet gewählt.",
+        "fr": "LON (Local Operating Network) était répandu dans l'automatisation du bâtiment ; dans les nouvelles installations, on choisit généralement KNX ou BACnet."
+      }
+    },
+    {
+      "id": "bus-033",
+      "stufe": 2,
+      "f": {
+        "de": "Was ist Matter?",
+        "fr": "Qu'est-ce que Matter ?"
+      },
+      "a": [
+        {
+          "de": "Ein herstellerübergreifender Anwendungsstandard für Smart-Home-Geräte, der über IP (WLAN, Ethernet, Thread) läuft",
+          "fr": "Une norme applicative interconstructeurs pour les objets domotiques, fonctionnant sur IP (WLAN, Ethernet, Thread)"
+        },
+        {
+          "de": "Ein neuer Feldbus mit eigener Leitung",
+          "fr": "Un nouveau bus de terrain avec sa propre ligne"
+        },
+        {
+          "de": "Ein Glasfaserstecker",
+          "fr": "Un connecteur pour fibre optique"
+        },
+        {
+          "de": "Ein Zählerprotokoll",
+          "fr": "Un protocole de comptage"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Matter legt fest, wie Geräte sich verstehen; als Transport dienen Thread, WLAN oder Ethernet.",
+        "fr": "Matter définit comment les appareils interagissent entre eux ; comme transport, on utilise Thread, WLAN ou Ethernet."
+      }
+    },
+    {
+      "id": "bus-034",
+      "stufe": 2,
+      "f": {
+        "de": "Was ist Thread?",
+        "fr": "Qu'est-ce que Thread ?"
+      },
+      "a": [
+        {
+          "de": "Ein IP-basiertes Mesh-Funknetz auf IEEE 802.15.4 für sparsame Geräte",
+          "fr": "Un réseau maillé radio basé sur IP selon IEEE 802.15.4 pour appareils à faible consommation"
+        },
+        {
+          "de": "Ein Kabeltyp für KNX",
+          "fr": "Un type de câble pour KNX"
+        },
+        {
+          "de": "Ein Verfahren der Rundsteuerung",
+          "fr": "Un procédé de télécommande centralisée"
+        },
+        {
+          "de": "Ein WLAN-Kanal",
+          "fr": "Un canal WLAN"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Thread-Geräte bilden ein selbstheilendes Mesh; ein Border Router verbindet es mit dem Heimnetz.",
+        "fr": "Les appareils Thread forment un maillage auto-réparateur ; un routeur frontière (border router) le relie au réseau domestique."
+      }
+    },
+    {
+      "id": "bus-035",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Aussage über Zigbee und Z-Wave ist richtig?",
+        "fr": "Quelle affirmation concernant Zigbee et Z-Wave est correcte ?"
+      },
+      "a": [
+        {
+          "de": "Beide sind Mesh-Funkstandards; Zigbee nutzt meist 2,4 GHz, Z-Wave in Europa das 868-MHz-Band.",
+          "fr": "Ce sont deux normes radio maillées ; Zigbee utilise généralement 2,4 GHz, Z-Wave en Europe la bande 868 MHz."
+        },
+        {
+          "de": "Beide sind drahtgebundene Busse.",
+          "fr": "Ce sont deux bus câblés."
+        },
+        {
+          "de": "Beide arbeiten nur im 5-GHz-Band.",
+          "fr": "Les deux ne fonctionnent qu'en bande 5 GHz."
+        },
+        {
+          "de": "Z-Wave ist ein Glasfaserprotokoll.",
+          "fr": "Z-Wave est un protocole à fibre optique."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Netzbetriebene Geräte leiten Telegramme weiter und vergrößern so die Reichweite; Z-Wave weicht im Sub-GHz-Band dem WLAN aus.",
+        "fr": "Les appareils alimentés par le réseau relaient les télégrammes et augmentent ainsi la portée ; dans la bande sub-GHz, Z-Wave échappe aux perturbations du WLAN."
+      }
+    },
+    {
+      "id": "bus-036",
+      "stufe": 2,
+      "f": {
+        "de": "Wofür eignet sich Bluetooth Mesh in Gebäuden?",
+        "fr": "À quoi sert Bluetooth Mesh dans les bâtiments ?"
+      },
+      "a": [
+        {
+          "de": "Vernetzte Leuchten und Sensoren, die Nachrichten untereinander weiterreichen, z. B. in Büros ohne neue Steuerleitungen",
+          "fr": "Des luminaires et capteurs en réseau qui relaient les messages entre eux, par ex. dans des bureaux sans nouvelles lignes de commande"
+        },
+        {
+          "de": "Glasfaseranbindung von Gebäuden",
+          "fr": "Raccordement en fibre optique des bâtiments"
+        },
+        {
+          "de": "Auslesen von Wärmezählern über Kilometer",
+          "fr": "Lecture de compteurs de chaleur à des kilomètres"
+        },
+        {
+          "de": "Bühnenlicht mit 512 Kanälen",
+          "fr": "Éclairage de scène avec 512 canaux"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Bluetooth Mesh baut auf Bluetooth LE auf; jedes Gerät kann Nachrichten weiterleiten.",
+        "fr": "Bluetooth Mesh repose sur Bluetooth LE ; chaque appareil peut relayer les messages."
+      }
+    },
+    {
+      "id": "bus-037",
+      "stufe": 1,
+      "f": {
+        "de": "Wofür wurde SMI entwickelt?",
+        "fr": "Pour quoi SMI a-t-il été développé ?"
+      },
+      "a": [
+        {
+          "de": "Für Jalousie- und Rollladenantriebe mit digitaler Schnittstelle",
+          "fr": "Pour motorisations de stores à lamelles et volets roulants avec interface numérique"
+        },
+        {
+          "de": "Für Brandmelder",
+          "fr": "Pour les détecteurs d'incendie"
+        },
+        {
+          "de": "Für Stromzähler",
+          "fr": "Pour compteurs d'énergie"
+        },
+        {
+          "de": "Für Bühnenlicht",
+          "fr": "Pour l'éclairage de scène"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "SMI (Standard Motor Interface) steuert Antriebe digital, meldet Position und Fehler zurück; mehrere Antriebe hängen an einer Steuerleitung.",
+        "fr": "SMI (Standard Motor Interface) commande les motorisations en numérique, signale la position et les défauts ; plusieurs motorisations sont raccordées sur une seule ligne de commande."
+      }
+    },
+    {
+      "id": "bus-038",
+      "stufe": 1,
+      "f": {
+        "de": "Wo wird DMX eingesetzt?",
+        "fr": "Où utilise-t-on DMX ?"
+      },
+      "a": [
+        {
+          "de": "In der Bühnen- und Effektbeleuchtung, z. B. für farbige Fassadenbeleuchtung",
+          "fr": "Dans l'éclairage de scène et les effets, par ex. pour l'éclairage architectural coloré"
+        },
+        {
+          "de": "Beim Auslesen von Wasserzählern",
+          "fr": "Pour le relevé des compteurs d'eau"
+        },
+        {
+          "de": "In der Brandmeldetechnik",
+          "fr": "Dans la détection incendie"
+        },
+        {
+          "de": "Für Jalousien",
+          "fr": "Pour les stores à lamelles"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "DMX512 überträgt über RS-485 bis zu 512 Kanäle je Universum, z. B. für RGB-Scheinwerfer.",
+        "fr": "DMX512 transmet jusqu'à 512 canaux par univers via RS-485, p. ex. pour des projecteurs RGB."
+      }
+    },
+    {
+      "id": "bus-039",
+      "stufe": 2,
+      "f": {
+        "de": "Was ist typisch für 1-Wire?",
+        "fr": "Qu'est-ce qui est typique de 1-Wire ?"
+      },
+      "a": [
+        {
+          "de": "Eine Datenleitung plus Masse, oft für einfache digitale Temperaturfühler",
+          "fr": "Une ligne de données plus masse, souvent pour des sondes de température numériques simples"
+        },
+        {
+          "de": "Ein Glasfaserbus",
+          "fr": "Un bus à fibre optique"
+        },
+        {
+          "de": "Ein Funkverfahren",
+          "fr": "Un procédé radio"
+        },
+        {
+          "de": "Ein Bus nur für Motoren über 10 kW",
+          "fr": "Un bus réservé aux moteurs de plus de 10 kW"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Jeder 1-Wire-Baustein hat eine feste eindeutige Nummer; mehrere Fühler hängen an einer Leitung.",
+        "fr": "Chaque composant 1-Wire possède un numéro unique fixe ; plusieurs sondes sont raccordées sur une même ligne."
+      }
+    },
+    {
+      "id": "bus-040",
+      "stufe": 2,
+      "f": {
+        "de": "Wodurch zeichnet sich CAN aus?",
+        "fr": "Quelles sont les caractéristiques du CAN ?"
+      },
+      "a": [
+        {
+          "de": "Bitweise Arbitrierung: Bei gleichzeitigem Senden setzt sich die Nachricht mit der höheren Priorität ohne Datenverlust durch.",
+          "fr": "Arbitrage bit par bit : en cas d'émission simultanée, le message avec la priorité la plus élevée s'impose sans perte de données."
+        },
+        {
+          "de": "Ein Master fragt alle Teilnehmer ab.",
+          "fr": "Un maître interroge tous les participants."
+        },
+        {
+          "de": "Er arbeitet nur über Funk.",
+          "fr": "Il ne fonctionne qu'en radio."
+        },
+        {
+          "de": "Er ist ein Zählerbus.",
+          "fr": "C'est un bus de comptage."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "CAN stammt aus dem Fahrzeugbau und wird in Maschinen, Wärmepumpen und Ladetechnik genutzt.",
+        "fr": "Le CAN provient du secteur automobile et est utilisé dans les machines, les pompes à chaleur et les systèmes de recharge."
+      }
+    },
+    {
+      "id": "bus-041",
+      "stufe": 2,
+      "f": {
+        "de": "Was ist das Besondere an AS-Interface?",
+        "fr": "Qu'y a-t-il de particulier dans l'AS-Interface ?"
+      },
+      "a": [
+        {
+          "de": "Daten und Energie laufen über eine ungeschirmte gelbe Flachleitung; Sensoren und Aktoren werden per Durchdringungstechnik angeklemmt.",
+          "fr": "Les données et l'énergie circulent sur un câble plat jaune non blindé ; les capteurs et les actionneurs sont raccordés par perforation d'isolant."
+        },
+        {
+          "de": "Es nutzt nur Glasfaser.",
+          "fr": "Il n'utilise que de la fibre optique."
+        },
+        {
+          "de": "Es ist ein WLAN-Standard.",
+          "fr": "C'est une norme WLAN."
+        },
+        {
+          "de": "Es überträgt Video.",
+          "fr": "Il transmet de la vidéo."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "AS-i verbindet einfache binäre Sensoren und Aktoren auf der untersten Feldebene mit der Steuerung.",
+        "fr": "L'AS-i relie les capteurs et actionneurs binaires simples du niveau terrain le plus bas à la commande."
+      }
+    },
+    {
+      "id": "bus-042",
+      "stufe": 2,
+      "f": {
+        "de": "Was ist IO-Link?",
+        "fr": "Qu'est-ce que IO-Link ?"
+      },
+      "a": [
+        {
+          "de": "Eine Punkt-zu-Punkt-Verbindung zwischen Master und einem intelligenten Sensor oder Aktor über die normale ungeschirmte Sensorleitung",
+          "fr": "Une liaison point à point entre un maître et un capteur ou un actionneur intelligent via la ligne capteur non blindée standard"
+        },
+        {
+          "de": "Ein Bus mit 64 Teilnehmern an einer Leitung",
+          "fr": "Un bus avec 64 participants sur une ligne"
+        },
+        {
+          "de": "Ein Mesh-Funknetz",
+          "fr": "Un réseau maillé radio"
+        },
+        {
+          "de": "Ein Gebäudeleitprotokoll",
+          "fr": "Un protocole de GTC"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "IO-Link überträgt neben dem Schaltsignal auch Parameter und Diagnose; es ist kein Bus, sondern eine Punkt-zu-Punkt-Verbindung.",
+        "fr": "IO-Link transmet en plus du signal de commutation des paramètres et du diagnostic ; ce n'est pas un bus, mais une liaison point à point."
+      }
+    },
+    {
+      "id": "bus-043",
+      "stufe": 2,
+      "f": {
+        "de": "Wie unterscheiden sich PROFIBUS und PROFINET?",
+        "fr": "Quelle est la différence entre PROFIBUS et PROFINET ?"
+      },
+      "a": [
+        {
+          "de": "PROFIBUS ist ein serieller Feldbus (RS-485), PROFINET ein Industrial-Ethernet-Standard.",
+          "fr": "PROFIBUS est un bus de terrain série (RS-485), PROFINET une norme Ethernet industriel."
+        },
+        {
+          "de": "PROFIBUS ist Funk, PROFINET ist Glasfaser.",
+          "fr": "PROFIBUS est radio, PROFINET est fibre optique."
+        },
+        {
+          "de": "Beide sind identisch.",
+          "fr": "Les deux sont identiques."
+        },
+        {
+          "de": "PROFINET ist ein Zählerbus.",
+          "fr": "PROFINET est un bus de comptage."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Beide stammen aus der Industrieautomation; PROFINET nutzt Ethernet-Technik und ersetzt PROFIBUS in neuen Anlagen.",
+        "fr": "Les deux proviennent de l'automatisation industrielle ; PROFINET utilise la technologie Ethernet et remplace PROFIBUS dans les nouvelles installations."
+      }
+    },
+    {
+      "id": "bus-044",
+      "stufe": 2,
+      "f": {
+        "de": "Wie funktioniert MQTT?",
+        "fr": "Comment fonctionne MQTT ?"
+      },
+      "a": [
+        {
+          "de": "Geräte senden Nachrichten zu Themen (Topics) an einen Broker; Interessierte abonnieren diese Themen (Publish/Subscribe).",
+          "fr": "Les appareils publient des messages sous des sujets (topics) auprès d'un broker ; les intéressés s'abonnent à ces sujets (publish/subscribe)."
+        },
+        {
+          "de": "Ein Master fragt Slaves zyklisch ab.",
+          "fr": "Un maître interroge les esclaves de façon cyclique."
+        },
+        {
+          "de": "Ein Token wandert reihum.",
+          "fr": "Un jeton circule de participant en participant."
+        },
+        {
+          "de": "Geräte senden ihre Werte direkt an alle anderen ohne Vermittler.",
+          "fr": "Les appareils envoient leurs valeurs directement à tous les autres sans intermédiaire."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der Broker verteilt die Nachrichten; Sender und Empfänger müssen sich nicht kennen. MQTT läuft über TCP, Port 1883 (mit TLS 8883).",
+        "fr": "Le broker distribue les messages ; émetteurs et récepteurs n'ont pas besoin de se connaître. MQTT fonctionne sur TCP, port 1883 (avec TLS 8883)."
+      }
+    },
+    {
+      "id": "bus-045",
+      "stufe": 1,
+      "f": {
+        "de": "Was bedeutet PLC im Zusammenhang mit dem smarty?",
+        "fr": "Que signifie PLC en lien avec le smarty ?"
+      },
+      "a": [
+        {
+          "de": "Programmable Logic Controller (speicherprogrammierbare Steuerung)",
+          "fr": "Programmable Logic Controller (automate programmable, API)"
+        },
+        {
+          "de": "Power Line Communication: Datenübertragung über das Stromnetz",
+          "fr": "Power Line Communication : transmission de données sur le réseau électrique"
+        },
+        {
+          "de": "Personal Line Connection",
+          "fr": "Personal Line Connection"
+        },
+        {
+          "de": "Pulse Length Code",
+          "fr": "Code de longueur d'impulsion"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Der smarty überträgt seine Daten über das Niederspannungsnetz (G3-PLC). Im Steuerungsbau steht PLC dagegen für die SPS – Verwechslungsgefahr.",
+        "fr": "Le smarty transmet ses données sur le réseau basse tension (G3-PLC). Dans le domaine de la commande, PLC désigne en revanche l'API – risque de confusion."
+      }
+    },
+    {
+      "id": "bus-046",
+      "stufe": 2,
+      "f": {
+        "de": "Wo wird Powerline Communication in der Energieversorgung eingesetzt? Mehrere Antworten sind richtig.",
+        "fr": "Où la communication sur ligne électrique est-elle utilisée dans la distribution d'énergie ? Plusieurs réponses sont correctes."
+      },
+      "a": [
+        {
+          "de": "Fernauslesung von Smart Metern wie dem smarty",
+          "fr": "Télérelève des smart meters comme le smarty"
+        },
+        {
+          "de": "Steuerung der öffentlichen Beleuchtung über das vorhandene Netz",
+          "fr": "Commande de l'éclairage public via le réseau existant"
+        },
+        {
+          "de": "Übertragung von KNX-Telegrammen über die grüne Busleitung",
+          "fr": "Transmission de télégrammes KNX sur le câble de bus vert"
+        },
+        {
+          "de": "Funkverbindung zwischen Taster und Aktor",
+          "fr": "Liaison radio entre bouton-poussoir et actionneur"
+        }
+      ],
+      "r": [
+        0,
+        1
+      ],
+      "e": {
+        "de": "PLC nutzt vorhandene Energieleitungen als Medium; KNX TP und Funk sind eigene Medien.",
+        "fr": "PLC utilise les lignes électriques existantes comme support ; KNX TP et la radio sont des supports propres."
+      }
+    },
+    {
+      "id": "bus-047",
+      "stufe": 2,
+      "f": {
+        "de": "Was ist Rundsteuertechnik?",
+        "fr": "Qu'est-ce que la télécommande centralisée ?"
+      },
+      "a": [
+        {
+          "de": "Der Netzbetreiber überlagert dem Stromnetz Tonfrequenz-Impulse, mit denen Empfänger z. B. Tarife oder Speicherheizungen schalten.",
+          "fr": "Le gestionnaire de réseau superpose au réseau électrique des impulsions à fréquence audio avec lesquelles des récepteurs commutent p. ex. des tarifs ou des chauffages à accumulation."
+        },
+        {
+          "de": "Eine Steuerung für Drehtüren",
+          "fr": "Une commande de portes tournantes"
+        },
+        {
+          "de": "Eine KNX-Linienkoppler",
+          "fr": "Un coupleur de ligne KNX"
+        },
+        "Ein WLAN-Mesh"
+      ],
+      "r": 0,
+      "e": {
+        "de": "Ein Rundsteuerempfänger reagiert auf Impulsfolgen und schaltet ein Relais; die Technik ist älter als Smart Meter und wird zunehmend von ihnen abgelöst.",
+        "fr": "Un récepteur de télécommande centralisée réagit à des séquences d'impulsions et commute un relais ; cette technique est plus ancienne que les compteurs intelligents, qui la remplacent progressivement."
+      }
+    },
+    {
+      "id": "bus-048",
+      "stufe": 2,
+      "f": {
+        "de": "Wozu dient die P1-Kundenschnittstelle am smarty?",
+        "fr": "À quoi sert l'interface client P1 sur le smarty ?"
+      },
+      "a": [
+        {
+          "de": "Der Kunde kann die aktuellen Messwerte lokal auslesen, z. B. für ein Energiemanagement oder eine Wallbox-Steuerung.",
+          "fr": "Le client peut relever localement les valeurs de mesure, par ex. pour une gestion d'énergie ou une commande de borne de recharge."
+        },
+        {
+          "de": "Der Netzbetreiber liest darüber den Zähler aus der Ferne aus.",
+          "fr": "Le gestionnaire du réseau effectue le relevé à distance du compteur via cette liaison."
+        },
+        {
+          "de": "Sie versorgt Haushaltsgeräte mit Strom.",
+          "fr": "Elle alimente les appareils électroménagers en courant."
+        },
+        {
+          "de": "Sie ersetzt den Hausanschlusskasten.",
+          "fr": "Elle remplace le coffret de branchement domestique."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die Fernauslesung läuft über PLC zum Netzbetreiber; P1 gibt die Daten nur lesend an Geräte des Kunden.",
+        "fr": "La télélecture s'effectue via PLC vers le gestionnaire de réseau ; P1 transmet les données en lecture seule vers les équipements du client."
+      }
+    },
+    {
+      "id": "bus-049",
+      "stufe": 2,
+      "f": {
+        "de": "Was macht ein KNX-DALI-Gateway?",
+        "fr": "Que fait une passerelle KNX-DALI ?"
+      },
+      "a": [
+        {
+          "de": "Es setzt KNX-Gruppentelegramme in DALI-Befehle um und meldet Status und Fehler der Leuchten an KNX zurück.",
+          "fr": "Elle convertit les télégrammes de groupe KNX en commandes DALI et renvoie à KNX l'état et les défauts des luminaires."
+        },
+        {
+          "de": "Es wandelt 230 V in 29 V.",
+          "fr": "Elle convertit 230 V en 29 V."
+        },
+        {
+          "de": "Es koppelt zwei KNX-Linien.",
+          "fr": "Elle couple deux lignes KNX."
+        },
+        {
+          "de": "Es überträgt DALI über Glasfaser.",
+          "fr": "Elle transmet DALI sur fibre optique."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "KNX übernimmt die Raumfunktionen, DALI die Leuchten; das Gateway übersetzt zwischen den beiden Protokollen.",
+        "fr": "KNX prend en charge les fonctions des locaux, DALI les luminaires ; la passerelle traduit entre les deux protocoles."
+      }
+    },
+    {
+      "id": "bus-050",
+      "stufe": 3,
+      "f": {
+        "de": "Eine GLT spricht BACnet/IP, die Zähler liefern Modbus RTU. Was wird gebraucht?",
+        "fr": "Une GTC communique en BACnet/IP, les compteurs fournissent du Modbus RTU. Que faut-il ?"
+      },
+      "a": [
+        {
+          "de": "Ein Gateway Modbus RTU auf BACnet/IP, das die Register als BACnet-Objekte abbildet",
+          "fr": "Une passerelle Modbus RTU vers BACnet/IP qui représente les registres sous forme d'objets BACnet"
+        },
+        {
+          "de": "Ein Switch",
+          "fr": "Un switch"
+        },
+        {
+          "de": "Ein Medienkonverter RS-485 auf Glasfaser",
+          "fr": "Un convertisseur de média RS-485 vers fibre optique"
+        },
+        {
+          "de": "Ein Repeater",
+          "fr": "Un répéteur"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Unterschiedliche Protokolle erfordern ein Gateway; Switch, Repeater und Medienkonverter übersetzen keine Bedeutung.",
+        "fr": "Des protocoles différents exigent une passerelle ; un switch, un répéteur et un convertisseur de média ne traduisent pas la signification."
+      }
+    },
+    {
+      "id": "bus-051",
+      "stufe": 3,
+      "f": {
+        "de": "In einem Altbau sollen Taster nachgerüstet werden, ohne Wände zu öffnen und ohne Batteriewechsel. Welches System passt?",
+        "fr": "Dans un bâtiment ancien, des boutons-poussoirs doivent être ajoutés sans ouvrir les murs et sans remplacement de piles. Quel système convient ?"
+      },
+      "a": [
+        {
+          "de": "EnOcean",
+          "fr": "EnOcean"
+        },
+        "KNX TP",
+        "DALI",
+        "M-Bus"
+      ],
+      "r": 0,
+      "e": {
+        "de": "EnOcean-Taster sind funkbasiert und energieautark; KNX TP und DALI brauchen Leitungen, M-Bus ist für Zähler.",
+        "fr": "Les boutons-poussoirs EnOcean fonctionnent par radio et sont autonomes en énergie ; KNX TP et DALI nécessitent des câbles, le M-Bus est destiné aux compteurs."
+      }
+    },
+    {
+      "id": "bus-052",
+      "stufe": 3,
+      "f": {
+        "de": "In einem Bürogebäude sollen 200 Leuchten einzeln dimmbar sein und Fehler melden. Welche Lösung ist üblich?",
+        "fr": "Dans un bâtiment de bureaux, 200 luminaires doivent être gradables individuellement et signaler les défauts. Quelle solution est habituelle ?"
+      },
+      "a": [
+        {
+          "de": "DALI-Linien mit je höchstens 64 Betriebsgeräten, an KNX oder die GLT angebunden",
+          "fr": "Des lignes DALI d'au maximum 64 appareils de commande chacune, raccordées à KNX ou à la GTC"
+        },
+        {
+          "de": "Alle Leuchten an einen einzigen KNX-Schaltaktor",
+          "fr": "Tous les luminaires sur un seul actionneur de commutation KNX"
+        },
+        "1-Wire",
+        "M-Bus"
+      ],
+      "r": 0,
+      "e": {
+        "de": "200 Leuchten brauchen mindestens 4 DALI-Linien (200 / 64 ≈ 3,1, aufgerundet 4); DALI meldet Lampen- und Gerätefehler zurück.",
+        "fr": "200 luminaires nécessitent au minimum 4 lignes DALI (200 / 64 ≈ 3,1, arrondi à 4) ; DALI restitue les défauts de lampes et d'appareils."
+      }
+    },
+    {
+      "id": "bus-053",
+      "stufe": 3,
+      "f": {
+        "de": "In einem Mehrfamilienhaus sollen Wärme- und Wasserzähler aller Wohnungen zentral für die Abrechnung ausgelesen werden. Welches System passt am besten?",
+        "fr": "Dans un immeuble collectif, les compteurs de chaleur et d'eau de tous les logements doivent être relevés de manière centralisée pour la facturation. Quel système convient le mieux ?"
+      },
+      "a": [
+        {
+          "de": "M-Bus bzw. wireless M-Bus",
+          "fr": "M-Bus ou wireless M-Bus"
+        },
+        "DMX",
+        "SMI",
+        "KNX-RF"
+      ],
+      "r": 0,
+      "e": {
+        "de": "M-Bus ist genau für Verbrauchszähler gemacht und in den Geräten weit verbreitet.",
+        "fr": "M-Bus est fait précisément pour les compteurs de consommation et est largement répandu dans les appareils."
+      }
+    },
+    {
+      "id": "bus-054",
+      "stufe": 3,
+      "f": {
+        "de": "Füllstandsmessungen an Regenwasserzisternen auf einem großen Gelände ohne Strom- und Datenleitung sollen täglich übertragen werden. Welches System passt?",
+        "fr": "Des mesures de niveau sur des citernes d'eau de pluie situées sur un grand site sans alimentation ni liaison de données doivent être transmises quotidiennement. Quel système convient ?"
+      },
+      "a": [
+        "LoRaWAN",
+        "KNX TP",
+        "DALI",
+        "PROFINET"
+      ],
+      "r": 0,
+      "e": {
+        "de": "LoRaWAN überbrückt Kilometer mit Batteriegeräten; wenige Werte pro Tag sind die typische Anwendung.",
+        "fr": "LoRaWAN franchit des kilomètres avec des appareils sur batterie ; quelques valeurs par jour constituent l'application typique."
+      }
+    },
+    {
+      "id": "bus-055",
+      "stufe": 3,
+      "f": {
+        "de": "Eine KNX-Linie hat bereits 60 Teilnehmer. Es sollen 10 weitere Geräte hinzukommen. Was ist richtig?",
+        "fr": "Une ligne KNX compte déjà 60 participants. 10 appareils supplémentaires doivent y être ajoutés. Qu'est-ce qui est correct ?"
+      },
+      "a": [
+        {
+          "de": "Ein weiteres Liniensegment mit Linienverstärker bzw. eine neue Linie über einen Linienkoppler vorsehen",
+          "fr": "Prévoir un autre segment de ligne avec un amplificateur de ligne ou une nouvelle ligne via un coupleur de ligne"
+        },
+        {
+          "de": "Einfach anschließen, KNX hat keine Grenze",
+          "fr": "Raccorder simplement, KNX n'a pas de limite"
+        },
+        {
+          "de": "Eine zweite Spannungsversorgung parallel an dieselbe Stelle setzen",
+          "fr": "Placer une deuxième alimentation en parallèle au même endroit"
+        },
+        {
+          "de": "Die Busleitung durch Cat 6 ersetzen",
+          "fr": "Remplacer la ligne de bus par du Cat 6"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "60 + 10 = 70, also mehr als 64 Teilnehmer je Liniensegment; die Erweiterung braucht ein neues Segment oder eine neue Linie.",
+        "fr": "60 + 10 = 70, soit plus de 64 participants par segment de ligne ; l'extension nécessite un nouveau segment ou une nouvelle ligne."
+      }
+    }
+  ]
+}

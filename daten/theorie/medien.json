@@ -1,0 +1,1127 @@
+{
+  "id": "medien",
+  "feld": "medien",
+  "titel": {
+    "de": "Übertragungsmedien",
+    "fr": "Médias de transmission"
+  },
+  "kurz": {
+    "de": "Koaxialkabel, Twisted Pair, PoE, Glasfaser, Funk, Updates über Funk und Busleitungen mit einfacher dB-Rechnung.",
+    "fr": "Câble coaxial, paire torsadée, PoE, fibre optique, radio, mises à jour via radio et bus avec simple calcul en dB."
+  },
+  "fragen": [
+    {
+      "id": "med-001",
+      "stufe": 1,
+      "f": {
+        "de": "Wie ist ein Koaxialkabel von innen nach außen aufgebaut?",
+        "fr": "Comment est constitué un câble coaxial de l'intérieur vers l'extérieur ?"
+      },
+      "a": [
+        {
+          "de": "Innenleiter – Dielektrikum – Schirm (Außenleiter) – Mantel",
+          "fr": "Conducteur intérieur – diélectrique – blindage (conducteur extérieur) – gaine"
+        },
+        {
+          "de": "Schirm – Innenleiter – Mantel – Dielektrikum",
+          "fr": "Blindage – conducteur intérieur – gaine – diélectrique"
+        },
+        {
+          "de": "Kern – Mantel – Schutzbeschichtung – Kevlar",
+          "fr": "Âme – gaine – protection extérieure – Kevlar"
+        },
+        {
+          "de": "Vier verdrillte Aderpaare – Folie – Mantel",
+          "fr": "Quatre paires torsadées – feuille – gaine"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der Innenleiter liegt zentrisch im Dielektrikum, darum herum der Schirm als Außenleiter und außen der Schutzmantel.",
+        "fr": "Le conducteur central se trouve au centre du diélectrique, autour l'écran servant de conducteur extérieur, et à l'extérieur la gaine de protection."
+      }
+    },
+    {
+      "id": "med-002",
+      "stufe": 1,
+      "f": {
+        "de": "Welchen Wellenwiderstand haben Koaxialkabel für Fernsehen und Kabelnetz?",
+        "fr": "Quelle impédance caractéristique ont les câbles coaxiaux pour la télévision et le réseau câblé ?"
+      },
+      "a": [
+        "50 Ω",
+        "75 Ω",
+        "100 Ω",
+        "120 Ω"
+      ],
+      "r": 1,
+      "e": {
+        "de": "TV, Satellit und Kabelnetz nutzen 75 Ω; 50 Ω ist in der Funk- und Messtechnik üblich, 100 Ω bei Twisted Pair.",
+        "fr": "TV, satellite et réseau câblé utilisent 75 Ω ; 50 Ω est courant en radio et en métrologie, 100 Ω pour la paire torsadée."
+      }
+    },
+    {
+      "id": "med-003",
+      "stufe": 2,
+      "f": {
+        "de": "Was ist DOCSIS?",
+        "fr": "Qu'est-ce que DOCSIS ?"
+      },
+      "a": [
+        {
+          "de": "Ein Standard für Internet über das Koaxial-Kabelfernsehnetz",
+          "fr": "Une norme pour Internet via le réseau câblé coaxial de télévision"
+        },
+        {
+          "de": "Ein Glasfaserstecker",
+          "fr": "Un connecteur pour fibre optique"
+        },
+        {
+          "de": "Ein Verschlüsselungsverfahren für WLAN",
+          "fr": "Un procédé de chiffrement pour WLAN"
+        },
+        {
+          "de": "Eine Kategorie für Twisted-Pair-Kabel",
+          "fr": "Une catégorie pour câbles à paires torsadées"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "DOCSIS (Data Over Cable Service Interface Specification) überträgt Daten im Kabelnetz; beim Kunden steht ein Kabelmodem.",
+        "fr": "DOCSIS (Data Over Cable Service Interface Specification) transmet des données dans le réseau câblé ; chez le client se trouve un modem câblé."
+      }
+    },
+    {
+      "id": "med-004",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Steckerzuordnung ist richtig?",
+        "fr": "Quelle affectation de connecteurs est correcte ?"
+      },
+      "a": [
+        {
+          "de": "F-Stecker: Sat- und Kabel-TV; BNC: Videotechnik und Messgeräte",
+          "fr": "Fiche F : satellite et TV par câble ; BNC : vidéo et appareils de mesure"
+        },
+        {
+          "de": "F-Stecker: Glasfaser; BNC: Ethernet",
+          "fr": "Fiche F : fibre optique ; BNC : Ethernet"
+        },
+        {
+          "de": "F-Stecker: Ethernet; BNC: Glasfaser",
+          "fr": "Fiche F : Ethernet ; BNC : fibre optique"
+        },
+        {
+          "de": "F-Stecker: KNX; BNC: DALI",
+          "fr": "Fiche F : KNX ; BNC : DALI"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "F- und BNC-Stecker sind Koaxialstecker; F wird geschraubt (TV), BNC mit Bajonett verriegelt (Video, Messtechnik).",
+        "fr": "Les connecteurs F et BNC sont des connecteurs coaxiaux ; le F se visse (TV), le BNC se verrouille à baïonnette (vidéo, métrologie)."
+      }
+    },
+    {
+      "id": "med-005",
+      "stufe": 2,
+      "f": {
+        "de": "Warum sind die Adern eines Twisted-Pair-Kabels paarweise verdrillt?",
+        "fr": "Pourquoi les conducteurs d'un câble paire torsadée sont-ils torsadés par paires ?"
+      },
+      "a": [
+        {
+          "de": "Damit das Kabel biegsamer wird",
+          "fr": "Pour rendre le câble plus souple"
+        },
+        {
+          "de": "Damit sich eingekoppelte Störungen in beiden Adern gleich auswirken und bei der Differenzauswertung aufheben",
+          "fr": "Pour que les perturbations captées agissent de façon identique sur les deux conducteurs et s'annulent lors de l'évaluation en différence"
+        },
+        {
+          "de": "Damit mehr Strom fließen kann",
+          "fr": "Pour que plus de courant puisse circuler"
+        },
+        {
+          "de": "Damit man die Adern besser unterscheiden kann",
+          "fr": "Pour mieux distinguer les conducteurs"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Ein Störfeld induziert in beiden Adern eines Paares fast dieselbe Spannung; der Empfänger wertet nur die Differenz aus. Auch das Übersprechen zwischen den Paaren sinkt.",
+        "fr": "Un champ perturbateur induit presque la même tension dans les deux conducteurs d'une paire ; le récepteur n'évalue que la différence. La diaphonie entre les paires diminue également."
+      }
+    },
+    {
+      "id": "med-006",
+      "stufe": 2,
+      "f": {
+        "de": "Was bedeutet die Bezeichnung S/FTP?",
+        "fr": "Que signifie la désignation S/FTP ?"
+      },
+      "a": [
+        {
+          "de": "Ungeschirmte Paare ohne Gesamtschirm",
+          "fr": "Paires non blindées sans blindage global"
+        },
+        {
+          "de": "Gesamtschirm aus Geflecht und jedes Paar zusätzlich mit Folie geschirmt",
+          "fr": "Écran global en tresse et, en plus, chaque paire blindée par un film"
+        },
+        {
+          "de": "Nur ein Folienschirm um alle Paare",
+          "fr": "Un seul écran en film autour de toutes les paires"
+        },
+        {
+          "de": "Glasfaserkabel mit Stahlarmierung",
+          "fr": "Câble à fibre optique avec armature en acier"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Vor dem Schrägstrich steht der Gesamtschirm (S = Geflecht), dahinter der Paarschirm (F = Folie), TP = Twisted Pair. UTP ist ganz ungeschirmt.",
+        "fr": "Avant la barre oblique se trouve l'écran global (S = tresse), derrière l'écran de paire (F = film), TP = paire torsadée. L'UTP est entièrement sans écran."
+      }
+    },
+    {
+      "id": "med-007",
+      "stufe": 1,
+      "f": {
+        "de": "Wie viele Kontakte hat ein RJ45-Stecker für Ethernet?",
+        "fr": "Combien de contacts possède un connecteur RJ45 pour Ethernet ?"
+      },
+      "a": [
+        "4",
+        "6",
+        "8",
+        "2"
+      ],
+      "r": 2,
+      "e": {
+        "de": "RJ45 hat 8 Kontakte für 4 Aderpaare; Gigabit-Ethernet nutzt alle vier Paare.",
+        "fr": "Le RJ45 possède 8 contacts pour 4 paires de conducteurs ; le Gigabit-Ethernet utilise les quatre paires."
+      }
+    },
+    {
+      "id": "med-008",
+      "stufe": 2,
+      "f": {
+        "de": "Was ist T568A bzw. T568B?",
+        "fr": "Qu'est-ce que T568A et T568B ?"
+      },
+      "a": [
+        {
+          "de": "Zwei Belegungen der Adern im RJ45-Stecker; innerhalb einer Anlage einheitlich verwenden",
+          "fr": "Deux affectations des conducteurs sur la fiche RJ45 ; utiliser uniformément dans une même installation"
+        },
+        {
+          "de": "Zwei Glasfasertypen",
+          "fr": "Deux types de fibres optiques"
+        },
+        {
+          "de": "Zwei WLAN-Standards",
+          "fr": "Deux normes WLAN"
+        },
+        {
+          "de": "Zwei Datenraten bei Cat 6",
+          "fr": "Deux débits pour Cat 6"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "A und B tauschen die Paare Orange und Grün. Beide Enden gleich belegt ergibt ein normales Patchkabel.",
+        "fr": "A et B permutent les paires orange et verte. Les deux extrémités câblées de la même façon donnent un cordon de raccordement droit."
+      }
+    },
+    {
+      "id": "med-009",
+      "stufe": 1,
+      "f": {
+        "de": "Welche Kategorie ist für 10 Gbit/s über die vollen 100 m vorgesehen?",
+        "fr": "Quelle catégorie est prévue pour 10 Gbit/s sur les 100 m entiers ?"
+      },
+      "a": [
+        "Cat 5e",
+        "Cat 6",
+        "Cat 6A",
+        "Cat 3"
+      ],
+      "r": 2,
+      "e": {
+        "de": "Cat 6A (500 MHz) schafft 10 Gbit/s auf 100 m; Cat 6 nur auf kürzeren Strecken (etwa 55 m), Cat 5e bis 1 Gbit/s.",
+        "fr": "Cat 6A (500 MHz) assure 10 Gbit/s sur 100 m ; Cat 6 seulement sur des distances plus courtes (environ 55 m), Cat 5e jusqu'à 1 Gbit/s."
+      }
+    },
+    {
+      "id": "med-010",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Zuordnung von Kategorie und Frequenz ist richtig?",
+        "fr": "Quelle association catégorie/fréquence est correcte ?"
+      },
+      "a": [
+        "Cat 5e 100 MHz, Cat 6 250 MHz, Cat 6A 500 MHz, Cat 7 600 MHz",
+        "Cat 5e 250 MHz, Cat 6 100 MHz, Cat 6A 600 MHz, Cat 7 500 MHz",
+        "Cat 5e 1000 MHz, Cat 6 2000 MHz, Cat 6A 100 MHz, Cat 7 250 MHz",
+        {
+          "de": "Alle Kategorien 100 MHz",
+          "fr": "Toutes les catégories 100 MHz"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Höhere Kategorie bedeutet höhere Übertragungsfrequenz; Cat 8 erreicht 2000 MHz für 25 bzw. 40 Gbit/s auf 30 m im Rechenzentrum.",
+        "fr": "Une catégorie supérieure signifie une fréquence de transmission plus élevée ; Cat 8 atteint 2000 MHz pour 25 ou 40 Gbit/s sur 30 m en salle serveurs."
+      }
+    },
+    {
+      "id": "med-011",
+      "stufe": 2,
+      "f": {
+        "de": "Was unterscheidet Verlegekabel von Patchkabel?",
+        "fr": "Quelle est la différence entre câble d'installation et cordon de raccordement ?"
+      },
+      "a": [
+        {
+          "de": "Verlegekabel haben starre Adern für feste Installation und Dosen; Patchkabel haben flexible Litzen für Steckverbindungen.",
+          "fr": "Les câbles d'installation ont des conducteurs rigides pour la pose fixe et les prises ; les cordons de raccordement ont des conducteurs souples multibrins pour les connexions enfichables."
+        },
+        {
+          "de": "Patchkabel sind immer geschirmt, Verlegekabel nie.",
+          "fr": "Les cordons de raccordement sont toujours blindés, les câbles d'installation jamais."
+        },
+        {
+          "de": "Verlegekabel haben nur zwei Adern.",
+          "fr": "Les câbles d'installation n'ont que deux conducteurs."
+        },
+        {
+          "de": "Patchkabel dürfen bis 100 m lang sein.",
+          "fr": "Les cordons de raccordement peuvent mesurer jusqu'à 100 m."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Massive Adern lassen sich in Dosen und Patchfeldern auflegen; flexible Litzen vertragen häufiges Bewegen.",
+        "fr": "Les conducteurs massifs se raccordent dans les prises et les panneaux de brassage ; les conducteurs multibrins supportent des mouvements fréquents."
+      }
+    },
+    {
+      "id": "med-012",
+      "stufe": 1,
+      "f": {
+        "de": "Was ist Power over Ethernet (PoE)?",
+        "fr": "Qu'est-ce que Power over Ethernet (PoE) ?"
+      },
+      "a": [
+        {
+          "de": "Daten über die Stromleitung",
+          "fr": "Données via la ligne électrique"
+        },
+        {
+          "de": "Stromversorgung eines Geräts über das Netzwerkkabel",
+          "fr": "Alimentation d'un appareil via le câble réseau"
+        },
+        {
+          "de": "Ethernet über Glasfaser",
+          "fr": "Ethernet sur fibre optique"
+        },
+        {
+          "de": "Ein Schutzschalter im Switch",
+          "fr": "Un disjoncteur de protection dans le switch"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Kameras, Access Points oder Bedienpanels bekommen Daten und Energie über ein einziges Kabel.",
+        "fr": "Les caméras, points d'accès ou pupitres de commande reçoivent données et énergie sur un seul câble."
+      }
+    },
+    {
+      "id": "med-013",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Leistung liefert ein Switch-Port nach IEEE 802.3at (PoE+) höchstens?",
+        "fr": "Quelle puissance délivre au maximum un port de switch selon IEEE 802.3at (PoE+) ?"
+      },
+      "a": [
+        "15,4 W",
+        "30 W",
+        "60 W",
+        "90 W"
+      ],
+      "r": 1,
+      "e": {
+        "de": "802.3af: 15,4 W, 802.3at: 30 W, 802.3bt: bis 90 W je Port (Angaben am Switch; am Gerät kommt wegen der Kabelverluste etwas weniger an).",
+        "fr": "802.3af : 15,4 W, 802.3at : 30 W, 802.3bt : jusqu'à 90 W par port (valeurs au niveau du switch ; au niveau de l'appareil il arrive un peu moins à cause des pertes dans le câble)."
+      }
+    },
+    {
+      "id": "med-014",
+      "stufe": 3,
+      "f": {
+        "de": "PoE-Switch mit 8 Ports, Leistungsbudget 120 W; 6 Kameras mit je 12 W und 2 Access Points mit je 25 W. Reicht das Budget?",
+        "fr": "Switch PoE à 8 ports, budget de puissance 120 W ; 6 caméras à 12 W chacune et 2 points d'accès à 25 W chacun. Le budget suffit-il ?"
+      },
+      "a": [
+        {
+          "de": "Ja, 122 W liegen im Rahmen.",
+          "fr": "Oui, 122 W sont dans la limite."
+        },
+        {
+          "de": "Nein, benötigt werden 122 W, also 2 W mehr als das Budget.",
+          "fr": "Non, il faut 122 W, soit 2 W de plus que le budget."
+        },
+        {
+          "de": "Ja, benötigt werden nur 74 W.",
+          "fr": "Oui, il ne faut que 74 W."
+        },
+        {
+          "de": "Nein, benötigt werden 200 W.",
+          "fr": "Non, il faut 200 W."
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "6 · 12 W = 72 W, 2 · 25 W = 50 W, zusammen 122 W, also mehr als 120 W. Ein größeres Budget oder ein zweiter Switch ist nötig.",
+        "fr": "6 · 12 W = 72 W, 2 · 25 W = 50 W, soit 122 W au total, donc plus que 120 W. Un budget supérieur ou un second switch est nécessaire."
+      }
+    },
+    {
+      "id": "med-015",
+      "stufe": 1,
+      "f": {
+        "de": "Aus welchen zwei Bereichen besteht die Faser eines Lichtwellenleiters?",
+        "fr": "De quelles parties se compose la fibre d'un conducteur en fibre optique ?"
+      },
+      "a": [
+        {
+          "de": "Innenleiter und Schirm",
+          "fr": "Conducteur intérieur et blindage"
+        },
+        {
+          "de": "Kern und Mantel",
+          "fr": "Âme et gaine"
+        },
+        {
+          "de": "Kupfer und Aluminium",
+          "fr": "Cuivre et aluminium"
+        },
+        {
+          "de": "Ader und Litze",
+          "fr": "Fil et brin"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Der Kern hat eine höhere Brechzahl als der Mantel; das Licht wird an der Grenze zurückgeworfen.",
+        "fr": "L'âme présente un indice plus élevé que la gaine ; la lumière est renvoyée à la frontière entre les deux."
+      }
+    },
+    {
+      "id": "med-016",
+      "stufe": 2,
+      "f": {
+        "de": "Welches physikalische Prinzip hält das Licht im Kern einer Glasfaser?",
+        "fr": "Quel principe physique maintient la lumière dans l'âme d'une fibre optique ?"
+      },
+      "a": [
+        {
+          "de": "Beugung",
+          "fr": "Diffraction"
+        },
+        {
+          "de": "Totalreflexion an der Grenze zum Mantel mit kleinerer Brechzahl",
+          "fr": "Réflexion totale à la frontière avec la gaine de plus faible indice"
+        },
+        {
+          "de": "Induktion",
+          "fr": "Induction"
+        },
+        {
+          "de": "Absorption im Mantel",
+          "fr": "Absorption dans la gaine"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Trifft Licht flacher als der Grenzwinkel auf die Grenzfläche zu einem optisch dünneren Stoff, wird es vollständig reflektiert.",
+        "fr": "Lorsque la lumière frappe l'interface avec un milieu optiquement moins réfringent sous un angle plus rasant que l'angle limite, elle est totalement réfléchie."
+      }
+    },
+    {
+      "id": "med-017",
+      "stufe": 1,
+      "f": {
+        "de": "Welchen Kerndurchmesser hat eine Singlemode-Faser etwa?",
+        "fr": "Quel diamètre d'âme présente une fibre monomode environ ?"
+      },
+      "a": [
+        "9 µm",
+        "50 µm",
+        "125 µm",
+        "1 mm"
+      ],
+      "r": 0,
+      "e": {
+        "de": "Singlemode: Kern etwa 9 µm; Multimode: 50 µm (früher auch 62,5 µm). 125 µm ist der Manteldurchmesser beider.",
+        "fr": "Monomode : âme d'environ 9 µm ; multimode : 50 µm (auparavant aussi 62,5 µm). 125 µm est le diamètre de gaine des deux."
+      }
+    },
+    {
+      "id": "med-018",
+      "stufe": 2,
+      "f": {
+        "de": "Warum wird für FTTH und lange Strecken Singlemode statt Multimode verwendet?",
+        "fr": "Pourquoi utilise-t-on du monomode plutôt que du multimode pour le FTTH et les longues distances ?"
+      },
+      "a": [
+        {
+          "de": "Singlemode ist billiger bei den Sendern.",
+          "fr": "Le monomode est moins cher côté émetteurs."
+        },
+        {
+          "de": "Im dünnen Kern läuft nur ein Lichtweg; es gibt keine Laufzeitunterschiede, die Dämpfung ist gering – große Reichweiten sind möglich.",
+          "fr": "Dans l'âme mince, la lumière ne suit qu'un seul chemin ; il n'y a pas de différences de temps de propagation et l'atténuation est faible – de grandes portées sont possibles."
+        },
+        {
+          "de": "Multimode funktioniert nur mit sichtbarem Licht.",
+          "fr": "Le multimode ne fonctionne qu'avec de la lumière visible."
+        },
+        {
+          "de": "Singlemode ist leichter zu spleißen.",
+          "fr": "Le monomode est plus facile à épisser."
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Bei Multimode laufen viele Lichtwege unterschiedlich lang (Modendispersion); das begrenzt die Strecke auf einige hundert Meter.",
+        "fr": "En multimode, de nombreux trajets lumineux ont des longueurs différentes (dispersion modale) ; cela limite la distance à quelques centaines de mètres."
+      }
+    },
+    {
+      "id": "med-019",
+      "stufe": 2,
+      "f": {
+        "de": "Was bezeichnen die Klassen OM3, OM4 bzw. OS2?",
+        "fr": "Que désignent les classes OM3, OM4 et OS2 ?"
+      },
+      "a": [
+        {
+          "de": "OM: Multimode-Fasern, OS: Singlemode-Fasern",
+          "fr": "OM : fibres multimodes, OS : fibres monomodes"
+        },
+        {
+          "de": "OM: Kupferkabel, OS: Glasfaser",
+          "fr": "OM : câble cuivre, OS : fibre optique"
+        },
+        {
+          "de": "OM: Stecker, OS: Spleiße",
+          "fr": "OM : connecteurs, OS : épissures"
+        },
+        {
+          "de": "OM: WLAN-Klassen, OS: Bluetooth-Klassen",
+          "fr": "OM : classes WLAN, OS : classes Bluetooth"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "OM1 bis OM5 sind Multimode-Klassen (Optical Multimode), OS1 und OS2 Singlemode-Klassen.",
+        "fr": "OM1 à OM5 sont des classes multimodales (Optical Multimode), OS1 et OS2 des classes monomodales."
+      }
+    },
+    {
+      "id": "med-020",
+      "stufe": 1,
+      "f": {
+        "de": "Welche Stecker sind bei Glasfaser verbreitet?",
+        "fr": "Quels connecteurs sont répandus pour la fibre optique ?"
+      },
+      "a": [
+        "LC und SC",
+        "RJ45 und RJ11",
+        "F und BNC",
+        {
+          "de": "Schuko und CEE",
+          "fr": "Schuko et CEE"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "LC (klein, oft als Duplex) und SC (größer, Push-Pull, häufig im FTTH-Anschluss) sind die gängigen LWL-Stecker.",
+        "fr": "LC (petit, souvent en duplex) et SC (plus grand, push-pull, fréquent sur le raccordement FTTH) sont les connecteurs fibre optique courants."
+      }
+    },
+    {
+      "id": "med-021",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Vorteile hat Glasfaser gegenüber Kupfer? Mehrere Antworten sind richtig.",
+        "fr": "Quels avantages la fibre optique présente-t-elle par rapport au cuivre ? Plusieurs réponses sont correctes."
+      },
+      "a": [
+        {
+          "de": "Unempfindlich gegen elektromagnetische Störungen",
+          "fr": "Insensible aux perturbations électromagnétiques"
+        },
+        {
+          "de": "Galvanische Trennung zwischen den Enden",
+          "fr": "Isolement galvanique entre les extrémités"
+        },
+        {
+          "de": "Große Reichweite bei geringer Dämpfung",
+          "fr": "Grande portée avec une faible atténuation"
+        },
+        {
+          "de": "Überträgt gleichzeitig die Versorgungsleistung für die Endgeräte",
+          "fr": "Transmet en même temps l'alimentation des terminaux"
+        }
+      ],
+      "r": [
+        0,
+        1,
+        2
+      ],
+      "e": {
+        "de": "Licht wird von Magnetfeldern nicht gestört und leitet keinen Strom; Energie für Geräte überträgt die Faser im Gegensatz zu PoE nicht.",
+        "fr": "La lumière n'est pas perturbée par les champs magnétiques et ne conduit pas le courant ; contrairement à PoE, la fibre ne transporte pas d'énergie vers les appareils."
+      }
+    },
+    {
+      "id": "med-022",
+      "stufe": 3,
+      "f": {
+        "de": "Singlemode-Strecke 8 km, Dämpfung 0,35 dB/km, 2 Steckverbindungen je 0,5 dB, 2 Spleiße je 0,1 dB. Wie groß ist die Gesamtdämpfung?",
+        "fr": "Liaison monomode de 8 km, atténuation 0,35 dB/km, 2 connexions de 0,5 dB chacune, 2 épissures de 0,1 dB chacune. Quelle est l'atténuation totale ?"
+      },
+      "a": [
+        "2,8 dB",
+        "4,0 dB",
+        "3,4 dB",
+        "3,9 dB"
+      ],
+      "r": 1,
+      "e": {
+        "de": "Faser: 8 · 0,35 dB = 2,8 dB; Stecker: 2 · 0,5 dB = 1,0 dB; Spleiße: 2 · 0,1 dB = 0,2 dB; Summe 4,0 dB.",
+        "fr": "Fibre : 8 · 0,35 dB = 2,8 dB ; connecteurs : 2 · 0,5 dB = 1,0 dB ; épissures : 2 · 0,1 dB = 0,2 dB ; total 4,0 dB."
+      }
+    },
+    {
+      "id": "med-023",
+      "stufe": 2,
+      "f": {
+        "de": "Was ist GPON?",
+        "fr": "Qu'est-ce que le GPON ?"
+      },
+      "a": [
+        {
+          "de": "Ein passives optisches Netz: Eine Faser der Zentrale wird über passive Splitter auf viele Haushalte verteilt.",
+          "fr": "Un réseau optique passif : une fibre de la centrale est répartie vers de nombreux foyers au moyen de splitteurs passifs."
+        },
+        {
+          "de": "Ein WLAN-Standard für Gebäude",
+          "fr": "Une norme WLAN pour le bâtiment"
+        },
+        {
+          "de": "Ein Glasfaserstecker",
+          "fr": "Un connecteur pour fibre optique"
+        },
+        {
+          "de": "Ein Bussystem für Zähler",
+          "fr": "Un système de bus pour compteurs"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Gigabit Passive Optical Network: zwischen Zentrale und ONT beim Kunden gibt es keine aktive Technik, nur Splitter.",
+        "fr": "Gigabit Passive Optical Network : entre le central et l'ONT chez le client, il n'y a aucune technologie active, uniquement des splitteurs."
+      }
+    },
+    {
+      "id": "med-024",
+      "stufe": 3,
+      "f": {
+        "de": "Ein FTTH-Kunde hat kein Internet. Am ONT leuchtet die LOS-Anzeige (Loss of Signal) rot. Wo liegt der Fehler am wahrscheinlichsten?",
+        "fr": "Un client FTTH n'a pas Internet. Sur l'ONT, le voyant LOS (Loss of Signal) est rouge. Où se situe probablement le défaut ?"
+      },
+      "a": [
+        {
+          "de": "Im WLAN des Routers",
+          "fr": "Dans le WLAN du routeur"
+        },
+        {
+          "de": "Auf der optischen Seite: Faser, Stecker oder Anschlussdose",
+          "fr": "Côté optique : fibre, connecteur ou prise optique"
+        },
+        {
+          "de": "In der DNS-Einstellung",
+          "fr": "Dans le réglage DNS"
+        },
+        {
+          "de": "Im Patchkabel zwischen Router und PC",
+          "fr": "Dans le cordon de raccordement entre le routeur et le PC"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "LOS meldet, dass am ONT kein Licht ankommt; die Ursache liegt vor dem ONT (geknickte Faser, verschmutzter Stecker, Störung im Netz).",
+        "fr": "LOS indique qu'aucune lumière n'arrive sur l'ONT ; la cause se trouve en amont de l'ONT (fibre pliée, connecteur encrassé, défaut dans le réseau)."
+      }
+    },
+    {
+      "id": "med-025",
+      "stufe": 1,
+      "f": {
+        "de": "In welchen Frequenzbändern arbeitet WLAN?",
+        "fr": "Dans quelles bandes de fréquences le WLAN travaille-t-il ?"
+      },
+      "a": [
+        "2,4 GHz, 5 GHz und 6 GHz",
+        "868 MHz und 433 MHz",
+        "50 Hz und 60 Hz",
+        "900 MHz und 1800 MHz"
+      ],
+      "r": 0,
+      "e": {
+        "de": "WLAN nutzt 2,4, 5 und seit Wi-Fi 6E auch 6 GHz; 868 MHz nutzen z. B. EnOcean, KNX-RF und LoRaWAN in Europa.",
+        "fr": "Le WLAN utilise 2,4, 5 et depuis Wi-Fi 6E aussi 6 GHz ; 868 MHz est utilisé par p. ex. EnOcean, KNX-RF et LoRaWAN en Europe."
+      }
+    },
+    {
+      "id": "med-026",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Zuordnung ist richtig?",
+        "fr": "Quelle association est correcte ?"
+      },
+      "a": [
+        "Wi-Fi 4 = 802.11n, Wi-Fi 5 = 802.11ac, Wi-Fi 6 = 802.11ax, Wi-Fi 7 = 802.11be",
+        "Wi-Fi 4 = 802.11ac, Wi-Fi 5 = 802.11n, Wi-Fi 6 = 802.11be, Wi-Fi 7 = 802.11ax",
+        "Wi-Fi 4 = 802.11b, Wi-Fi 5 = 802.11g, Wi-Fi 6 = 802.11n, Wi-Fi 7 = 802.11ac",
+        {
+          "de": "Wi-Fi 6E ist ein Bluetooth-Standard.",
+          "fr": "Wi-Fi 6E est un standard Bluetooth."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Wi-Fi 6E ist 802.11ax im 6-GHz-Band; Wi-Fi 7 (802.11be) nutzt 2,4, 5 und 6 GHz.",
+        "fr": "Wi-Fi 6E est le 802.11ax dans la bande 6 GHz ; Wi-Fi 7 (802.11be) utilise 2,4, 5 et 6 GHz."
+      }
+    },
+    {
+      "id": "med-027",
+      "stufe": 2,
+      "f": {
+        "de": "Warum werden im 2,4-GHz-Band die Kanäle 1, 6 und 11 empfohlen?",
+        "fr": "Pourquoi recommande-t-on les canaux 1, 6 et 11 dans la bande 2,4 GHz ?"
+      },
+      "a": [
+        {
+          "de": "Weil sie die schnellsten sind",
+          "fr": "Parce que ce sont les plus rapides"
+        },
+        {
+          "de": "Weil sie sich nicht überlappen und sich benachbarte Netze so am wenigsten stören",
+          "fr": "Parce qu'ils ne se chevauchent pas et que les réseaux voisins sont ainsi les moins perturbés"
+        },
+        {
+          "de": "Weil nur diese Kanäle verschlüsselt werden",
+          "fr": "Parce que seuls ces canaux sont chiffrés"
+        },
+        {
+          "de": "Weil andere Kanäle verboten sind",
+          "fr": "Parce que les autres canaux sont interdits"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Ein Kanal ist rund 20 MHz breit, der Kanalabstand nur 5 MHz; 1, 6 und 11 liegen weit genug auseinander.",
+        "fr": "Un canal a une largeur d'environ 20 MHz, alors que l'espacement entre canaux n'est que de 5 MHz ; 1, 6 et 11 sont suffisamment éloignés."
+      }
+    },
+    {
+      "id": "med-028",
+      "stufe": 2,
+      "f": {
+        "de": "Was gilt allgemein für 2,4 GHz im Vergleich zu 5 GHz?",
+        "fr": "Qu'est-ce qui vaut généralement pour 2,4 GHz par rapport à 5 GHz ?"
+      },
+      "a": [
+        {
+          "de": "2,4 GHz: größere Reichweite und bessere Durchdringung von Wänden, aber geringere Datenrate und mehr Störungen",
+          "fr": "2,4 GHz : portée plus grande et meilleure traversée des murs, mais débit plus faible et davantage de perturbations"
+        },
+        {
+          "de": "2,4 GHz: höhere Datenrate und kleinere Reichweite",
+          "fr": "2,4 GHz : débit plus élevé et portée plus réduite"
+        },
+        {
+          "de": "Beide Bänder verhalten sich gleich.",
+          "fr": "Les deux bandes se comportent de la même façon."
+        },
+        {
+          "de": "5 GHz durchdringt Wände besser.",
+          "fr": "5 GHz traverse mieux les murs."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Niedrigere Frequenzen werden von Wänden weniger gedämpft; im höheren Band gibt es breitere Kanäle und damit mehr Datenrate.",
+        "fr": "Les fréquences plus basses sont moins atténuées par les murs ; dans la bande supérieure, on trouve des canaux plus larges et donc un débit plus élevé."
+      }
+    },
+    {
+      "id": "med-029",
+      "stufe": 1,
+      "f": {
+        "de": "Welches Verfahren ist für die Verschlüsselung eines neuen WLAN heute zu wählen?",
+        "fr": "Quelle méthode faut-il choisir aujourd'hui pour le chiffrement d'un nouveau WLAN ?"
+      },
+      "a": [
+        "WEP",
+        "WPA",
+        {
+          "de": "WPA3 (oder mindestens WPA2)",
+          "fr": "WPA3 (ou au minimum WPA2)"
+        },
+        {
+          "de": "Offenes Netz mit verstecktem Namen",
+          "fr": "Réseau ouvert avec un nom caché"
+        }
+      ],
+      "r": 2,
+      "e": {
+        "de": "WEP und WPA gelten als gebrochen; ein versteckter Netzname schützt nicht.",
+        "fr": "WEP et WPA sont considérés comme compromis ; un nom de réseau caché ne protège pas."
+      }
+    },
+    {
+      "id": "med-030",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Funkstandards bauen auf IEEE 802.15.4 auf? Mehrere Antworten sind richtig.",
+        "fr": "Quels standards radio reposent sur IEEE 802.15.4 ? Plusieurs réponses sont correctes."
+      },
+      "a": [
+        {
+          "de": "Zigbee",
+          "fr": "Zigbee"
+        },
+        {
+          "de": "Thread",
+          "fr": "Thread"
+        },
+        "WLAN",
+        "LoRaWAN"
+      ],
+      "r": [
+        0,
+        1
+      ],
+      "e": {
+        "de": "Zigbee und Thread nutzen die Funkschicht 802.15.4 (meist 2,4 GHz) und bilden Mesh-Netze; WLAN ist 802.11, LoRaWAN nutzt LoRa im Sub-GHz-Band.",
+        "fr": "Zigbee et Thread utilisent la couche radio 802.15.4 (généralement 2,4 GHz) et forment des réseaux maillés ; WLAN est le 802.11, LoRaWAN utilise LoRa dans la bande sub-GHz."
+      }
+    },
+    {
+      "id": "med-031",
+      "stufe": 2,
+      "f": {
+        "de": "Wofür eignet sich LoRaWAN besonders?",
+        "fr": "Pour quoi LoRaWAN est-il particulièrement adapté ?"
+      },
+      "a": [
+        {
+          "de": "Videoübertragung im Haus",
+          "fr": "Transmission vidéo dans le bâtiment"
+        },
+        {
+          "de": "Wenige Messwerte über viele Kilometer mit sehr geringem Energiebedarf, z. B. Füllstand oder Zählerstand",
+          "fr": "Peu de valeurs mesurées sur plusieurs kilomètres avec une très faible consommation d'énergie, p. ex. niveau de remplissage ou index de compteur"
+        },
+        {
+          "de": "Kopfhörer am Smartphone",
+          "fr": "Casque audio connecté au smartphone"
+        },
+        {
+          "de": "Echtzeitsteuerung von Antrieben",
+          "fr": "Commande en temps réel d'entraînements"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "LoRaWAN überträgt nur kleine Datenmengen mit geringer Rate, erreicht aber große Reichweiten; Batterien halten Jahre.",
+        "fr": "LoRaWAN ne transmet que de petites données avec un faible débit, mais atteint de grandes portées ; les batteries durent des années."
+      }
+    },
+    {
+      "id": "med-032",
+      "stufe": 2,
+      "f": {
+        "de": "Was trifft auf NB-IoT zu?",
+        "fr": "Qu'est-ce qui s'applique au NB-IoT ?"
+      },
+      "a": [
+        {
+          "de": "Ein Mobilfunkverfahren für sparsame IoT-Geräte mit geringer Datenrate und guter Gebäudedurchdringung",
+          "fr": "Une technologie de téléphonie mobile pour appareils IoT économes avec un faible débit et une bonne pénétration dans les bâtiments"
+        },
+        {
+          "de": "Ein WLAN-Standard im 6-GHz-Band",
+          "fr": "Une norme WLAN dans la bande 6 GHz"
+        },
+        {
+          "de": "Ein Glasfaserstandard",
+          "fr": "Une norme de fibre optique"
+        },
+        {
+          "de": "Ein drahtgebundener Feldbus",
+          "fr": "Un bus de terrain filaire"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Narrowband IoT nutzt das Netz des Mobilfunkbetreibers mit SIM; geeignet z. B. für Zähler im Keller.",
+        "fr": "Le Narrowband IoT utilise le réseau de l'opérateur mobile avec SIM ; adapté p. ex. pour des compteurs en sous-sol."
+      }
+    },
+    {
+      "id": "med-033",
+      "stufe": 1,
+      "f": {
+        "de": "Was bedeutet OTA bei Smart-Home-Geräten?",
+        "fr": "Que signifie OTA pour les appareils de domotique ?"
+      },
+      "a": [
+        {
+          "de": "Die Firmware wird über Funk bzw. über das Netz aktualisiert (Over-the-Air).",
+          "fr": "Le firmware est mis à jour par radio ou par le réseau (Over-the-Air)."
+        },
+        {
+          "de": "Ein Prüfverfahren für Kabel",
+          "fr": "Un procédé de test pour câbles"
+        },
+        {
+          "de": "Eine Schutzart gegen Wasser",
+          "fr": "Un indice de protection contre l'eau"
+        },
+        {
+          "de": "Eine Antennenbauform",
+          "fr": "Une forme de construction d'antenne"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Over-the-Air-Updates spielen neue Firmware ohne Kabel und ohne Ausbau des Geräts ein.",
+        "fr": "Les mises à jour Over-the-Air installent un nouveau firmware sans câble et sans démonter l'appareil."
+      }
+    },
+    {
+      "id": "med-034",
+      "stufe": 2,
+      "f": {
+        "de": "Warum ist eine digitale Signatur der Firmware bei OTA-Updates wichtig?",
+        "fr": "Pourquoi une signature numérique du firmware est-elle importante pour les mises à jour OTA ?"
+      },
+      "a": [
+        {
+          "de": "Sie macht das Update schneller.",
+          "fr": "Elle accélère la mise à jour."
+        },
+        {
+          "de": "Das Gerät prüft damit, dass die Firmware vom Hersteller stammt und nicht verändert wurde.",
+          "fr": "L'appareil vérifie ainsi que le firmware provient du fabricant et n'a pas été modifié."
+        },
+        {
+          "de": "Sie verkleinert die Datei.",
+          "fr": "Elle réduit la taille du fichier."
+        },
+        {
+          "de": "Sie ersetzt die Verschlüsselung des WLAN.",
+          "fr": "Elle remplace le chiffrement du WLAN."
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Ohne Signaturprüfung könnte ein Angreifer manipulierte Firmware einspielen und das Gerät übernehmen.",
+        "fr": "Sans vérification de signature, un attaquant pourrait charger un firmware modifié et prendre le contrôle de l'appareil."
+      }
+    },
+    {
+      "id": "med-035",
+      "stufe": 2,
+      "f": {
+        "de": "Ein batteriebetriebener Funk-Thermostat startet ein OTA-Update. Was schützt vor einem unbrauchbaren Gerät? Mehrere Antworten sind richtig.",
+        "fr": "Un thermostat radio sur batterie lance une mise à jour OTA. Qu'est-ce qui évite que l'appareil devienne inutilisable ? Plusieurs réponses sont correctes."
+      },
+      "a": [
+        {
+          "de": "Update nur bei ausreichendem Batteriestand bzw. sicherer Stromversorgung starten",
+          "fr": "Lancer la mise à jour uniquement si la batterie est suffisamment chargée ou si l'alimentation est sûre"
+        },
+        {
+          "de": "Zwei Speicherbereiche: neue Firmware erst nach erfolgreicher Prüfung aktivieren, sonst Rückfall auf die alte Version",
+          "fr": "Deux zones de mémoire : n'activer le nouveau firmware qu'après une vérification réussie, sinon revenir à l'ancienne version"
+        },
+        {
+          "de": "Update während laufender Regelung ohne Prüfung sofort überschreiben",
+          "fr": "Écraser immédiatement le firmware pendant la régulation, sans vérification"
+        },
+        {
+          "de": "Prüfsumme bzw. Signatur vor dem Umschalten prüfen",
+          "fr": "Vérifier l'empreinte ou la signature avant de basculer"
+        }
+      ],
+      "r": [
+        0,
+        1,
+        3
+      ],
+      "e": {
+        "de": "Ein abgebrochenes Update darf das Gerät nicht lahmlegen; dazu gehören sichere Versorgung, Prüfung und Rückfall auf die alte Firmware.",
+        "fr": "Une mise à jour interrompue ne doit pas immobiliser l'appareil ; cela comprend une alimentation sûre, une vérification et un retour à l'ancien firmware."
+      }
+    },
+    {
+      "id": "med-036",
+      "stufe": 2,
+      "f": {
+        "de": "Welches Risiko besteht bei automatischen OTA-Updates in einer Gebäudeautomation?",
+        "fr": "Quel risque présentent les mises à jour OTA automatiques dans une automatisation du bâtiment ?"
+      },
+      "a": [
+        {
+          "de": "Keines, Updates verbessern immer alles.",
+          "fr": "Aucun, les mises à jour améliorent toujours tout."
+        },
+        {
+          "de": "Ein Update kann Funktionen oder Schnittstellen verändern; Updates daher geplant, mit Rückfallmöglichkeit und nach Freigabe einspielen.",
+          "fr": "Une mise à jour peut modifier des fonctions ou des interfaces ; il faut donc l'appliquer de manière planifiée, avec possibilité de retour en arrière et après validation."
+        },
+        {
+          "de": "Die Leitungen werden überlastet.",
+          "fr": "Les conducteurs sont surchargés."
+        },
+        {
+          "de": "Das Gerät verliert seine MAC-Adresse.",
+          "fr": "L'appareil perd son adresse MAC."
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Updates schließen Lücken, können aber das Zusammenspiel stören; im Gebäude gehört eine Prüfung nach dem Update dazu.",
+        "fr": "Les mises à jour comblent des failles, mais peuvent perturber l'interopérabilité ; dans le bâtiment, une vérification après la mise à jour est nécessaire."
+      }
+    },
+    {
+      "id": "med-037",
+      "stufe": 1,
+      "f": {
+        "de": "Welche Leitung wird für KNX TP typischerweise verwendet?",
+        "fr": "Quel câble est typiquement utilisé pour KNX TP ?"
+      },
+      "a": [
+        {
+          "de": "Grüne Busleitung 2×2×0,8 mm mit Schirm",
+          "fr": "Câble de bus vert 2×2×0,8 mm avec écran"
+        },
+        {
+          "de": "Graue NYM-Leitung 3×1,5 mm²",
+          "fr": "Câble NYM gris 3×1,5 mm²"
+        },
+        {
+          "de": "Koaxialkabel 75 Ω",
+          "fr": "Câble coaxial 75 Ω"
+        },
+        {
+          "de": "Ungeschirmtes Cat-5e-Kabel",
+          "fr": "Câble Cat 5e non blindé"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die zertifizierte KNX-Leitung ist grün; das Paar Rot (+) und Schwarz (−) führt den Bus, Gelb und Weiß bleiben in Reserve.",
+        "fr": "Le câble KNX certifié est vert ; la paire rouge (+) et noir (−) transporte le bus, le jaune et le blanc restent en réserve."
+      }
+    },
+    {
+      "id": "med-038",
+      "stufe": 2,
+      "f": {
+        "de": "Warum werden Busleitungen geschirmt und der Schirm richtig aufgelegt?",
+        "fr": "Pourquoi les câbles de bus sont-ils blindés et le blindage raccordé correctement ?"
+      },
+      "a": [
+        {
+          "de": "Damit die Leitung mehr Strom führen kann",
+          "fr": "Pour que le câble puisse transporter plus de courant"
+        },
+        {
+          "de": "Damit elektromagnetische Störungen benachbarter Energieleitungen das Signal weniger beeinflussen",
+          "fr": "Pour que les perturbations électromagnétiques des câbles d'énergie voisins influencent moins le signal"
+        },
+        {
+          "de": "Damit die Leitung wasserdicht ist",
+          "fr": "Pour que le câble soit étanche à l'eau"
+        },
+        {
+          "de": "Damit sie als Schutzleiter dient",
+          "fr": "Pour que le blindage serve de conducteur de protection"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Der Schirm leitet eingekoppelte Störungen ab. Er ist kein Schutzleiter.",
+        "fr": "Le blindage évacue les perturbations captées. Ce n'est pas un conducteur de protection."
+      }
+    },
+    {
+      "id": "med-039",
+      "stufe": 3,
+      "f": {
+        "de": "Eine Strecke dämpft das Signal um 3 dB. Welcher Anteil der Leistung kommt am Ende an?",
+        "fr": "Une liaison atténue le signal de 3 dB. Quelle part de la puissance arrive à l'extrémité ?"
+      },
+      "a": [
+        {
+          "de": "Etwa die Hälfte",
+          "fr": "Environ la moitié"
+        },
+        {
+          "de": "Ein Drittel",
+          "fr": "Un tiers"
+        },
+        {
+          "de": "Ein Zehntel",
+          "fr": "Un dixième"
+        },
+        "97 %"
+      ],
+      "r": 0,
+      "e": {
+        "de": "P2/P1 = 10^(−3/10) ≈ 0,50. Merke: 3 dB halbieren, 10 dB zehnteln die Leistung.",
+        "fr": "P2/P1 = 10^(−3/10) ≈ 0,50. À retenir : 3 dB divise la puissance par 2, 10 dB la divise par 10."
+      }
+    },
+    {
+      "id": "med-040",
+      "stufe": 3,
+      "f": {
+        "de": "Sendeleistung 1 mW, Kabel 20 dB/100 m, Länge 50 m. Welche Leistung kommt am Ende an?",
+        "fr": "Puissance d'émission 1 mW, câble 20 dB/100 m, longueur 50 m. Quelle puissance arrive à l'extrémité ?"
+      },
+      "a": [
+        "0,5 mW",
+        "0,1 mW",
+        "0,01 mW",
+        "0,9 mW"
+      ],
+      "r": 1,
+      "e": {
+        "de": "50 m · 20 dB/100 m = 10 dB; 10 dB bedeuten den Faktor 1/10: 1 mW · 0,1 = 0,1 mW.",
+        "fr": "50 m · 20 dB/100 m = 10 dB ; 10 dB correspondent au facteur 1/10 : 1 mW · 0,1 = 0,1 mW."
+      }
+    }
+  ]
+}

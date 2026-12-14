@@ -1,0 +1,909 @@
+{
+  "id": "osi",
+  "feld": "osi",
+  "titel": {
+    "de": "OSI-Modell und Protokolle",
+    "fr": "Modèle OSI et protocoles"
+  },
+  "kurz": {
+    "de": "Sieben Schichten, Dateneinheiten, Adressen, Geräte und Protokolle – vom Bit bis zur Anwendung.",
+    "fr": "Sept couches, unités de données, adresses, équipements et protocoles – du bit à l'application."
+  },
+  "fragen": [
+    {
+      "id": "osi-001",
+      "stufe": 1,
+      "f": {
+        "de": "Wie viele Schichten hat das OSI-Referenzmodell?",
+        "fr": "Combien de couches compte le modèle de référence OSI ?"
+      },
+      "a": [
+        "7",
+        "4",
+        "5",
+        "9"
+      ],
+      "r": 0,
+      "e": {
+        "de": "Das OSI-Modell gliedert die Kommunikation in sieben Schichten; das TCP/IP-Modell fasst sie zu vier Schichten zusammen.",
+        "fr": "Le modèle OSI structure la communication en sept couches ; le modèle TCP/IP les regroupe en quatre couches."
+      }
+    },
+    {
+      "id": "osi-002",
+      "stufe": 1,
+      "f": {
+        "de": "Welche Schicht ist Schicht 1 des OSI-Modells?",
+        "fr": "Quelle couche est la couche 1 du modèle OSI ?"
+      },
+      "a": [
+        {
+          "de": "Bitübertragungsschicht (physikalische Schicht)",
+          "fr": "Couche physique"
+        },
+        {
+          "de": "Sicherungsschicht",
+          "fr": "Couche liaison de données"
+        },
+        {
+          "de": "Anwendungsschicht",
+          "fr": "Couche application"
+        },
+        {
+          "de": "Vermittlungsschicht",
+          "fr": "Couche réseau"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Schicht 1 überträgt die Bits als elektrische, optische oder Funksignale über das Medium.",
+        "fr": "La couche 1 transmet les bits sous forme de signaux électriques, optiques ou radio sur le support."
+      }
+    },
+    {
+      "id": "osi-003",
+      "stufe": 1,
+      "f": {
+        "de": "Wie heißt Schicht 3 des OSI-Modells?",
+        "fr": "Comment s'appelle la couche 3 du modèle OSI ?"
+      },
+      "a": [
+        {
+          "de": "Transportschicht",
+          "fr": "Couche transport"
+        },
+        {
+          "de": "Vermittlungsschicht (Netzwerkschicht)",
+          "fr": "Couche réseau"
+        },
+        {
+          "de": "Sitzungsschicht",
+          "fr": "Couche session"
+        },
+        {
+          "de": "Sicherungsschicht",
+          "fr": "Couche liaison de données"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Schicht 3 ist die Vermittlungsschicht; sie adressiert logisch (IP) und wählt den Weg durch die Netze.",
+        "fr": "La couche 3 est la couche réseau ; elle assure l'adressage logique (IP) et choisit le chemin à travers les réseaux."
+      }
+    },
+    {
+      "id": "osi-004",
+      "stufe": 1,
+      "f": {
+        "de": "Welche Schicht liegt direkt unter der Anwendungsschicht?",
+        "fr": "Quelle couche se trouve juste en dessous de la couche application ?"
+      },
+      "a": [
+        {
+          "de": "Transportschicht",
+          "fr": "Couche transport"
+        },
+        {
+          "de": "Sitzungsschicht",
+          "fr": "Couche session"
+        },
+        {
+          "de": "Darstellungsschicht",
+          "fr": "Couche présentation"
+        },
+        {
+          "de": "Vermittlungsschicht",
+          "fr": "Couche réseau"
+        }
+      ],
+      "r": 2,
+      "e": {
+        "de": "Von oben gezählt: 7 Anwendung, 6 Darstellung, 5 Sitzung, 4 Transport, 3 Vermittlung, 2 Sicherung, 1 Bitübertragung.",
+        "fr": "En partant du haut : 7 application, 6 présentation, 5 session, 4 transport, 3 réseau, 2 liaison de données, 1 physique."
+      }
+    },
+    {
+      "id": "osi-005",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Aufgabe gehört zur Darstellungsschicht (Schicht 6)?",
+        "fr": "Quelle tâche relève de la couche présentation (couche 6) ?"
+      },
+      "a": [
+        {
+          "de": "Daten in ein gemeinsames Format bringen, verschlüsseln oder komprimieren",
+          "fr": "Mettre les données dans un format commun, les chiffrer ou les compresser"
+        },
+        {
+          "de": "Pakete über Router weiterleiten",
+          "fr": "Transmettre les paquets via les routeurs"
+        },
+        {
+          "de": "Bits als Spannungspegel auf die Leitung legen",
+          "fr": "Poser les bits comme niveaux de tension sur la ligne"
+        },
+        {
+          "de": "Fehlerhafte Frames mit der Prüfsumme erkennen",
+          "fr": "Détecter les trames erronées grâce à la somme de contrôle"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Schicht 6 sorgt dafür, dass beide Seiten die Daten gleich verstehen: Zeichensatz, Format, Verschlüsselung, Kompression.",
+        "fr": "La couche 6 garantit que les deux côtés comprennent les données de la même manière : jeu de caractères, format, chiffrement, compression."
+      }
+    },
+    {
+      "id": "osi-006",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Aufgabe übernimmt die Sicherungsschicht (Schicht 2)?",
+        "fr": "Quelle tâche assure la couche liaison de données (couche 2) ?"
+      },
+      "a": [
+        {
+          "de": "Ende-zu-Ende-Verbindung zwischen zwei Programmen über Ports",
+          "fr": "Connexion de bout en bout entre deux programmes via des ports"
+        },
+        {
+          "de": "Wegewahl zwischen verschiedenen Netzen",
+          "fr": "Acheminement entre différents réseaux"
+        },
+        {
+          "de": "Zugriff auf das Medium, Adressierung im lokalen Netz mit MAC-Adressen und Fehlererkennung",
+          "fr": "Accès au médium, adressage dans le réseau local avec des adresses MAC et détection d'erreurs"
+        },
+        {
+          "de": "Aufbau und Abbau einer Sitzung",
+          "fr": "Établissement et libération d'une session"
+        }
+      ],
+      "r": 2,
+      "e": {
+        "de": "Schicht 2 bildet Frames, regelt den Medienzugriff, adressiert mit MAC-Adressen und erkennt Fehler mit einer Prüfsumme.",
+        "fr": "La couche 2 forme les trames, gère l'accès au support, adresse avec des adresses MAC et détecte les erreurs avec une somme de contrôle."
+      }
+    },
+    {
+      "id": "osi-007",
+      "stufe": 1,
+      "f": {
+        "de": "Wie heißt die Dateneinheit auf Schicht 2?",
+        "fr": "Comment s'appelle l'unité de données à la couche 2 ?"
+      },
+      "a": [
+        {
+          "de": "Paket",
+          "fr": "Paquet"
+        },
+        {
+          "de": "Segment",
+          "fr": "Segment"
+        },
+        "Bit",
+        {
+          "de": "Frame (Rahmen)",
+          "fr": "Trame"
+        }
+      ],
+      "r": 3,
+      "e": {
+        "de": "Schicht 1: Bit, Schicht 2: Frame, Schicht 3: Paket, Schicht 4: Segment (bei TCP) bzw. Datagramm (bei UDP).",
+        "fr": "Couche 1 : bit, couche 2 : trame, couche 3 : paquet, couche 4 : segment (avec TCP) ou datagramme (avec UDP)."
+      }
+    },
+    {
+      "id": "osi-008",
+      "stufe": 2,
+      "f": {
+        "de": "Auf welcher Schicht spricht man von einem Paket?",
+        "fr": "À quelle couche parle-t-on de paquet ?"
+      },
+      "a": [
+        {
+          "de": "Schicht 3",
+          "fr": "Couche 3"
+        },
+        {
+          "de": "Schicht 2",
+          "fr": "Couche 2"
+        },
+        {
+          "de": "Schicht 4",
+          "fr": "Couche 4"
+        },
+        {
+          "de": "Schicht 1",
+          "fr": "Couche 1"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Das IP-Paket ist die Dateneinheit der Vermittlungsschicht; es trägt Quell- und Ziel-IP-Adresse.",
+        "fr": "Le paquet IP est l'unité de données de la couche réseau ; il porte l'adresse IP source et l'adresse IP destination."
+      }
+    },
+    {
+      "id": "osi-009",
+      "stufe": 1,
+      "f": {
+        "de": "Auf welcher Schicht arbeitet ein Switch?",
+        "fr": "À quelle couche travaille un switch ?"
+      },
+      "a": [
+        {
+          "de": "Schicht 1",
+          "fr": "Couche 1"
+        },
+        {
+          "de": "Schicht 2",
+          "fr": "Couche 2"
+        },
+        {
+          "de": "Schicht 3",
+          "fr": "Couche 3"
+        },
+        {
+          "de": "Schicht 7",
+          "fr": "Couche 7"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Ein Switch liest die Ziel-MAC-Adresse im Frame und leitet ihn gezielt an einen Port weiter – Schicht 2.",
+        "fr": "Un switch lit l'adresse MAC de destination dans la trame et la transmet de manière ciblée vers un port – couche 2."
+      }
+    },
+    {
+      "id": "osi-010",
+      "stufe": 2,
+      "f": {
+        "de": "Warum arbeitet ein Hub auf Schicht 1, ein Switch aber auf Schicht 2?",
+        "fr": "Pourquoi un hub travaille-t-il en couche 1 alors qu'un switch travaille en couche 2 ?"
+      },
+      "a": [
+        {
+          "de": "Der Hub ist schneller und braucht keine Adressen.",
+          "fr": "Le hub est plus rapide et n'a pas besoin d'adresses."
+        },
+        {
+          "de": "Der Hub verstärkt nur Signale und gibt sie an alle Ports weiter; der Switch wertet MAC-Adressen aus.",
+          "fr": "Le hub amplifie uniquement les signaux et les diffuse sur tous les ports ; le switch exploite les adresses MAC."
+        },
+        {
+          "de": "Der Hub wertet IP-Adressen aus, der Switch MAC-Adressen.",
+          "fr": "Le hub exploite les adresses IP, le switch les adresses MAC."
+        },
+        {
+          "de": "Der Hub verbindet verschiedene Netze, der Switch nur Geräte im selben Netz.",
+          "fr": "Le hub relie différents réseaux, le switch uniquement des équipements d'un même réseau."
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Der Hub kennt keine Adressen und verteilt jedes Signal an alle Anschlüsse; der Switch lernt, welche MAC-Adresse an welchem Port hängt.",
+        "fr": "Le hub ne connaît aucune adresse et diffuse chaque signal sur tous les ports ; le switch apprend quelle adresse MAC est raccordée à quel port."
+      }
+    },
+    {
+      "id": "osi-011",
+      "stufe": 1,
+      "f": {
+        "de": "Welches Gerät verbindet verschiedene IP-Netze und arbeitet auf Schicht 3?",
+        "fr": "Quel appareil relie différents réseaux IP et travaille en couche 3 ?"
+      },
+      "a": [
+        {
+          "de": "Repeater",
+          "fr": "Répéteur"
+        },
+        {
+          "de": "Switch",
+          "fr": "Switch"
+        },
+        {
+          "de": "Router",
+          "fr": "Routeur"
+        },
+        {
+          "de": "Medienkonverter",
+          "fr": "Convertisseur de média"
+        }
+      ],
+      "r": 2,
+      "e": {
+        "de": "Der Router wertet die Ziel-IP-Adresse aus und leitet Pakete zwischen Netzen weiter.",
+        "fr": "Le routeur évalue l'adresse IP de destination et transmet les paquets entre les réseaux."
+      }
+    },
+    {
+      "id": "osi-012",
+      "stufe": 2,
+      "f": {
+        "de": "Ein KNX/BACnet-Gateway übersetzt zwischen zwei völlig verschiedenen Protokollen. Bis zu welcher Schicht muss es arbeiten?",
+        "fr": "Une passerelle KNX/BACnet traduit entre deux protocoles totalement différents. Jusqu'à quelle couche doit-elle travailler ?"
+      },
+      "a": [
+        {
+          "de": "Nur Schicht 1",
+          "fr": "Couche 1 uniquement"
+        },
+        {
+          "de": "Bis Schicht 2",
+          "fr": "Jusqu'à la couche 2"
+        },
+        {
+          "de": "Bis Schicht 3",
+          "fr": "Jusqu'à la couche 3"
+        },
+        {
+          "de": "Bis Schicht 7",
+          "fr": "Jusqu'à la couche 7"
+        }
+      ],
+      "r": 3,
+      "e": {
+        "de": "Ein Gateway muss die Bedeutung der Daten verstehen und umsetzen; es arbeitet daher über alle Schichten bis zur Anwendung.",
+        "fr": "Une passerelle doit comprendre et convertir la signification des données ; elle travaille donc sur toutes les couches jusqu'à la couche application."
+      }
+    },
+    {
+      "id": "osi-013",
+      "stufe": 1,
+      "f": {
+        "de": "Wie lang ist eine MAC-Adresse?",
+        "fr": "Quelle est la longueur d'une adresse MAC ?"
+      },
+      "a": [
+        "32 bit",
+        "48 bit",
+        "64 bit",
+        "128 bit"
+      ],
+      "r": 1,
+      "e": {
+        "de": "Die MAC-Adresse hat 48 bit, geschrieben als sechs Hexadezimal-Paare, z. B. 00:1A:2B:3C:4D:5E. 32 bit hat IPv4, 128 bit IPv6.",
+        "fr": "L'adresse MAC comporte 48 bits, écrits sous forme de six paires hexadécimales, p. ex. 00:1A:2B:3C:4D:5E. IPv4 a 32 bits, IPv6 en a 128."
+      }
+    },
+    {
+      "id": "osi-014",
+      "stufe": 2,
+      "f": {
+        "de": "Was unterscheidet die MAC-Adresse von der IP-Adresse?",
+        "fr": "Quelle est la différence entre l'adresse MAC et l'adresse IP ?"
+      },
+      "a": [
+        {
+          "de": "Die MAC-Adresse ist fest an die Netzwerkschnittstelle gebunden (Schicht 2), die IP-Adresse wird logisch je Netz vergeben (Schicht 3).",
+          "fr": "L'adresse MAC est liée de façon fixe à l'interface réseau (couche 2), l'adresse IP est attribuée logiquement par réseau (couche 3)."
+        },
+        {
+          "de": "Die MAC-Adresse wird vom DHCP-Server vergeben, die IP-Adresse ist fest eingebrannt.",
+          "fr": "L'adresse MAC est attribuée par le serveur DHCP, l'adresse IP est gravée en dur."
+        },
+        {
+          "de": "Beide sind gleichwertig; die MAC-Adresse ist nur die Kurzform.",
+          "fr": "Les deux sont équivalents ; l'adresse MAC n'est qu'une forme abrégée."
+        },
+        {
+          "de": "Die MAC-Adresse gilt weltweit über Router hinweg, die IP-Adresse nur im lokalen Netz.",
+          "fr": "L'adresse MAC est valable à l'échelle mondiale à travers les routeurs, l'adresse IP uniquement dans le réseau local."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die MAC-Adresse wird vom Hersteller vergeben und nur im lokalen Segment genutzt; die IP-Adresse ist logisch, wechselbar und routbar.",
+        "fr": "L'adresse MAC est attribuée par le fabricant et n'est utilisée que dans le segment local ; l'adresse IP est logique, modifiable et routable."
+      }
+    },
+    {
+      "id": "osi-015",
+      "stufe": 2,
+      "f": {
+        "de": "Was ist der wesentliche Unterschied zwischen TCP und UDP?",
+        "fr": "Quelle est la différence essentielle entre TCP et UDP ?"
+      },
+      "a": [
+        {
+          "de": "TCP arbeitet auf Schicht 3, UDP auf Schicht 4.",
+          "fr": "TCP travaille à la couche 3, UDP à la couche 4."
+        },
+        {
+          "de": "TCP ist verbindungsorientiert und bestätigt den Empfang, UDP sendet ohne Verbindung und ohne Bestätigung.",
+          "fr": "TCP est orienté connexion et confirme la réception, UDP envoie sans connexion et sans confirmation."
+        },
+        {
+          "de": "UDP ist sicherer, weil es verschlüsselt.",
+          "fr": "UDP est plus sûr, car il est chiffré."
+        },
+        {
+          "de": "TCP ist nur für Sprache, UDP nur für Dateien.",
+          "fr": "TCP est réservé à la voix, UDP uniquement aux fichiers."
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "TCP baut eine Verbindung auf, nummeriert, bestätigt und wiederholt; UDP ist schlanker und schneller, aber ohne Zustellgarantie.",
+        "fr": "TCP établit une connexion, numérote, accuse réception et retransmet ; UDP est plus léger et plus rapide, mais sans garantie de livraison."
+      }
+    },
+    {
+      "id": "osi-016",
+      "stufe": 3,
+      "f": {
+        "de": "Für welche Anwendung ist UDP besser geeignet als TCP?",
+        "fr": "Pour quelle application UDP est-il mieux adapté que TCP ?"
+      },
+      "a": [
+        {
+          "de": "Herunterladen einer Firmware-Datei",
+          "fr": "Téléchargement d'un fichier de firmware"
+        },
+        {
+          "de": "Abruf einer Webseite",
+          "fr": "Consultation d'une page web"
+        },
+        {
+          "de": "Live-Sprachübertragung, bei der ein verspätetes Paket ohnehin nutzlos ist",
+          "fr": "Transmission vocale en direct, où un paquet en retard est de toute façon inutile"
+        },
+        {
+          "de": "Versand einer E-Mail",
+          "fr": "Envoi d'un e-mail"
+        }
+      ],
+      "r": 2,
+      "e": {
+        "de": "Bei Echtzeitdaten zählt geringe Verzögerung mehr als Vollständigkeit; eine Wiederholung käme zu spät. Dateien und Webseiten brauchen dagegen jedes Byte.",
+        "fr": "Pour les données temps réel, une faible latence prime sur l'exhaustivité ; une retransmission arriverait trop tard. Les fichiers et les pages web, en revanche, exigent chaque octet."
+      }
+    },
+    {
+      "id": "osi-017",
+      "stufe": 1,
+      "f": {
+        "de": "Wozu dienen Portnummern?",
+        "fr": "À quoi servent les numéros de port ?"
+      },
+      "a": [
+        {
+          "de": "Sie bezeichnen die Buchse am Switch.",
+          "fr": "Elles désignent la prise du switch."
+        },
+        {
+          "de": "Sie unterscheiden die Anwendungen bzw. Dienste auf einem Gerät (Schicht 4).",
+          "fr": "Elles distinguent les applications ou services sur un équipement (couche 4)."
+        },
+        {
+          "de": "Sie ersetzen die IP-Adresse im lokalen Netz.",
+          "fr": "Elles remplacent l'adresse IP dans le réseau local."
+        },
+        {
+          "de": "Sie geben die Datenrate einer Verbindung an.",
+          "fr": "Elles indiquent le débit d'une connexion."
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Die IP-Adresse findet das Gerät, die Portnummer den Dienst darauf, z. B. 443 für HTTPS oder 502 für Modbus TCP.",
+        "fr": "L'adresse IP identifie l'équipement, le numéro de port identifie le service dessus, par ex. 443 pour HTTPS ou 502 pour Modbus TCP."
+      }
+    },
+    {
+      "id": "osi-018",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Zuordnung von Dienst und Standard-Port ist richtig?",
+        "fr": "Quelle association service et port standard est correcte ?"
+      },
+      "a": [
+        {
+          "de": "HTTP 80, HTTPS 443, Modbus TCP 502, MQTT 1883",
+          "fr": "HTTP 80, HTTPS 443, Modbus TCP 502, MQTT 1883"
+        },
+        {
+          "de": "HTTP 443, HTTPS 80, Modbus TCP 1883, MQTT 502",
+          "fr": "HTTP 443, HTTPS 80, Modbus TCP 1883, MQTT 502"
+        },
+        {
+          "de": "HTTP 80, HTTPS 8080, Modbus TCP 47808, MQTT 502",
+          "fr": "HTTP 80, HTTPS 8080, Modbus TCP 47808, MQTT 502"
+        },
+        {
+          "de": "HTTP 21, HTTPS 22, Modbus TCP 80, MQTT 443",
+          "fr": "HTTP 21, HTTPS 22, Modbus TCP 80, MQTT 443"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Standard-Ports: HTTP 80, HTTPS 443, Modbus TCP 502, MQTT 1883 (mit TLS 8883); BACnet/IP nutzt UDP 47808.",
+        "fr": "Ports standards : HTTP 80, HTTPS 443, Modbus TCP 502, MQTT 1883 (avec TLS 8883) ; BACnet/IP utilise UDP 47808."
+      }
+    },
+    {
+      "id": "osi-019",
+      "stufe": 2,
+      "f": {
+        "de": "Ordne die Protokolle richtig den Schichten zu.",
+        "fr": "Associe correctement les protocoles aux couches."
+      },
+      "a": [
+        {
+          "de": "Ethernet – Schicht 2, IP – Schicht 3, TCP – Schicht 4, HTTP – Schicht 7",
+          "fr": "Ethernet – couche 2, IP – couche 3, TCP – couche 4, HTTP – couche 7"
+        },
+        {
+          "de": "Ethernet – Schicht 3, IP – Schicht 2, TCP – Schicht 7, HTTP – Schicht 4",
+          "fr": "Ethernet – couche 3, IP – couche 2, TCP – couche 7, HTTP – couche 4"
+        },
+        {
+          "de": "Ethernet – Schicht 1, IP – Schicht 4, TCP – Schicht 3, HTTP – Schicht 5",
+          "fr": "Ethernet – couche 1, IP – couche 4, TCP – couche 3, HTTP – couche 5"
+        },
+        {
+          "de": "Ethernet – Schicht 2, IP – Schicht 4, TCP – Schicht 3, HTTP – Schicht 6",
+          "fr": "Ethernet – couche 2, IP – couche 4, TCP – couche 3, HTTP – couche 6"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Ethernet regelt Frames und MAC-Adressen (1 und 2), IP die Wegewahl (3), TCP den Transport (4), HTTP die Anwendung (7).",
+        "fr": "Ethernet gère les trames et les adresses MAC (1 et 2), IP l'acheminement (3), TCP le transport (4), HTTP l'application (7)."
+      }
+    },
+    {
+      "id": "osi-020",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Protokolle gehören zur Anwendungsschicht? Mehrere Antworten sind richtig.",
+        "fr": "Quels protocoles appartiennent à la couche application ? Plusieurs réponses sont correctes."
+      },
+      "a": [
+        "MQTT",
+        "DNS",
+        "IP",
+        "DHCP"
+      ],
+      "r": [
+        0,
+        1,
+        3
+      ],
+      "e": {
+        "de": "MQTT, DNS und DHCP sind Anwendungsprotokolle über UDP oder TCP; IP gehört zur Vermittlungsschicht.",
+        "fr": "MQTT, DNS et DHCP sont des protocoles de couche application sur UDP ou TCP ; IP appartient à la couche réseau."
+      }
+    },
+    {
+      "id": "osi-021",
+      "stufe": 1,
+      "f": {
+        "de": "Welche Aufgabe hat DNS?",
+        "fr": "Quel est le rôle de DNS ?"
+      },
+      "a": [
+        {
+          "de": "Es vergibt IP-Adressen automatisch.",
+          "fr": "Il attribue automatiquement des adresses IP."
+        },
+        {
+          "de": "Es übersetzt Namen wie www.beispiel.lu in IP-Adressen.",
+          "fr": "Il traduit des noms comme www.exemple.lu en adresses IP."
+        },
+        {
+          "de": "Es verschlüsselt den Datenverkehr.",
+          "fr": "Il chiffre le trafic de données."
+        },
+        {
+          "de": "Es ordnet IP-Adressen den MAC-Adressen zu.",
+          "fr": "Il associe les adresses IP aux adresses MAC."
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "DNS ist das Telefonbuch des Internets. Die automatische Adressvergabe macht DHCP, die Zuordnung IP zu MAC macht ARP.",
+        "fr": "DNS est l'annuaire téléphonique d'Internet. L'attribution automatique d'adresses est assurée par DHCP, l'association IP à MAC par ARP."
+      }
+    },
+    {
+      "id": "osi-022",
+      "stufe": 1,
+      "f": {
+        "de": "Was bedeutet Kapselung im Schichtenmodell?",
+        "fr": "Que signifie l'encapsulation dans le modèle en couches ?"
+      },
+      "a": [
+        {
+          "de": "Jede Schicht verschlüsselt die Daten der darüberliegenden Schicht.",
+          "fr": "Chaque couche chiffre les données de la couche supérieure."
+        },
+        {
+          "de": "Jede Schicht setzt beim Senden ihren eigenen Kopf (Header) vor die Daten der Schicht darüber.",
+          "fr": "À l'émission, chaque couche ajoute son propre en-tête (header) devant les données de la couche supérieure."
+        },
+        {
+          "de": "Daten werden in ein Kunststoffgehäuse eingebaut.",
+          "fr": "Les données sont intégrées dans un boîtier en plastique."
+        },
+        {
+          "de": "Mehrere Pakete werden zu einem großen Paket zusammengefasst.",
+          "fr": "Plusieurs paquets sont regroupés en un grand paquet."
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Beim Senden wandert die Nachricht nach unten und erhält je Schicht einen Header; beim Empfänger werden sie in umgekehrter Reihenfolge entfernt.",
+        "fr": "À l'émission, le message descend les couches et reçoit un en-tête à chacune ; chez le destinataire, les en-têtes sont retirés dans l'ordre inverse."
+      }
+    },
+    {
+      "id": "osi-023",
+      "stufe": 3,
+      "f": {
+        "de": "Ein Sensor sendet einen MQTT-Wert über Ethernet. In welcher Reihenfolge stehen die Köpfe im Frame von außen nach innen?",
+        "fr": "Un capteur envoie une valeur MQTT via Ethernet. Dans quel ordre les en-têtes se trouvent-ils dans la trame, de l'extérieur vers l'intérieur ?"
+      },
+      "a": [
+        {
+          "de": "Ethernet – IP – TCP – MQTT – Nutzdaten",
+          "fr": "Ethernet – IP – TCP – MQTT – données utiles"
+        },
+        {
+          "de": "MQTT – TCP – IP – Ethernet – Nutzdaten",
+          "fr": "MQTT – TCP – IP – Ethernet – données utiles"
+        },
+        {
+          "de": "IP – Ethernet – TCP – MQTT – Nutzdaten",
+          "fr": "IP – Ethernet – TCP – MQTT – données utiles"
+        },
+        {
+          "de": "Ethernet – TCP – IP – MQTT – Nutzdaten",
+          "fr": "Ethernet – TCP – IP – MQTT – données utiles"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die unterste Schicht liegt außen: Der Ethernet-Frame enthält das IP-Paket, darin das TCP-Segment, darin die MQTT-Nachricht.",
+        "fr": "La couche la plus basse est à l'extérieur : la trame Ethernet contient le paquet IP, qui contient le segment TCP, qui contient le message MQTT."
+      }
+    },
+    {
+      "id": "osi-024",
+      "stufe": 3,
+      "f": {
+        "de": "Ein Frame durchläuft auf dem Weg zum Ziel mehrere Netzgeräte. Welches Gerät wertet dabei die IP-Adresse aus, lässt TCP und Anwendungsdaten aber unberührt?",
+        "fr": "Une trame traverse plusieurs équipements réseau sur le chemin vers sa destination. Quel équipement évalue l'adresse IP sans toucher aux données TCP et applicatives ?"
+      },
+      "a": [
+        {
+          "de": "Switch",
+          "fr": "Switch"
+        },
+        {
+          "de": "Router",
+          "fr": "Routeur"
+        },
+        {
+          "de": "Repeater",
+          "fr": "Répéteur"
+        },
+        {
+          "de": "Webserver",
+          "fr": "Serveur web"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Der Router entfernt den Schicht-2-Rahmen, liest die Ziel-IP (Schicht 3), wählt den Weg und baut einen neuen Rahmen; TCP und Anwendung lässt er unberührt. Der Switch liest nur die MAC-Adresse.",
+        "fr": "Le routeur retire la trame de couche 2, lit l'adresse IP de destination (couche 3), choisit le chemin et construit une nouvelle trame ; TCP et l'application restent intacts. Le switch ne lit que l'adresse MAC."
+      }
+    },
+    {
+      "id": "osi-025",
+      "stufe": 2,
+      "f": {
+        "de": "Wie entsprechen sich OSI-Modell und TCP/IP-Modell?",
+        "fr": "Comment le modèle OSI et le modèle TCP/IP correspondent-ils entre eux ?"
+      },
+      "a": [
+        {
+          "de": "Die OSI-Schichten 5 bis 7 bilden im TCP/IP-Modell die Anwendungsschicht, 1 und 2 die Netzzugangsschicht.",
+          "fr": "Les couches OSI 5 à 7 forment dans le modèle TCP/IP la couche application, les couches 1 et 2 la couche accès réseau."
+        },
+        {
+          "de": "Beide Modelle haben sieben Schichten mit gleichen Namen.",
+          "fr": "Les deux modèles ont sept couches avec les mêmes noms."
+        },
+        {
+          "de": "Das TCP/IP-Modell kennt keine Transportschicht.",
+          "fr": "Le modèle TCP/IP ne connaît pas de couche transport."
+        },
+        {
+          "de": "OSI-Schicht 3 entspricht der Anwendungsschicht des TCP/IP-Modells.",
+          "fr": "La couche OSI 3 correspond à la couche application du modèle TCP/IP."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "TCP/IP: Anwendung (OSI 5–7), Transport (4), Internet (3), Netzzugang (1–2).",
+        "fr": "TCP/IP : application (OSI 5–7), transport (4), internet (3), accès réseau (1–2)."
+      }
+    },
+    {
+      "id": "osi-026",
+      "stufe": 2,
+      "f": {
+        "de": "Auf welcher Schicht liegt Modbus TCP, und welcher Transport trägt es?",
+        "fr": "À quelle couche se situe Modbus TCP, et quel transport le porte ?"
+      },
+      "a": [
+        {
+          "de": "Schicht 2, über Ethernet ohne IP",
+          "fr": "Couche 2, via Ethernet sans IP"
+        },
+        {
+          "de": "Schicht 7, über TCP mit Port 502",
+          "fr": "Couche 7, via TCP avec le port 502"
+        },
+        {
+          "de": "Schicht 4, über UDP mit Port 47808",
+          "fr": "Couche 4, via UDP avec le port 47808"
+        },
+        {
+          "de": "Schicht 3, über IP ohne Port",
+          "fr": "Couche 3, via IP sans port"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Modbus TCP verpackt die Modbus-Anwendungsdaten in TCP-Segmente an Port 502.",
+        "fr": "Modbus TCP encapsule les données applicatives Modbus dans des segments TCP sur le port 502."
+      }
+    },
+    {
+      "id": "osi-027",
+      "stufe": 2,
+      "f": {
+        "de": "Was trifft auf KNXnet/IP und BACnet/IP zu?",
+        "fr": "Qu'est-ce qui est vrai pour KNXnet/IP et BACnet/IP ?"
+      },
+      "a": [
+        {
+          "de": "Beide ersetzen Ethernet durch eine eigene Schicht 1.",
+          "fr": "Les deux remplacent Ethernet par leur propre couche 1."
+        },
+        {
+          "de": "Beide transportieren ihre Telegramme bzw. Objekte über UDP/IP im normalen Ethernet-Netz.",
+          "fr": "Les deux transportent leurs télégrammes ou objets via UDP/IP dans le réseau Ethernet ordinaire."
+        },
+        {
+          "de": "Beide funktionieren nur mit Glasfaser.",
+          "fr": "Les deux ne fonctionnent qu'avec de la fibre optique."
+        },
+        {
+          "de": "Beide arbeiten ausschließlich auf Schicht 2 ohne IP-Adressen.",
+          "fr": "Les deux travaillent exclusivement en couche 2 sans adresses IP."
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "KNXnet/IP und BACnet/IP nutzen das vorhandene IP-Netz; die Anwendungsschicht des Bussystems bleibt erhalten, darunter liegen UDP, IP und Ethernet.",
+        "fr": "KNXnet/IP et BACnet/IP utilisent le réseau IP existant ; la couche application du système de bus est conservée, en dessous se trouvent UDP, IP et Ethernet."
+      }
+    },
+    {
+      "id": "osi-028",
+      "stufe": 3,
+      "f": {
+        "de": "Eine Leuchte reagiert nicht. Mit dem Ping-Befehl (ICMP) ist ihr IP-Gateway erreichbar, der Webdienst aber nicht. Welche Schichten funktionieren nachweislich?",
+        "fr": "Un luminaire ne réagit pas. Avec la commande ping (ICMP), sa passerelle IP est joignable, mais pas le service web. Quelles couches fonctionnent de manière vérifiée ?"
+      },
+      "a": [
+        {
+          "de": "Nur Schicht 1",
+          "fr": "Couche 1 uniquement"
+        },
+        {
+          "de": "Schichten 1 bis 3",
+          "fr": "Couches 1 à 3"
+        },
+        {
+          "de": "Schichten 1 bis 7",
+          "fr": "Couches 1 à 7"
+        },
+        {
+          "de": "Schichten 4 bis 7",
+          "fr": "Couches 4 à 7"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Ein erfolgreicher Ping beweist, dass Medium, Frames und IP-Wegewahl arbeiten; der Fehler liegt darüber, z. B. beim Port oder Dienst.",
+        "fr": "Un ping réussi prouve que le support, les trames et l'acheminement IP fonctionnent ; le défaut se situe au-dessus, p. ex. au niveau du port ou du service."
+      }
+    },
+    {
+      "id": "osi-029",
+      "stufe": 2,
+      "f": {
+        "de": "Ein Netzwerkkabel ist gequetscht, die Link-LED am Switch bleibt aus. Auf welcher Schicht liegt der Fehler?",
+        "fr": "Un câble réseau est écrasé, la LED de liaison du switch reste éteinte. À quelle couche se situe le défaut ?"
+      },
+      "a": [
+        {
+          "de": "Schicht 1",
+          "fr": "Couche 1"
+        },
+        {
+          "de": "Schicht 3",
+          "fr": "Couche 3"
+        },
+        {
+          "de": "Schicht 4",
+          "fr": "Couche 4"
+        },
+        {
+          "de": "Schicht 7",
+          "fr": "Couche 7"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Ohne Link gibt es keine Signalübertragung; der Fehler liegt im Medium bzw. in der Bitübertragung.",
+        "fr": "Sans liaison, il n'y a pas de transmission de signal ; le défaut se situe dans le support, donc dans la couche physique."
+      }
+    },
+    {
+      "id": "osi-030",
+      "stufe": 2,
+      "f": {
+        "de": "Wie lassen sich die Ebenen der Gebäudeautomation grob den Netzen zuordnen?",
+        "fr": "Comment peut-on associer grossièrement les niveaux de l'automatisation du bâtiment aux réseaux ?"
+      },
+      "a": [
+        {
+          "de": "Managementebene: IP-Netz mit BACnet/IP; Automationsebene: DDC-Controller am IP- oder Feldbus; Feldebene: Feldbusse wie KNX, DALI, Modbus RTU",
+          "fr": "Niveau gestion : réseau IP avec BACnet/IP ; niveau automatisation : régulateurs DDC sur IP ou bus de terrain ; niveau terrain : bus de terrain tels que KNX, DALI, Modbus RTU"
+        },
+        {
+          "de": "Managementebene: DALI; Automationsebene: KNX; Feldebene: BACnet/IP",
+          "fr": "Niveau gestion : DALI ; niveau automatisation : KNX ; niveau terrain : BACnet/IP"
+        },
+        {
+          "de": "Alle Ebenen arbeiten ausschließlich auf OSI-Schicht 1.",
+          "fr": "Tous les niveaux travaillent exclusivement sur la couche OSI 1."
+        },
+        {
+          "de": "Feldebene: Internet; Managementebene: 4–20 mA",
+          "fr": "Niveau terrain : Internet ; niveau gestion : 4–20 mA"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Oben laufen IP-Protokolle mit vollem OSI-Stapel, unten schlanke Feldbusse, die oft nur die Schichten 1, 2 und 7 ausprägen.",
+        "fr": "En haut circulent des protocoles IP avec la pile OSI complète, en bas des bus de terrain légers qui ne définissent souvent que les couches 1, 2 et 7."
+      }
+    }
+  ]
+}

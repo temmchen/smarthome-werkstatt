@@ -1,0 +1,2186 @@
+{
+  "id": "b7-oeffentliche-beleuchtung",
+  "welt": "building",
+  "nr": 7,
+  "titel": {
+    "de": "Öffentliche Beleuchtung einer Gemeinde",
+    "fr": "Éclairage public d'une commune"
+  },
+  "kurz": {
+    "de": "LED-Leuchten, Powerline und Funk – eine Gemeinde vernetzt ihre Straßenbeleuchtung.",
+    "fr": "Luminaires LED, CPL et radio – une commune met en réseau son éclairage public."
+  },
+  "lage": {
+    "de": "Eine Gemeinde stellt ihre Straßenbeleuchtung auf LED-Leuchten mit DALI-2/D4i-Treibern und Zhaga-Sockeln um. Die Schaltschränke mit Segmentsteuerung sollen die Leuchten über die vorhandenen Erdkabel per Powerline Communication erreichen, abgelegene Leuchten im Park über Funk. Nachts wird abgesenkt, am Fußweg hebt ein Bewegungssensor das Licht nur bei Bedarf an, und defekte Leuchten melden sich selbst an die zentrale Verwaltungssoftware im Bauhof. Bisher schaltet der Netzbetreiber die Beleuchtung noch per Rundsteuerung ohne jede Rückmeldung.",
+    "fr": "Une commune passe son éclairage public à des luminaires LED avec drivers DALI-2/D4i et embases Zhaga. Les armoires électriques avec commande de segment doivent atteindre les luminaires par les câbles souterrains existants grâce aux courants porteurs en ligne (CPL), et les luminaires isolés du parc par radio. La nuit, l'éclairage est abaissé ; sur le chemin piéton, un capteur de mouvement ne relève la lumière qu'en cas de besoin, et les luminaires défectueux se signalent eux-mêmes au logiciel de gestion central de l'atelier communal. Jusqu'à présent, le gestionnaire de réseau commute encore l'éclairage par télécommande centralisée, sans aucun retour d'information."
+  },
+  "eckdaten": [
+    {
+      "k": {
+        "de": "Lichtpunkte",
+        "fr": "Points lumineux"
+      },
+      "v": "1200"
+    },
+    {
+      "k": {
+        "de": "Schaltschränke",
+        "fr": "Armoires électriques"
+      },
+      "v": "24"
+    },
+    {
+      "k": {
+        "de": "Leistung je LED-Leuchte",
+        "fr": "Puissance par luminaire LED"
+      },
+      "v": "25 W bis 60 W"
+    },
+    {
+      "k": {
+        "de": "Brenndauer",
+        "fr": "Durée de fonctionnement"
+      },
+      "v": {
+        "de": "rund 4000 h im Jahr",
+        "fr": "environ 4 000 h par an"
+      }
+    },
+    {
+      "k": {
+        "de": "Nachtabsenkung",
+        "fr": "Abaissement nocturne"
+      },
+      "v": {
+        "de": "23 bis 5 Uhr auf 50 %",
+        "fr": "de 23 h à 5 h à 50 %"
+      }
+    },
+    {
+      "k": {
+        "de": "Kommunikation",
+        "fr": "Communication"
+      },
+      "v": {
+        "de": "Powerline im Erdkabel, LoRaWAN im Park, Glasfaserring der Gemeinde",
+        "fr": "CPL dans le câble souterrain, LoRaWAN dans le parc, anneau en fibre optique de la commune"
+      }
+    }
+  ],
+  "stationen": [
+    {
+      "id": "s1",
+      "art": "zuordnen",
+      "feld": "sensorik",
+      "titel": {
+        "de": "Geräte der Straßenbeleuchtung",
+        "fr": "Équipements de l'éclairage public"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Gerät seiner Rolle zu: Sensor, Aktor, Regel- oder Steuergerät oder Netzwerkgerät.",
+        "fr": "Associe chaque équipement à son rôle : capteur, actionneur, régulateur ou unité de commande, ou équipement réseau."
+      },
+      "ziele": [
+        {
+          "id": "sensor",
+          "t": {
+            "de": "Sensor",
+            "fr": "Capteur"
+          }
+        },
+        {
+          "id": "aktor",
+          "t": {
+            "de": "Aktor",
+            "fr": "Actionneur"
+          }
+        },
+        {
+          "id": "steuer",
+          "t": {
+            "de": "Regel- oder Steuergerät",
+            "fr": "Régulateur ou unité de commande"
+          }
+        },
+        {
+          "id": "netz",
+          "t": {
+            "de": "Netzwerkgerät",
+            "fr": "Équipement réseau"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Dämmerungssensor auf dem Schaltschrank",
+            "fr": "Capteur de crépuscule sur l'armoire électrique"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Er misst die Umgebungshelligkeit in Lux und meldet, wann es dunkel genug zum Einschalten ist.",
+            "fr": "Il mesure la luminosité ambiante en lux et signale quand il fait assez sombre pour l'allumage."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Radar-Bewegungssensor im Zhaga-Sockel am Fußweg",
+            "fr": "Capteur de mouvement radar sur embase Zhaga le long du chemin piéton"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Der Sensor erkennt Fußgänger und Radfahrer und meldet sie an den Leuchtencontroller.",
+            "fr": "Le capteur détecte les piétons et les cyclistes et les signale au contrôleur de luminaire."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Neigungssensor im Leuchtenknoten",
+            "fr": "Capteur d'inclinaison dans le nœud du luminaire"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Er erkennt, wenn ein Mast nach einem Anfahrschaden schief steht, und löst eine Störmeldung aus.",
+            "fr": "Il détecte qu'un mât penche après un choc de véhicule et déclenche un message de défaut."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Energiezähler im Schaltschrank",
+            "fr": "Compteur d'énergie dans l'armoire électrique"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Der Zähler erfasst Messgrößen wie Leistung und Energie und gehört damit zur Sensorik der Anlage.",
+            "fr": "Le compteur mesure des grandeurs comme la puissance et l'énergie et fait donc partie des capteurs de l'installation."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "LED-Treiber DALI-2/D4i in der Leuchte",
+            "fr": "Driver LED DALI-2/D4i dans le luminaire"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Der Treiber setzt den Dimmbefehl in den Strom durch das LED-Modul um und ist damit das Stellglied.",
+            "fr": "Le driver transforme l'ordre de gradation en courant dans le module LED et constitue donc l'organe de réglage."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Schütz für ein Leuchtensegment",
+            "fr": "Contacteur pour un segment de luminaires"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Das Schütz schaltet die Versorgung eines ganzen Kabelstrangs auf Befehl ein und aus.",
+            "fr": "Le contacteur met sous tension et hors tension, sur ordre, tout un départ de câble."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Segmentsteuerung im Schaltschrank",
+            "fr": "Commande de segment dans l'armoire électrique"
+          },
+          "ziel": "steuer",
+          "warum": {
+            "de": "Sie führt Schaltzeiten und Dimmprofile für alle Leuchten ihres Segments aus und sammelt deren Meldungen.",
+            "fr": "Elle exécute les horaires de commutation et les profils de gradation de tous les luminaires de son segment et collecte leurs messages."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Astronomische Schaltuhr",
+            "fr": "Horloge astronomique"
+          },
+          "ziel": "steuer",
+          "warum": {
+            "de": "Die Uhr berechnet aus Datum und Standort Sonnenauf- und -untergang und gibt danach die Schaltbefehle.",
+            "fr": "L'horloge calcule, à partir de la date et du lieu, les heures de lever et de coucher du soleil, puis donne les ordres de commutation."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Leuchtencontroller im Zhaga-Sockel",
+            "fr": "Contrôleur de luminaire sur embase Zhaga"
+          },
+          "ziel": "steuer",
+          "warum": {
+            "de": "Der Controller verarbeitet Befehle und Sensorsignale und gibt den Dimmwert über D4i an den Treiber.",
+            "fr": "Le contrôleur traite les ordres et les signaux des capteurs et transmet la valeur de gradation au driver via D4i."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "LoRaWAN-Gateway auf dem Rathausdach",
+            "fr": "Passerelle LoRaWAN sur le toit de l'hôtel de ville"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Das Gateway empfängt die Funktelegramme der Parkleuchten und leitet sie über IP an den Netzwerkserver weiter.",
+            "fr": "La passerelle reçoit les trames radio des luminaires du parc et les transmet au serveur réseau via IP."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Powerline-Koppler im Schaltschrank",
+            "fr": "Coupleur CPL dans l'armoire électrique"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Der Koppler moduliert die Daten auf das Erdkabel und holt die Antworten der Leuchten wieder herunter.",
+            "fr": "Le coupleur module les données sur le câble souterrain et récupère les réponses des luminaires."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Mobilfunkrouter im Schaltschrank",
+            "fr": "Routeur de téléphonie mobile dans l'armoire électrique"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Der Router verbindet den Schaltschrank über das Mobilfunknetz mit der Verwaltungssoftware.",
+            "fr": "Le routeur relie l'armoire électrique au logiciel de gestion par le réseau de téléphonie mobile."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "art": "zuordnen",
+      "feld": "gewerke",
+      "titel": {
+        "de": "Anlagenteile der Straßenbeleuchtung",
+        "fr": "Éléments de l'installation d'éclairage public"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Bauteil dem Anlagenteil zu, zu dem es gehört.",
+        "fr": "Associe chaque composant à l'élément d'installation auquel il appartient."
+      },
+      "ziele": [
+        {
+          "id": "leuchte",
+          "t": {
+            "de": "Leuchte",
+            "fr": "Luminaire"
+          }
+        },
+        {
+          "id": "mast",
+          "t": {
+            "de": "Mast und Kabelnetz",
+            "fr": "Mât et réseau de câbles"
+          }
+        },
+        {
+          "id": "schrank",
+          "t": {
+            "de": "Schaltschrank",
+            "fr": "Armoire électrique"
+          }
+        },
+        {
+          "id": "weg",
+          "t": {
+            "de": "Übertragungsweg",
+            "fr": "Voie de transmission"
+          }
+        },
+        {
+          "id": "zentrale",
+          "t": {
+            "de": "Zentrale Verwaltung",
+            "fr": "Gestion centralisée"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "LED-Modul mit Optik für die Straßenklasse",
+            "fr": "Module LED avec optique adaptée à la classe de voie"
+          },
+          "ziel": "leuchte",
+          "warum": {
+            "de": "Modul und Optik erzeugen das Licht und verteilen es auf Fahrbahn und Gehweg.",
+            "fr": "Le module et l'optique produisent la lumière et la répartissent sur la chaussée et le trottoir."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Treiber DALI-2/D4i",
+            "fr": "Driver DALI-2/D4i"
+          },
+          "ziel": "leuchte",
+          "warum": {
+            "de": "Der Treiber sitzt im Leuchtengehäuse, versorgt das LED-Modul und liefert Energie- und Diagnosedaten.",
+            "fr": "Le driver est intégré dans le boîtier du luminaire, alimente le module LED et fournit des données d'énergie et de diagnostic."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Zhaga-Sockel Book 18 auf dem Leuchtengehäuse",
+            "fr": "Embase Zhaga Book 18 sur le boîtier du luminaire"
+          },
+          "ziel": "leuchte",
+          "warum": {
+            "de": "Der genormte Sockel nimmt Sensoren und Kommunikationsknoten auf, ohne die Leuchte zu öffnen.",
+            "fr": "L'embase normalisée accueille des capteurs et des nœuds de communication sans qu'il faille ouvrir le luminaire."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Mastanschlusskasten mit Sicherung im Mastfuß",
+            "fr": "Boîte de raccordement avec fusible dans le pied du mât"
+          },
+          "ziel": "mast",
+          "warum": {
+            "de": "Er schließt die Leuchte an das Erdkabel an und sichert ihre Zuleitung ab.",
+            "fr": "Elle raccorde le luminaire au câble souterrain et protège son alimentation."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Erdkabel zwischen den Masten",
+            "fr": "Câble souterrain entre les mâts"
+          },
+          "ziel": "mast",
+          "warum": {
+            "de": "Das Kabel versorgt die Leuchten mit Energie und dient bei Powerline zugleich als Datenleitung.",
+            "fr": "Le câble alimente les luminaires en énergie et sert en même temps de ligne de données avec le CPL."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Segmentsteuerung",
+            "fr": "Commande de segment"
+          },
+          "ziel": "schrank",
+          "warum": {
+            "de": "Die Segmentsteuerung ist die Automationsebene vor Ort im Schaltschrank.",
+            "fr": "La commande de segment constitue le niveau automatisation sur place, dans l'armoire électrique."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Astronomische Schaltuhr",
+            "fr": "Horloge astronomique"
+          },
+          "ziel": "schrank",
+          "warum": {
+            "de": "Die Schaltuhr ist im Schaltschrank eingebaut und gibt die Ein- und Ausschaltzeiten vor.",
+            "fr": "L'horloge est intégrée dans l'armoire électrique et fixe les heures d'allumage et d'extinction."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Schütze für zwei Segmente",
+            "fr": "Contacteurs pour deux segments"
+          },
+          "ziel": "schrank",
+          "warum": {
+            "de": "Die Schütze schalten im Schrank die Abgänge zu den Kabelsträngen.",
+            "fr": "Les contacteurs commutent dans l'armoire les départs vers les câbles."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Energiezähler an der Einspeisung",
+            "fr": "Compteur d'énergie à l'arrivée d'alimentation"
+          },
+          "ziel": "schrank",
+          "warum": {
+            "de": "Der Zähler misst im Schaltschrank den Verbrauch aller angeschlossenen Leuchten.",
+            "fr": "Le compteur mesure dans l'armoire électrique la consommation de tous les luminaires raccordés."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "LoRaWAN-Funkstrecke im Park",
+            "fr": "Liaison radio LoRaWAN dans le parc"
+          },
+          "ziel": "weg",
+          "warum": {
+            "de": "Die Funkstrecke überträgt die Daten der Parkleuchten zum Gateway.",
+            "fr": "La liaison radio transmet les données des luminaires du parc vers la passerelle."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Glasfaserring zwischen Rathaus, Bauhof und Hauptschaltschränken",
+            "fr": "Anneau en fibre optique entre l'hôtel de ville, l'atelier communal et les armoires électriques principales"
+          },
+          "ziel": "weg",
+          "warum": {
+            "de": "Der Ring transportiert die Daten aller Schaltschränke zur Zentrale.",
+            "fr": "L'anneau transporte les données de toutes les armoires électriques vers la centrale."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Webportal mit Karte aller Lichtpunkte",
+            "fr": "Portail web avec plan de tous les points lumineux"
+          },
+          "ziel": "zentrale",
+          "warum": {
+            "de": "Das Portal ist die Managementebene, auf der der Bauhof alle Leuchten sieht und bedient.",
+            "fr": "Le portail constitue le niveau gestion, sur lequel l'atelier communal voit et commande tous les luminaires."
+          }
+        },
+        {
+          "id": "k13",
+          "t": {
+            "de": "Liste der Störmeldungen mit Auftrag an den Bauhof",
+            "fr": "Liste des messages de défaut avec ordre de travail pour l'atelier communal"
+          },
+          "ziel": "zentrale",
+          "warum": {
+            "de": "Die Verwaltungssoftware sammelt die Störmeldungen und macht daraus Reparaturaufträge.",
+            "fr": "Le logiciel de gestion collecte les messages de défaut et en fait des ordres de réparation."
+          }
+        },
+        {
+          "id": "k14",
+          "t": {
+            "de": "Dimmprofile je Straße",
+            "fr": "Profils de gradation par rue"
+          },
+          "ziel": "zentrale",
+          "warum": {
+            "de": "Die Profile werden zentral festgelegt und an die Segmentsteuerungen verteilt.",
+            "fr": "Les profils sont définis de manière centralisée et transmis aux commandes de segment."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "art": "plan",
+      "feld": "aktorik",
+      "titel": {
+        "de": "Lageplan Segment 3",
+        "fr": "Plan de situation segment 3"
+      },
+      "auftrag": {
+        "de": "Lege jedes Gerät von Schaltschrank, Straße, Fußweg und Bauhof auf den richtigen Platz im Lageplan.",
+        "fr": "Place chaque appareil de l'armoire électrique, de la rue, du chemin piéton et de l'atelier communal au bon endroit sur le plan de situation."
+      },
+      "plan": {
+        "b": 1000,
+        "h": 600,
+        "raeume": [
+          {
+            "x": 30,
+            "y": 30,
+            "w": 380,
+            "h": 250,
+            "t": {
+              "de": "Schaltschrank Segment 3",
+              "fr": "Armoire électrique segment 3"
+            },
+            "art": "geraet"
+          },
+          {
+            "x": 430,
+            "y": 30,
+            "w": 550,
+            "h": 250,
+            "t": {
+              "de": "Hauptstraße, Mast 1",
+              "fr": "Rue principale, mât 1"
+            },
+            "art": "aussen"
+          },
+          {
+            "x": 430,
+            "y": 300,
+            "w": 550,
+            "h": 270,
+            "t": {
+              "de": "Fußweg im Park, Mast F1",
+              "fr": "Chemin piéton dans le parc, mât F1"
+            },
+            "art": "aussen"
+          },
+          {
+            "x": 30,
+            "y": 300,
+            "w": 380,
+            "h": 270,
+            "t": {
+              "de": "Bauhof der Gemeinde",
+              "fr": "Atelier communal"
+            },
+            "art": "raum"
+          }
+        ],
+        "linien": [
+          {
+            "p": [
+              [
+                410,
+                265
+              ],
+              [
+                960,
+                265
+              ]
+            ],
+            "art": "strom",
+            "t": {
+              "de": "Erdkabel, auch Powerline",
+              "fr": "Câble souterrain, aussi CPL"
+            }
+          },
+          {
+            "p": [
+              [
+                460,
+                265
+              ],
+              [
+                460,
+                470
+              ],
+              [
+                960,
+                470
+              ]
+            ],
+            "art": "strom"
+          },
+          {
+            "p": [
+              [
+                300,
+                500
+              ],
+              [
+                560,
+                410
+              ]
+            ],
+            "art": "funk",
+            "t": "LoRaWAN 868 MHz"
+          },
+          {
+            "p": [
+              [
+                220,
+                408
+              ],
+              [
+                220,
+                472
+              ]
+            ],
+            "art": "lan"
+          }
+        ],
+        "texte": [],
+        "plaetze": [
+          {
+            "id": "p1",
+            "x": 120,
+            "y": 95,
+            "t": {
+              "de": "Schrankdach",
+              "fr": "toit de l'armoire"
+            }
+          },
+          {
+            "id": "p2",
+            "x": 320,
+            "y": 95,
+            "t": {
+              "de": "Einspeisung",
+              "fr": "arrivée d'alimentation"
+            }
+          },
+          {
+            "id": "p3",
+            "x": 120,
+            "y": 205,
+            "t": {
+              "de": "Abgang zu den Masten",
+              "fr": "départ vers les mâts"
+            }
+          },
+          {
+            "id": "p4",
+            "x": 320,
+            "y": 205,
+            "t": {
+              "de": "Steuerteil",
+              "fr": "partie commande"
+            }
+          },
+          {
+            "id": "p5",
+            "x": 560,
+            "y": 95,
+            "t": {
+              "de": "im Leuchtengehäuse",
+              "fr": "dans le boîtier du luminaire"
+            }
+          },
+          {
+            "id": "p6",
+            "x": 800,
+            "y": 95,
+            "t": {
+              "de": "oben auf der Leuchte",
+              "fr": "sur le dessus du luminaire"
+            }
+          },
+          {
+            "id": "p7",
+            "x": 680,
+            "y": 205,
+            "t": {
+              "de": "Mastfuß",
+              "fr": "pied de mât"
+            }
+          },
+          {
+            "id": "p8",
+            "x": 560,
+            "y": 380,
+            "t": {
+              "de": "unter der Leuchte F1",
+              "fr": "sous le luminaire F1"
+            }
+          },
+          {
+            "id": "p9",
+            "x": 220,
+            "y": 380,
+            "t": {
+              "de": "Büro, Arbeitsplatz",
+              "fr": "bureau, poste de travail"
+            }
+          },
+          {
+            "id": "p10",
+            "x": 220,
+            "y": 500,
+            "t": {
+              "de": "Dach des Bauhofs",
+              "fr": "toit de l'atelier communal"
+            }
+          }
+        ]
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Dämmerungssensor",
+            "fr": "Capteur de crépuscule"
+          },
+          "platz": "p1",
+          "warum": {
+            "de": "Auf dem Schrankdach sieht der Sensor den Himmel, ohne vom Licht der Leuchten geblendet zu werden.",
+            "fr": "Sur le toit de l'armoire, le capteur voit le ciel sans être ébloui par la lumière des luminaires."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Energiezähler",
+            "fr": "Compteur d'énergie"
+          },
+          "platz": "p2",
+          "warum": {
+            "de": "Der Zähler sitzt an der Einspeisung, damit er den Verbrauch des ganzen Schaltschranks erfasst.",
+            "fr": "Le compteur est placé sur l'alimentation afin de mesurer la consommation de toute l'armoire électrique."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Schütz Segment 3",
+            "fr": "Contacteur segment 3"
+          },
+          "platz": "p3",
+          "warum": {
+            "de": "Das Schütz schaltet den Abgang, der das Erdkabel zu den Masten speist.",
+            "fr": "Le contacteur commute le départ qui alimente le câble souterrain vers les mâts."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Segmentsteuerung",
+            "fr": "Commande de segment"
+          },
+          "platz": "p4",
+          "warum": {
+            "de": "Die Segmentsteuerung bildet den Steuerteil des Schranks und koppelt die Daten auf das Erdkabel.",
+            "fr": "La commande de segment forme la partie commande de l'armoire et injecte les données sur le câble souterrain."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Treiber DALI-2/D4i",
+            "fr": "Driver DALI-2/D4i"
+          },
+          "platz": "p5",
+          "warum": {
+            "de": "Der Treiber ist im Leuchtengehäuse eingebaut und versorgt das LED-Modul.",
+            "fr": "Le driver est intégré dans le boîtier du luminaire et alimente le module LED."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Steckknoten Zhaga Book 18",
+            "fr": "Nœud enfichable Zhaga Book 18"
+          },
+          "platz": "p6",
+          "warum": {
+            "de": "Der Kommunikationsknoten steckt im nach oben gerichteten Sockel, wo er gut sendet und empfängt.",
+            "fr": "Le nœud de communication est enfiché dans l'embase orientée vers le haut, où il émet et reçoit bien."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Mastanschlusskasten",
+            "fr": "Boîte de raccordement de mât"
+          },
+          "platz": "p7",
+          "warum": {
+            "de": "Der Anschlusskasten mit Sicherung sitzt hinter der Mastklappe im Mastfuß.",
+            "fr": "La boîte de raccordement avec fusible se trouve derrière la trappe du mât, dans le pied du mât."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Radar-Bewegungssensor",
+            "fr": "Capteur de mouvement radar"
+          },
+          "platz": "p8",
+          "warum": {
+            "de": "Im nach unten gerichteten Zhaga-Sockel überblickt der Sensor den Fußweg unter der Leuchte.",
+            "fr": "Dans l'embase Zhaga orientée vers le bas, le capteur surveille le chemin piéton sous le luminaire."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "PC mit Lichtverwaltung",
+            "fr": "PC avec gestion d'éclairage"
+          },
+          "platz": "p9",
+          "warum": {
+            "de": "Am Arbeitsplatz im Bauhof bedient das Personal die zentrale Verwaltungssoftware.",
+            "fr": "Au poste de travail de l'atelier communal, le personnel utilise le logiciel de gestion central."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "LoRaWAN-Gateway",
+            "fr": "Passerelle LoRaWAN"
+          },
+          "platz": "p10",
+          "warum": {
+            "de": "Das Gateway gehört möglichst hoch auf ein Dach, damit es die Funktelegramme aus dem Park empfängt.",
+            "fr": "La passerelle doit être placée le plus haut possible, sur un toit, afin de recevoir les trames radio du parc."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Steuern oder Regeln bei der Straßenbeleuchtung?",
+        "fr": "Commande ou régulation pour l'éclairage public ?"
+      },
+      "auftrag": {
+        "de": "Entscheide für jeden Vorgang, ob gesteuert (offene Wirkungskette) oder geregelt (geschlossener Regelkreis) wird.",
+        "fr": "Pour chaque opération, détermine s'il s'agit d'une commande (chaîne d'action ouverte) ou d'une régulation (boucle de régulation fermée)."
+      },
+      "ziele": [
+        {
+          "id": "steuern",
+          "t": {
+            "de": "Steuern",
+            "fr": "Commande"
+          }
+        },
+        {
+          "id": "regeln",
+          "t": {
+            "de": "Regeln",
+            "fr": "Régulation"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Der Schaltschrank schaltet ein, sobald der Dämmerungssensor unter 35 lx misst.",
+            "fr": "L'armoire électrique enclenche dès que le capteur de crépuscule mesure moins de 35 lx."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Sensor misst das Tageslicht und nicht die Wirkung der Straßenleuchten – die Kette bleibt offen.",
+            "fr": "Le capteur mesure la lumière du jour et non l'effet des luminaires de rue – la chaîne reste ouverte."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Die astronomische Uhr schaltet zum berechneten Sonnenuntergang ein.",
+            "fr": "L'horloge astronomique commute à l'heure du coucher du soleil calculée."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Befehl folgt aus einer Berechnung, ohne jede Messung.",
+            "fr": "La commande découle d'un calcul, sans aucune mesure."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Von 23 bis 5 Uhr dimmen alle Leuchten auf 50 %.",
+            "fr": "De 23 h à 5 h, tous les luminaires sont gradués à 50 %."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Das Zeitprofil gibt den Dimmwert fest vor, eine Rückmeldung der Helligkeit gibt es nicht.",
+            "fr": "Le profil horaire fixe à l'avance la valeur de gradation, il n'y a pas de retour d'information sur la luminosité."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Erkennt der Radar am Fußweg eine Person, gehen die Leuchten für 2 Minuten auf 100 %.",
+            "fr": "Si le radar détecte une personne sur le chemin piéton, les luminaires passent à 100 % pendant 2 minutes."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Erkennung löst einen festen Befehl aus, eine Größe wird nicht auf einen Sollwert gehalten.",
+            "fr": "La détection déclenche une commande fixe, aucune grandeur n'est maintenue à une valeur de consigne."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Der Treiber erhöht den LED-Strom nach Betriebsstunden, um die Alterung auszugleichen.",
+            "fr": "Le driver augmente le courant des LED après un certain nombre d'heures de fonctionnement, pour compenser le vieillissement."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Ausgleich folgt einer hinterlegten Kennlinie, der tatsächliche Lichtstrom wird nicht gemessen.",
+            "fr": "La compensation suit une caractéristique enregistrée, le flux lumineux réel n'est pas mesuré."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Der Treiber hält den LED-Strom trotz schwankender Netzspannung auf 700 mA.",
+            "fr": "Le driver maintient le courant LED à 700 mA malgré les variations de la tension réseau."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Treiber misst den Strom ständig und stellt ihn nach – ein geschlossener Regelkreis.",
+            "fr": "Le driver mesure le courant en permanence et le corrige – une boucle de régulation fermée."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Die Zentrale schickt ein neues Dimmprofil an alle Segmentsteuerungen.",
+            "fr": "La centrale envoie un nouveau profil de gradation à toutes les commandes de segments."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Das ist ein Befehl von oben ohne Rückführung einer Messgröße.",
+            "fr": "C'est un ordre venant du niveau supérieur, sans retour d'une grandeur mesurée."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Ein Lichtsensor in der Fußgängerunterführung hält die Beleuchtungsstärke auf 50 lx.",
+            "fr": "Un capteur de lumière dans le passage souterrain piéton maintient l'éclairement à 50 lx."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Sensor misst das Gesamtlicht in der Unterführung, also auch das Licht der eigenen Leuchten.",
+            "fr": "Le capteur mesure la lumière totale dans le passage souterrain, donc aussi la lumière de ses propres luminaires."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Ein Rundsteuerempfänger schaltet die Leuchten auf einen Tonfrequenzbefehl des Netzbetreibers.",
+            "fr": "Un récepteur de télécommande centralisée commute les luminaires sur un ordre à fréquence musicale du gestionnaire de réseau."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Rundsteuerung sendet nur in eine Richtung und erhält keine Rückmeldung.",
+            "fr": "La télécommande centralisée n'émet que dans un sens et ne reçoit aucun retour."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Eine Heizung mit Thermostat hält den Schaltschrank auf mindestens 5 °C.",
+            "fr": "Un chauffage avec thermostat maintient l'armoire électrique à au moins 5 °C."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Das Thermostat misst die Schranktemperatur, die die Heizung beeinflusst, und schaltet als Zweipunktregler.",
+            "fr": "Le thermostat mesure la température de l'armoire, que le chauffage influence, et commute en tant que régulateur tout ou rien."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "art": "plan",
+      "feld": "regelung",
+      "titel": {
+        "de": "Regelkreis Licht in der Unterführung",
+        "fr": "Boucle de régulation d'éclairage dans le passage souterrain"
+      },
+      "auftrag": {
+        "de": "In der Fußgängerunterführung soll ein Leuchtencontroller die Beleuchtungsstärke auf 50 lx halten, egal wie viel Tageslicht durch die Öffnungen fällt. Lege jedes Glied auf seinen Platz im Regelkreis.",
+        "fr": "Dans le passage souterrain piéton, un contrôleur de luminaires doit maintenir l'éclairement à 50 lx, quelle que soit la lumière du jour qui entre par les ouvertures. Place chaque élément au bon endroit dans la boucle de régulation."
+      },
+      "plan": {
+        "vorlage": "regelkreis"
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Sollwert 50 lx",
+            "fr": "Consigne 50 lx"
+          },
+          "platz": "w",
+          "warum": {
+            "de": "Die gewünschte Beleuchtungsstärke ist die Führungsgröße w.",
+            "fr": "L'éclairement souhaité est la consigne w."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Abweichung e = w − x",
+            "fr": "Écart de réglage e = w − x"
+          },
+          "platz": "e",
+          "warum": {
+            "de": "Die Regeldifferenz zeigt, wie weit die gemessene Beleuchtungsstärke vom Sollwert abweicht.",
+            "fr": "L'écart de réglage indique de combien l'éclairement mesuré s'écarte de la valeur de consigne."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Leuchtencontroller, PI",
+            "fr": "Contrôleur de luminaires, PI"
+          },
+          "platz": "regler",
+          "warum": {
+            "de": "Der Controller berechnet aus der Regeldifferenz den passenden Dimmwert.",
+            "fr": "Le contrôleur calcule à partir de l'écart de réglage la valeur de gradation appropriée."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "DALI-Dimmwert 0–100 %",
+            "fr": "Valeur de gradation DALI 0–100 %"
+          },
+          "platz": "y",
+          "warum": {
+            "de": "Der Dimmbefehl an den Treiber ist die Stellgröße y.",
+            "fr": "L'ordre de gradation envoyé au driver est la grandeur réglante y."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "LED-Treiber D4i",
+            "fr": "Driver LED D4i"
+          },
+          "platz": "stellglied",
+          "warum": {
+            "de": "Der Treiber setzt den Dimmwert in den Strom durch das LED-Modul um.",
+            "fr": "Le driver convertit la valeur de gradation en courant traversant le module LED."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Fußgängerunterführung",
+            "fr": "Passage souterrain pour piétons"
+          },
+          "platz": "strecke",
+          "warum": {
+            "de": "In der Unterführung soll die Beleuchtungsstärke gehalten werden – sie ist die Regelstrecke.",
+            "fr": "L'éclairement doit être maintenu dans le passage souterrain – c'est le système réglé."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Tageslicht an den Enden",
+            "fr": "Lumière du jour aux extrémités"
+          },
+          "platz": "z",
+          "warum": {
+            "de": "Das einfallende Tageslicht verändert die Beleuchtungsstärke von außen und ist die Störgröße z.",
+            "fr": "La lumière du jour incidente modifie l'éclairement depuis l'extérieur et constitue la grandeur perturbatrice z."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Beleuchtungsstärke in lx",
+            "fr": "Éclairement en lx"
+          },
+          "platz": "x",
+          "warum": {
+            "de": "Die tatsächliche Beleuchtungsstärke ist die Regelgröße x.",
+            "fr": "L'éclairement réel est la grandeur réglée x."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Lichtsensor an der Decke",
+            "fr": "Capteur de lumière au plafond"
+          },
+          "platz": "messglied",
+          "warum": {
+            "de": "Der Sensor misst die Helligkeit in der Unterführung und meldet sie an den Controller zurück.",
+            "fr": "Le capteur mesure la luminosité dans le passage souterrain et la renvoie au contrôleur."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Radar-Bewegungssensor",
+            "fr": "Capteur de mouvement radar"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Der Bewegungssensor löst nur eine Anhebung aus und misst nicht die Regelgröße Beleuchtungsstärke.",
+            "fr": "Le détecteur de mouvement provoque uniquement un relèvement et ne mesure pas la grandeur réglée éclairement."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Größen in Unterführung und Schaltschrank",
+        "fr": "Grandeurs du passage souterrain et de l'armoire électrique"
+      },
+      "auftrag": {
+        "de": "Ordne die Größen der Lichtregelung in der Unterführung und der Schaltschrankheizung zu: Störgröße z, Führungsgröße w, Regelgröße x oder Stellgröße y.",
+        "fr": "Associe les grandeurs de la régulation d'éclairage du passage souterrain et du chauffage de l'armoire électrique : grandeur perturbatrice z, consigne w, grandeur réglée x ou grandeur réglante y."
+      },
+      "ziele": [
+        {
+          "id": "z",
+          "t": {
+            "de": "Störgröße z",
+            "fr": "Grandeur perturbatrice z"
+          }
+        },
+        {
+          "id": "w",
+          "t": {
+            "de": "Führungsgröße w",
+            "fr": "Consigne w"
+          }
+        },
+        {
+          "id": "x",
+          "t": {
+            "de": "Regelgröße x",
+            "fr": "Grandeur réglée x"
+          }
+        },
+        {
+          "id": "y",
+          "t": {
+            "de": "Stellgröße y",
+            "fr": "Grandeur réglante y"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Unterführung: Beleuchtungsstärke am Boden",
+            "fr": "Passage souterrain : éclairement au sol"
+          },
+          "ziel": "x",
+          "warum": {
+            "de": "Die gemessene Beleuchtungsstärke soll auf dem Sollwert gehalten werden.",
+            "fr": "L'éclairement mesuré doit être maintenu à la valeur de consigne."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Unterführung: Sollwert nachts auf 20 lx umgeschaltet",
+            "fr": "Passage souterrain : consigne commutée à 20 lx la nuit"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Die Umschaltung ändert den Sollwert, also die Führungsgröße.",
+            "fr": "La commutation modifie la valeur de consigne, donc la consigne w."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Unterführung: Dimmwert 0–100 % über DALI",
+            "fr": "Passage souterrain : valeur de gradation 0–100 % via DALI"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Mit dem Dimmwert greift der Controller über den Treiber in die Strecke ein.",
+            "fr": "Avec la valeur de gradation, le contrôleur agit sur le système réglé via le driver."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Unterführung: Sonnenlicht fällt durch die Öffnungen",
+            "fr": "Passage souterrain : la lumière du soleil entre par les ouvertures"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Das Sonnenlicht verändert die Regelgröße von außen.",
+            "fr": "La lumière du soleil modifie la grandeur réglée de l'extérieur."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Unterführung: Verschmutzte Abdeckungen der Leuchten",
+            "fr": "Passage souterrain : diffuseurs des luminaires encrassés"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Der Schmutz senkt die Beleuchtungsstärke, ohne dass der Regler ihn beeinflusst.",
+            "fr": "La saleté réduit l'éclairement sans que le régulateur puisse l'influencer."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Schaltschrank: Innentemperatur",
+            "fr": "Armoire électrique : température interne"
+          },
+          "ziel": "x",
+          "warum": {
+            "de": "Die Schranktemperatur wird gemessen und über dem Mindestwert gehalten.",
+            "fr": "La température de l'armoire est mesurée et maintenue au-dessus d'une valeur minimale."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Schaltschrank: Thermostat auf 5 °C eingestellt",
+            "fr": "Armoire électrique : thermostat réglé à 5 °C"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Der eingestellte Wert ist die Führungsgröße der Schrankheizung.",
+            "fr": "La valeur réglée est la consigne du chauffage de l'armoire."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Schaltschrank: Befehl Heizung Ein/Aus",
+            "fr": "Armoire électrique : ordre chauffage marche/arrêt"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Beim Zweipunktregler hat die Stellgröße nur die Zustände Ein und Aus.",
+            "fr": "Pour un régulateur tout ou rien, la grandeur réglante n'a que les états marche et arrêt."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Schaltschrank: Frostnacht mit −12 °C",
+            "fr": "Armoire électrique : nuit de gel à −12 °C"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Die kalte Außenluft kühlt den Schrank aus und stört den Regelkreis.",
+            "fr": "L'air froid extérieur refroidit l'armoire et perturbe la boucle de régulation."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Schaltschrank: Abwärme von Schützen und Netzteilen",
+            "fr": "Armoire électrique : chaleur dégagée par les contacteurs et les alimentations"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Die Abwärme erhöht die Schranktemperatur unabhängig vom Regler.",
+            "fr": "La chaleur dégagée augmente la température de l'armoire indépendamment du régulateur."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Schaltschrank: Schutzart IP54",
+            "fr": "Armoire électrique : indice de protection IP54"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Die Schutzart ist eine feste Eigenschaft des Gehäuses und keine Größe im Regelkreis.",
+            "fr": "L'indice de protection est une caractéristique fixe du boîtier et non une grandeur de la boucle de régulation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "art": "zuordnen",
+      "feld": "osi",
+      "titel": {
+        "de": "Das Lichtnetz im ISO/OSI-Modell",
+        "fr": "Le réseau d'éclairage dans le modèle ISO/OSI"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Gerät, Protokoll, Medium und jede Adresse der Straßenbeleuchtung der passenden Schicht des ISO/OSI-Modells zu.",
+        "fr": "Associe chaque appareil, protocole, média et adresse de l'éclairage public à la couche correspondante du modèle ISO/OSI."
+      },
+      "layout": "stapel",
+      "ziele": [
+        {
+          "id": "o7",
+          "t": {
+            "de": "Schicht 7 – Anwendung",
+            "fr": "Couche 7 – application"
+          }
+        },
+        {
+          "id": "o6",
+          "t": {
+            "de": "Schicht 6 – Darstellung",
+            "fr": "Couche 6 – présentation"
+          }
+        },
+        {
+          "id": "o5",
+          "t": {
+            "de": "Schicht 5 – Sitzung",
+            "fr": "Couche 5 – session"
+          }
+        },
+        {
+          "id": "o4",
+          "t": {
+            "de": "Schicht 4 – Transport",
+            "fr": "Couche 4 – transport"
+          }
+        },
+        {
+          "id": "o3",
+          "t": {
+            "de": "Schicht 3 – Vermittlung",
+            "fr": "Couche 3 – réseau"
+          }
+        },
+        {
+          "id": "o2",
+          "t": {
+            "de": "Schicht 2 – Sicherung",
+            "fr": "Couche 2 – liaison de données"
+          }
+        },
+        {
+          "id": "o1",
+          "t": {
+            "de": "Schicht 1 – Bitübertragung",
+            "fr": "Couche 1 – physique"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Webportal mit Karte aller Lichtpunkte",
+            "fr": "Portail web avec plan de tous les points lumineux"
+          },
+          "ziel": "o7",
+          "warum": {
+            "de": "Das Portal ist der Dienst, den das Personal direkt nutzt – Anwendungsschicht.",
+            "fr": "Le portail est le service utilisé directement par le personnel – couche application."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Befehl „Gruppe Hauptstraße auf 50 %“ der Verwaltungssoftware",
+            "fr": "Commande « mettre le groupe Rue principale à 50 % » du logiciel de gestion"
+          },
+          "ziel": "o7",
+          "warum": {
+            "de": "Der Inhalt des Befehls ist Sache des Anwendungsprotokolls.",
+            "fr": "Le contenu de la commande relève du protocole applicatif."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "AES-Verschlüsselung der LoRaWAN-Nutzdaten",
+            "fr": "Chiffrement AES des données utiles LoRaWAN"
+          },
+          "ziel": "o6",
+          "warum": {
+            "de": "Ver- und Entschlüsselung ordnet das OSI-Modell der Darstellungsschicht zu.",
+            "fr": "Le chiffrement et le déchiffrement sont rattachés par le modèle OSI à la couche présentation."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Anmeldung des Technikers am Portal, die nach Zeitablauf endet",
+            "fr": "Connexion du technicien au portail, qui expire après un délai"
+          },
+          "ziel": "o5",
+          "warum": {
+            "de": "Auf- und Abbau einer Sitzung ist Aufgabe der Sitzungsschicht.",
+            "fr": "L'établissement et la suppression d'une session relèvent de la couche session."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "TCP sorgt dafür, dass alle Störmeldungen vollständig und geordnet ankommen",
+            "fr": "TCP veille à ce que tous les messages de défaut arrivent de manière complète et ordonnée"
+          },
+          "ziel": "o4",
+          "warum": {
+            "de": "Vollständige, geordnete Übergabe ist die Aufgabe der Transportschicht.",
+            "fr": "La transmission complète et ordonnée relève de la couche transport."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "IPv6-Adresse eines Leuchtenknotens im Powerline-Netz",
+            "fr": "Adresse IPv6 d'un nœud de luminaire dans le réseau CPL"
+          },
+          "ziel": "o3",
+          "warum": {
+            "de": "Die IP-Adresse ist die logische Adresse für die Wegefindung.",
+            "fr": "L'adresse IP est l'adresse logique servant au routage."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Mobilfunkrouter im Schaltschrank",
+            "fr": "Routeur de téléphonie mobile dans l'armoire électrique"
+          },
+          "ziel": "o3",
+          "warum": {
+            "de": "Der Router verbindet das Netz des Schaltschranks mit dem Netz des Mobilfunkbetreibers.",
+            "fr": "Le routeur relie le réseau de l'armoire électrique au réseau de l'opérateur mobile."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Rahmen mit Prüfsumme auf der Powerline-Strecke",
+            "fr": "Trame avec somme de contrôle sur la liaison CPL"
+          },
+          "ziel": "o2",
+          "warum": {
+            "de": "Rahmenbildung und Fehlererkennung sind Aufgaben der Sicherungsschicht.",
+            "fr": "La formation des trames et la détection d'erreurs sont des tâches de la couche liaison de données."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Switch im Bauhof",
+            "fr": "Switch de l'atelier communal"
+          },
+          "ziel": "o2",
+          "warum": {
+            "de": "Der Switch leitet Rahmen anhand der MAC-Adressen weiter.",
+            "fr": "Le switch achemine les trames en fonction des adresses MAC."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Trägerfrequenzen 35 bis 91 kHz auf dem Erdkabel",
+            "fr": "Fréquences porteuses de 35 à 91 kHz sur le câble souterrain"
+          },
+          "ziel": "o1",
+          "warum": {
+            "de": "Die Frequenzen beschreiben das physikalische Signal auf dem Kabel.",
+            "fr": "Les fréquences décrivent le signal physique sur le câble."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Funk im 868-MHz-Band zwischen Parkleuchte und Gateway",
+            "fr": "Radio en bande 868 MHz entre luminaire du parc et passerelle"
+          },
+          "ziel": "o1",
+          "warum": {
+            "de": "Die Funkwelle ist das Übertragungsmedium der Bitübertragungsschicht.",
+            "fr": "L'onde radio est le support de transmission de la couche physique."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Singlemode-Glasfaser zum Rathaus",
+            "fr": "Fibre optique monomode vers l'hôtel de ville"
+          },
+          "ziel": "o1",
+          "warum": {
+            "de": "Die Glasfaser überträgt die Bits als Lichtimpulse.",
+            "fr": "La fibre optique transmet les bits sous forme d'impulsions lumineuses."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "art": "zuordnen",
+      "feld": "bus",
+      "titel": {
+        "de": "Welche Übertragung für welche Leuchte?",
+        "fr": "Quelle transmission pour quel luminaire ?"
+      },
+      "auftrag": {
+        "de": "Ordne jeder Aufgabe der Straßenbeleuchtung die passende Übertragung zu.",
+        "fr": "Associe à chaque tâche de l'éclairage public la transmission adaptée."
+      },
+      "ziele": [
+        {
+          "id": "plc",
+          "t": {
+            "de": "Powerline (Daten über die Stromleitung)",
+            "fr": "CPL (données sur la ligne électrique)"
+          }
+        },
+        {
+          "id": "lora",
+          "t": "LoRaWAN"
+        },
+        {
+          "id": "mobil",
+          "t": {
+            "de": "NB-IoT / Mobilfunk",
+            "fr": "NB-IoT / téléphonie mobile"
+          }
+        },
+        {
+          "id": "d4i",
+          "t": "DALI-2 / D4i"
+        },
+        {
+          "id": "lwl",
+          "t": {
+            "de": "Glasfaser",
+            "fr": "Fibre optique"
+          }
+        },
+        {
+          "id": "rundst",
+          "t": {
+            "de": "Rundsteuerung",
+            "fr": "Télécommande centralisée (TCC)"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Treiber und Zhaga-Knoten im selben Leuchtenkopf tauschen Dimmwert und Energiedaten aus",
+            "fr": "Driver et nœud Zhaga dans la même tête de luminaire échangent valeur de gradation et données d'énergie"
+          },
+          "ziel": "d4i",
+          "warum": {
+            "de": "D4i ist DALI für Leuchten: Es verbindet Treiber und Knoten innerhalb der Leuchte und liefert Energie- und Diagnosedaten.",
+            "fr": "D4i est le DALI pour luminaires : il relie le driver et le nœud à l'intérieur du luminaire et fournit des données d'énergie et de diagnostic."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Treiber meldet Betriebsstunden und Lampenausfall an den Knoten",
+            "fr": "Le driver signale les heures de fonctionnement et la défaillance de la lampe au nœud"
+          },
+          "ziel": "d4i",
+          "warum": {
+            "de": "Die Diagnosedaten liegen in genormten D4i-Speicherbänken des Treibers.",
+            "fr": "Les données de diagnostic se trouvent dans des banques de mémoire D4i normalisées du driver."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "40 Leuchten am vorhandenen Erdkabel, keine neuen Leitungen, Schaltschrank als Koppler",
+            "fr": "40 luminaires sur le câble souterrain existant, pas de nouveaux câbles, armoire électrique comme coupleur"
+          },
+          "ziel": "plc",
+          "warum": {
+            "de": "Powerline nutzt das vorhandene Versorgungskabel als Datenleitung.",
+            "fr": "Le CPL utilise le câble d'alimentation existant comme ligne de données."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Straße im engen Tal ohne Funkabdeckung, Leuchten hängen alle an einem Kabelstrang",
+            "fr": "Route dans une vallée étroite sans couverture radio, tous les luminaires sur un même départ de câble"
+          },
+          "ziel": "plc",
+          "warum": {
+            "de": "Wo Funk nicht hinkommt, bleibt das Erdkabel als zuverlässiger Datenweg.",
+            "fr": "Là où la radio n'atteint pas, le câble souterrain reste un chemin de données fiable."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Verstreute Parkleuchten senden wenige Bytes pro Stunde an ein Gateway der Gemeinde",
+            "fr": "Luminaires dispersés du parc qui envoient quelques octets par heure à une passerelle de la commune"
+          },
+          "ziel": "lora",
+          "warum": {
+            "de": "LoRaWAN überträgt kleine Datenmengen über große Entfernungen mit eigenem Gateway.",
+            "fr": "LoRaWAN transmet de petites quantités de données sur de grandes distances avec une passerelle propre."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Solarleuchte am Feldweg ohne Netzanschluss meldet einmal täglich ihren Akkustand",
+            "fr": "Luminaire solaire sur un chemin rural sans raccordement au réseau, qui signale une fois par jour l'état de sa batterie"
+          },
+          "ziel": "lora",
+          "warum": {
+            "de": "LoRaWAN braucht sehr wenig Energie und passt zu batteriebetriebenen Geräten.",
+            "fr": "LoRaWAN consomme très peu d'énergie et convient aux appareils sur batterie."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Einzelner Schaltschrank am Ortsrand ohne Gemeindenetz, Anbindung über einen Netzbetreiber",
+            "fr": "Armoire électrique isolée en bordure de localité sans réseau communal, raccordée via un opérateur de téléphonie mobile"
+          },
+          "ziel": "mobil",
+          "warum": {
+            "de": "NB-IoT nutzt das vorhandene Mobilfunknetz, ohne dass die Gemeinde ein Gateway betreiben muss.",
+            "fr": "NB-IoT utilise le réseau mobile existant, sans que la commune doive exploiter une passerelle."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Firmware-Update von mehreren Megabyte für eine abgelegene Segmentsteuerung",
+            "fr": "Mise à jour du firmware de plusieurs mégaoctets pour une commande de segment éloignée"
+          },
+          "ziel": "mobil",
+          "warum": {
+            "de": "Für größere Datenmengen ohne Kabel reicht nur die Datenrate des Mobilfunks.",
+            "fr": "Pour de grandes quantités de données sans câble, seul le débit de la téléphonie mobile suffit."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Verbindung Rathaus – Bauhof – Hauptschaltschrank über 3 km mit hoher Datenrate",
+            "fr": "Liaison hôtel de ville – atelier communal – armoire principale sur 3 km avec un débit élevé"
+          },
+          "ziel": "lwl",
+          "warum": {
+            "de": "Glasfaser überbrückt Kilometer mit hoher Datenrate und ohne elektromagnetische Störungen.",
+            "fr": "La fibre optique franchit des kilomètres avec un débit élevé et sans perturbations électromagnétiques."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Kameras und Informationstafel am Marktplatz an das Gemeindenetz anbinden",
+            "fr": "Raccorder les caméras et le panneau d'information de la place du marché au réseau communal"
+          },
+          "ziel": "lwl",
+          "warum": {
+            "de": "Videodaten brauchen eine hohe Datenrate, die der Glasfaserring der Gemeinde bietet.",
+            "fr": "Les données vidéo exigent un débit élevé, que l'anneau en fibre optique de la commune offre."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Alte Leuchten im Ortskern schalten auf Tonfrequenzimpulse aus dem Umspannwerk, ohne Rückmeldung",
+            "fr": "Anciens luminaires du centre commutés par impulsions à fréquence musicale venant du poste source, sans retour d'information"
+          },
+          "ziel": "rundst",
+          "warum": {
+            "de": "Die Rundsteuerung überlagert dem Stromnetz Tonfrequenzbefehle und arbeitet nur in eine Richtung.",
+            "fr": "La télécommande centralisée superpose au réseau électrique des ordres à fréquence musicale et ne fonctionne que dans un sens."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Der Netzbetreiber schaltet ganze Ortsteile über Empfänger in den Verteilerkästen",
+            "fr": "Le gestionnaire de réseau commute des quartiers entiers via des récepteurs placés dans les armoires de distribution"
+          },
+          "ziel": "rundst",
+          "warum": {
+            "de": "Rundsteuerempfänger reagieren auf Impulsfolgen des Netzbetreibers und schalten ihr Relais.",
+            "fr": "Les récepteurs de télécommande centralisée réagissent aux séquences d'impulsions du gestionnaire de réseau et commutent leur relais."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Powerline und Rundsteuerung nutzen beide das Stromnetz – aber nur Powerline überträgt Daten in beide Richtungen und meldet defekte Leuchten zurück.",
+        "fr": "Le CPL et la télécommande centralisée utilisent tous deux le réseau électrique – mais seul le CPL transmet des données dans les deux sens et signale en retour les luminaires défectueux."
+      }
+    },
+    {
+      "id": "s9",
+      "art": "zuordnen",
+      "feld": "netz",
+      "titel": {
+        "de": "Netzgrößen und Satellitenbahnen",
+        "fr": "Tailles de réseau et orbites de satellites"
+      },
+      "auftrag": {
+        "de": "Ordne jede Verbindung ihrer Netzgröße (PAN bis GAN) und jeden Satelliten seiner Bahn (LEO, MEO oder GEO) zu.",
+        "fr": "Associe chaque liaison à sa taille de réseau (PAN à GAN) et chaque satellite à son orbite (LEO, MEO ou GEO)."
+      },
+      "ziele": [
+        {
+          "id": "pan",
+          "t": {
+            "de": "PAN – wenige Meter",
+            "fr": "PAN – quelques mètres"
+          }
+        },
+        {
+          "id": "lan",
+          "t": {
+            "de": "LAN – Gebäude, Gelände",
+            "fr": "LAN – bâtiment, site"
+          }
+        },
+        {
+          "id": "man",
+          "t": {
+            "de": "MAN – Stadt, Gemeinde",
+            "fr": "MAN – ville, commune"
+          }
+        },
+        {
+          "id": "wan",
+          "t": {
+            "de": "WAN – Land, Kontinent",
+            "fr": "WAN – pays, continent"
+          }
+        },
+        {
+          "id": "gan",
+          "t": {
+            "de": "GAN – weltweit",
+            "fr": "GAN – à l'échelle mondiale"
+          }
+        },
+        {
+          "id": "leo",
+          "t": {
+            "de": "LEO – niedrige Bahn",
+            "fr": "LEO – orbite basse"
+          }
+        },
+        {
+          "id": "meo",
+          "t": {
+            "de": "MEO – mittlere Bahn",
+            "fr": "MEO – orbite moyenne"
+          }
+        },
+        {
+          "id": "geo",
+          "t": {
+            "de": "GEO – geostationär",
+            "fr": "GEO – géostationnaire"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Inbetriebnahme einer Leuchte per Bluetooth-App am Fuß des Masts",
+            "fr": "Mise en service d'un luminaire via une appli Bluetooth au pied du mât"
+          },
+          "ziel": "pan",
+          "warum": {
+            "de": "Bluetooth zwischen Telefon und Leuchte überbrückt nur wenige Meter – ein PAN.",
+            "fr": "La liaison Bluetooth entre le téléphone et le luminaire ne couvre que quelques mètres – un PAN."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Headset des Monteurs am Diensttelefon",
+            "fr": "Casque de l'installateur relié au téléphone de service"
+          },
+          "ziel": "pan",
+          "warum": {
+            "de": "Die Funkverbindung am Körper reicht wenige Meter und ist ein typisches PAN.",
+            "fr": "La liaison radio portée sur le corps couvre quelques mètres et constitue un PAN typique."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Netz im Bauhof mit Switch, Server der Lichtverwaltung und WLAN",
+            "fr": "Réseau de l'atelier communal avec switch, serveur de gestion de l'éclairage et WLAN"
+          },
+          "ziel": "lan",
+          "warum": {
+            "de": "Ein Netz innerhalb eines Gebäudes oder Geländes ist ein LAN.",
+            "fr": "Un réseau à l'intérieur d'un bâtiment ou d'un site est un LAN."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Ethernet im Schaltschrank zwischen Segmentsteuerung und Router",
+            "fr": "Ethernet dans l'armoire électrique entre la commande de segment et le routeur"
+          },
+          "ziel": "lan",
+          "warum": {
+            "de": "Die kurze Kabelverbindung im Schrank gehört zum lokalen Netz.",
+            "fr": "La courte liaison câblée dans l'armoire fait partie du réseau local."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Glasfaserring der Gemeinde zwischen Rathaus, Bauhof und Schaltschränken",
+            "fr": "Anneau en fibre optique de la commune entre l'hôtel de ville, l'atelier communal et les armoires électriques"
+          },
+          "ziel": "man",
+          "warum": {
+            "de": "Ein Netz über das Gebiet einer Stadt oder Gemeinde ist ein MAN.",
+            "fr": "Un réseau sur le territoire d'une ville ou d'une commune est un MAN."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "LoRaWAN-Netz mit drei Gateways über das ganze Gemeindegebiet",
+            "fr": "Réseau LoRaWAN avec trois passerelles couvrant toute la commune"
+          },
+          "ziel": "man",
+          "warum": {
+            "de": "Das Funknetz deckt eine Gemeinde ab und hat damit die Größe eines MAN.",
+            "fr": "Le réseau radio couvre une commune et a donc la taille d'un MAN."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Verbindung zum Rechenzentrum des Softwareanbieters in einem Nachbarland",
+            "fr": "Connexion au centre de données du fournisseur du logiciel dans un pays voisin"
+          },
+          "ziel": "wan",
+          "warum": {
+            "de": "Über Landesgrenzen und Providernetze hinweg spricht man von einem WAN.",
+            "fr": "Au-delà des frontières et à travers les réseaux des fournisseurs d'accès, on parle de WAN."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "NB-IoT über das landesweite Mobilfunknetz zum Server",
+            "fr": "NB-IoT via le réseau mobile national vers le serveur"
+          },
+          "ziel": "wan",
+          "warum": {
+            "de": "Das Netz eines Mobilfunkbetreibers über ein ganzes Land ist ein WAN.",
+            "fr": "Le réseau d'un opérateur mobile couvrant tout un pays est un WAN."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Satellit in rund 550 km Höhe, eine Erdumrundung in rund 95 Minuten",
+            "fr": "Satellite à environ 550 km d'altitude, un tour de la Terre en 95 minutes environ"
+          },
+          "ziel": "leo",
+          "warum": {
+            "de": "550 km liegt im Bereich der niedrigen Erdumlaufbahn LEO (etwa 500 bis 2000 km); so nah an der Erde dauert ein Umlauf nur rund anderthalb Stunden.",
+            "fr": "550 km se situe dans la plage de l'orbite basse LEO (environ 500 à 2000 km) ; si près de la Terre, un tour ne dure qu'environ une heure et demie."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Firmennetz eines Herstellers mit Standorten auf allen Kontinenten",
+            "fr": "Réseau d'entreprise d'un fabricant avec des sites sur tous les continents"
+          },
+          "ziel": "gan",
+          "warum": {
+            "de": "Ein Netz, das die ganze Welt umspannt, ist ein GAN.",
+            "fr": "Un réseau qui couvre le monde entier est un GAN."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Navigationssatelliten in 20 000 bis 23 000 km Höhe liefern die Zeit für die Astro-Uhr",
+            "fr": "Satellites de navigation à 20 000–23 000 km d'altitude qui fournissent l'heure à l'horloge astronomique"
+          },
+          "ziel": "meo",
+          "warum": {
+            "de": "Die Satelliten der Navigationssysteme (GNSS) kreisen auf der mittleren Bahn MEO.",
+            "fr": "Les satellites des systèmes de navigation (GNSS) circulent sur l'orbite moyenne MEO."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Breitband-Satelliten eines Luxemburger Betreibers in rund 8000 km Höhe",
+            "fr": "Satellites haut débit d'un opérateur luxembourgeois à environ 8000 km d'altitude"
+          },
+          "ziel": "meo",
+          "warum": {
+            "de": "Eine Bahn zwischen etwa 2000 km und 35 786 km zählt zu MEO.",
+            "fr": "Une orbite entre environ 2000 km et 35 786 km est classée MEO."
+          }
+        },
+        {
+          "id": "k13",
+          "t": {
+            "de": "Satellit in 35 786 km Höhe über dem Äquator, scheinbar fest am Himmel",
+            "fr": "Satellite à 35 786 km d'altitude au-dessus de l'équateur, apparemment fixe dans le ciel"
+          },
+          "ziel": "geo",
+          "warum": {
+            "de": "In dieser Höhe dauert ein Umlauf genau einen (Stern-)Tag, deshalb steht der Satellit scheinbar still.",
+            "fr": "À cette altitude, une révolution dure exactement un jour (sidéral), c'est pourquoi le satellite semble immobile."
+          }
+        },
+        {
+          "id": "k14",
+          "t": {
+            "de": "Fernsehsatelliten eines Luxemburger Betreibers, die Schüssel bleibt fest ausgerichtet",
+            "fr": "Satellites de télévision d'un opérateur luxembourgeois, l'antenne parabolique reste orientée de façon fixe"
+          },
+          "ziel": "geo",
+          "warum": {
+            "de": "Eine fest ausgerichtete Antenne funktioniert nur mit einem geostationären Satelliten.",
+            "fr": "Une antenne à orientation fixe ne fonctionne qu'avec un satellite géostationnaire."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "LEO liegt niedrig (etwa 500 bis 2000 km) und hat kurze Laufzeiten, MEO liegt dazwischen (Navigation um 20 000 bis 23 000 km), GEO in 35 786 km mit rund 240 ms für einen Weg über den Satelliten.",
+        "fr": "L'orbite LEO est basse (environ 500 à 2000 km) et offre des temps de propagation courts, l'orbite MEO se situe entre les deux (navigation vers 20 000 à 23 000 km), l'orbite GEO à 35 786 km avec environ 240 ms pour un trajet simple via le satellite."
+      }
+    },
+    {
+      "id": "s10",
+      "art": "mc",
+      "feld": "energie",
+      "titel": {
+        "de": "Rechnen und Entscheiden bei der Straßenbeleuchtung",
+        "fr": "Calculer et décider pour l'éclairage de rue"
+      },
+      "auftrag": {
+        "de": "Beantworte jede Frage. Rechne mit dem Rohwert 0…1000 und der Lichtgeschwindigkeit 300 000 km/s.",
+        "fr": "Réponds à chaque question. Calcule avec la valeur brute 0…1000 et la vitesse de la lumière 300 000 km/s."
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "daten": {
+            "de": "400 LED-Leuchten à 40 W; Nachtabsenkung auf 50 % Leistung für 6 h je Nacht an 365 Nächten (Leistung vereinfacht proportional zum Dimmwert)",
+            "fr": "400 luminaires LED de 40 W chacun ; abaissement nocturne à 50 % de la puissance pendant 6 h par nuit, 365 nuits par an (puissance supposée proportionnelle à la valeur de gradation)"
+          },
+          "f": {
+            "de": "Wie viel Energie spart die Gemeinde damit im Jahr?",
+            "fr": "Quelle quantité d'énergie la commune économise-t-elle ainsi par an ?"
+          },
+          "a": [
+            "17 520 kWh",
+            "35 040 kWh",
+            "8760 kWh",
+            "1752 kWh"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Ersparnis je Leuchte 40 W · 0,5 = 20 W; 6 h · 365 = 2190 h; 400 · 20 W · 2190 h = 17 520 000 Wh = 17 520 kWh. 35 040 kWh wäre die ganze Leistung statt der Hälfte.",
+            "fr": "Économie par luminaire 40 W · 0,5 = 20 W ; 6 h · 365 = 2190 h ; 400 · 20 W · 2190 h = 17 520 000 Wh = 17 520 kWh. 35 040 kWh correspondrait à la pleine puissance au lieu de la moitié."
+          }
+        },
+        {
+          "id": "f2",
+          "daten": {
+            "de": "GEO-Satellit in 35 786 km Höhe; Signal von der Bodenstation über den Satelliten zum Schaltschrank, vereinfacht senkrecht",
+            "fr": "Satellite GEO à 35 786 km d'altitude ; signal de la station au sol via le satellite jusqu'à l'armoire électrique, trajet supposé vertical"
+          },
+          "f": {
+            "de": "Wie lange ist das Signal für diesen einen Weg unterwegs?",
+            "fr": "Combien de temps le signal met-il pour ce trajet simple ?"
+          },
+          "a": [
+            {
+              "de": "rund 239 ms",
+              "fr": "environ 239 ms"
+            },
+            {
+              "de": "rund 119 ms",
+              "fr": "environ 119 ms"
+            },
+            {
+              "de": "rund 477 ms",
+              "fr": "environ 477 ms"
+            },
+            {
+              "de": "rund 2,4 ms",
+              "fr": "environ 2,4 ms"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Weg = 2 · 35 786 km = 71 572 km; t = 71 572 km / 300 000 km/s ≈ 0,239 s. 119 ms gilt nur für den Weg hinauf, 477 ms für Anfrage und Antwort.",
+            "fr": "Trajet = 2 · 35 786 km = 71 572 km ; t = 71 572 km / 300 000 km/s ≈ 0,239 s. 119 ms ne vaut que pour le trajet montant, 477 ms pour la requête et la réponse."
+          }
+        },
+        {
+          "id": "f3",
+          "daten": {
+            "de": "Dämmerungssensor 0–200 lx mit Ausgang 0–10 V an einer Kleinsteuerung (Rohwert 0…1000); Einschalten unter 35 lx, Ausschalten über 50 lx",
+            "fr": "Capteur de crépuscule 0–200 lx avec sortie 0–10 V sur un petit automate (valeur brute 0…1000) ; allumage en dessous de 35 lx, extinction au-dessus de 50 lx"
+          },
+          "f": {
+            "de": "Welche Rohwerte gehören zu Einschalt- und Ausschaltschwelle?",
+            "fr": "Quelles valeurs brutes correspondent aux seuils d'allumage et d'extinction ?"
+          },
+          "a": [
+            {
+              "de": "Einschalten 175, Ausschalten 250",
+              "fr": "Allumage 175, extinction 250"
+            },
+            {
+              "de": "Einschalten 35, Ausschalten 50",
+              "fr": "Allumage 35, extinction 50"
+            },
+            {
+              "de": "Einschalten 250, Ausschalten 175",
+              "fr": "Allumage 250, extinction 175"
+            },
+            {
+              "de": "Einschalten 1,75, Ausschalten 2,5",
+              "fr": "Allumage 1,75, extinction 2,5"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "35 lx / 200 lx · 1000 = 175 und 50 lx / 200 lx · 1000 = 250; die 15 lx Hysterese verhindern, dass die Leuchten in der Dämmerung flackern. 1,75 und 2,5 wären die Spannungen in Volt.",
+            "fr": "35 lx / 200 lx · 1000 = 175 et 50 lx / 200 lx · 1000 = 250 ; l'hystérésis de 15 lx évite que les luminaires clignotent au crépuscule. 1,75 et 2,5 seraient les tensions en volts."
+          }
+        },
+        {
+          "id": "f4",
+          "daten": {
+            "de": "Derselbe Sensor 0–200 lx an einem Eingang mit 10-Bit-Analog-Digital-Umsetzer (1024 Stufen)",
+            "fr": "Le même capteur 0–200 lx sur une entrée avec un convertisseur analogique-numérique 10 bits (1024 niveaux)"
+          },
+          "f": {
+            "de": "Wie fein kann der Eingang die Helligkeit auflösen?",
+            "fr": "Avec quelle résolution l'entrée peut-elle mesurer la luminosité ?"
+          },
+          "a": [
+            {
+              "de": "rund 0,2 lx",
+              "fr": "environ 0,2 lx"
+            },
+            {
+              "de": "rund 2 lx",
+              "fr": "environ 2 lx"
+            },
+            {
+              "de": "rund 0,02 lx",
+              "fr": "environ 0,02 lx"
+            },
+            {
+              "de": "rund 20 lx",
+              "fr": "environ 20 lx"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "200 lx / 1024 Stufen ≈ 0,195 lx, also rund 0,2 lx je Stufe.",
+            "fr": "200 lx / 1024 niveaux ≈ 0,195 lx, soit environ 0,2 lx par niveau."
+          }
+        },
+        {
+          "id": "f5",
+          "daten": {
+            "de": "Heizung im Schaltschrank, die nur ein- oder ausgeschaltet werden kann, Ziel mindestens 5 °C",
+            "fr": "Chauffage de l'armoire électrique, qui ne peut être qu'enclenché ou déclenché, objectif au moins 5 °C"
+          },
+          "f": {
+            "de": "Welcher Regler ist richtig?",
+            "fr": "Quel régulateur est correct ?"
+          },
+          "a": [
+            {
+              "de": "Zweipunktregler mit Hysterese (Thermostat)",
+              "fr": "Régulateur tout ou rien avec hystérésis (thermostat)"
+            },
+            {
+              "de": "Zweipunktregler ohne Hysterese",
+              "fr": "Régulateur tout ou rien sans hystérésis"
+            },
+            {
+              "de": "PID-Regler mit Stellsignal 0–10 V",
+              "fr": "Régulateur PID avec signal de commande 0–10 V"
+            },
+            {
+              "de": "PI-Regler mit Frequenzumrichter",
+              "fr": "Régulateur PI avec variateur de fréquence"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Eine Ein-Aus-Heizung verlangt einen Zweipunktregler, und die Hysterese von etwa 2 K verhindert, dass das Relais ständig schaltet; die Genauigkeit eines PID-Reglers wird hier nicht gebraucht.",
+            "fr": "Un chauffage tout ou rien exige un régulateur tout ou rien, et l'hystérésis d'environ 2 K empêche le relais de commuter en permanence ; la précision d'un régulateur PID n'est pas nécessaire ici."
+          }
+        },
+        {
+          "id": "f6",
+          "daten": {
+            "de": "Neue Datenverbindung zwischen Bauhof und Hauptschaltschrank, 2,5 km, hohe Datenrate, parallel zu Mittelspannungskabeln",
+            "fr": "Nouvelle liaison de données entre l'atelier communal et l'armoire électrique principale, 2,5 km, débit élevé, parallèle à des câbles moyenne tension"
+          },
+          "f": {
+            "de": "Welche Leitung ist richtig?",
+            "fr": "Quelle ligne est correcte ?"
+          },
+          "a": [
+            {
+              "de": "Singlemode-Glasfaser",
+              "fr": "Fibre optique monomode"
+            },
+            {
+              "de": "Twisted Pair Cat 7 mit RJ45",
+              "fr": "Paire torsadée Cat 7 avec RJ45"
+            },
+            {
+              "de": "Koaxialkabel",
+              "fr": "Câble coaxial"
+            },
+            {
+              "de": "WLAN-Richtfunk mit 2,4 GHz durch die Häuserzeile",
+              "fr": "Faisceau radio WLAN 2,4 GHz à travers la rangée de maisons"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Singlemode-Glasfaser überbrückt viele Kilometer und ist gegen Störfelder der Mittelspannung immun; Twisted Pair endet nach 100 m, und Funk braucht freie Sicht.",
+            "fr": "La fibre optique monomode franchit plusieurs kilomètres et est insensible aux champs perturbateurs de la moyenne tension ; la paire torsadée s'arrête à 100 m, et la radio a besoin d'une visibilité directe."
+          }
+        },
+        {
+          "id": "f7",
+          "daten": {
+            "de": "Die alte Anlage schaltet per Rundsteuerung, die neue nutzt Powerline Communication",
+            "fr": "L'ancienne installation commute par télécommande centralisée, la nouvelle utilise les courants porteurs en ligne (CPL)"
+          },
+          "f": {
+            "de": "Warum meldet erst die neue Anlage defekte Leuchten an die Zentrale?",
+            "fr": "Pourquoi seule la nouvelle installation signale-t-elle les luminaires défectueux à la centrale ?"
+          },
+          "a": [
+            {
+              "de": "Powerline überträgt Daten in beide Richtungen, die Rundsteuerung sendet nur zum Empfänger",
+              "fr": "Le CPL transmet des données dans les deux sens, la télécommande centralisée n'émet que vers le récepteur"
+            },
+            {
+              "de": "Die Rundsteuerung arbeitet mit Glasfaser statt mit dem Stromnetz",
+              "fr": "La télécommande centralisée utilise la fibre optique au lieu du réseau électrique"
+            },
+            {
+              "de": "Powerline braucht keine Segmentsteuerung",
+              "fr": "Le CPL n'a pas besoin de commande de segment"
+            },
+            {
+              "de": "Die Rundsteuerung ist schneller und überspringt die Meldung",
+              "fr": "La télécommande centralisée est plus rapide et saute le message"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Rundsteuerung überlagert dem Netz nur Befehle in eine Richtung, ohne Rückkanal; Powerline tauscht Daten zweiseitig aus, sodass der D4i-Treiber einen Ausfall über die Segmentsteuerung zurückmelden kann.",
+            "fr": "La télécommande centralisée superpose au réseau uniquement des ordres dans un seul sens, sans voie de retour ; le CPL échange des données dans les deux sens, si bien que le driver D4i peut signaler une panne via la commande de segment."
+          }
+        }
+      ]
+    }
+  ]
+}

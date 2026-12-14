@@ -1,0 +1,912 @@
+{
+  "id": "aktoren",
+  "feld": "aktorik",
+  "titel": {
+    "de": "Aktoren und Stellglieder",
+    "fr": "Actionneurs et organes de réglage"
+  },
+  "kurz": {
+    "de": "Schalt-, Dimm- und Jalousieaktoren, Stellantriebe, Ventile, Pumpen, Ventilatoren und Sicherheitsstellungen.",
+    "fr": "Actionneurs de commutation, de gradation et de stores, servomoteurs, vannes, pompes, ventilateurs et positions de sécurité."
+  },
+  "fragen": [
+    {
+      "id": "akt-001",
+      "stufe": 1,
+      "f": {
+        "de": "Woraus besteht ein Stellglied, z. B. für einen Heizkreis?",
+        "fr": "De quoi se compose un organe de réglage, p. ex. pour un circuit de chauffage ?"
+      },
+      "a": [
+        {
+          "de": "Aus Stellantrieb und Stellgerät, z. B. Motorantrieb und Ventil",
+          "fr": "D'un servomoteur et d'un appareil de réglage, p. ex. moteur et vanne"
+        },
+        {
+          "de": "Aus Fühler und Regler",
+          "fr": "D'une sonde et d'un régulateur"
+        },
+        {
+          "de": "Aus Regler und Stellantrieb",
+          "fr": "D'un régulateur et d'un servomoteur"
+        },
+        {
+          "de": "Aus Pumpe und Fühler",
+          "fr": "D'une pompe et d'une sonde"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der Stellantrieb setzt die Stellgröße y in eine Bewegung um, das Stellgerät (Ventil, Klappe) beeinflusst damit den Energie- oder Massenstrom.",
+        "fr": "Le servomoteur convertit la grandeur réglante y en un mouvement ; l'appareil de réglage (vanne, clapet) agit ainsi sur le flux d'énergie ou le débit massique."
+      }
+    },
+    {
+      "id": "akt-002",
+      "stufe": 1,
+      "f": {
+        "de": "Was unterscheidet ein Schütz von einem kleinen Relais?",
+        "fr": "Qu'est-ce qui distingue un contacteur d'un petit relais ?"
+      },
+      "a": [
+        {
+          "de": "Das Schütz ist für große Schaltleistungen gebaut, z. B. Motoren und Heizungen, mit Hauptkontakten und Funkenlöschung.",
+          "fr": "Le contacteur est conçu pour de grandes puissances de commutation, par ex. moteurs et chauffages, avec des contacts principaux et une extinction d'arc."
+        },
+        {
+          "de": "Das Schütz schaltet ohne Spule.",
+          "fr": "Le contacteur commute sans bobine."
+        },
+        {
+          "de": "Das Schütz kann nur Gleichstrom schalten.",
+          "fr": "Le contacteur ne peut commuter qu'en courant continu."
+        },
+        {
+          "de": "Das Schütz ist ein Halbleiterbauteil ohne bewegte Teile.",
+          "fr": "Le contacteur est un composant semi-conducteur sans parties mobiles."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Beide sind elektromagnetische Schalter. Schütze haben kräftige Hauptkontakte mit Lichtbogenlöschung für hohe Ströme.",
+        "fr": "Ce sont tous deux des interrupteurs électromagnétiques. Les contacteurs ont de puissants contacts principaux avec extinction d'arc pour les courants élevés."
+      }
+    },
+    {
+      "id": "akt-003",
+      "stufe": 1,
+      "f": {
+        "de": "Was macht ein Schaltaktor in einem KNX-System?",
+        "fr": "Que fait un actionneur de commutation dans un système KNX ?"
+      },
+      "a": [
+        {
+          "de": "Er empfängt Telegramme vom Bus und schaltet über Relaiskontakte Verbraucher ein oder aus.",
+          "fr": "Il reçoit des télégrammes du bus et met des récepteurs en marche ou à l'arrêt par des contacts de relais."
+        },
+        {
+          "de": "Er misst den Strom auf dem Bus.",
+          "fr": "Il mesure le courant sur le bus."
+        },
+        {
+          "de": "Er sendet Messwerte von Fühlern auf den Bus.",
+          "fr": "Il envoie sur le bus les valeurs mesurées par des capteurs."
+        },
+        {
+          "de": "Er versorgt den Bus mit Spannung.",
+          "fr": "Il alimente le bus en tension."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Aktoren setzen Befehle in Energiefluss um. Busspannung liefert die Spannungsversorgung, Messwerte senden Sensoren.",
+        "fr": "Les actionneurs traduisent les ordres en flux d'énergie. La tension du bus est fournie par l'alimentation, les valeurs mesurées sont envoyées par les capteurs."
+      }
+    },
+    {
+      "id": "akt-004",
+      "stufe": 2,
+      "f": {
+        "de": "Welches Dimmverfahren eignet sich für kapazitive Lasten wie elektronische Trafos und viele dimmbare LED-Lampen?",
+        "fr": "Quel procédé de gradation convient aux charges capacitives comme les transformateurs électroniques et de nombreuses lampes LED gradables ?"
+      },
+      "a": [
+        {
+          "de": "Phasenabschnitt",
+          "fr": "Coupure en fin de phase"
+        },
+        {
+          "de": "Phasenanschnitt",
+          "fr": "Coupure en début de phase"
+        },
+        {
+          "de": "Schalten mit einem Schütz",
+          "fr": "Commutation avec un contacteur"
+        },
+        {
+          "de": "Sternschaltung",
+          "fr": "Couplage en étoile"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Phasenabschnitt schaltet die Halbwelle am Ende ab und vermeidet so Stromspitzen in Kondensatoren. Phasenanschnitt ist für induktive Lasten wie gewickelte Trafos gedacht.",
+        "fr": "La coupure en fin de phase interrompt la demi-onde à sa fin et évite ainsi les pointes de courant dans les condensateurs. La coupure en début de phase est prévue pour les charges inductives comme les transformateurs bobinés."
+      }
+    },
+    {
+      "id": "akt-005",
+      "stufe": 2,
+      "f": {
+        "de": "Wie funktioniert die Ansteuerung eines Vorschaltgeräts mit 1–10 V?",
+        "fr": "Comment fonctionne le pilotage d'un ballast en 1–10 V ?"
+      },
+      "a": [
+        {
+          "de": "Eine Steuerspannung von 1 V bis 10 V gibt die Helligkeit vor; geschaltet wird die Netzspannung über ein zusätzliches Relais.",
+          "fr": "Une tension de commande de 1 V à 10 V impose la luminosité ; la coupure du réseau se fait via un relais supplémentaire."
+        },
+        {
+          "de": "Das Vorschaltgerät wird mit 1–10 V versorgt und braucht keine Netzspannung.",
+          "fr": "Le ballast est alimenté en 1–10 V et n'a pas besoin de tension réseau."
+        },
+        {
+          "de": "Jede Leuchte bekommt eine Adresse und meldet ihren Zustand zurück.",
+          "fr": "Chaque luminaire reçoit une adresse et renvoie son état."
+        },
+        {
+          "de": "Die Helligkeit wird über die Frequenz der Netzspannung eingestellt.",
+          "fr": "La luminosité est réglée par la fréquence du réseau."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "1–10 V ist eine reine Analogschnittstelle ohne Rückmeldung; ganz aus geht die Leuchte nur über den Netzkontakt.",
+        "fr": "1–10 V est une interface analogique pure sans retour d'information ; l'extinction complète du luminaire se fait uniquement via le contact réseau."
+      }
+    },
+    {
+      "id": "akt-006",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Eigenschaften hat DALI? Mehrere Antworten sind richtig.",
+        "fr": "Quelles propriétés possède DALI ? Plusieurs réponses sont correctes."
+      },
+      "a": [
+        {
+          "de": "Digitale Zweidrahtschnittstelle für Beleuchtung",
+          "fr": "Interface numérique deux fils pour l'éclairage"
+        },
+        {
+          "de": "Bis zu 64 Betriebsgeräte je Linie einzeln adressierbar",
+          "fr": "Jusqu'à 64 appareils de commande adressables individuellement par ligne"
+        },
+        {
+          "de": "Rückmeldung von Zustand und Lampenfehler möglich",
+          "fr": "Retour d'état et de défaut de lampe possible"
+        },
+        {
+          "de": "Steuerung nur über eine analoge Spannung 0–10 V",
+          "fr": "Commande uniquement via une tension analogique 0–10 V"
+        }
+      ],
+      "r": [
+        0,
+        1,
+        2
+      ],
+      "e": {
+        "de": "DALI überträgt digitale Befehle, adressiert bis zu 64 Geräte einzeln und meldet Fehler zurück. 0–10 V bzw. 1–10 V ist das analoge Gegenstück.",
+        "fr": "DALI transmet des commandes numériques, adresse individuellement jusqu'à 64 appareils et signale les défauts en retour. 0–10 V ou 1–10 V est l'équivalent analogique."
+      }
+    },
+    {
+      "id": "akt-007",
+      "stufe": 2,
+      "f": {
+        "de": "Warum müssen die Ausgänge Auf und Ab eines Jalousieaktors gegeneinander verriegelt sein?",
+        "fr": "Pourquoi les sorties Montée et Descente d'un actionneur de store à lamelles doivent-elles être verrouillées l'une contre l'autre ?"
+      },
+      "a": [
+        {
+          "de": "Liegen beide Wicklungen des Motors gleichzeitig an Spannung, kann der Motor Schaden nehmen.",
+          "fr": "Si les deux enroulements du moteur sont sous tension simultanément, le moteur peut être endommagé."
+        },
+        {
+          "de": "Damit die Jalousie schneller fährt",
+          "fr": "Pour que le store à lamelles se déplace plus vite"
+        },
+        {
+          "de": "Damit der Wind keinen Alarm auslöst",
+          "fr": "Pour que le vent ne déclenche pas d'alarme"
+        },
+        {
+          "de": "Weil sonst die Fahrzeit nicht gemessen werden kann",
+          "fr": "Parce que sinon le temps de marche ne peut pas être mesuré"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Ein Rohrmotor hat getrennte Wicklungen für beide Richtungen. Die Verriegelung im Aktor verhindert, dass beide Richtungen gleichzeitig angesteuert werden.",
+        "fr": "Un moteur tubulaire possède des enroulements séparés pour les deux sens. L'interverrouillage dans l'actionneur empêche de commander les deux sens simultanément."
+      }
+    },
+    {
+      "id": "akt-008",
+      "stufe": 3,
+      "daten": {
+        "de": "Raffstore: Fahrzeit von ganz oben nach ganz unten 50 s; der Aktor berechnet die Position aus der Fahrzeit.",
+        "fr": "Brise-soleil orientable : temps de course de haut en bas 50 s ; l'actionneur calcule la position à partir du temps de course."
+      },
+      "f": {
+        "de": "Wie lange muss der Aktor von ganz oben abwärts fahren, um 40 % Behang zu erreichen?",
+        "fr": "Combien de temps l'actionneur doit-il descendre depuis la position haute pour atteindre une position de 40 % ?"
+      },
+      "a": [
+        "20 s",
+        "40 s",
+        "30 s",
+        "12,5 s"
+      ],
+      "r": 0,
+      "e": {
+        "de": "40 % von 50 s = 0,4 · 50 s = 20 s. Deshalb muss die Fahrzeit im Aktor genau eingemessen sein.",
+        "fr": "40 % de 50 s = 0,4 · 50 s = 20 s. C'est pourquoi le temps de course doit être relevé avec précision dans l'actionneur."
+      }
+    },
+    {
+      "id": "akt-009",
+      "stufe": 2,
+      "f": {
+        "de": "Warum fährt ein Jalousieaktor mit Positionsberechnung gelegentlich in eine Endlage, bevor er eine Zwischenposition anfährt?",
+        "fr": "Pourquoi un actionneur de store à lamelles avec calcul de position va-t-il parfois dans une butée de fin de course avant d'atteindre une position intermédiaire ?"
+      },
+      "a": [
+        {
+          "de": "Zur Referenzfahrt: Kleine Fahrzeitfehler summieren sich, die Endlage setzt die Position wieder genau.",
+          "fr": "Pour une course de référence : les petites erreurs de temps de marche s'accumulent, la butée de fin de course réinitialise précisément la position."
+        },
+        {
+          "de": "Um den Motor zu kühlen",
+          "fr": "Pour refroidir le moteur"
+        },
+        {
+          "de": "Weil der Bus sonst überlastet wäre",
+          "fr": "Parce que sinon le bus serait surchargé"
+        },
+        {
+          "de": "Weil Zwischenpositionen nur von unten erreichbar sind",
+          "fr": "Parce que les positions intermédiaires ne sont accessibles que depuis le bas"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die Position wird aus der Zeit geschätzt. Jede Fahrt bringt kleine Abweichungen; die Endlage dient als fester Bezugspunkt.",
+        "fr": "La position est estimée à partir du temps. Chaque course entraîne de petits écarts ; la butée de fin de course sert de point de référence fixe."
+      }
+    },
+    {
+      "id": "akt-010",
+      "stufe": 1,
+      "f": {
+        "de": "Was bedeutet bei einem thermischen Stellantrieb die Bezeichnung stromlos zu?",
+        "fr": "Que signifie l'indication « fermé hors tension » pour un actionneur thermique ?"
+      },
+      "a": [
+        {
+          "de": "Ohne Spannung ist das Ventil geschlossen; es öffnet erst, wenn der Antrieb bestromt und erwärmt wird.",
+          "fr": "Sans tension, la vanne est fermée ; elle ne s'ouvre que lorsque l'actionneur est alimenté et s'échauffe."
+        },
+        {
+          "de": "Der Antrieb braucht keinen Strom.",
+          "fr": "L'actionneur n'a pas besoin de courant."
+        },
+        {
+          "de": "Ohne Spannung ist das Ventil ganz offen.",
+          "fr": "Sans tension, la vanne est entièrement ouverte."
+        },
+        {
+          "de": "Der Antrieb schließt bei Stromausfall nach einer Stunde.",
+          "fr": "L'actionneur ferme après une heure en cas de coupure de courant."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Stromlos zu (NC) ist bei Heizkörpern und Fußbodenheizung üblich. Bei stromlos offen (NO) öffnet das Ventil ohne Spannung.",
+        "fr": "Le type « fermé hors tension » (NC) est courant pour les radiateurs et le chauffage par le sol. Avec le type « ouvert hors tension » (NO), la vanne s'ouvre sans tension."
+      }
+    },
+    {
+      "id": "akt-011",
+      "stufe": 2,
+      "f": {
+        "de": "Wie wird ein thermischer Stellantrieb (Auf/Zu) trotzdem für eine stetige Regelung genutzt?",
+        "fr": "Comment utiliser malgré tout un actionneur thermique (ouvert/fermé) pour une régulation continue ?"
+      },
+      "a": [
+        {
+          "de": "Über Pulsweitenmodulation: Der Regler schaltet ihn im Takt ein und aus, das Verhältnis von Ein- zu Gesamtzeit entspricht der Stellgröße.",
+          "fr": "Par modulation de largeur d'impulsion (PWM) : le régulateur l'enclenche et le coupe de façon cyclique ; le rapport entre durée d'enclenchement et période correspond à la grandeur réglante."
+        },
+        {
+          "de": "Über eine Steuerspannung von 0–10 V direkt am Wachselement",
+          "fr": "Via une tension de commande de 0–10 V directement sur l'élément en cire"
+        },
+        {
+          "de": "Gar nicht, er kann nur ganz auf oder ganz zu sein.",
+          "fr": "Impossible, il ne peut être qu'entièrement ouvert ou entièrement fermé."
+        },
+        {
+          "de": "Über ein Dreipunktsignal Auf/Halt/Zu",
+          "fr": "Par un signal trois points Ouvrir/Arrêt/Fermer"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Das Wachselement ist träge und mittelt das PWM-Signal. Bei 40 % Stellgröße ist der Antrieb z. B. 4 von 10 Minuten bestromt.",
+        "fr": "L'élément en cire est lent et lisse le signal PWM. Pour une grandeur réglante de 40 %, l'actionneur est par exemple alimenté 4 minutes sur 10."
+      }
+    },
+    {
+      "id": "akt-012",
+      "stufe": 3,
+      "daten": {
+        "de": "Heizungsaktor mit PWM, Zykluszeit 15 min, Stellgröße des Reglers 60 %",
+        "fr": "Actionneur de chauffage avec PWM, temps de cycle 15 min, grandeur réglante du régulateur 60 %"
+      },
+      "f": {
+        "de": "Wie lange ist der thermische Stellantrieb pro Zyklus eingeschaltet?",
+        "fr": "Combien de temps l'actionneur thermique est-il alimenté par cycle ?"
+      },
+      "a": [
+        "9 min",
+        "6 min",
+        "15 min",
+        "60 s"
+      ],
+      "r": 0,
+      "e": {
+        "de": "0,6 · 15 min = 9 min ein, 6 min aus.",
+        "fr": "0,6 · 15 min = 9 min alimenté, 6 min hors tension."
+      }
+    },
+    {
+      "id": "akt-013",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Ansteuerungen sind bei motorischen Ventilantrieben üblich? Mehrere Antworten sind richtig.",
+        "fr": "Quels modes de commande sont courants pour les servomoteurs de vanne ? Plusieurs réponses sont correctes."
+      },
+      "a": [
+        {
+          "de": "Stetig mit 0–10 V oder 2–10 V",
+          "fr": "Continu avec 0–10 V ou 2–10 V"
+        },
+        {
+          "de": "Dreipunkt (Auf/Halt/Zu)",
+          "fr": "Trois points (Ouvrir/Arrêt/Fermer)"
+        },
+        {
+          "de": "Über einen Bus wie KNX oder Modbus",
+          "fr": "Par un bus comme KNX ou Modbus"
+        },
+        {
+          "de": "Über eine Wärmedehnung mit PWM",
+          "fr": "Par dilatation thermique avec PWM"
+        }
+      ],
+      "r": [
+        0,
+        1,
+        2
+      ],
+      "e": {
+        "de": "Motorantriebe laufen stetig, im Dreipunktbetrieb oder über einen Bus. Die Wärmedehnung mit PWM kennzeichnet den thermischen Antrieb.",
+        "fr": "Les servomoteurs fonctionnent en continu, en trois points ou via un bus. La dilatation thermique avec PWM caractérise l'actionneur thermique."
+      }
+    },
+    {
+      "id": "akt-014",
+      "stufe": 3,
+      "daten": {
+        "de": "Motorischer Ventilantrieb 0–10 V, Hub 0–100 %; der Regler gibt 3,5 V aus.",
+        "fr": "Servomoteur de vanne 0–10 V, course 0–100 % ; le régulateur délivre 3,5 V."
+      },
+      "f": {
+        "de": "Welcher Ventilhub stellt sich ein?",
+        "fr": "Quelle course de vanne obtient-on ?"
+      },
+      "a": [
+        "35 %",
+        "65 %",
+        "3,5 %",
+        "18,75 %"
+      ],
+      "r": 0,
+      "e": {
+        "de": "3,5 V / 10 V = 0,35 → 35 % Hub. 18,75 % ergäbe sich nur bei einem Antrieb 2–10 V ((3,5 − 2) / 8).",
+        "fr": "3,5 V / 10 V = 0,35 → 35 % de course. On n'obtiendrait 18,75 % qu'avec un servomoteur 2–10 V ((3,5 − 2) / 8)."
+      }
+    },
+    {
+      "id": "akt-015",
+      "stufe": 3,
+      "daten": {
+        "de": "Motorischer Ventilantrieb 2–10 V, Hub 0–100 %; der Regler gibt 6 V aus.",
+        "fr": "Servomoteur de vanne 2–10 V, course 0–100 % ; le régulateur délivre 6 V."
+      },
+      "f": {
+        "de": "Welcher Ventilhub stellt sich ein?",
+        "fr": "Quelle course de vanne obtient-on ?"
+      },
+      "a": [
+        "50 %",
+        "60 %",
+        "40 %",
+        "75 %"
+      ],
+      "r": 0,
+      "e": {
+        "de": "(6 V − 2 V) / (10 V − 2 V) = 4 / 8 = 0,5 → 50 %. 60 % entsteht, wenn man den Nullpunkt 2 V vergisst.",
+        "fr": "(6 V − 2 V) / (10 V − 2 V) = 4 / 8 = 0,5 → 50 %. On obtient 60 % si l'on oublie le zéro à 2 V."
+      }
+    },
+    {
+      "id": "akt-016",
+      "stufe": 2,
+      "f": {
+        "de": "Wozu dient ein Dreiwegeventil als Mischer im Heizkreis?",
+        "fr": "À quoi sert une vanne à trois voies comme vanne mélangeuse dans le circuit de chauffage ?"
+      },
+      "a": [
+        {
+          "de": "Es mischt heißes Kesselwasser mit kühlerem Rücklaufwasser und stellt so die gewünschte Vorlauftemperatur ein.",
+          "fr": "Elle mélange l'eau chaude de la chaudière avec l'eau plus froide du retour et établit ainsi la température de départ souhaitée."
+        },
+        {
+          "de": "Es sperrt den Heizkreis bei Frost vollständig ab.",
+          "fr": "Elle bloque complètement le circuit de chauffage en cas de gel."
+        },
+        {
+          "de": "Es verteilt das Wasser gleichmäßig auf drei Heizkörper.",
+          "fr": "Elle répartit l'eau uniformément sur trois radiateurs."
+        },
+        {
+          "de": "Es erhöht den Druck in der Anlage.",
+          "fr": "Elle augmente la pression dans l'installation."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Beim Mischen bleibt der Volumenstrom im Heizkreis nahezu gleich, nur die Temperatur ändert sich. Ein Durchgangsventil drosselt dagegen den Volumenstrom.",
+        "fr": "Lors du mélange, le débit volumique dans le circuit de chauffage reste quasiment identique, seule la température change. Une vanne à deux voies, en revanche, réduit le débit volumique."
+      }
+    },
+    {
+      "id": "akt-017",
+      "stufe": 1,
+      "f": {
+        "de": "Was steuert ein Klappenantrieb in einer Lüftungsanlage?",
+        "fr": "Que commande un servomoteur de clapet dans une installation de ventilation ?"
+      },
+      "a": [
+        {
+          "de": "Die Stellung einer Luftklappe, z. B. Außenluft- oder Brandschutzklappe",
+          "fr": "La position d'un clapet d'air, par ex. un clapet d'air extérieur ou un clapet coupe-feu"
+        },
+        {
+          "de": "Die Drehzahl des Ventilators",
+          "fr": "La vitesse du ventilateur"
+        },
+        {
+          "de": "Die Temperatur des Heizregisters direkt",
+          "fr": "Directement la température de la batterie de chauffe"
+        },
+        {
+          "de": "Die Filterwechselanzeige",
+          "fr": "L'indicateur de changement de filtre"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Klappenantriebe drehen Klappen auf oder zu bzw. stetig, häufig mit Federrücklauf für die Sicherheitsstellung.",
+        "fr": "Les servomoteurs de clapet ouvrent et ferment les clapets ou les positionnent de façon continue, souvent avec un ressort de rappel pour la position de sécurité."
+      }
+    },
+    {
+      "id": "akt-018",
+      "stufe": 2,
+      "f": {
+        "de": "Warum hat ein Außenluftklappen-Antrieb vor einem Heizregister meist einen Federrücklauf, der bei Stromausfall schließt?",
+        "fr": "Pourquoi un servomoteur de clapet d'air extérieur placé devant une batterie de chauffe a-t-il généralement un ressort de rappel qui ferme en cas de coupure de courant ?"
+      },
+      "a": [
+        {
+          "de": "Damit bei Ausfall keine Frostluft das Heizregister einfrieren lässt (Sicherheitsstellung)",
+          "fr": "Pour qu'en cas de panne, l'air glacial ne fasse pas geler la batterie de chauffe (position de sécurité)"
+        },
+        {
+          "de": "Damit die Klappe schneller öffnet",
+          "fr": "Pour que le clapet s'ouvre plus vite"
+        },
+        {
+          "de": "Damit der Antrieb weniger Strom braucht",
+          "fr": "Pour que le servomoteur consomme moins d'électricité"
+        },
+        {
+          "de": "Weil Klappen ohne Feder nicht schließen können",
+          "fr": "Parce que les clapets sans ressort ne peuvent pas se fermer"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Bei Ausfall muss jedes Stellglied in eine sichere Lage gehen. Für die Außenluftklappe ist das zu, damit das Register nicht einfriert.",
+        "fr": "En cas de panne, tout organe de réglage doit passer en position de sécurité. Pour le clapet d'air extérieur, c'est la fermeture, afin que la batterie ne gèle pas."
+      }
+    },
+    {
+      "id": "akt-019",
+      "stufe": 1,
+      "f": {
+        "de": "Welchen Vorteil hat eine drehzahlgeregelte Heizungsumwälzpumpe?",
+        "fr": "Quel est l'avantage d'une pompe de circulation de chauffage à vitesse variable ?"
+      },
+      "a": [
+        {
+          "de": "Sie passt ihre Förderleistung dem Bedarf an, wenn Thermostatventile schließen, und spart dadurch viel Strom.",
+          "fr": "Elle adapte son débit aux besoins lorsque les robinets thermostatiques se ferment, et économise ainsi beaucoup d'électricité."
+        },
+        {
+          "de": "Sie fördert immer mit voller Leistung und heizt so schneller.",
+          "fr": "Elle refoule toujours à pleine puissance et chauffe ainsi plus vite."
+        },
+        {
+          "de": "Sie braucht keinen elektrischen Anschluss.",
+          "fr": "Elle n'a pas besoin de raccordement électrique."
+        },
+        {
+          "de": "Sie ersetzt das Mischventil.",
+          "fr": "Elle remplace la vanne mélangeuse."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die Hocheffizienzpumpe hält z. B. einen Differenzdruck konstant und senkt die Drehzahl, wenn weniger Wasser gebraucht wird.",
+        "fr": "La pompe à haut rendement maintient p. ex. une pression différentielle constante et réduit sa vitesse lorsque le besoin en eau diminue."
+      }
+    },
+    {
+      "id": "akt-020",
+      "stufe": 3,
+      "f": {
+        "de": "Ein Ventilator wird mit einem Frequenzumrichter auf halbe Drehzahl gesenkt. Wie ändert sich die Leistungsaufnahme etwa (Proportionalitätsgesetze)?",
+        "fr": "Un ventilateur est ramené à la moitié de sa vitesse à l'aide d'un variateur de fréquence. Comment varie approximativement la puissance absorbée (lois de similitude) ?"
+      },
+      "a": [
+        {
+          "de": "Auf etwa ein Achtel",
+          "fr": "Elle tombe à environ un huitième."
+        },
+        {
+          "de": "Auf die Hälfte",
+          "fr": "Elle tombe à la moitié."
+        },
+        {
+          "de": "Auf ein Viertel",
+          "fr": "Elle tombe au quart."
+        },
+        {
+          "de": "Sie bleibt gleich.",
+          "fr": "Elle reste identique."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die Leistung steigt mit der dritten Potenz der Drehzahl: (1/2)³ = 1/8. Darum sparen drehzahlgeregelte Antriebe so viel Energie.",
+        "fr": "La puissance varie avec le cube de la vitesse : (1/2)³ = 1/8. C'est pourquoi les entraînements à vitesse variable économisent autant d'énergie."
+      }
+    },
+    {
+      "id": "akt-021",
+      "stufe": 1,
+      "f": {
+        "de": "Was zeichnet einen EC-Ventilator in Lüftungsgeräten aus?",
+        "fr": "Qu'est-ce qui caractérise un ventilateur EC dans les appareils de ventilation ?"
+      },
+      "a": [
+        {
+          "de": "Ein elektronisch kommutierter Motor mit integrierter Drehzahlsteuerung, meist über 0–10 V oder Modbus, mit hohem Wirkungsgrad",
+          "fr": "Un moteur à commutation électronique avec commande de vitesse intégrée, généralement via 0–10 V ou Modbus, avec un rendement élevé"
+        },
+        {
+          "de": "Ein Motor, der nur mit einer Drehzahl laufen kann",
+          "fr": "Un moteur qui ne peut fonctionner qu'à une seule vitesse"
+        },
+        {
+          "de": "Ein Ventilator ohne Motor, angetrieben vom Luftdruck",
+          "fr": "Un ventilateur sans moteur, entraîné par la pression d'air"
+        },
+        {
+          "de": "Ein Ventilator, der nur mit Gleichstrom aus einer Batterie läuft",
+          "fr": "Un ventilateur qui fonctionne uniquement en courant continu sur une batterie"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "EC-Motoren arbeiten mit Permanentmagneten und Elektronik statt Bürsten; die Drehzahl wird stetig vorgegeben.",
+        "fr": "Les moteurs EC fonctionnent avec des aimants permanents et de l'électronique au lieu de balais ; la vitesse est définie en continu."
+      }
+    },
+    {
+      "id": "akt-022",
+      "stufe": 1,
+      "f": {
+        "de": "Wozu dient ein Frequenzumrichter an einem Drehstrommotor?",
+        "fr": "À quoi sert un variateur de fréquence sur un moteur asynchrone triphasé ?"
+      },
+      "a": [
+        {
+          "de": "Er verändert Frequenz und Spannung und stellt so die Drehzahl stufenlos ein.",
+          "fr": "Il modifie la fréquence et la tension et règle ainsi la vitesse en continu."
+        },
+        {
+          "de": "Er wandelt Drehstrom in Gleichstrom für die Beleuchtung.",
+          "fr": "Il convertit le courant triphasé en courant continu pour l'éclairage."
+        },
+        {
+          "de": "Er misst die Frequenz des Netzes.",
+          "fr": "Il mesure la fréquence du réseau."
+        },
+        {
+          "de": "Er schützt den Motor nur vor Überspannung.",
+          "fr": "Il ne protège le moteur que contre les surtensions."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die Drehzahl eines Asynchronmotors hängt von der Frequenz ab. Der Umrichter erzeugt eine variable Frequenz und Spannung.",
+        "fr": "La vitesse d'un moteur asynchrone dépend de la fréquence. Le variateur génère une fréquence et une tension variables."
+      }
+    },
+    {
+      "id": "akt-023",
+      "stufe": 1,
+      "f": {
+        "de": "Was ist ein Magnetventil?",
+        "fr": "Qu'est-ce qu'une électrovanne ?"
+      },
+      "a": [
+        {
+          "de": "Ein Ventil, das von einer Magnetspule schnell auf oder zu geschaltet wird, z. B. für Wasser oder Gas",
+          "fr": "Une vanne commandée rapidement en ouverture ou en fermeture par une bobine électromagnétique, p. ex. pour de l'eau ou du gaz"
+        },
+        {
+          "de": "Ein Ventil, das stufenlos über 0–10 V gestellt wird",
+          "fr": "Une vanne réglée en continu par 0–10 V"
+        },
+        {
+          "de": "Ein Ventil mit Wachselement",
+          "fr": "Une vanne avec élément à cire"
+        },
+        {
+          "de": "Ein Ventil, das Magnetfelder misst",
+          "fr": "Une vanne qui mesure des champs magnétiques"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Magnetventile sind schnelle Auf/Zu-Stellglieder, z. B. für Bewässerung, Wassermelder-Abschaltung oder Gas.",
+        "fr": "Les électrovannes sont des organes de réglage tout ou rien rapides, p. ex. pour l'arrosage, la coupure d'eau sur alarme d'inondation ou le gaz."
+      }
+    },
+    {
+      "id": "akt-024",
+      "stufe": 2,
+      "f": {
+        "de": "Ein elektrischer Türöffner an einer Hauseingangstür wird als Arbeitsstromöffner eingesetzt. Was bedeutet das?",
+        "fr": "Une gâche électrique de porte d'entrée est utilisée en version à émission de courant. Qu'est-ce que cela signifie ?"
+      },
+      "a": [
+        {
+          "de": "Die Tür wird entriegelt, solange Spannung anliegt; ohne Spannung bleibt sie zu.",
+          "fr": "La porte est déverrouillée tant que la tension est appliquée ; sans tension, elle reste fermée."
+        },
+        {
+          "de": "Die Tür ist entriegelt, solange keine Spannung anliegt.",
+          "fr": "La porte est déverrouillée tant qu'aucune tension n'est appliquée."
+        },
+        {
+          "de": "Der Öffner arbeitet nur bei Arbeitszeit.",
+          "fr": "La gâche ne fonctionne que pendant les heures de travail."
+        },
+        {
+          "de": "Der Öffner braucht keine Spannung.",
+          "fr": "La gâche n'a pas besoin de tension."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Arbeitsstrom: Strom öffnet. Ruhestrom: Strom hält zu, ohne Spannung ist die Tür frei – wichtig für Fluchtwege nach Brandschutzvorgaben.",
+        "fr": "Émission de courant : le courant ouvre. Rupture de courant : le courant maintient fermé et la porte est libre sans tension – important pour les issues de secours selon les prescriptions de protection incendie."
+      }
+    },
+    {
+      "id": "akt-025",
+      "stufe": 1,
+      "f": {
+        "de": "Welche Signalgeber gehören typisch zu einer Einbruchmeldeanlage außen am Gebäude?",
+        "fr": "Quels signaleurs d'une installation d'alarme anti-intrusion trouve-t-on typiquement à l'extérieur du bâtiment ?"
+      },
+      "a": [
+        {
+          "de": "Sirene und Blitzleuchte",
+          "fr": "Sirène et flash lumineux"
+        },
+        {
+          "de": "Präsenzmelder und Reedkontakt",
+          "fr": "Détecteur de présence et contact reed"
+        },
+        {
+          "de": "Thermischer Stellantrieb",
+          "fr": "Actionneur thermique"
+        },
+        {
+          "de": "Dimmaktor",
+          "fr": "Actionneur de gradation"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Sirene (akustisch) und Blitzleuchte (optisch) sind Aktoren der Gefahrenmeldeanlage; Melder und Kontakte sind Sensoren.",
+        "fr": "La sirène (acoustique) et le flash (optique) sont des actionneurs de l'installation d'alarme ; les détecteurs et les contacts sont des capteurs."
+      }
+    },
+    {
+      "id": "akt-026",
+      "stufe": 2,
+      "f": {
+        "de": "Wie wird die Chlormenge in einem Schwimmbad dosiert?",
+        "fr": "Comment dose-t-on la quantité de chlore dans une piscine ?"
+      },
+      "a": [
+        {
+          "de": "Mit einer Dosierpumpe, die vom Regler über Takt, Hubfrequenz oder ein Stromsignal angesteuert wird",
+          "fr": "Avec une pompe doseuse pilotée par le régulateur par impulsions, par fréquence de course ou par un signal de courant"
+        },
+        {
+          "de": "Mit einem Mischventil im Heizkreis",
+          "fr": "Avec une vanne mélangeuse dans le circuit de chauffage"
+        },
+        {
+          "de": "Mit einem Klappenantrieb",
+          "fr": "Avec un servomoteur de clapet"
+        },
+        {
+          "de": "Mit einem Jalousieaktor",
+          "fr": "Avec un actionneur de store à lamelles"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Dosierpumpen fördern kleine, genaue Mengen. Die Messzelle liefert den Istwert, der Regler die Pumpenleistung.",
+        "fr": "Les pompes doseuses refoulent de petites quantités précises. La cellule de mesure fournit la valeur réelle, le régulateur la puissance de la pompe."
+      }
+    },
+    {
+      "id": "akt-027",
+      "stufe": 2,
+      "f": {
+        "de": "Warum wird ein Heizstab im Warmwasserspeicher bei häufigem Takten (z. B. PV-Überschussregelung) mit einem Halbleiterrelais geschaltet?",
+        "fr": "Pourquoi une résistance chauffante de ballon d'eau chaude commutée très souvent (p. ex. régulation sur excédent PV) est-elle commandée par un relais statique ?"
+      },
+      "a": [
+        {
+          "de": "Es schaltet verschleißfrei, ohne Kontaktabbrand, und verträgt sehr viele Schaltspiele.",
+          "fr": "Il commute sans usure, sans brûlure de contacts, et supporte un très grand nombre de cycles de commutation."
+        },
+        {
+          "de": "Es braucht keine Kühlung.",
+          "fr": "Il n'a pas besoin de refroidissement."
+        },
+        {
+          "de": "Es hat eine sichere galvanische Trennung im ausgeschalteten Zustand wie ein Trennschalter.",
+          "fr": "Il offre une isolation galvanique sûre à l'état ouvert, comme un sectionneur."
+        },
+        {
+          "de": "Es kann nur Gleichstrom schalten.",
+          "fr": "Il ne peut commuter que du courant continu."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Das Halbleiterrelais hat keine bewegten Kontakte. Es erzeugt aber Verlustwärme, braucht einen Kühlkörper und trennt nicht sicher.",
+        "fr": "Le relais statique n'a pas de contacts mobiles. Il produit toutefois des pertes thermiques, nécessite un dissipateur et n'assure pas de séparation sûre."
+      }
+    },
+    {
+      "id": "akt-028",
+      "stufe": 3,
+      "daten": {
+        "de": "Heizstab 3 kW im Warmwasserspeicher, über Halbleiterrelais im Schwingungspaketbetrieb mit 40 % Einschaltanteil",
+        "fr": "Résistance chauffante 3 kW dans le ballon d'eau chaude, commandée par relais statique en trains d'ondes avec 40 % de temps d'enclenchement"
+      },
+      "f": {
+        "de": "Welche mittlere Leistung gibt der Heizstab ab?",
+        "fr": "Quelle puissance moyenne la résistance chauffante fournit-elle ?"
+      },
+      "a": [
+        "1,2 kW",
+        "1,8 kW",
+        "3 kW",
+        "0,4 kW"
+      ],
+      "r": 0,
+      "e": {
+        "de": "P = 0,4 · 3 kW = 1,2 kW. 1,8 kW wäre der Ausschaltanteil.",
+        "fr": "P = 0,4 · 3 kW = 1,2 kW. 1,8 kW correspondrait à la part de temps coupée."
+      }
+    },
+    {
+      "id": "akt-029",
+      "stufe": 1,
+      "f": {
+        "de": "Was ist die Aufgabe eines LED-Treibers mit Konstantstrom?",
+        "fr": "Quelle est la fonction d'un driver LED à courant constant ?"
+      },
+      "a": [
+        {
+          "de": "Er liefert den LEDs einen festen Strom, z. B. 350 mA, unabhängig von kleinen Spannungsschwankungen.",
+          "fr": "Il fournit aux LED un courant fixe, p. ex. 350 mA, indépendamment de petites variations de tension."
+        },
+        {
+          "de": "Er liefert immer genau 230 V an die LEDs.",
+          "fr": "Il fournit toujours exactement 230 V aux LED."
+        },
+        {
+          "de": "Er misst die Helligkeit im Raum.",
+          "fr": "Il mesure la luminosité dans la pièce."
+        },
+        {
+          "de": "Er schaltet die LEDs nur ein und aus, dimmen ist nicht möglich.",
+          "fr": "Il ne fait qu'allumer et éteindre les LED, la gradation est impossible."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "LEDs werden über den Strom betrieben; schon kleine Spannungsänderungen würden den Strom stark ändern. Viele Treiber sind über DALI oder 1–10 V dimmbar.",
+        "fr": "Les LED sont alimentées en courant ; de petites variations de tension modifieraient fortement le courant. Beaucoup de drivers sont gradables via DALI ou 1–10 V."
+      }
+    },
+    {
+      "id": "akt-030",
+      "stufe": 2,
+      "f": {
+        "de": "Wovor schützt ein Motorschutzschalter einen Pumpenmotor?",
+        "fr": "Contre quoi un disjoncteur moteur protège-t-il un moteur de pompe ?"
+      },
+      "a": [
+        {
+          "de": "Vor Überlast (thermischer Auslöser) und Kurzschluss (magnetischer Auslöser)",
+          "fr": "Contre la surcharge (déclencheur thermique) et le court-circuit (déclencheur magnétique)"
+        },
+        {
+          "de": "Nur vor Überspannung durch Blitz",
+          "fr": "Uniquement contre les surtensions dues à la foudre"
+        },
+        {
+          "de": "Vor zu niedriger Drehzahl",
+          "fr": "Contre une vitesse trop basse"
+        },
+        {
+          "de": "Vor Trockenlauf durch Füllstandsmessung",
+          "fr": "Contre la marche à sec par mesure de niveau"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der Bimetallauslöser wird auf den Motornennstrom eingestellt und löst bei Überlast verzögert aus, der Magnetauslöser sofort bei Kurzschluss.",
+        "fr": "Le déclencheur bimétallique est réglé sur le courant nominal du moteur et déclenche avec retard en cas de surcharge, le déclencheur magnétique déclenche immédiatement en cas de court-circuit."
+      }
+    }
+  ]
+}

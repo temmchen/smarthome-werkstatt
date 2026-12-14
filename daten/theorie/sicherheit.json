@@ -1,0 +1,797 @@
+{
+  "id": "sicherheit",
+  "feld": "sicherheit",
+  "titel": {
+    "de": "Sicherheitstechnik",
+    "fr": "Sécurité incendie et sécurité technique"
+  },
+  "kurz": {
+    "de": "Gefahrenmeldeanlagen für Brand und Einbruch, Warnmelder, Notbeleuchtung, Zutritt, Schutzmaßnahmen sowie IT-Sicherheit und Datenschutz.",
+    "fr": "Installations de détection incendie et anti-intrusion, avertisseurs, éclairage de sécurité, contrôle d'accès, mesures de protection ainsi que sécurité informatique et protection des données."
+  },
+  "fragen": [
+    {
+      "id": "sic-001",
+      "stufe": 1,
+      "f": {
+        "de": "Aus welchen Gliedern besteht jede Gefahrenmeldeanlage?",
+        "fr": "De quels éléments se compose toute installation de signalisation de danger ?"
+      },
+      "a": [
+        {
+          "de": "Melder – Zentrale – Alarmierung bzw. Weiterleitung",
+          "fr": "Détecteur – centrale – alarme ou transmission"
+        },
+        {
+          "de": "Taster – Aktor – Leuchte",
+          "fr": "Bouton-poussoir – Actionneur – Luminaire"
+        },
+        {
+          "de": "Router – Switch – Access Point",
+          "fr": "Routeur – Switch – Point d'accès"
+        },
+        {
+          "de": "Zähler – Gateway – Cloud",
+          "fr": "Compteur – Passerelle – Cloud"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Melder erkennen die Gefahr, die Zentrale wertet aus und entscheidet, Signalgeber und Übertragungseinrichtung alarmieren.",
+        "fr": "Les détecteurs reconnaissent le danger, la centrale évalue et décide, les diffuseurs d'alarme et le transmetteur alertent."
+      }
+    },
+    {
+      "id": "sic-002",
+      "stufe": 2,
+      "f": {
+        "de": "Warum kann ein optischer Rauchmelder durch Wasserdampf aus der Dusche ausgelöst werden?",
+        "fr": "Pourquoi un détecteur de fumée optique peut-il être déclenché par la vapeur d'eau de la douche ?"
+      },
+      "a": [
+        {
+          "de": "Die Wassertröpfchen streuen das Licht in der Messkammer wie Rauchpartikel.",
+          "fr": "Les gouttelettes d'eau diffusent la lumière dans la chambre de mesure comme des particules de fumée."
+        },
+        {
+          "de": "Der Dampf erwärmt den Melder über 57 °C.",
+          "fr": "La vapeur échauffe le détecteur au-delà de 57 °C."
+        },
+        {
+          "de": "Die Feuchte senkt die Batteriespannung unter die Alarmschwelle.",
+          "fr": "L'humidité fait chuter la tension de la pile sous le seuil d'alarme."
+        },
+        {
+          "de": "Wasserdampf enthält Kohlenmonoxid.",
+          "fr": "La vapeur d'eau contient du monoxyde de carbone."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der Streulichtmelder unterscheidet nicht, was das Licht streut; dichter Dampf und Staub wirken wie Rauch. Darum gehören Rauchmelder nicht direkt ins Bad, in der Küche ist ein Wärmemelder besser geeignet.",
+        "fr": "Le détecteur à lumière diffusée ne distingue pas ce qui diffuse la lumière ; une vapeur dense et la poussière agissent comme de la fumée. C'est pourquoi les détecteurs de fumée ne doivent pas être placés directement dans la salle de bains ; dans la cuisine, un détecteur de chaleur convient mieux."
+      }
+    },
+    {
+      "id": "sic-003",
+      "stufe": 2,
+      "f": {
+        "de": "Welcher Melder gehört in eine staubige Werkstatt oder eine Küche?",
+        "fr": "Quel détecteur convient dans un atelier poussiéreux ou une cuisine ?"
+      },
+      "a": [
+        {
+          "de": "Optischer Rauchmelder",
+          "fr": "Détecteur de fumée optique"
+        },
+        {
+          "de": "Wärmemelder",
+          "fr": "Détecteur de chaleur"
+        },
+        {
+          "de": "Glasbruchmelder",
+          "fr": "Détecteur de bris de vitre"
+        },
+        {
+          "de": "Bewegungsmelder",
+          "fr": "Détecteur de mouvement"
+        }
+      ],
+      "r": 1,
+      "e": {
+        "de": "Staub und Kochdampf lösen beim Rauchmelder Fehlalarme aus; der Wärmemelder reagiert nur auf Temperatur.",
+        "fr": "La poussière et la vapeur de cuisson provoquent des fausses alarmes avec un détecteur de fumée ; le détecteur de chaleur ne réagit qu'à la température."
+      }
+    },
+    {
+      "id": "sic-004",
+      "stufe": 2,
+      "f": {
+        "de": "Wofür eignet sich ein Flammenmelder?",
+        "fr": "Dans quel cas un détecteur de flamme convient-il ?"
+      },
+      "a": [
+        {
+          "de": "Für Brände mit offener Flamme und wenig Rauch, z. B. Lager brennbarer Flüssigkeiten",
+          "fr": "Pour les incendies à flamme nue avec peu de fumée, p. ex. stockage de liquides inflammables"
+        },
+        {
+          "de": "Für Schlafräume",
+          "fr": "Pour les chambres à coucher"
+        },
+        {
+          "de": "Für die Außenhaut",
+          "fr": "Pour la protection périphérique du bâtiment"
+        },
+        {
+          "de": "Für Kohlenmonoxid",
+          "fr": "Pour le monoxyde de carbone"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Er erkennt die UV- oder IR-Strahlung der Flamme sehr schnell, auch über große Entfernungen.",
+        "fr": "Il détecte très rapidement le rayonnement UV ou IR de la flamme, même à grande distance."
+      }
+    },
+    {
+      "id": "sic-005",
+      "stufe": 1,
+      "f": {
+        "de": "Wozu dient ein Handfeuermelder?",
+        "fr": "À quoi sert un déclencheur manuel d'alarme incendie ?"
+      },
+      "a": [
+        {
+          "de": "Ein Mensch, der einen Brand entdeckt, löst damit sofort Alarm aus.",
+          "fr": "Une personne qui découvre un incendie déclenche immédiatement l'alarme."
+        },
+        {
+          "de": "Er löscht kleine Brände.",
+          "fr": "Il éteint les petits feux."
+        },
+        {
+          "de": "Er misst die Temperatur.",
+          "fr": "Il mesure la température."
+        },
+        {
+          "de": "Er schaltet die Notbeleuchtung ein.",
+          "fr": "Il allume l'éclairage de sécurité."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Der rote Druckknopfmelder an Fluchtwegen und Ausgängen ergänzt die automatischen Melder.",
+        "fr": "Le déclencheur manuel rouge placé sur les cheminements d'évacuation et aux sorties complète les détecteurs automatiques."
+      }
+    },
+    {
+      "id": "sic-006",
+      "stufe": 2,
+      "f": {
+        "de": "Warum werden Brandmelder häufig in einer Ringleitung an die Zentrale angeschlossen?",
+        "fr": "Pourquoi les détecteurs d'incendie sont-ils souvent reliés à la centrale en boucle ?"
+      },
+      "a": [
+        {
+          "de": "Weil ein Leitungsbruch oder Kurzschluss an einer Stelle nicht zum Ausfall aller Melder führt – die Zentrale erreicht sie von beiden Seiten",
+          "fr": "Parce qu'une rupture de câble ou un court-circuit en un point n'entraîne pas la perte de tous les détecteurs – la centrale les atteint des deux côtés."
+        },
+        {
+          "de": "Weil Ringleitungen weniger Kabel brauchen",
+          "fr": "Parce que les lignes en anneau nécessitent moins de câbles."
+        },
+        {
+          "de": "Weil die Melder sonst zu heiß werden",
+          "fr": "Parce que les détecteurs chaufferaient trop."
+        },
+        {
+          "de": "Weil die Zentrale nur Ringe kennt",
+          "fr": "Parce que la centrale ne gère que des anneaux."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Bei einem Bruch wird der Ring zu zwei Stichen; mit Trennelementen bleibt bei einem Kurzschluss nur der betroffene Abschnitt aus.",
+        "fr": "En cas de rupture, la boucle se transforme en deux lignes en antenne ; grâce aux isolateurs, seul le tronçon concerné est hors service en cas de court-circuit."
+      }
+    },
+    {
+      "id": "sic-007",
+      "stufe": 2,
+      "f": {
+        "de": "Was ist eine Brandfallsteuerung?",
+        "fr": "Qu'est-ce que la commande en cas d'incendie ?"
+      },
+      "a": [
+        {
+          "de": "Die Brandmeldezentrale steuert im Alarmfall andere Anlagen an, z. B. Aufzüge in die Evakuierungsebene fahren, Lüftung abschalten, Brandschutzklappen schließen, Türen freigeben.",
+          "fr": "En cas d'alarme, la centrale de détection incendie commande d'autres installations, p. ex. envoi des ascenseurs au niveau d'évacuation, arrêt de la ventilation, fermeture des clapets coupe-feu, déverrouillage des portes."
+        },
+        {
+          "de": "Die Steuerung eines Feuerlöschers",
+          "fr": "La commande d'un extincteur."
+        },
+        {
+          "de": "Ein Regelkreis für den Kamin",
+          "fr": "Une boucle de régulation pour la cheminée."
+        },
+        {
+          "de": "Die Abrechnung nach einem Brand",
+          "fr": "La facturation après un incendie."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die Brandfallsteuerung verhindert die Ausbreitung von Rauch und hält Fluchtwege nutzbar.",
+        "fr": "La commande en cas d'incendie empêche la propagation de la fumée et maintient les cheminements d'évacuation utilisables."
+      }
+    },
+    {
+      "id": "sic-008",
+      "stufe": 2,
+      "f": {
+        "de": "Was bedeutet Funktionserhalt bei Leitungen für Sicherheitsanlagen?",
+        "fr": "Que signifie le maintien de fonction pour les câbles des installations de sécurité ?"
+      },
+      "a": [
+        {
+          "de": "Die Leitung muss im Brandfall für eine festgelegte Zeit (z. B. 30 oder 90 Minuten) funktionsfähig bleiben.",
+          "fr": "En cas d'incendie, la ligne doit rester fonctionnelle pendant une durée définie (p. ex. 30 ou 90 minutes)."
+        },
+        {
+          "de": "Die Leitung darf nicht geschirmt sein.",
+          "fr": "La ligne ne doit pas être blindée."
+        },
+        {
+          "de": "Die Leitung wird jedes Jahr ersetzt.",
+          "fr": "La ligne est remplacée chaque année."
+        },
+        {
+          "de": "Die Leitung muss grün sein.",
+          "fr": "La ligne doit être verte."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Leitungen zu Signalgebern, Entrauchung oder Sicherheitsbeleuchtung müssen weiterarbeiten, solange sie gebraucht werden (Klassen wie E30 und E90).",
+        "fr": "Les câbles alimentant les diffuseurs d'alarme, le désenfumage ou l'éclairage de sécurité doivent continuer à fonctionner aussi longtemps que nécessaire (classes comme E30 et E90)."
+      }
+    },
+    {
+      "id": "sic-009",
+      "stufe": 1,
+      "f": {
+        "de": "Was überwacht die Außenhautüberwachung einer Einbruchmeldeanlage?",
+        "fr": "Que surveille la protection périphérique (enveloppe du bâtiment) d'une installation d'alarme anti-intrusion ?"
+      },
+      "a": [
+        {
+          "de": "Türen, Fenster und Tore mit Magnetkontakten und Glasbruchmeldern",
+          "fr": "Portes, fenêtres et portes de garage avec contacts magnétiques et détecteurs de bris de vitre"
+        },
+        {
+          "de": "Bewegungen im Raum",
+          "fr": "Les mouvements dans le local"
+        },
+        {
+          "de": "Die Raumtemperatur",
+          "fr": "La température ambiante"
+        },
+        {
+          "de": "Den Stromverbrauch",
+          "fr": "La consommation électrique"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die Außenhaut meldet schon den Versuch, ins Gebäude einzudringen; Bewegungsmelder (Raumüberwachung) greifen erst, wenn der Täter drin ist.",
+        "fr": "La protection périphérique signale déjà la tentative d'intrusion dans le bâtiment ; les détecteurs de mouvement (protection volumétrique) n'interviennent qu'une fois l'intrus à l'intérieur."
+      }
+    },
+    {
+      "id": "sic-010",
+      "stufe": 2,
+      "f": {
+        "de": "Warum wird bei bewohnten Häusern nachts oft nur die Außenhaut scharf geschaltet?",
+        "fr": "Pourquoi, dans les maisons habitées, n'arme-t-on souvent que la protection périphérique la nuit ?"
+      },
+      "a": [
+        {
+          "de": "Weil sich die Bewohner innen frei bewegen sollen, ohne Alarm auszulösen",
+          "fr": "Parce que les occupants doivent pouvoir se déplacer librement à l'intérieur sans déclencher d'alarme"
+        },
+        {
+          "de": "Weil Bewegungsmelder nachts nicht arbeiten",
+          "fr": "Parce que les détecteurs de mouvement ne fonctionnent pas la nuit"
+        },
+        {
+          "de": "Weil es Strom spart",
+          "fr": "Parce que cela économise de l'énergie"
+        },
+        {
+          "de": "Weil die Außenhaut lauter ist",
+          "fr": "Parce que la protection périphérique est plus bruyante"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die Teilscharfschaltung (Intern scharf) überwacht die Hülle, die Raumüberwachung bleibt aus.",
+        "fr": "La mise en surveillance partielle (armement interne) surveille l'enveloppe, la protection volumétrique reste désactivée."
+      }
+    },
+    {
+      "id": "sic-011",
+      "stufe": 2,
+      "f": {
+        "de": "Was bewirkt das Ruhestromprinzip einer Meldelinie?",
+        "fr": "Quel est l'effet du principe du courant de repos sur une ligne de détection ?"
+      },
+      "a": [
+        {
+          "de": "Im Normalzustand fließt ein Überwachungsstrom; Leitungsbruch, Kurzschluss oder Auslösen ändern ihn und führen zu einer Meldung.",
+          "fr": "À l'état normal, un courant de surveillance circule ; une rupture de ligne, un court-circuit ou un déclenchement le modifie et provoque un message."
+        },
+        {
+          "de": "Die Linie ist stromlos, bis ein Melder auslöst.",
+          "fr": "La ligne est hors tension tant qu'un détecteur ne déclenche pas."
+        },
+        {
+          "de": "Der Strom fließt nur bei Alarm.",
+          "fr": "Le courant ne circule qu'en cas d'alarme."
+        },
+        {
+          "de": "Die Linie spart im Ruhezustand Energie, weil sie abgeschaltet ist.",
+          "fr": "La ligne économise de l'énergie au repos, car elle est hors tension."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Ein Fehler in der Leitung bleibt nicht unbemerkt; er wird wie eine Auslösung oder als Störung gemeldet.",
+        "fr": "Un défaut sur la ligne ne passe pas inaperçu ; il est signalé comme déclenchement ou comme dérangement."
+      }
+    },
+    {
+      "id": "sic-012",
+      "stufe": 2,
+      "f": {
+        "de": "Wozu dient der Sabotagekontakt in einem Melder?",
+        "fr": "À quoi sert le contact de sabotage dans un détecteur ?"
+      },
+      "a": [
+        {
+          "de": "Er meldet das Öffnen des Gehäuses oder das Abreißen des Melders, auch im unscharfen Zustand.",
+          "fr": "Il signale l'ouverture du boîtier ou l'arrachement du détecteur, même à l'état désarmé."
+        },
+        {
+          "de": "Er schaltet die Anlage scharf.",
+          "fr": "Il arme l'installation."
+        },
+        {
+          "de": "Er testet die Batterie.",
+          "fr": "Il teste la batterie."
+        },
+        {
+          "de": "Er dimmt die Sirene.",
+          "fr": "Il atténue le son de la sirène."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Wer einen Melder manipuliert, löst selbst eine Meldung aus; die Anlage merkt den Angriff.",
+        "fr": "Quiconque manipule un détecteur déclenche lui-même un signalement ; l'installation détecte l'attaque."
+      }
+    },
+    {
+      "id": "sic-013",
+      "stufe": 3,
+      "f": {
+        "de": "Beim Scharfschalten meldet die Einbruchmeldezentrale „Linie 3 offen“. Was ist der richtige Ablauf?",
+        "fr": "Lors de la mise en surveillance, la centrale d'alarme anti-intrusion signale « Ligne 3 ouverte ». Quelle est la bonne procédure ?"
+      },
+      "a": [
+        {
+          "de": "Scharfschaltung verweigern, offene Tür oder offenes Fenster der Linie 3 schließen, dann erneut scharf schalten",
+          "fr": "Mise en surveillance refusée : fermer la porte ou la fenêtre ouverte de la ligne 3, puis armer à nouveau"
+        },
+        {
+          "de": "Linie 3 dauerhaft abschalten",
+          "fr": "Désactiver définitivement la ligne 3"
+        },
+        {
+          "de": "Trotzdem scharf schalten, die Linie wird schon zugehen",
+          "fr": "Armer quand même, la ligne va bientôt se refermer"
+        },
+        {
+          "de": "Sabotagekontakt überbrücken",
+          "fr": "Shunter le contact de sabotage"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die Zwangsläufigkeit verhindert, dass mit offener Außenhaut scharf geschaltet wird; erst den Grund beheben.",
+        "fr": "Le principe de mise en surveillance forcée empêche d'armer avec une enveloppe ouverte ; il faut d'abord supprimer la cause."
+      }
+    },
+    {
+      "id": "sic-014",
+      "stufe": 1,
+      "f": {
+        "de": "Wo sollen Rauchwarnmelder in einer Wohnung mindestens angebracht werden?",
+        "fr": "Où doivent être installés au minimum les détecteurs avertisseurs de fumée dans un logement ?"
+      },
+      "a": [
+        {
+          "de": "In Schlafräumen, Kinderzimmern und Fluren, die als Fluchtweg dienen",
+          "fr": "Dans les chambres, les chambres d'enfants et les couloirs servant de chemin d'évacuation"
+        },
+        {
+          "de": "Nur in der Küche",
+          "fr": "Uniquement dans la cuisine"
+        },
+        {
+          "de": "Nur im Keller",
+          "fr": "Uniquement dans la cave"
+        },
+        {
+          "de": "Nur im Badezimmer",
+          "fr": "Uniquement dans la salle de bains"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Rauch im Schlaf wird nicht bemerkt; der Melder weckt die Bewohner rechtzeitig. Küche und Bad sind wegen Dampf ungeeignet.",
+        "fr": "La fumée pendant le sommeil n'est pas perceptible ; le détecteur réveille les occupants à temps. La cuisine et la salle de bain sont inadaptées à cause de la vapeur."
+      }
+    },
+    {
+      "id": "sic-015",
+      "stufe": 2,
+      "f": {
+        "de": "Was unterscheidet einen Rauchwarnmelder von einem Melder einer Brandmeldeanlage?",
+        "fr": "Quelle est la différence entre un détecteur avertisseur de fumée et un détecteur d'une installation de détection incendie ?"
+      },
+      "a": [
+        {
+          "de": "Der Rauchwarnmelder warnt nur vor Ort mit eigenem Signalton; der Melder der Brandmeldeanlage meldet an eine Zentrale, die alarmiert und weiterleitet.",
+          "fr": "Le détecteur avertisseur de fumée n'avertit que sur place par son propre signal sonore ; le détecteur de l'installation de détection incendie transmet à une centrale qui déclenche l'alarme et la retransmet."
+        },
+        {
+          "de": "Es gibt keinen Unterschied.",
+          "fr": "Il n'y a aucune différence."
+        },
+        {
+          "de": "Der Rauchwarnmelder ruft die Feuerwehr automatisch.",
+          "fr": "Le détecteur avertisseur de fumée appelle automatiquement les pompiers."
+        },
+        {
+          "de": "Der Melder der Brandmeldeanlage hat immer eine 9-V-Batterie.",
+          "fr": "Le détecteur de l'installation de détection incendie a toujours une batterie 9 V."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Rauchwarnmelder sind Einzelgeräte (vernetzbar per Funk), die Brandmeldeanlage ist ein überwachtes System mit Zentrale.",
+        "fr": "Les détecteurs avertisseurs de fumée sont des appareils autonomes (interconnectables par radio), l'installation de détection incendie est un système surveillé avec centrale."
+      }
+    },
+    {
+      "id": "sic-016",
+      "stufe": 2,
+      "f": {
+        "de": "Wo ist ein CO-Melder als Ergänzung zu den Rauchwarnmeldern sinnvoll?",
+        "fr": "Où un détecteur de CO est-il utile en complément des détecteurs avertisseurs de fumée ?"
+      },
+      "a": [
+        {
+          "de": "In Räumen mit Feuerstätten, z. B. Gastherme oder Kaminofen, sowie in angrenzenden Schlafräumen",
+          "fr": "Dans les locaux équipés d'un appareil à combustion, p. ex. chaudière gaz ou poêle, ainsi que dans les chambres voisines"
+        },
+        {
+          "de": "In jedem Raum anstelle der Rauchwarnmelder",
+          "fr": "Dans chaque pièce à la place des détecteurs avertisseurs de fumée"
+        },
+        {
+          "de": "Nur im Freien vor dem Hauseingang",
+          "fr": "Uniquement à l'extérieur, devant l'entrée de la maison"
+        },
+        {
+          "de": "Direkt neben der Dusche im Bad",
+          "fr": "Directement à côté de la douche dans la salle de bains"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "CO entsteht bei unvollständiger Verbrennung an Feuerstätten, ist farb- und geruchlos und schon in geringer Konzentration giftig. Ein CO-Melder mit elektrochemischem Sensor ergänzt die Rauchwarnmelder, ersetzt sie aber nicht.",
+        "fr": "Le CO se forme lors d'une combustion incomplète dans les appareils à combustion ; il est incolore, inodore et déjà toxique à faible concentration. Un détecteur de CO à capteur électrochimique complète les détecteurs avertisseurs de fumée, mais ne les remplace pas."
+      }
+    },
+    {
+      "id": "sic-017",
+      "stufe": 1,
+      "f": {
+        "de": "Wozu dient die Sicherheitsbeleuchtung (Notbeleuchtung)?",
+        "fr": "À quoi sert l'éclairage de sécurité (éclairage de secours) ?"
+      },
+      "a": [
+        {
+          "de": "Bei Ausfall der allgemeinen Beleuchtung bleiben Fluchtwege, Rettungszeichen und Ausgänge erkennbar.",
+          "fr": "En cas de panne de l'éclairage général, les voies d'évacuation, les panneaux de secours et les sorties restent identifiables."
+        },
+        {
+          "de": "Sie beleuchtet die Fassade bei Nacht.",
+          "fr": "Elle éclaire la façade la nuit."
+        },
+        {
+          "de": "Sie ersetzt die Beleuchtung tagsüber.",
+          "fr": "Elle remplace l'éclairage en journée."
+        },
+        {
+          "de": "Sie schaltet bei Alarm das Licht aus.",
+          "fr": "Elle coupe l'éclairage en cas d'alarme."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Sie wird aus Einzelbatterien oder einer zentralen Batterieanlage versorgt und regelmäßig geprüft.",
+        "fr": "Il est alimenté par des batteries individuelles ou par une centrale de batteries et fait l'objet de vérifications régulières."
+      }
+    },
+    {
+      "id": "sic-018",
+      "stufe": 2,
+      "f": {
+        "de": "Welche Aufgaben übernimmt eine elektronische Zutrittskontrolle? Mehrere Antworten sind richtig.",
+        "fr": "Quelles tâches un contrôle d'accès électronique assure-t-il ? Plusieurs réponses sont correctes."
+      },
+      "a": [
+        {
+          "de": "Festlegen, wer wann welche Tür öffnen darf",
+          "fr": "Définir qui peut ouvrir quelle porte et quand"
+        },
+        {
+          "de": "Verlorene Ausweise sofort sperren",
+          "fr": "Bloquer immédiatement les badges perdus"
+        },
+        {
+          "de": "Aufzeichnen von Zutritten, soweit erlaubt",
+          "fr": "Enregistrer les accès, dans la mesure où c'est autorisé"
+        },
+        {
+          "de": "Rauch in den Fluren erkennen",
+          "fr": "Détecter la fumée dans les couloirs"
+        }
+      ],
+      "r": [
+        0,
+        1,
+        2
+      ],
+      "e": {
+        "de": "Berechtigungen werden zentral verwaltet; ein verlorener Ausweis ist im Gegensatz zu einem Schlüssel sofort ungültig. Brand erkennt die Brandmeldeanlage.",
+        "fr": "Les autorisations sont gérées de manière centralisée ; un badge perdu est immédiatement désactivé, contrairement à une clé. L'installation de détection incendie détecte l'incendie."
+      }
+    },
+    {
+      "id": "sic-019",
+      "stufe": 2,
+      "f": {
+        "de": "Wie verhalten sich die Türen im Fluchtweg bei Brandalarm, obwohl sie zutrittsgesichert sind?",
+        "fr": "Comment se comportent les portes situées sur les cheminements d'évacuation en cas d'alarme incendie, alors qu'elles sont protégées par un contrôle d'accès ?"
+      },
+      "a": [
+        {
+          "de": "Sie lassen sich in Fluchtrichtung immer öffnen; die Verriegelung wird bei Alarm freigegeben.",
+          "fr": "Elles s'ouvrent toujours dans le sens de l'évacuation ; le verrouillage est libéré en cas d'alarme."
+        },
+        {
+          "de": "Sie bleiben verriegelt, um Einbrecher abzuhalten.",
+          "fr": "Elles restent verrouillées pour dissuader les intrus."
+        },
+        {
+          "de": "Sie öffnen nur mit Ausweis.",
+          "fr": "Elles ne s'ouvrent qu'avec un badge."
+        },
+        {
+          "de": "Sie schließen sich automatisch ab.",
+          "fr": "Elles se verrouillent automatiquement."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Personenrettung geht vor Sachschutz; Fluchttüren müssen sich ohne Hilfsmittel öffnen lassen.",
+        "fr": "La sauvegarde des personnes prime sur la protection des biens ; les portes de secours doivent pouvoir s'ouvrir sans outil ni clé."
+      }
+    },
+    {
+      "id": "sic-020",
+      "stufe": 2,
+      "f": {
+        "de": "Was bedeutet SELV?",
+        "fr": "Que signifie SELV ?"
+      },
+      "a": [
+        {
+          "de": "Schutzkleinspannung: niedrige Spannung, sicher von höheren Spannungen getrennt und nicht geerdet",
+          "fr": "Très basse tension de sécurité (TBTS) : tension faible, séparée de manière sûre des tensions plus élevées et non mise à la terre"
+        },
+        {
+          "de": "Eine Leitung mit Funktionserhalt",
+          "fr": "Une ligne avec maintien de fonction"
+        },
+        {
+          "de": "Ein Funkstandard",
+          "fr": "Un standard radio"
+        },
+        {
+          "de": "Ein Schutzleiter",
+          "fr": "Un conducteur de protection"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Safety Extra Low Voltage: höchstens 50 V AC bzw. 120 V DC, sichere Trennung, keine Erdung; KNX TP ist als SELV ausgeführt.",
+        "fr": "Safety Extra Low Voltage : au plus 50 V CA ou 120 V CC, séparation de protection, pas de mise à la terre ; KNX TP est réalisé en TBTS (SELV)."
+      }
+    },
+    {
+      "id": "sic-021",
+      "stufe": 2,
+      "f": {
+        "de": "Warum darf eine KNX-Busleitung nicht ohne weiteres an die freien Adern einer 230-V-Mantelleitung angeschlossen werden?",
+        "fr": "Pourquoi ne peut-on pas raccorder sans précaution une ligne de bus KNX aux conducteurs libres d'un câble 230 V ?"
+      },
+      "a": [
+        {
+          "de": "Weil KNX als SELV sicher von Netzspannung getrennt sein muss",
+          "fr": "Parce que KNX doit être séparé de manière sûre (SELV) de la tension réseau"
+        },
+        {
+          "de": "Weil KNX sonst zu schnell wird",
+          "fr": "Parce que sinon KNX devient trop rapide"
+        },
+        {
+          "de": "Weil die Adern zu dick sind",
+          "fr": "Parce que les conducteurs sont trop épais"
+        },
+        {
+          "de": "Weil der Schirm dann fehlt, es aber sonst egal ist",
+          "fr": "Parce que le blindage manque alors, mais cela n'a pas d'autre importance"
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Die sichere Trennung der Schutzkleinspannung ginge verloren; bei einem Fehler könnte Netzspannung auf berührbare Busgeräte gelangen.",
+        "fr": "La séparation sûre de la très basse tension de sécurité serait perdue ; en cas de défaut, la tension du réseau pourrait apparaître sur des appareils de bus accessibles au toucher."
+      }
+    },
+    {
+      "id": "sic-022",
+      "stufe": 2,
+      "f": {
+        "de": "Was muss für einen Not-Aus gelten?",
+        "fr": "Que doit-on garantir pour un arrêt d'urgence ?"
+      },
+      "a": [
+        {
+          "de": "Er schaltet gefährliche Bewegungen bzw. Energie sicher ab, ist leicht erreichbar, rastet ein und wird hardwaremäßig, nicht nur über Software oder Bus ausgeführt.",
+          "fr": "Il coupe de manière sûre les mouvements ou l'énergie dangereux, il est facilement accessible, se verrouille en position et est réalisé en câblage matériel, pas seulement par logiciel ou par bus."
+        },
+        {
+          "de": "Er muss über das Smartphone ausgelöst werden.",
+          "fr": "Il doit être déclenché depuis le smartphone."
+        },
+        {
+          "de": "Er sendet nur eine Meldung an die GLT.",
+          "fr": "Il n'envoie qu'un message à la GTC."
+        },
+        {
+          "de": "Er schaltet nach 10 Sekunden automatisch zurück.",
+          "fr": "Il se réarme automatiquement après 10 s."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Ein Not-Aus muss auch bei Ausfall von Steuerung oder Bus wirken; nach Entriegeln darf die Anlage nicht von selbst wieder anlaufen.",
+        "fr": "Un arrêt d'urgence doit rester actif même en cas de défaillance de la commande ou du bus ; après déverrouillage, l'installation ne doit pas redémarrer toute seule."
+      }
+    },
+    {
+      "id": "sic-023",
+      "stufe": 3,
+      "f": {
+        "de": "Ein Kunde möchte seine Alarmanlage per App bedienen. Was ist bei der Inbetriebnahme richtig? Mehrere Antworten sind richtig.",
+        "fr": "Un client souhaite piloter son installation d'alarme via une application. Que faut-il prévoir lors de la mise en service ? Plusieurs réponses sont correctes."
+      },
+      "a": [
+        {
+          "de": "Standardpasswort sofort durch ein starkes, eigenes Passwort ersetzen",
+          "fr": "Remplacer immédiatement le mot de passe par défaut par un mot de passe fort et personnel"
+        },
+        {
+          "de": "Zwei-Faktor-Anmeldung aktivieren, wenn möglich",
+          "fr": "Activer l'authentification à deux facteurs si possible"
+        },
+        {
+          "de": "Zentrale ohne Updates betreiben, damit sich nichts ändert",
+          "fr": "Exploiter la centrale sans mises à jour, pour que rien ne change"
+        },
+        {
+          "de": "Zugang von außen über VPN oder den gesicherten Herstellerdienst statt offener Ports",
+          "fr": "Accès depuis l'extérieur via VPN ou le service sécurisé du fabricant plutôt que des ports ouverts"
+        }
+      ],
+      "r": [
+        0,
+        1,
+        3
+      ],
+      "e": {
+        "de": "Eine Sicherheitsanlage ist nur so sicher wie ihr schwächster Zugang; Updates schließen bekannte Lücken.",
+        "fr": "Une installation de sécurité n'est pas plus sûre que son accès le plus faible ; les mises à jour comblent les failles connues."
+      }
+    },
+    {
+      "id": "sic-024",
+      "stufe": 2,
+      "f": {
+        "de": "Was ist bei Kameras am Wohnhaus aus Sicht des Datenschutzes (DSGVO) zu beachten?",
+        "fr": "Quels points faut-il respecter pour des caméras sur une maison du point de vue de la protection des données (RGPD) ?"
+      },
+      "a": [
+        {
+          "de": "Nur das eigene Grundstück erfassen, öffentlichen Raum und Nachbargrundstücke ausblenden, auf die Kamera hinweisen, Aufnahmen nur so lange wie nötig speichern",
+          "fr": "Ne filmer que sa propre propriété, masquer la voie publique et les propriétés voisines, signaler la caméra, ne conserver les enregistrements que le temps nécessaire"
+        },
+        {
+          "de": "Möglichst viel vom Gehweg aufnehmen, damit nichts entgeht",
+          "fr": "Capter un maximum du trottoir, pour ne rien manquer"
+        },
+        {
+          "de": "Aufnahmen unbegrenzt in der Cloud speichern",
+          "fr": "Conserver les enregistrements indéfiniment dans le cloud"
+        },
+        {
+          "de": "Es gibt keine Regeln für private Kameras.",
+          "fr": "Il n'existe aucune règle pour les caméras privées."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Personenbezogene Bilder dürfen nur zweckgebunden und verhältnismäßig erfasst werden; in Luxemburg wacht die CNPD über den Datenschutz.",
+        "fr": "Les images de personnes ne peuvent être collectées que pour une finalité déterminée et de manière proportionnée ; au Luxembourg, la CNPD veille à la protection des données."
+      }
+    },
+    {
+      "id": "sic-025",
+      "stufe": 2,
+      "f": {
+        "de": "Warum sind Präsenz- und Verbrauchsdaten eines Smart Home schützenswert?",
+        "fr": "Pourquoi les données de présence et de consommation d'une maison intelligente méritent-elles d'être protégées ?"
+      },
+      "a": [
+        {
+          "de": "Weil sich daraus ablesen lässt, wann jemand zu Hause ist, schläft oder verreist – wertvoll für Einbrecher und ein Eingriff in die Privatsphäre",
+          "fr": "Parce qu'on peut en déduire quand quelqu'un est chez lui, dort ou est en voyage – une information précieuse pour les cambrioleurs et une atteinte à la vie privée"
+        },
+        {
+          "de": "Weil sie viel Speicherplatz brauchen",
+          "fr": "Parce qu'elles nécessitent beaucoup d'espace de stockage"
+        },
+        {
+          "de": "Weil sie die Anlage langsamer machen",
+          "fr": "Parce qu'elles ralentissent l'installation"
+        },
+        {
+          "de": "Sie sind nicht schützenswert, es sind nur Zahlen.",
+          "fr": "Elles ne méritent pas de protection, ce ne sont que des nombres."
+        }
+      ],
+      "r": 0,
+      "e": {
+        "de": "Auch scheinbar technische Daten sind personenbezogen; sie gehören möglichst lokal gespeichert, verschlüsselt übertragen und nur Berechtigten zugänglich.",
+        "fr": "Même des données apparemment techniques sont personnelles ; elles doivent être stockées de préférence localement, transmises de manière chiffrée et accessibles uniquement aux personnes autorisées."
+      }
+    }
+  ]
+}

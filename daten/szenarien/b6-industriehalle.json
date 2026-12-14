@@ -1,0 +1,2474 @@
+{
+  "id": "b6-industriehalle",
+  "welt": "building",
+  "nr": 6,
+  "titel": {
+    "de": "Produktionshalle einer Kunststoff-Spritzgießerei",
+    "fr": "Halle de production d'une entreprise d'injection plastique"
+  },
+  "kurz": {
+    "de": "SPS, PROFINET, IO-Link und Modbus – Druckluft, Kühlung und Lüftung einer Halle im Industrienetz.",
+    "fr": "API, PROFINET, IO-Link et Modbus – air comprimé, refroidissement et ventilation d'une halle dans un réseau industriel."
+  },
+  "lage": {
+    "de": "Eine Spritzgießerei erweitert ihre Produktionshalle mit 24 Spritzgießmaschinen. Prozesskühlung, Druckluft, Hallenlüftung, Beleuchtung und Rauch- und Wärmeabzug werden von einer speicherprogrammierbaren Steuerung (SPS) geführt und auf einem SCADA-System visualisiert. Frequenzumrichter und Schweißgeräte erzeugen starke elektromagnetische Störfelder, deshalb laufen die Verbindungen zwischen den Schaltschränken als Industrial Ethernet in einem Glasfaserring. Der Betrieb will seine Lastspitzen senken und verlangt eine strikte Trennung zwischen Büro-IT und Anlagennetz (OT) durch eine Firewall.",
+    "fr": "Une entreprise d'injection plastique agrandit sa halle de production à 24 presses à injecter. Le refroidissement de procédé, l'air comprimé, la ventilation de la halle, l'éclairage et le désenfumage sont pilotés par un automate programmable industriel (API) et visualisés sur un système SCADA. Les variateurs de fréquence et les postes de soudage génèrent de forts champs électromagnétiques perturbateurs ; c'est pourquoi les liaisons entre les armoires électriques passent en Ethernet industriel sur un anneau en fibre optique. L'exploitant veut réduire ses pointes de puissance et exige une séparation stricte entre l'informatique de bureau (IT) et le réseau d'exploitation (OT) par un pare-feu."
+  },
+  "eckdaten": [
+    {
+      "k": {
+        "de": "Hallenfläche",
+        "fr": "Surface de la halle"
+      },
+      "v": {
+        "de": "4800 m², 12 m hoch",
+        "fr": "4 800 m², 12 m de hauteur"
+      }
+    },
+    {
+      "k": {
+        "de": "Transformator",
+        "fr": "Transformateur"
+      },
+      "v": "1600 kVA"
+    },
+    {
+      "k": {
+        "de": "Ziel Lastspitze",
+        "fr": "Pointe de puissance cible"
+      },
+      "v": "900 kW"
+    },
+    {
+      "k": {
+        "de": "Druckluft",
+        "fr": "Air comprimé"
+      },
+      "v": {
+        "de": "3 Schraubenkompressoren à 55 kW, einer mit Frequenzumrichter, 7,5 bar",
+        "fr": "3 compresseurs à vis de 55 kW chacun, dont un avec variateur de fréquence, 7,5 bar"
+      }
+    },
+    {
+      "k": {
+        "de": "Prozesskühlung",
+        "fr": "Refroidissement de procédé"
+      },
+      "v": {
+        "de": "Kühlwasser-Vorlauf 18 °C, Rückkühler auf dem Dach",
+        "fr": "Départ d'eau de refroidissement 18 °C, aéroréfrigérant sur le toit"
+      }
+    },
+    {
+      "k": {
+        "de": "Hallenlüftung",
+        "fr": "Ventilation de la halle"
+      },
+      "v": {
+        "de": "6 Dachventilatoren à 7,5 kW mit Frequenzumrichter",
+        "fr": "6 ventilateurs de toiture de 7,5 kW chacun avec variateur de fréquence"
+      }
+    },
+    {
+      "k": {
+        "de": "Beleuchtung",
+        "fr": "Éclairage"
+      },
+      "v": {
+        "de": "150 LED-Hallenleuchten, DALI",
+        "fr": "150 luminaires LED de halle, DALI"
+      }
+    }
+  ],
+  "stationen": [
+    {
+      "id": "s1",
+      "art": "zuordnen",
+      "feld": "sensorik",
+      "titel": {
+        "de": "Rollen der Geräte in der Halle",
+        "fr": "Rôle des appareils dans la halle"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Gerät der Produktionshalle seiner Rolle zu: Sensor, Aktor, Regel- oder Steuergerät oder Netzwerkgerät.",
+        "fr": "Associe chaque appareil de la halle de production à son rôle : capteur, actionneur, régulateur ou unité de commande, ou équipement réseau."
+      },
+      "ziele": [
+        {
+          "id": "sensor",
+          "t": {
+            "de": "Sensor",
+            "fr": "Capteur"
+          }
+        },
+        {
+          "id": "aktor",
+          "t": {
+            "de": "Aktor",
+            "fr": "Actionneur"
+          }
+        },
+        {
+          "id": "steuer",
+          "t": {
+            "de": "Regel- oder Steuergerät",
+            "fr": "Régulateur ou unité de commande"
+          }
+        },
+        {
+          "id": "netz",
+          "t": {
+            "de": "Netzwerkgerät",
+            "fr": "Équipement réseau"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "IO-Link-Drucksensor an der Druckluft-Hauptleitung",
+            "fr": "Capteur de pression IO-Link sur la conduite principale d'air comprimé"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Er misst den Netzdruck und überträgt Messwert und Diagnose digital über IO-Link.",
+            "fr": "Il mesure la pression du réseau et transmet la valeur mesurée et le diagnostic en numérique via IO-Link."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Pt100 im Kühlwasser-Vorlauf",
+            "fr": "Sonde Pt100 au départ d'eau de refroidissement"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Der Platin-Widerstand ändert seinen Wert mit der Temperatur und liefert so den Istwert der Prozesskühlung.",
+            "fr": "La résistance en platine change de valeur avec la température et fournit ainsi la valeur réelle du refroidissement de procédé."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Magnetisch-induktiver Durchflussmesser im Kühlkreis",
+            "fr": "Débitmètre électromagnétique dans le circuit de refroidissement"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Er erfasst die umlaufende Kühlwassermenge, ohne bewegte Teile im Rohr.",
+            "fr": "Il mesure le débit d'eau de refroidissement en circulation, sans pièces mobiles dans la tuyauterie."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Rauchmelder unter dem Hallendach",
+            "fr": "Détecteur de fumée sous la toiture de la halle"
+          },
+          "ziel": "sensor",
+          "warum": {
+            "de": "Der Melder erkennt Brandrauch und löst über die Zentrale den Rauch- und Wärmeabzug aus.",
+            "fr": "Le détecteur reconnaît la fumée d'incendie et déclenche le désenfumage par l'intermédiaire de la centrale."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Frequenzumrichter eines Dachventilators",
+            "fr": "Variateur de fréquence d'un ventilateur de toiture"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Der Umrichter ist das Stellglied: Er setzt die Drehzahlvorgabe in Frequenz und Spannung für den Motor um.",
+            "fr": "Le variateur est l'organe de réglage : il transforme la consigne de vitesse en fréquence et tension pour le moteur."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Antrieb 24 V einer RWA-Klappe",
+            "fr": "Moteur 24 V d'un exutoire de désenfumage"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Der Antrieb öffnet im Brandfall die Dachklappe, damit Rauch und Wärme abziehen.",
+            "fr": "Le moteur ouvre l'exutoire en toiture en cas d'incendie afin que la fumée et la chaleur s'évacuent."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Dreiwegeventil mit Stellantrieb im Kühlkreis",
+            "fr": "Vanne trois voies avec servomoteur dans le circuit de refroidissement"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Das Ventil mischt warmes Rücklaufwasser bei und verstellt so die Vorlauftemperatur.",
+            "fr": "La vanne mélange de l'eau chaude de retour et ajuste ainsi la température de départ."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Magnetventil zum Absperren der Druckluft am Wochenende",
+            "fr": "Électrovanne pour couper l'air comprimé le week-end"
+          },
+          "ziel": "aktor",
+          "warum": {
+            "de": "Das Ventil sperrt auf Befehl den Hallenabzweig ab und verhindert Verluste durch Leckagen.",
+            "fr": "La vanne isole sur ordre la branche de la halle et évite les pertes dues aux fuites."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "SPS im Hauptschaltschrank (französisch API, englisch PLC)",
+            "fr": "API dans l'armoire électrique principale (allemand SPS, anglais PLC)"
+          },
+          "ziel": "steuer",
+          "warum": {
+            "de": "Die speicherprogrammierbare Steuerung verarbeitet alle Eingänge zyklisch in ihrem Programm und führt Regel- und Steueraufgaben aus.",
+            "fr": "L'automate programmable industriel traite cycliquement toutes les entrées dans son programme et exécute des tâches de régulation et de commande."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "RWA-Zentrale",
+            "fr": "Centrale de désenfumage"
+          },
+          "ziel": "steuer",
+          "warum": {
+            "de": "Sie wertet Rauchmelder und Handauslöser aus und steuert die Klappenantriebe mit eigener Notstromversorgung.",
+            "fr": "Elle évalue les détecteurs de fumée et les déclencheurs manuels et commande les moteurs des exutoires avec sa propre alimentation de secours."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Managed Switch im PROFINET-Ring",
+            "fr": "Switch managé dans l'anneau PROFINET"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Der Switch verbindet SPS, Umrichter und Peripherie und schaltet bei einer Ringunterbrechung auf den Ersatzweg um.",
+            "fr": "Le switch relie l'API, les variateurs et la périphérie et bascule sur le chemin de secours en cas de rupture de l'anneau."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Firewall zwischen Büro-IT und Anlagennetz",
+            "fr": "Pare-feu entre l'informatique de bureau et le réseau d'exploitation"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Die Firewall lässt nur ausdrücklich erlaubte Verbindungen zwischen den beiden Netzen zu.",
+            "fr": "Le pare-feu n'autorise que les connexions explicitement autorisées entre les deux réseaux."
+          }
+        },
+        {
+          "id": "k13",
+          "t": {
+            "de": "AS-i-Gateway zu PROFINET",
+            "fr": "Passerelle AS-i vers PROFINET"
+          },
+          "ziel": "netz",
+          "warum": {
+            "de": "Das Gateway übersetzt zwischen dem AS-Interface der Fördertechnik und dem PROFINET der SPS.",
+            "fr": "La passerelle traduit entre l'AS-Interface des convoyeurs et le PROFINET de l'API."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "PLC heißt in der Automatisierung Programmable Logic Controller, also SPS; mit Powerline Communication, der Datenübertragung über die Stromleitung, hat das nichts zu tun.",
+        "fr": "En automatisme, PLC signifie Programmable Logic Controller, donc API (automate programmable industriel) ; cela n'a rien à voir avec les courants porteurs en ligne (CPL, en anglais Powerline Communication), la transmission de données par le réseau électrique."
+      }
+    },
+    {
+      "id": "s2",
+      "art": "zuordnen",
+      "feld": "gewerke",
+      "titel": {
+        "de": "Anlagen der Halle",
+        "fr": "Installations de la halle"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Bauteil der Anlage zu, zu der es gehört.",
+        "fr": "Associe chaque composant à l'installation à laquelle il appartient."
+      },
+      "ziele": [
+        {
+          "id": "lueftung",
+          "t": {
+            "de": "Hallenlüftung",
+            "fr": "Ventilation de la halle"
+          }
+        },
+        {
+          "id": "kuehlung",
+          "t": {
+            "de": "Prozesskühlung",
+            "fr": "Refroidissement de procédé"
+          }
+        },
+        {
+          "id": "druckluft",
+          "t": {
+            "de": "Druckluft",
+            "fr": "Air comprimé"
+          }
+        },
+        {
+          "id": "licht",
+          "t": {
+            "de": "Beleuchtung",
+            "fr": "Éclairage"
+          }
+        },
+        {
+          "id": "rwa",
+          "t": {
+            "de": "Rauch- und Wärmeabzug",
+            "fr": "Désenfumage (évacuation de fumée et de chaleur)"
+          }
+        },
+        {
+          "id": "energie",
+          "t": {
+            "de": "Energiemanagement",
+            "fr": "Gestion énergétique"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Dachventilator mit Frequenzumrichter",
+            "fr": "Ventilateur de toiture avec variateur de fréquence"
+          },
+          "ziel": "lueftung",
+          "warum": {
+            "de": "Er führt im Normalbetrieb die warme Hallenluft über das Dach ab.",
+            "fr": "En fonctionnement normal, il évacue l'air chaud de la halle par la toiture."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Zuluftgerät mit Wärmerückgewinnung",
+            "fr": "Groupe d'air neuf avec récupération de chaleur"
+          },
+          "ziel": "lueftung",
+          "warum": {
+            "de": "Es bringt Außenluft in die Halle und gewinnt im Winter die Wärme der Abluft zurück.",
+            "fr": "Il amène de l'air extérieur dans la halle et récupère en hiver la chaleur de l'air extrait."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Rückkühler auf dem Dach",
+            "fr": "Aéroréfrigérant sur la toiture"
+          },
+          "ziel": "kuehlung",
+          "warum": {
+            "de": "Er gibt die Wärme des Kühlwassers an die Außenluft ab.",
+            "fr": "Il cède la chaleur de l'eau de refroidissement à l'air extérieur."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Kühlwasserpumpe mit Frequenzumrichter",
+            "fr": "Pompe d'eau de refroidissement avec variateur de fréquence"
+          },
+          "ziel": "kuehlung",
+          "warum": {
+            "de": "Die Pumpe fördert das Kühlwasser zu den Werkzeugen der Spritzgießmaschinen.",
+            "fr": "La pompe refoule l'eau de refroidissement vers les outillages des machines de moulage par injection."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Schraubenkompressor 55 kW",
+            "fr": "Compresseur à vis 55 kW"
+          },
+          "ziel": "druckluft",
+          "warum": {
+            "de": "Er verdichtet die Außenluft auf den Netzdruck von 7,5 bar.",
+            "fr": "Il comprime l'air extérieur jusqu'à la pression du réseau de 7,5 bar."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Kältetrockner",
+            "fr": "Sécheur frigorifique"
+          },
+          "ziel": "druckluft",
+          "warum": {
+            "de": "Er entzieht der Druckluft das Wasser, damit Ventile und Zylinder nicht korrodieren.",
+            "fr": "Il élimine l'eau de l'air comprimé afin que les vannes et les vérins ne se corrodent pas."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "LED-Hallenleuchte mit DALI-Treiber",
+            "fr": "Luminaire LED de halle avec driver DALI"
+          },
+          "ziel": "licht",
+          "warum": {
+            "de": "Die Leuchte ist einzeln adressierbar und dimmbar.",
+            "fr": "Le luminaire est adressable individuellement et gradable."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "DALI-Lichtsensor unter dem Lichtband",
+            "fr": "Capteur de lumière DALI sous le lanterneau filant"
+          },
+          "ziel": "licht",
+          "warum": {
+            "de": "Er misst das Tageslicht für die tageslichtabhängige Dimmung der Hallenleuchten.",
+            "fr": "Il mesure la lumière du jour pour la gradation des luminaires de la halle en fonction de la lumière naturelle."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Klappe im Dach mit 24-V-Antrieb",
+            "fr": "Exutoire en toiture avec moteur 24 V"
+          },
+          "ziel": "rwa",
+          "warum": {
+            "de": "Im Brandfall öffnet sie, damit Rauch und Wärme abziehen und die Fluchtwege rauchfrei bleiben.",
+            "fr": "En cas d'incendie, il s'ouvre pour évacuer la fumée et la chaleur et maintenir les voies d'évacuation exemptes de fumée."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Handauslöser neben dem Hallentor",
+            "fr": "Déclencheur manuel à côté de la porte de la halle"
+          },
+          "ziel": "rwa",
+          "warum": {
+            "de": "Mit ihm löst die Feuerwehr oder das Personal den Rauchabzug von Hand aus.",
+            "fr": "Avec celui-ci, les pompiers ou le personnel déclenchent manuellement l'extraction de fumée."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Energiezähler mit Modbus in jeder Unterverteilung",
+            "fr": "Compteur d'énergie Modbus dans chaque sous-répartition"
+          },
+          "ziel": "energie",
+          "warum": {
+            "de": "Die Zähler liefern die Verbrauchsdaten je Bereich für Auswertung und Lastspitzenmanagement.",
+            "fr": "Les compteurs fournissent les données de consommation par zone pour l'exploitation et la gestion des pointes de charge."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Lastspitzenwächter am Haupteinspeisepunkt",
+            "fr": "Limiteur de pointe au point de livraison principal"
+          },
+          "ziel": "energie",
+          "warum": {
+            "de": "Er verhindert, dass die Viertelstundenleistung die vereinbarte Höchstleistung überschreitet.",
+            "fr": "Il empêche que la puissance quart-horaire dépasse la puissance maximale convenue."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "art": "plan",
+      "feld": "aktorik",
+      "titel": {
+        "de": "Anlagenschema Kühlwasser und Druckluft",
+        "fr": "Schéma d'installation eau de refroidissement et air comprimé"
+      },
+      "auftrag": {
+        "de": "Lege jeden Sensor, Aktor und jedes Automationsgerät auf den richtigen Platz im Anlagenschema.",
+        "fr": "Place chaque capteur, actionneur et appareil d'automatisation à la bonne position dans le schéma d'installation."
+      },
+      "plan": {
+        "b": 1000,
+        "h": 600,
+        "raeume": [
+          {
+            "x": 20,
+            "y": 40,
+            "w": 150,
+            "h": 280,
+            "t": {
+              "de": "Spritzgießmaschinen",
+              "fr": "Presses à injecter"
+            },
+            "art": "geraet"
+          },
+          {
+            "x": 830,
+            "y": 40,
+            "w": 150,
+            "h": 280,
+            "t": {
+              "de": "Rückkühler (Dach)",
+              "fr": "Aéroréfrigérant (toiture)"
+            },
+            "art": "geraet"
+          },
+          {
+            "x": 20,
+            "y": 450,
+            "w": 150,
+            "h": 110,
+            "t": {
+              "de": "Kompressor 55 kW",
+              "fr": "Compresseur 55 kW"
+            },
+            "art": "geraet"
+          }
+        ],
+        "linien": [
+          {
+            "p": [
+              [
+                830,
+                100
+              ],
+              [
+                170,
+                100
+              ]
+            ],
+            "art": "rohr",
+            "t": {
+              "de": "Vorlauf 18 °C",
+              "fr": "Départ 18 °C"
+            }
+          },
+          {
+            "p": [
+              [
+                170,
+                260
+              ],
+              [
+                830,
+                260
+              ]
+            ],
+            "art": "rohr",
+            "t": {
+              "de": "Rücklauf",
+              "fr": "Retour"
+            }
+          },
+          {
+            "p": [
+              [
+                700,
+                260
+              ],
+              [
+                700,
+                100
+              ]
+            ],
+            "art": "rohr"
+          },
+          {
+            "p": [
+              [
+                170,
+                505
+              ],
+              [
+                980,
+                505
+              ]
+            ],
+            "art": "rohr",
+            "t": {
+              "de": "Druckluft 7,5 bar",
+              "fr": "Air comprimé 7,5 bar"
+            }
+          },
+          {
+            "p": [
+              [
+                380,
+                380
+              ],
+              [
+                420,
+                380
+              ]
+            ],
+            "art": "bus",
+            "t": "PROFINET"
+          },
+          {
+            "p": [
+              [
+                500,
+                408
+              ],
+              [
+                500,
+                477
+              ]
+            ],
+            "art": "signal",
+            "t": "IO-Link"
+          }
+        ],
+        "texte": [
+          {
+            "x": 500,
+            "y": 590,
+            "t": {
+              "de": "Kühlwasserkreis oben, Druckluftnetz unten",
+              "fr": "Circuit d'eau de refroidissement en haut, réseau d'air comprimé en bas"
+            }
+          }
+        ],
+        "plaetze": [
+          {
+            "id": "p1",
+            "x": 700,
+            "y": 100,
+            "t": {
+              "de": "Bypass-Abzweig",
+              "fr": "dérivation (bypass)"
+            }
+          },
+          {
+            "id": "p2",
+            "x": 500,
+            "y": 100,
+            "t": {
+              "de": "Vorlauf, nach Bypass",
+              "fr": "départ, après le bypass"
+            }
+          },
+          {
+            "id": "p3",
+            "x": 300,
+            "y": 100,
+            "t": {
+              "de": "vor den Maschinen",
+              "fr": "avant les machines"
+            }
+          },
+          {
+            "id": "p4",
+            "x": 300,
+            "y": 260,
+            "t": {
+              "de": "nach den Maschinen",
+              "fr": "après les machines"
+            }
+          },
+          {
+            "id": "p5",
+            "x": 905,
+            "y": 180,
+            "t": {
+              "de": "im Rückkühler",
+              "fr": "dans l'aéroréfrigérant"
+            }
+          },
+          {
+            "id": "p6",
+            "x": 905,
+            "y": 380,
+            "t": {
+              "de": "Dach, Nordseite",
+              "fr": "toiture, côté nord"
+            }
+          },
+          {
+            "id": "p7",
+            "x": 300,
+            "y": 380,
+            "t": {
+              "de": "Hauptschaltschrank",
+              "fr": "armoire électrique principale"
+            }
+          },
+          {
+            "id": "p8",
+            "x": 500,
+            "y": 380,
+            "t": {
+              "de": "Feldverteiler",
+              "fr": "coffret de terrain"
+            }
+          },
+          {
+            "id": "p9",
+            "x": 500,
+            "y": 505,
+            "t": {
+              "de": "Hauptleitung",
+              "fr": "conduite principale"
+            }
+          },
+          {
+            "id": "p10",
+            "x": 720,
+            "y": 505,
+            "t": {
+              "de": "Abzweig zur Halle",
+              "fr": "dérivation vers la halle"
+            }
+          }
+        ]
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Dreiwegeventil mit Antrieb",
+            "fr": "Vanne trois voies avec servomoteur"
+          },
+          "platz": "p1",
+          "warum": {
+            "de": "Am Bypass-Abzweig mischt das Ventil Rücklaufwasser bei und stellt so die Vorlauftemperatur ein.",
+            "fr": "À la dérivation (bypass), la vanne mélange de l'eau de retour et règle ainsi la température de départ."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Kühlwasserpumpe mit FU",
+            "fr": "Pompe de refroidissement à vitesse variable"
+          },
+          "platz": "p2",
+          "warum": {
+            "de": "Die Pumpe sitzt im Vorlauf und fördert das gemischte Wasser zu den Maschinen.",
+            "fr": "La pompe est placée sur le départ, après le point de mélange, et refoule l'eau mélangée vers les machines."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Vorlauffühler Pt100",
+            "fr": "Sonde de départ Pt100"
+          },
+          "platz": "p3",
+          "warum": {
+            "de": "Der Vorlauffühler misst die Temperatur, mit der das Wasser tatsächlich an den Maschinen ankommt.",
+            "fr": "La sonde de départ mesure la température à laquelle l'eau arrive effectivement aux machines."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Rücklauffühler Pt100",
+            "fr": "Sonde de retour Pt100"
+          },
+          "platz": "p4",
+          "warum": {
+            "de": "Hinter den Maschinen zeigt der Rücklauffühler, wie viel Wärme die Werkzeuge abgegeben haben.",
+            "fr": "En aval des machines, la sonde de retour indique quelle quantité de chaleur les outils ont cédée."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Rückkühler-Lüfter mit FU",
+            "fr": "Ventilateur d'aéroréfrigérant à variateur"
+          },
+          "platz": "p5",
+          "warum": {
+            "de": "Der drehzahlgeregelte Lüfter bestimmt, wie viel Wärme der Rückkühler an die Außenluft abgibt.",
+            "fr": "Le ventilateur à vitesse variable détermine la quantité de chaleur que l'aéroréfrigérant cède à l'air extérieur."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Außentemperaturfühler",
+            "fr": "Sonde de température extérieure"
+          },
+          "platz": "p6",
+          "warum": {
+            "de": "Auf der Nordseite misst der Fühler die Außenluft ohne Verfälschung durch Sonne.",
+            "fr": "Côté nord, la sonde mesure l'air extérieur sans être faussée par le soleil."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "SPS mit PROFINET",
+            "fr": "API avec PROFINET"
+          },
+          "platz": "p7",
+          "warum": {
+            "de": "Die SPS sitzt im Hauptschaltschrank und ist über PROFINET mit der Feldebene verbunden.",
+            "fr": "L'API se trouve dans l'armoire électrique principale et est reliée au niveau terrain via PROFINET."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "IO-Link-Master",
+            "fr": "Maître IO-Link"
+          },
+          "platz": "p8",
+          "warum": {
+            "de": "Der IO-Link-Master im Feldverteiler sammelt die IO-Link-Sensoren und gibt ihre Daten über PROFINET an die SPS.",
+            "fr": "Le maître IO-Link du coffret de terrain regroupe les capteurs IO-Link et transmet leurs données à l'API via PROFINET."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "IO-Link-Drucksensor",
+            "fr": "Capteur de pression IO-Link"
+          },
+          "platz": "p9",
+          "warum": {
+            "de": "Der Sensor misst den Druck in der Hauptleitung und ist über IO-Link mit dem Master verbunden.",
+            "fr": "Le capteur mesure la pression dans la conduite principale et est relié au maître via IO-Link."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Absperr-Magnetventil",
+            "fr": "Électrovanne d'isolement"
+          },
+          "platz": "p10",
+          "warum": {
+            "de": "Am Abzweig zur Halle sperrt das Ventil außerhalb der Schichten das Hallennetz ab.",
+            "fr": "À la dérivation vers la halle, la vanne isole le réseau de la halle en dehors des postes de travail."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Handauslöser RWA",
+            "fr": "Déclencheur manuel de désenfumage"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Der Handauslöser gehört an den Hallenausgang zum Rauch- und Wärmeabzug, nicht in den Kühl- oder Druckluftkreis.",
+            "fr": "Le déclencheur manuel se place à la sortie de la halle pour le désenfumage, pas dans le circuit de refroidissement ou d'air comprimé."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Steuern oder Regeln in der Produktion?",
+        "fr": "Commande ou régulation en production ?"
+      },
+      "auftrag": {
+        "de": "Entscheide für jeden Vorgang der Halle, ob gesteuert (offene Wirkungskette) oder geregelt (geschlossener Regelkreis) wird.",
+        "fr": "Pour chaque opération de la halle, détermine s'il s'agit d'une commande (chaîne d'action ouverte) ou d'une régulation (boucle de régulation fermée)."
+      },
+      "ziele": [
+        {
+          "id": "steuern",
+          "t": {
+            "de": "Steuern",
+            "fr": "Commande"
+          }
+        },
+        {
+          "id": "regeln",
+          "t": {
+            "de": "Regeln",
+            "fr": "Régulation"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Das Dreiwegeventil hält den Kühlwasser-Vorlauf auf 18 °C.",
+            "fr": "La vanne trois voies maintient le départ d'eau de refroidissement à 18 °C."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Vorlauffühler meldet die Temperatur zurück, die das Ventil verändert – der Kreis ist geschlossen.",
+            "fr": "La sonde de départ renvoie la température, que la vanne modifie – la boucle est fermée."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Der Kompressor mit Umrichter hält das Druckluftnetz auf 7,5 bar.",
+            "fr": "Le compresseur avec variateur de fréquence maintient le réseau d'air comprimé à 7,5 bar."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Netzdruck wird laufend gemessen und die Drehzahl so nachgeführt, dass der Sollwert erreicht wird.",
+            "fr": "La pression du réseau est mesurée en continu et la vitesse est ajustée pour atteindre la valeur de consigne."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Am Samstag um 14 Uhr schaltet ein Zeitprogramm alle Kompressoren ab.",
+            "fr": "Samedi à 14 h, un programme horaire arrête tous les compresseurs."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Uhrzeit löst den Befehl aus, eine Rückmeldung des Drucks wird dafür nicht ausgewertet.",
+            "fr": "L'heure déclenche l'ordre ; aucune mesure de la pression n'est évaluée."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Bei Brandalarm öffnen die RWA-Klappen.",
+            "fr": "En cas d'alarme incendie, les exutoires de désenfumage s'ouvrent."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Alarm löst eine feste Aktion aus, ohne dass eine Größe auf einen Sollwert gehalten wird.",
+            "fr": "L'alarme déclenche une action fixe, sans qu'aucune grandeur ne soit maintenue à une valeur de consigne."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Ein DALI-Lichtsensor unter der Decke hält 300 lx auf den Arbeitsflächen.",
+            "fr": "Un capteur de lumière DALI sous le plafond maintient 300 lx sur les plans de travail."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Der Sensor sieht auch das Licht der eigenen Leuchten, deshalb ist das eine Konstantlichtregelung.",
+            "fr": "Le capteur voit aussi la lumière de ses propres luminaires ; c'est donc une régulation d'éclairage constant."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Die Leuchtengruppe im Lager schaltet nach dem Schichtplan.",
+            "fr": "Le groupe de luminaires de l'entrepôt commute selon le planning des postes."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Schichtplan gibt die Befehle vor, die Helligkeit wird nicht zurückgemeldet.",
+            "fr": "Le planning de postes impose les commandes ; la luminosité n'est pas mesurée en retour."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Läuft die Viertelstundenleistung gegen 900 kW, schaltet das Lastmanagement Lüfter ab.",
+            "fr": "Si la puissance quart-horaire approche 900 kW, la gestion de charge arrête des ventilateurs."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Die Gesamtleistung wird gemessen, mit der Grenze verglichen, und das Abschalten wirkt auf genau diese Messgröße zurück.",
+            "fr": "La puissance totale est mesurée, comparée à la limite, et l'arrêt agit précisément sur cette grandeur mesurée."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Bei Schichtbeginn laufen die Dachventilatoren fest auf 50 % Drehzahl.",
+            "fr": "Au début du poste, les ventilateurs de toiture tournent à vitesse fixe, à 50 %."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Die Drehzahl wird fest vorgegeben, ohne Messung einer Raumgröße.",
+            "fr": "La vitesse est imposée de façon fixe, sans mesure d'une grandeur du local."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Im Sommer passen die Dachventilatoren ihre Drehzahl an, damit die Halle 26 °C nicht übersteigt.",
+            "fr": "En été, les ventilateurs de toiture adaptent leur vitesse pour que la halle ne dépasse pas 26 °C."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Die Hallentemperatur wird gemessen und die Drehzahl nach der Abweichung vom Sollwert verstellt.",
+            "fr": "La température de la halle est mesurée et la vitesse est ajustée selon l'écart par rapport à la valeur de consigne."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Die Kühlwasserpumpe hält einen Differenzdruck von 1,2 bar.",
+            "fr": "La pompe d'eau de refroidissement maintient une pression différentielle de 1,2 bar."
+          },
+          "ziel": "regeln",
+          "warum": {
+            "de": "Ein Differenzdrucksensor meldet die Größe zurück, die der Umrichter über die Drehzahl beeinflusst.",
+            "fr": "Un capteur de pression différentielle renvoie la grandeur sur laquelle le variateur agit par la vitesse."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Eine Induktionsschleife öffnet das Schnelllauftor für den Gabelstapler.",
+            "fr": "Une boucle inductive ouvre la porte rapide pour le chariot élévateur."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Das Meldesignal löst die Torfahrt aus, eine Größe wird dabei nicht auf einen Sollwert gehalten.",
+            "fr": "Le signal de détection déclenche la manœuvre de la porte ; aucune grandeur n'est maintenue à une valeur de consigne."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Ein Not-Halt-Taster schaltet die Fördertechnik sofort ab.",
+            "fr": "Un bouton-poussoir d'arrêt d'urgence coupe immédiatement les convoyeurs."
+          },
+          "ziel": "steuern",
+          "warum": {
+            "de": "Der Not-Halt ist ein Abschaltbefehl ohne Rückführung einer Prozessgröße.",
+            "fr": "L'arrêt d'urgence est un ordre d'arrêt sans retour d'une grandeur de processus."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "art": "plan",
+      "feld": "regelung",
+      "titel": {
+        "de": "Regelkreis Kühlwasser-Vorlauf",
+        "fr": "Boucle de régulation départ d'eau de refroidissement"
+      },
+      "auftrag": {
+        "de": "Die Werkzeuge der Spritzgießmaschinen brauchen Kühlwasser mit genau 18 °C. Ein PID-Baustein in der SPS verstellt dazu das Dreiwegeventil. Lege jedes Glied auf seinen Platz im Regelkreis.",
+        "fr": "Les moules des presses à injecter ont besoin d'eau de refroidissement à exactement 18 °C. Un bloc PID dans l'API ajuste pour cela la vanne trois voies. Place chaque élément au bon endroit dans la boucle de régulation."
+      },
+      "plan": {
+        "vorlage": "regelkreis"
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Vorlaufsollwert 18 °C",
+            "fr": "Consigne de départ 18 °C"
+          },
+          "platz": "w",
+          "warum": {
+            "de": "Der Sollwert ist die Führungsgröße w, die der Prozess vorgibt.",
+            "fr": "La valeur de consigne est la consigne w imposée par le processus."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Abweichung e = w − x",
+            "fr": "Écart de réglage e = w − x"
+          },
+          "platz": "e",
+          "warum": {
+            "de": "Die Regeldifferenz ist der Unterschied zwischen Sollwert und gemessener Vorlauftemperatur.",
+            "fr": "L'écart de réglage est la différence entre la valeur de consigne et la température de départ mesurée."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "PID-Baustein in der SPS",
+            "fr": "Bloc PID dans l'API"
+          },
+          "platz": "regler",
+          "warum": {
+            "de": "Der PID-Baustein berechnet aus der Regeldifferenz zyklisch das Stellsignal.",
+            "fr": "Le bloc PID calcule cycliquement le signal de commande à partir de l'écart de réglage."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Stellsignal 0–10 V",
+            "fr": "Signal de commande 0–10 V"
+          },
+          "platz": "y",
+          "warum": {
+            "de": "Das Analogsignal an den Ventilantrieb ist die Stellgröße y.",
+            "fr": "Le signal analogique vers le servomoteur de la vanne est la grandeur réglante y."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Dreiwegeventil mit Antrieb",
+            "fr": "Vanne trois voies avec servomoteur"
+          },
+          "platz": "stellglied",
+          "warum": {
+            "de": "Das Ventil verändert das Mischverhältnis von Rückkühlerwasser und Rücklauf.",
+            "fr": "La vanne modifie la proportion de mélange entre l'eau venant de l'aéroréfrigérant et l'eau de retour."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Kühlwasser-Vorlaufleitung",
+            "fr": "Conduite de départ d'eau de refroidissement"
+          },
+          "platz": "strecke",
+          "warum": {
+            "de": "In der Vorlaufleitung soll die Temperatur gehalten werden – sie ist die Regelstrecke.",
+            "fr": "Dans la conduite de départ, la température doit être maintenue – elle constitue le système réglé."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Wärmelast der Maschinen",
+            "fr": "Charge thermique des machines"
+          },
+          "platz": "z",
+          "warum": {
+            "de": "Wenn Maschinen anfahren oder stoppen, ändert sich die Wärmelast sprunghaft und stört den Kreis.",
+            "fr": "Lorsque des machines démarrent ou s'arrêtent, la charge thermique varie brusquement et perturbe la boucle."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Vorlauftemperatur",
+            "fr": "Température de départ"
+          },
+          "platz": "x",
+          "warum": {
+            "de": "Die tatsächliche Vorlauftemperatur ist die Regelgröße x.",
+            "fr": "La température de départ réelle est la grandeur réglée x."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Pt100 mit IO-Link-Wandler",
+            "fr": "Pt100 avec convertisseur IO-Link"
+          },
+          "platz": "messglied",
+          "warum": {
+            "de": "Der Fühler misst die Vorlauftemperatur, der Wandler meldet sie digital an die SPS zurück.",
+            "fr": "La sonde mesure la température de départ, le convertisseur la renvoie en numérique à l'API."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Energiezähler Modbus",
+            "fr": "Compteur d'énergie Modbus"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Der Energiezähler erfasst Verbrauchsdaten, aber nicht die Regelgröße dieses Kreises.",
+            "fr": "Le compteur d'énergie acquiert des données de consommation, mais pas la grandeur réglée de cette boucle."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Not-Halt der Maschine",
+            "fr": "Arrêt d'urgence de la machine"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Der Not-Halt ist eine Sicherheitsfunktion und kein Glied des Kühlwasser-Regelkreises.",
+            "fr": "L'arrêt d'urgence est une fonction de sécurité et non un élément de la boucle de régulation d'eau de refroidissement."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Größen in Druckluft und Hallenlüftung",
+        "fr": "Grandeurs de l'air comprimé et de la ventilation de la halle"
+      },
+      "auftrag": {
+        "de": "Ordne die Größen der Druckregelung und der Hallentemperatur-Regelung zu: Störgröße z, Führungsgröße w, Regelgröße x oder Stellgröße y.",
+        "fr": "Associe les grandeurs de la régulation de pression et de la régulation de température de la halle : grandeur perturbatrice z, consigne w, grandeur réglée x ou grandeur réglante y."
+      },
+      "ziele": [
+        {
+          "id": "z",
+          "t": {
+            "de": "Störgröße z",
+            "fr": "Grandeur perturbatrice z"
+          }
+        },
+        {
+          "id": "w",
+          "t": {
+            "de": "Führungsgröße w",
+            "fr": "Consigne w"
+          }
+        },
+        {
+          "id": "x",
+          "t": {
+            "de": "Regelgröße x",
+            "fr": "Grandeur réglée x"
+          }
+        },
+        {
+          "id": "y",
+          "t": {
+            "de": "Stellgröße y",
+            "fr": "Grandeur réglante y"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Druckluft: Netzdruck in der Hauptleitung",
+            "fr": "Air comprimé : pression réseau dans la conduite principale"
+          },
+          "ziel": "x",
+          "warum": {
+            "de": "Der gemessene Netzdruck soll auf dem Sollwert gehalten werden.",
+            "fr": "La pression réseau mesurée doit être maintenue à la valeur de consigne."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Druckluft: Solldruck 7,5 bar",
+            "fr": "Air comprimé : pression de consigne 7,5 bar"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Der vorgegebene Druck ist die Führungsgröße.",
+            "fr": "La pression imposée est la consigne."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Druckluft: Drehzahlvorgabe an den Umrichter des Kompressors",
+            "fr": "Air comprimé : signal de vitesse vers le variateur du compresseur"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Über die Drehzahlvorgabe greift der Regler in die Strecke ein.",
+            "fr": "Par le signal de vitesse, le régulateur agit sur le système réglé."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Druckluft: Bei Schichtbeginn schalten 40 Pneumatikzylinder zu",
+            "fr": "Air comprimé : au début du poste, 40 vérins pneumatiques se mettent en marche"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Der plötzliche Luftverbrauch senkt den Druck von außen und ungeplant.",
+            "fr": "La consommation d'air soudaine fait chuter la pression de l'extérieur et de manière imprévue."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Druckluft: Leckage an einer Schnellkupplung",
+            "fr": "Air comprimé : fuite au niveau d'un raccord rapide"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Die Leckage entnimmt ständig Luft und wirkt wie ein zusätzlicher Verbraucher auf die Strecke.",
+            "fr": "La fuite prélève en permanence de l'air et agit comme un consommateur supplémentaire sur le système réglé."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Lüftung: Hallentemperatur in 2 m Höhe",
+            "fr": "Ventilation : température de la halle à 2 m de hauteur"
+          },
+          "ziel": "x",
+          "warum": {
+            "de": "Die Temperatur im Arbeitsbereich wird gemessen und geregelt.",
+            "fr": "La température dans la zone de travail est mesurée et régulée."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Lüftung: Sollwert 26 °C im Sommer",
+            "fr": "Ventilation : consigne 26 °C en été"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Der Temperatursollwert ist die Führungsgröße der Hallenlüftung.",
+            "fr": "La température de consigne est la consigne w de la ventilation de la halle."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Lüftung: Drehzahlvorgabe 0–10 V an die Umrichter der Dachventilatoren",
+            "fr": "Ventilation : signal de vitesse 0–10 V vers les variateurs des ventilateurs de toiture"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Das Signal bestimmt die Luftmenge und damit, wie viel Wärme abgeführt wird.",
+            "fr": "Le signal détermine le débit d'air et donc la quantité de chaleur évacuée."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Lüftung: Abwärme der Spritzgießmaschinen",
+            "fr": "Ventilation : chaleur dégagée par les presses à injecter"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Die Maschinenabwärme erhöht die Hallentemperatur unabhängig vom Regler.",
+            "fr": "La chaleur dégagée par les machines augmente la température de la halle indépendamment du régulateur."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Lüftung: Sonne auf dem Hallendach",
+            "fr": "Ventilation : soleil sur la toiture de la halle"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Die Sonneneinstrahlung heizt die Halle von außen auf und stört den Regelkreis.",
+            "fr": "Le rayonnement solaire réchauffe la halle de l'extérieur et perturbe la boucle de régulation."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Lüftung: Motornennleistung 7,5 kW",
+            "fr": "Ventilation : puissance nominale du moteur 7,5 kW"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Die Nennleistung ist eine feste Kenngröße des Motors und keine Größe im Regelkreis.",
+            "fr": "La puissance nominale est une caractéristique fixe du moteur et non une grandeur de la boucle de régulation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "art": "zuordnen",
+      "feld": "osi",
+      "titel": {
+        "de": "Das Industrienetz im ISO/OSI-Modell",
+        "fr": "Le réseau industriel dans le modèle ISO/OSI"
+      },
+      "auftrag": {
+        "de": "Ordne jedes Gerät, Protokoll, Kabel und jede Adresse der Halle der passenden Schicht des ISO/OSI-Modells zu.",
+        "fr": "Associe chaque appareil, protocole, câble et adresse de la halle à la couche correspondante du modèle ISO/OSI."
+      },
+      "layout": "stapel",
+      "ziele": [
+        {
+          "id": "o7",
+          "t": {
+            "de": "Schicht 7 – Anwendung",
+            "fr": "Couche 7 – application"
+          }
+        },
+        {
+          "id": "o6",
+          "t": {
+            "de": "Schicht 6 – Darstellung",
+            "fr": "Couche 6 – présentation"
+          }
+        },
+        {
+          "id": "o5",
+          "t": {
+            "de": "Schicht 5 – Sitzung",
+            "fr": "Couche 5 – session"
+          }
+        },
+        {
+          "id": "o4",
+          "t": {
+            "de": "Schicht 4 – Transport",
+            "fr": "Couche 4 – transport"
+          }
+        },
+        {
+          "id": "o3",
+          "t": {
+            "de": "Schicht 3 – Vermittlung",
+            "fr": "Couche 3 – réseau"
+          }
+        },
+        {
+          "id": "o2",
+          "t": {
+            "de": "Schicht 2 – Sicherung",
+            "fr": "Couche 2 – liaison de données"
+          }
+        },
+        {
+          "id": "o1",
+          "t": {
+            "de": "Schicht 1 – Bitübertragung",
+            "fr": "Couche 1 – physique"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "SCADA-Bild mit Trendkurven und Alarmliste",
+            "fr": "Interface SCADA avec courbes de tendance et liste d'alarmes"
+          },
+          "ziel": "o7",
+          "warum": {
+            "de": "Die Visualisierung ist der Dienst, mit dem das Personal arbeitet – Anwendungsschicht.",
+            "fr": "La visualisation est le service avec lequel le personnel travaille – couche application."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Modbus-Anfrage „Register lesen“ an einen Energiezähler",
+            "fr": "Requête Modbus « lire registre » à un compteur d'énergie"
+          },
+          "ziel": "o7",
+          "warum": {
+            "de": "Die Modbus-Funktion legt fest, welche Daten ausgetauscht werden, und gehört zur Anwendungsschicht.",
+            "fr": "La fonction Modbus définit quelles données sont échangées et appartient à la couche application."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "TLS-Verschlüsselung des Fernwartungszugangs",
+            "fr": "Chiffrement TLS de l'accès de télémaintenance"
+          },
+          "ziel": "o6",
+          "warum": {
+            "de": "Ver- und Entschlüsselung ordnet das OSI-Modell der Darstellungsschicht zu.",
+            "fr": "Le chiffrement et le déchiffrement sont rattachés par le modèle OSI à la couche présentation."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Messwert als 32-Bit-Gleitkommazahl in zwei Registern",
+            "fr": "Valeur mesurée sous forme de nombre réel 32 bits dans deux registres"
+          },
+          "ziel": "o6",
+          "warum": {
+            "de": "Wie ein Wert kodiert ist, damit beide Seiten ihn gleich lesen, ist eine Frage der Darstellung.",
+            "fr": "La manière dont une valeur est codée pour que les deux côtés la lisent de façon identique relève de la présentation."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Anmeldung am SCADA mit automatischer Abmeldung nach 10 Minuten",
+            "fr": "Connexion au SCADA avec déconnexion automatique après 10 minutes"
+          },
+          "ziel": "o5",
+          "warum": {
+            "de": "Auf- und Abbau einer Sitzung gehören zur Sitzungsschicht.",
+            "fr": "L'ouverture et la fermeture d'une session appartiennent à la couche session."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "TCP-Port 502 von Modbus TCP",
+            "fr": "Port TCP 502 de Modbus TCP"
+          },
+          "ziel": "o4",
+          "warum": {
+            "de": "TCP sorgt mit seinen Ports für die vollständige Übergabe an das richtige Programm.",
+            "fr": "TCP assure, grâce à ses ports, la remise complète au bon programme."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "IP-Adresse 10.20.1.10 der SPS",
+            "fr": "Adresse IP 10.20.1.10 de l'API"
+          },
+          "ziel": "o3",
+          "warum": {
+            "de": "Die IP-Adresse ist die logische Adresse für die Wegefindung zwischen Netzen.",
+            "fr": "L'adresse IP est l'adresse logique servant au routage entre réseaux."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Router zwischen Anlagennetz und Büronetz",
+            "fr": "Routeur entre le réseau d'exploitation et le réseau de bureau"
+          },
+          "ziel": "o3",
+          "warum": {
+            "de": "Der Router leitet Pakete anhand der IP-Adressen zwischen den Netzen weiter.",
+            "fr": "Le routeur achemine les paquets entre les réseaux sur la base des adresses IP."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "MAC-Adresse eines Frequenzumrichters",
+            "fr": "Adresse MAC d'un variateur de fréquence"
+          },
+          "ziel": "o2",
+          "warum": {
+            "de": "Die MAC-Adresse ist die Hardwareadresse der Sicherungsschicht.",
+            "fr": "L'adresse MAC est l'adresse matérielle de la couche liaison de données."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Managed Switch im PROFINET-Ring",
+            "fr": "Switch managé dans l'anneau PROFINET"
+          },
+          "ziel": "o2",
+          "warum": {
+            "de": "Der Switch leitet Rahmen anhand der MAC-Adressen weiter.",
+            "fr": "Le switch achemine les trames en fonction des adresses MAC."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Glasfaser Multimode OM3 zwischen zwei Schaltschränken",
+            "fr": "Fibre optique multimodale OM3 entre deux armoires électriques"
+          },
+          "ziel": "o1",
+          "warum": {
+            "de": "Die Glasfaser überträgt die Bits als Lichtimpulse und ist damit Übertragungsmedium.",
+            "fr": "La fibre optique transmet les bits sous forme d'impulsions lumineuses et constitue donc un support de transmission."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Medienkonverter Kupfer auf Glasfaser",
+            "fr": "Convertisseur de média cuivre vers fibre optique"
+          },
+          "ziel": "o1",
+          "warum": {
+            "de": "Der Medienkonverter wandelt nur das physikalische Signal von elektrisch auf optisch.",
+            "fr": "Le convertisseur de média ne fait que convertir le signal physique de l'électrique à l'optique."
+          }
+        },
+        {
+          "id": "k13",
+          "t": {
+            "de": "M12-Steckverbinder am PROFINET-Kabel",
+            "fr": "Connecteur M12 sur câble PROFINET"
+          },
+          "ziel": "o1",
+          "warum": {
+            "de": "Stecker und Kabel gehören zur Bitübertragungsschicht.",
+            "fr": "Le connecteur et le câble appartiennent à la couche physique."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "PROFINET-Echtzeitdaten laufen direkt auf Schicht 2 und überspringen IP und TCP – so bleiben die Zykluszeiten kurz.",
+        "fr": "Les données temps réel PROFINET circulent directement sur la couche 2 et contournent IP et TCP – ce qui maintient les temps de cycle courts."
+      }
+    },
+    {
+      "id": "s8",
+      "art": "zuordnen",
+      "feld": "bus",
+      "titel": {
+        "de": "Das richtige Bussystem je Aufgabe",
+        "fr": "Le système de bus adapté selon la tâche"
+      },
+      "auftrag": {
+        "de": "Ordne jeder Aufgabe in der Halle das passende Bussystem zu.",
+        "fr": "Associe à chaque tâche de la halle le système de bus adapté."
+      },
+      "ziele": [
+        {
+          "id": "profinet",
+          "t": "PROFINET"
+        },
+        {
+          "id": "iolink",
+          "t": "IO-Link"
+        },
+        {
+          "id": "asi",
+          "t": "AS-i"
+        },
+        {
+          "id": "rtu",
+          "t": {
+            "de": "Modbus RTU",
+            "fr": "Modbus RTU"
+          }
+        },
+        {
+          "id": "tcp",
+          "t": {
+            "de": "Modbus TCP",
+            "fr": "Modbus TCP"
+          }
+        },
+        {
+          "id": "dali",
+          "t": "DALI"
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "SPS mit den Frequenzumrichtern der Dachventilatoren verbinden, Echtzeit und Ringredundanz",
+            "fr": "Relier l'API aux variateurs de fréquence des ventilateurs de toiture, temps réel et redondance en anneau"
+          },
+          "ziel": "profinet",
+          "warum": {
+            "de": "PROFINET ist das Echtzeit-Ethernet der Automationsebene und unterstützt Ringtopologien.",
+            "fr": "PROFINET est l'Ethernet temps réel du niveau automatisation et prend en charge les topologies en anneau."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Dezentrale Peripherie im Feldverteiler an die SPS anbinden",
+            "fr": "Relier la périphérie décentralisée du répartiteur de terrain à l'API"
+          },
+          "ziel": "profinet",
+          "warum": {
+            "de": "Dezentrale Ein- und Ausgabebaugruppen hängen als PROFINET-Geräte an der SPS.",
+            "fr": "Les blocs d'entrées/sorties décentralisés sont raccordés à l'API comme équipements PROFINET."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Drucksensor mit Diagnose und Fernparametrierung, Punkt-zu-Punkt, ungeschirmt bis 20 m",
+            "fr": "Capteur de pression avec diagnostic et paramétrage à distance, point à point, non blindé jusqu'à 20 m"
+          },
+          "ziel": "iolink",
+          "warum": {
+            "de": "IO-Link verbindet genau einen Sensor über eine Drei-Leiter-Leitung bis 20 m mit dem Master.",
+            "fr": "IO-Link relie exactement un capteur au maître par un câble à trois conducteurs jusqu'à 20 m."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Durchflusssensor an der Maschine, Grenzwerte sollen aus der SPS einstellbar sein",
+            "fr": "Capteur de débit sur la machine, les seuils doivent être réglables depuis l'API"
+          },
+          "ziel": "iolink",
+          "warum": {
+            "de": "Über IO-Link lassen sich Parameter eines Sensors aus der Steuerung lesen und schreiben.",
+            "fr": "Via IO-Link, il est possible de lire et d'écrire les paramètres d'un capteur depuis la commande."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Viele Näherungsschalter und Ventile am Förderband an einem gelben Flachkabel",
+            "fr": "Nombreux détecteurs de proximité et vannes du convoyeur sur un câble plat jaune"
+          },
+          "ziel": "asi",
+          "warum": {
+            "de": "AS-i überträgt Daten und Energie über ein ungeschirmtes Zweidraht-Flachkabel für einfache binäre Teilnehmer.",
+            "fr": "AS-i transmet données et énergie par un câble plat bifilaire non blindé pour des abonnés binaires simples."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Sichere Not-Halt-Taster entlang des Förderbands",
+            "fr": "Boutons-poussoirs d'arrêt d'urgence de sécurité le long du convoyeur"
+          },
+          "ziel": "asi",
+          "warum": {
+            "de": "Mit der sicheren Variante von AS-i lassen sich Not-Halt-Taster am selben Flachkabel betreiben.",
+            "fr": "Avec la variante de sécurité d'AS-i, des boutons-poussoirs d'arrêt d'urgence peuvent fonctionner sur le même câble plat."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "30 ältere Energiezähler mit RS-485 in einer Linie bis 1000 m",
+            "fr": "30 anciens compteurs d'énergie avec RS-485 sur une ligne jusqu'à 1000 m"
+          },
+          "ziel": "rtu",
+          "warum": {
+            "de": "Modbus RTU über RS-485 erlaubt lange Linien mit vielen Zählern und je einer Busadresse.",
+            "fr": "Modbus RTU sur RS-485 permet des lignes longues avec de nombreux compteurs et une adresse de bus chacun."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Steuerung des Altkompressors mit serieller Schnittstelle",
+            "fr": "Commande de l'ancien compresseur avec interface série"
+          },
+          "ziel": "rtu",
+          "warum": {
+            "de": "Ältere Kompressorsteuerungen bieten häufig nur eine serielle Modbus-Schnittstelle.",
+            "fr": "Les anciennes commandes de compresseurs n'offrent souvent qu'une interface série Modbus."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Netzanalysator am Transformator mit Ethernet zum Energiemanagement",
+            "fr": "Analyseur de réseau sur le transformateur avec Ethernet vers la gestion énergétique"
+          },
+          "ziel": "tcp",
+          "warum": {
+            "de": "Modbus TCP überträgt dieselben Registerdaten über das IP-Netz.",
+            "fr": "Modbus TCP transmet les mêmes données de registres via le réseau IP."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Lastspitzenwächter liest die Gesamtleistung über das Anlagennetz",
+            "fr": "Le limiteur de pointe lit la puissance totale via le réseau d'exploitation"
+          },
+          "ziel": "tcp",
+          "warum": {
+            "de": "Über das Ethernet des Anlagennetzes fragt der Wächter die Zähler per Modbus TCP ab.",
+            "fr": "Le limiteur de pointe interroge les compteurs via Modbus TCP sur l'Ethernet du réseau d'exploitation."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "150 Hallenleuchten einzeln adressieren und dimmen",
+            "fr": "Adresser et varier individuellement 150 luminaires de halle"
+          },
+          "ziel": "dali",
+          "warum": {
+            "de": "DALI adressiert bis zu 64 Leuchten je Linie einzeln und ist der Standard für Lichtsteuerung.",
+            "fr": "DALI adresse individuellement jusqu'à 64 luminaires par ligne et est la norme pour la commande d'éclairage."
+          }
+        },
+        {
+          "id": "k12",
+          "t": {
+            "de": "Präsenzmelder und Lichtsensoren an der Lichtsteuerung",
+            "fr": "Détecteurs de présence et capteurs de lumière sur la commande d'éclairage"
+          },
+          "ziel": "dali",
+          "warum": {
+            "de": "Mit DALI-2 gibt es genormte Eingabegeräte wie Präsenzmelder und Lichtsensoren auf derselben Leitung.",
+            "fr": "Avec DALI-2, il existe des dispositifs d'entrée normalisés tels que détecteurs de présence et capteurs de lumière sur la même ligne."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "art": "plan",
+      "feld": "netz",
+      "titel": {
+        "de": "Netztopologie: Büro-IT und Anlagennetz",
+        "fr": "Topologie de réseau : informatique de bureau et réseau d'exploitation"
+      },
+      "auftrag": {
+        "de": "Lege jedes Netzwerk- und Automationsgerät auf seinen Platz. Büro-IT und Anlagennetz (OT) dürfen nur über die Firewall verbunden sein.",
+        "fr": "Place chaque équipement réseau et d'automatisation à sa place. L'informatique de bureau et le réseau d'exploitation (OT) ne doivent être reliés que via le pare-feu."
+      },
+      "plan": {
+        "b": 1000,
+        "h": 600,
+        "raeume": [
+          {
+            "x": 20,
+            "y": 220,
+            "w": 400,
+            "h": 360,
+            "t": {
+              "de": "Büro-IT",
+              "fr": "Informatique de bureau (IT)"
+            },
+            "art": "raum"
+          },
+          {
+            "x": 440,
+            "y": 220,
+            "w": 540,
+            "h": 360,
+            "t": {
+              "de": "Anlagennetz (OT)",
+              "fr": "Réseau d'exploitation (OT)"
+            },
+            "art": "technik"
+          }
+        ],
+        "linien": [
+          {
+            "p": [
+              [
+                760,
+                60
+              ],
+              [
+                580,
+                60
+              ]
+            ],
+            "art": "lwl",
+            "t": {
+              "de": "Glasfaser Provider",
+              "fr": "Fibre opérateur"
+            }
+          },
+          {
+            "p": [
+              [
+                500,
+                88
+              ],
+              [
+                500,
+                132
+              ]
+            ],
+            "art": "lan"
+          },
+          {
+            "p": [
+              [
+                420,
+                160
+              ],
+              [
+                220,
+                160
+              ],
+              [
+                220,
+                252
+              ]
+            ],
+            "art": "lan"
+          },
+          {
+            "p": [
+              [
+                580,
+                160
+              ],
+              [
+                800,
+                160
+              ],
+              [
+                800,
+                252
+              ]
+            ],
+            "art": "lan"
+          },
+          {
+            "p": [
+              [
+                220,
+                308
+              ],
+              [
+                220,
+                420
+              ],
+              [
+                200,
+                420
+              ]
+            ],
+            "art": "lan"
+          },
+          {
+            "p": [
+              [
+                720,
+                280
+              ],
+              [
+                640,
+                280
+              ]
+            ],
+            "art": "lan"
+          },
+          {
+            "p": [
+              [
+                800,
+                308
+              ],
+              [
+                800,
+                372
+              ]
+            ],
+            "art": "lwl",
+            "t": {
+              "de": "LWL-Ring",
+              "fr": "Anneau en fibre optique"
+            }
+          },
+          {
+            "p": [
+              [
+                720,
+                400
+              ],
+              [
+                640,
+                400
+              ]
+            ],
+            "art": "lan"
+          },
+          {
+            "p": [
+              [
+                800,
+                428
+              ],
+              [
+                800,
+                492
+              ]
+            ],
+            "art": "bus",
+            "t": "PROFINET"
+          },
+          {
+            "p": [
+              [
+                880,
+                280
+              ],
+              [
+                960,
+                280
+              ],
+              [
+                960,
+                560
+              ],
+              [
+                560,
+                560
+              ],
+              [
+                560,
+                548
+              ]
+            ],
+            "art": "lwl",
+            "t": {
+              "de": "LWL 400 m",
+              "fr": "Fibre optique 400 m"
+            }
+          }
+        ],
+        "texte": [
+          {
+            "x": 500,
+            "y": 15,
+            "t": {
+              "de": "Internet",
+              "fr": "Internet"
+            }
+          }
+        ],
+        "plaetze": [
+          {
+            "id": "p1",
+            "x": 500,
+            "y": 60,
+            "t": {
+              "de": "am Glasfaseranschluss",
+              "fr": "au raccordement fibre"
+            }
+          },
+          {
+            "id": "p2",
+            "x": 500,
+            "y": 160,
+            "t": {
+              "de": "Serverraum, Rack 1",
+              "fr": "salle serveurs, baie 1"
+            }
+          },
+          {
+            "id": "p3",
+            "x": 220,
+            "y": 280,
+            "t": {
+              "de": "Büro, Rack",
+              "fr": "bureau, baie"
+            }
+          },
+          {
+            "id": "p4",
+            "x": 120,
+            "y": 420,
+            "t": {
+              "de": "Decke Großraumbüro",
+              "fr": "plafond de l'open space"
+            }
+          },
+          {
+            "id": "p5",
+            "x": 560,
+            "y": 280,
+            "t": {
+              "de": "Leitwarte",
+              "fr": "salle de contrôle"
+            }
+          },
+          {
+            "id": "p6",
+            "x": 800,
+            "y": 280,
+            "t": {
+              "de": "Technikraum OT",
+              "fr": "local technique OT"
+            }
+          },
+          {
+            "id": "p7",
+            "x": 560,
+            "y": 400,
+            "t": {
+              "de": "Unterverteilung",
+              "fr": "tableau divisionnaire"
+            }
+          },
+          {
+            "id": "p8",
+            "x": 800,
+            "y": 400,
+            "t": {
+              "de": "Schrank Hallenmitte",
+              "fr": "armoire au centre de la halle"
+            }
+          },
+          {
+            "id": "p9",
+            "x": 800,
+            "y": 520,
+            "t": {
+              "de": "Maschine 1",
+              "fr": "machine 1"
+            }
+          },
+          {
+            "id": "p10",
+            "x": 560,
+            "y": 520,
+            "t": {
+              "de": "Pumpenhaus, 400 m",
+              "fr": "local pompes, 400 m"
+            }
+          }
+        ]
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Router",
+            "fr": "Routeur"
+          },
+          "platz": "p1",
+          "warum": {
+            "de": "Der Router verbindet das Firmennetz mit dem Netz des Providers.",
+            "fr": "Le routeur relie le réseau de l'entreprise au réseau du fournisseur d'accès."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Firewall",
+            "fr": "Pare-feu"
+          },
+          "platz": "p2",
+          "warum": {
+            "de": "Die Firewall sitzt als einziger Übergang zwischen Büro-IT, Anlagennetz und Internet und filtert jede Verbindung.",
+            "fr": "Le pare-feu est le seul point de passage entre l'informatique de bureau, le réseau d'exploitation et Internet, et il filtre chaque connexion."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Büro-Switch mit PoE",
+            "fr": "Switch de bureau avec PoE"
+          },
+          "platz": "p3",
+          "warum": {
+            "de": "Der Büro-Switch verteilt das Netz an PCs und versorgt den Access Point über PoE.",
+            "fr": "Le switch de bureau distribue le réseau aux PC et alimente le point d'accès en PoE."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "WLAN-Access-Point",
+            "fr": "Point d'accès WLAN"
+          },
+          "platz": "p4",
+          "warum": {
+            "de": "Der Access Point an der Decke bindet Laptops und Telefone im Büro per Funk an.",
+            "fr": "Le point d'accès au plafond connecte par radio les ordinateurs portables et les téléphones du bureau."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "SCADA-Server",
+            "fr": "Serveur SCADA"
+          },
+          "platz": "p5",
+          "warum": {
+            "de": "In der Leitwarte visualisiert der SCADA-Server die ganze Anlage und speichert Trends und Alarme.",
+            "fr": "Dans la salle de contrôle, le serveur SCADA visualise toute l'installation et enregistre les tendances et les alarmes."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Industrie-Switch, Ring",
+            "fr": "Switch industriel, anneau"
+          },
+          "platz": "p6",
+          "warum": {
+            "de": "Der Industrie-Switch im Technikraum des Anlagennetzes ist der Knoten des Glasfaserrings; an ihm hängen Firewall, SCADA-Server, die Halle und das Pumpenhaus.",
+            "fr": "Le switch industriel du local technique du réseau d'exploitation est le nœud de l'anneau en fibre optique ; le pare-feu, le serveur SCADA, la halle et le local pompes y sont raccordés."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Modbus-Gateway RS-485/TCP",
+            "fr": "Passerelle Modbus RS-485/TCP"
+          },
+          "platz": "p7",
+          "warum": {
+            "de": "In der Unterverteilung setzt das Gateway die RS-485-Linie der Energiezähler auf Modbus TCP um.",
+            "fr": "Dans le tableau divisionnaire, la passerelle convertit la ligne RS-485 des compteurs d'énergie en Modbus TCP."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "SPS (PROFINET-Controller)",
+            "fr": "API (contrôleur PROFINET)"
+          },
+          "platz": "p8",
+          "warum": {
+            "de": "Die SPS im Schaltschrank in der Hallenmitte führt über PROFINET die Feldgeräte der Maschinen.",
+            "fr": "L'API, dans l'armoire au centre de la halle, pilote les appareils de terrain des machines via PROFINET."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "IO-Link-Master",
+            "fr": "Maître IO-Link"
+          },
+          "platz": "p9",
+          "warum": {
+            "de": "Der IO-Link-Master an der Maschine hängt als PROFINET-Gerät an der SPS und sammelt die Sensoren.",
+            "fr": "Le maître IO-Link sur la machine est raccordé à l'API comme appareil PROFINET et regroupe les capteurs."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Medienkonverter",
+            "fr": "Convertisseur de média"
+          },
+          "platz": "p10",
+          "warum": {
+            "de": "Am Ende der 400-m-Glasfaser setzt der Medienkonverter das Signal für die Steuerung im Pumpenhaus auf Kupfer um.",
+            "fr": "Au bout de la fibre de 400 m, le convertisseur de média transpose le signal sur cuivre pour la commande du local pompes."
+          }
+        }
+      ],
+      "hinweis": {
+        "de": "Glasfaser ist unempfindlich gegen die Störfelder von Umrichtern und Schweißgeräten und überbrückt mehr als die 100 m eines Twisted-Pair-Segments.",
+        "fr": "La fibre optique est insensible aux champs de perturbation des variateurs et des postes à souder et franchit plus de 100 m, contrairement à un segment en paire torsadée."
+      }
+    },
+    {
+      "id": "s10",
+      "art": "mc",
+      "feld": "signale",
+      "titel": {
+        "de": "Rechnen und Entscheiden in der Halle",
+        "fr": "Calculer et décider dans la halle"
+      },
+      "auftrag": {
+        "de": "Beantworte jede Frage. Rechne bei Stromsignalen mit dem Nullpunkt 4 mA.",
+        "fr": "Réponds à chaque question. Pour les signaux de courant, calcule avec le point zéro à 4 mA."
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "daten": {
+            "de": "Dachventilator 7,5 kW bei voller Drehzahl; der Frequenzumrichter senkt die Drehzahl auf 80 %",
+            "fr": "Ventilateur de toiture 7,5 kW à pleine vitesse ; le variateur de fréquence réduit la vitesse à 80 %"
+          },
+          "f": {
+            "de": "Welche Leistung nimmt der Ventilator nach den Proportionalitätsgesetzen ungefähr auf?",
+            "fr": "Quelle puissance le ventilateur consomme-t-il approximativement selon les lois de proportionnalité ?"
+          },
+          "a": [
+            {
+              "de": "3,84 kW",
+              "fr": "3,84 kW"
+            },
+            {
+              "de": "6,0 kW",
+              "fr": "6,0 kW"
+            },
+            {
+              "de": "4,8 kW",
+              "fr": "4,8 kW"
+            },
+            {
+              "de": "1,5 kW",
+              "fr": "1,5 kW"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Die Leistung eines Ventilators steigt mit der dritten Potenz der Drehzahl: 0,8³ = 0,512; 0,512 · 7,5 kW = 3,84 kW. 6,0 kW wäre linear, 4,8 kW quadratisch gerechnet.",
+            "fr": "La puissance d'un ventilateur augmente avec le cube de la vitesse de rotation : 0,8³ = 0,512 ; 0,512 · 7,5 kW = 3,84 kW. 6,0 kW correspondrait à un calcul linéaire, 4,8 kW à un calcul quadratique."
+          }
+        },
+        {
+          "id": "f2",
+          "daten": {
+            "de": "150 LED-Hallenleuchten mit je einem DALI-Treiber; eine DALI-Linie hat 64 Kurzadressen",
+            "fr": "150 luminaires LED de halle avec chacun un driver DALI ; une ligne DALI dispose de 64 adresses courtes"
+          },
+          "f": {
+            "de": "Wie viele DALI-Linien braucht man mindestens?",
+            "fr": "Combien de lignes DALI faut-il au minimum ?"
+          },
+          "a": [
+            "3",
+            "2",
+            "1",
+            "5"
+          ],
+          "r": 0,
+          "e": {
+            "de": "150 / 64 = 2,34; aufgerundet sind 3 Linien nötig, denn zwei Linien fassen nur 128 Treiber.",
+            "fr": "150 / 64 = 2,34 ; arrondi à la hausse, il faut 3 lignes, car deux lignes ne peuvent contenir que 128 drivers."
+          }
+        },
+        {
+          "id": "f3",
+          "daten": {
+            "de": "Analogeingang der SPS mit 12-Bit-Analog-Digital-Umsetzer (4096 Stufen), Drucksensor 0–16 bar über den ganzen Eingangsbereich",
+            "fr": "Entrée analogique de l'API avec convertisseur analogique-numérique 12 bits (4096 pas), capteur de pression 0–16 bar sur toute la plage d'entrée"
+          },
+          "f": {
+            "de": "Wie fein kann die SPS den Druck auflösen?",
+            "fr": "Avec quelle résolution l'API peut-elle mesurer la pression ?"
+          },
+          "a": [
+            {
+              "de": "rund 3,9 mbar",
+              "fr": "environ 3,9 mbar"
+            },
+            {
+              "de": "16 mbar",
+              "fr": "16 mbar"
+            },
+            {
+              "de": "rund 0,39 mbar",
+              "fr": "environ 0,39 mbar"
+            },
+            {
+              "de": "rund 39 mbar",
+              "fr": "environ 39 mbar"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "16 bar / 4096 Stufen = 0,0039 bar ≈ 3,9 mbar je Stufe. 16 mbar ergäbe sich bei nur 1000 Stufen.",
+            "fr": "16 bar / 4096 pas = 0,0039 bar ≈ 3,9 mbar par pas. 16 mbar correspondrait à seulement 1000 pas."
+          }
+        },
+        {
+          "id": "f4",
+          "daten": {
+            "de": "Temperaturtransmitter 0–50 °C mit Ausgang 4–20 mA im Kühlwasser-Rücklauf, gemessen 12,8 mA",
+            "fr": "Transmetteur de température 0–50 °C avec sortie 4–20 mA sur le retour d'eau de refroidissement, valeur mesurée 12,8 mA"
+          },
+          "f": {
+            "de": "Welche Rücklauftemperatur liegt an?",
+            "fr": "Quelle est la température de retour ?"
+          },
+          "a": [
+            {
+              "de": "27,5 °C",
+              "fr": "27,5 °C"
+            },
+            {
+              "de": "32 °C",
+              "fr": "32 °C"
+            },
+            {
+              "de": "22 °C",
+              "fr": "22 °C"
+            },
+            {
+              "de": "12,8 °C",
+              "fr": "12,8 °C"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "(12,8 mA − 4 mA) / 16 mA = 0,55; 0,55 · 50 °C = 27,5 °C. Ohne Nullpunkt käme 12,8/20 · 50 °C = 32 °C heraus.",
+            "fr": "(12,8 mA − 4 mA) / 16 mA = 0,55 ; 0,55 · 50 °C = 27,5 °C. Sans le point zéro, on obtiendrait 12,8/20 · 50 °C = 32 °C."
+          }
+        },
+        {
+          "id": "f5",
+          "daten": {
+            "de": "Kühlwasser-Vorlauf: Toleranz ± 0,5 K, merkliche Verzugszeit, sprunghafte Laständerungen beim Anfahren der Maschinen",
+            "fr": "Départ d'eau de refroidissement : tolérance ± 0,5 K, temps de retard notable, variations de charge brusques au démarrage des machines"
+          },
+          "f": {
+            "de": "Welcher Regler passt am besten?",
+            "fr": "Quel régulateur convient le mieux ?"
+          },
+          "a": [
+            {
+              "de": "PID-Regler",
+              "fr": "Régulateur PID"
+            },
+            {
+              "de": "P-Regler",
+              "fr": "Régulateur P"
+            },
+            {
+              "de": "Zweipunktregler mit Hysterese",
+              "fr": "Régulateur tout ou rien avec hystérésis"
+            },
+            {
+              "de": "Zeitprogramm ohne Regler",
+              "fr": "Programme horaire sans régulateur"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Der D-Anteil reagiert schon auf die Änderungsgeschwindigkeit der Abweichung und fängt Laststöße schnell ab, der I-Anteil beseitigt die bleibende Abweichung; für das zappelige Drucksignal der Druckluft bliebe man dagegen beim PI-Regler.",
+            "fr": "L'action D réagit déjà à la vitesse de variation de l'écart et absorbe rapidement les à-coups de charge, l'action I élimine l'écart permanent ; pour le signal de pression instable de l'air comprimé, on resterait en revanche au régulateur PI."
+          }
+        },
+        {
+          "id": "f6",
+          "daten": {
+            "de": "PROFINET-Verbindung zwischen zwei Schaltschränken, 180 m quer durch die Halle, entlang von Umrichtern und Schweißrobotern",
+            "fr": "Liaison PROFINET entre deux armoires électriques, 180 m à travers la halle, le long de variateurs de fréquence et de robots de soudage"
+          },
+          "f": {
+            "de": "Welches Übertragungsmedium ist richtig?",
+            "fr": "Quel support de transmission est correct ?"
+          },
+          "a": [
+            {
+              "de": "Glasfaser (z. B. Multimode OM3) mit Glasfaser-Ports an den Switches",
+              "fr": "Fibre optique (p. ex. multimode OM3) avec des ports fibre optique sur les switchs"
+            },
+            {
+              "de": "Twisted Pair Cat 5e ungeschirmt mit RJ45",
+              "fr": "Paire torsadée Cat 5e non blindée avec RJ45"
+            },
+            {
+              "de": "Koaxialkabel",
+              "fr": "Câble coaxial"
+            },
+            {
+              "de": "WLAN zwischen den Schaltschränken",
+              "fr": "WLAN entre les armoires électriques"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Glasfaser ist gegen elektromagnetische Störungen immun und überbrückt mehr als die 100 m eines Twisted-Pair-Segments; WLAN ist für Echtzeitdaten der Automationsebene nicht zuverlässig genug.",
+            "fr": "La fibre optique est immunisée contre les perturbations électromagnétiques et franchit plus de 100 m, contrairement à un segment en paire torsadée ; le WLAN n'est pas assez fiable pour les données temps réel du niveau automatisation."
+          }
+        },
+        {
+          "id": "f7",
+          "daten": {
+            "de": "Im französischen Datenblatt steht „API“, im englischen „PLC“",
+            "fr": "La fiche technique française indique « API », la fiche anglaise « PLC »"
+          },
+          "f": {
+            "de": "Welches Gerät ist gemeint?",
+            "fr": "Quel appareil est désigné ?"
+          },
+          "a": [
+            {
+              "de": "Eine speicherprogrammierbare Steuerung (SPS)",
+              "fr": "Un automate programmable industriel (API)"
+            },
+            {
+              "de": "Ein Powerline-Modem für Daten über die Stromleitung",
+              "fr": "Un modem CPL (courants porteurs en ligne) pour des données sur le réseau électrique"
+            },
+            {
+              "de": "Eine Programmierschnittstelle einer Software",
+              "fr": "Une interface de programmation d'un logiciel"
+            },
+            {
+              "de": "Ein Lastspitzenwächter",
+              "fr": "Un limiteur de pointe"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "API steht für automate programmable industriel und PLC für Programmable Logic Controller, beides bedeutet SPS; Powerline Communication trägt zufällig dieselbe Abkürzung PLC.",
+            "fr": "API signifie automate programmable industriel et PLC Programmable Logic Controller ; les deux désignent la même chose (en allemand SPS). Powerline Communication, en français CPL (courants porteurs en ligne), porte par hasard la même abréviation anglaise PLC."
+          }
+        }
+      ]
+    }
+  ]
+}
