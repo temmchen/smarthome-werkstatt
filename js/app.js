@@ -605,7 +605,7 @@ function zeichneStation(buehne, s, st, i) {
   // Leiste mit den Knöpfen
   const fuss = h('div', { class: 'st-fuss' });
   if (!A.geprueft) {
-    fuss.append(
+    fuss.append(...[
       knopf(U('pruefen'), () => {
         A.geprueft = modell ? pruefeLage(modell, A.lage) : pruefeFragen(st.fragen, A.wahl);
         if (!Z.erg.st[key]) { Z.erg.st[key] = { ...A.geprueft, zeit: Date.now() }; sichere(); }
@@ -613,14 +613,14 @@ function zeichneStation(buehne, s, st, i) {
       }, 'haupt'),
       modell ? knopf(U('leeren'), () => { A.lage = {}; neu(); }, 'still') : null,
       lehrkraft() ? knopf(U('loesungLehrkraft'), () => { A.loesung = !A.loesung; neu(); }, 'still', { 'aria-pressed': String(A.loesung) }) : null,
-      h('span', { class: 'st-hinweis' }, Z.erg.st[key] ? U('schonGewertet') : U('ersterZaehlt')));
+      h('span', { class: 'st-hinweis' }, Z.erg.st[key] ? U('schonGewertet') : U('ersterZaehlt'))].filter(Boolean));
   } else {
     const g = A.geprueft, p = prozent(g.r, g.g);
-    fuss.append(
+    fuss.append(...[
       h('div', { class: 'st-urteil ' + stufe(p) }, ring(p), h('div', {}, h('strong', {}, U('richtigVon', g.r, g.g)), h('span', {}, U(p === 100 ? 'urteil100' : p >= 80 ? 'urteil80' : p >= 50 ? 'urteil50' : 'urteil0')))),
       modell && g.falsch.length ? knopf(A.loesung ? U('meineAntwort') : U('loesungZeigen'), () => { A.loesung = !A.loesung; neu(); }, 'still') : null,
       knopf(U('nochmal'), () => { Z.arbeit.delete(key); neu(); }, 'still'),
-      knopf(i + 1 < s.stationen.length ? U('naechste') + ' →' : U('zumErgebnis') + ' →', weiter, 'haupt'));
+      knopf(i + 1 < s.stationen.length ? U('naechste') + ' →' : U('zumErgebnis') + ' →', weiter, 'haupt')].filter(Boolean));
   }
   buehne.append(fuss);
 

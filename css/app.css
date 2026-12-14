@@ -460,3 +460,26 @@ details > summary { cursor: pointer; }
 @media (max-width: 760px) { .welt-regelung { flex-direction: column; } }
 .welt-regelung .kurve { width: 100%; }
 .welt-regelung .ku-linie { stroke-width: 3.4; }
+.ku-hilf { stroke: var(--text2); stroke-width: 1.2; stroke-dasharray: 2 4; fill: none; }
+.ku-tangente { stroke: var(--text); stroke-width: 1.4; fill: none; }
+.ku-mass { stroke: var(--text); stroke-width: 1.2; }
+.ku-masspfeil { fill: var(--text); stroke: none; }
+.ku-marke { font: 600 13px var(--f-mono); fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+.ku-zahl2 { fill: var(--warn); }
+.ku-strich2 { stroke: var(--warn); }
+.kurve-gross .ku-zahl { font-size: 15.5px; }
+.kurve-gross .ku-achse, .kurve-gross .ku-legende, .kurve-gross .ku-marke { font-size: 16.5px; }
+.ziele.spalten:has(.kurve) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.ziele.stapel .ziel:has(.kurve) { grid-template-columns: minmax(0, 46%) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; column-gap: 14px; }
+.ziele.stapel .ziel:has(.kurve) .ziel-titel { grid-column: 1; grid-row: 1; }
+.ziele.stapel .ziel:has(.kurve) .kurve { grid-column: 1; grid-row: 2; margin: 0; }
+.ziele.stapel .ziel:has(.kurve) .ziel-karten { grid-column: 2; grid-row: 1 / span 2; flex-direction: column; min-height: 60px; }
+.ziele.stapel .ziel:has(.kurve) .ziel-karten .karte { width: 100%; }
+@media (max-width: 620px) {
+  .ziele.stapel .ziel:has(.kurve) { grid-template-columns: 1fr; grid-template-rows: none; }
+  .ziele.stapel .ziel:has(.kurve) .ziel-titel, .ziele.stapel .ziel:has(.kurve) .kurve, .ziele.stapel .ziel:has(.kurve) .ziel-karten { grid-column: 1; grid-row: auto; }
+}
+
+/* Kopfleiste: neun Einträge */
+.nav-eintrag { padding: 7px 9px; font-size: 14.5px; }
+@media (max-width: 1340px) { .kopf-stand span { display: none; } .kopf { gap: 12px; } }

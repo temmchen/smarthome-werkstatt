@@ -1,0 +1,1909 @@
+{
+  "id": "r1-raumtemperatur",
+  "welt": "regelung",
+  "nr": 1,
+  "titel": {
+    "de": "Raumtemperatur mit Heizkörper und Fußbodenheizung",
+    "fr": "Température ambiante avec radiateur et plancher chauffant"
+  },
+  "kurz": {
+    "de": "Zweipunktregler mit Schaltdifferenz, träge Fußbodenheizung, Thermostatventil als P-Regler und die bleibende Regelabweichung.",
+    "fr": "Régulateur tout ou rien avec différentiel, plancher chauffant lent, robinet thermostatique comme régulateur P et écart permanent."
+  },
+  "lage": {
+    "de": "Ein Einfamilienhaus aus den 2000er-Jahren erhält eine Einzelraumregelung. Im Wohnzimmer liegt eine Fußbodenheizung im Estrich; ein Raumthermostat schaltet den thermischen Stellantrieb am Heizkreisverteiler auf und zu. Schlafzimmer und Bad haben Heizkörper mit Thermostatventilen. Die Bewohner klagen über schwankende Temperaturen im Wohnzimmer und darüber, dass das Schlafzimmer an kalten Tagen nur 20 °C statt der eingestellten 21 °C erreicht. Du liest die aufgezeichneten Verläufe und erklärst die Ursachen.",
+    "fr": "Une maison individuelle des années 2000 reçoit une régulation pièce par pièce. Dans le séjour, un plancher chauffant est noyé dans la chape ; un thermostat d’ambiance ouvre et ferme le servomoteur thermique au collecteur. La chambre et la salle de bains ont des radiateurs avec robinets thermostatiques. Les habitants se plaignent de températures fluctuantes dans le séjour et du fait que la chambre n’atteint que 20 °C au lieu des 21 °C réglés par temps froid. Tu lis les courbes enregistrées et tu expliques les causes."
+  },
+  "eckdaten": [
+    {
+      "k": {
+        "de": "Wohnfläche",
+        "fr": "Surface habitable"
+      },
+      "v": "160 m²"
+    },
+    {
+      "k": {
+        "de": "Fußbodenheizung",
+        "fr": "Plancher chauffant"
+      },
+      "v": {
+        "de": "Estrich 7 cm, Vorlauf 35 °C",
+        "fr": "Chape 7 cm, départ 35 °C"
+      }
+    },
+    {
+      "k": {
+        "de": "Raumthermostat Wohnzimmer",
+        "fr": "Thermostat du séjour"
+      },
+      "v": {
+        "de": "Zweipunkt, Schaltdifferenz 1 K",
+        "fr": "Tout ou rien, différentiel 1 K"
+      }
+    },
+    {
+      "k": {
+        "de": "Thermostatventil",
+        "fr": "Robinet thermostatique"
+      },
+      "v": {
+        "de": "Proportionalbereich Xp = 2 K",
+        "fr": "Bande proportionnelle Xp = 2 K"
+      }
+    },
+    {
+      "k": {
+        "de": "Sollwert",
+        "fr": "Consigne"
+      },
+      "v": "21 °C"
+    },
+    {
+      "k": {
+        "de": "Heizkörper",
+        "fr": "Radiateurs"
+      },
+      "v": {
+        "de": "Vorlauf 55 °C",
+        "fr": "Départ 55 °C"
+      }
+    }
+  ],
+  "bild": {
+    "art": "regelkreis",
+    "regler": {
+      "typ": "ZWEIPUNKT",
+      "hyst": 1
+    },
+    "strecke": {
+      "typ": "pt2",
+      "ks": 0.1,
+      "t1": 60,
+      "t2": 15,
+      "tt": 10,
+      "basis": 15,
+      "x0": 19
+    },
+    "w": 21,
+    "dauer": 500,
+    "ymin": 18,
+    "ymax": 23
+  },
+  "stationen": [
+    {
+      "id": "s1",
+      "art": "plan",
+      "feld": "regelung",
+      "titel": {
+        "de": "Der Regelkreis im Wohnzimmer",
+        "fr": "La boucle de régulation du séjour"
+      },
+      "auftrag": {
+        "de": "Baue den Regelkreis der Fußbodenheizung im Wohnzimmer auf: Lege jede Karte auf den passenden Platz. Zwei Karten gehören nicht in diesen Regelkreis.",
+        "fr": "Construis la boucle de régulation du plancher chauffant du séjour : place chaque carte au bon endroit. Deux cartes n’appartiennent pas à cette boucle."
+      },
+      "hinweis": {
+        "de": "Auch beim Zweipunktregler ist der Kreis geschlossen: Die Stellgröße kennt nur Ein und Aus, aber der Fühler meldet die Raumtemperatur laufend an den Thermostat zurück.",
+        "fr": "Même avec un régulateur tout ou rien, la boucle est fermée : la grandeur réglante ne connaît que marche et arrêt, mais la sonde renvoie en permanence la température ambiante au thermostat."
+      },
+      "plan": {
+        "vorlage": "regelkreis"
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Sollwert 21 °C",
+            "fr": "Consigne 21 °C"
+          },
+          "platz": "w",
+          "warum": {
+            "de": "Der gewünschte Wert der Raumtemperatur ist die Führungsgröße.",
+            "fr": "La valeur souhaitée de la température ambiante est la grandeur de consigne."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "21 °C minus Istwert",
+            "fr": "21 °C moins valeur réelle"
+          },
+          "platz": "e",
+          "warum": {
+            "de": "Die Regeldifferenz ist e = w − x, also Sollwert minus gemessene Raumtemperatur.",
+            "fr": "L’écart de réglage est e = w − x, donc la consigne moins la température ambiante mesurée."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Raumthermostat (Zweipunkt)",
+            "fr": "Thermostat d’ambiance (tout ou rien)"
+          },
+          "platz": "regler",
+          "warum": {
+            "de": "Er vergleicht Soll- und Istwert und entscheidet über Ein oder Aus.",
+            "fr": "Il compare la consigne et la valeur réelle et décide marche ou arrêt."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Schaltsignal Ein/Aus",
+            "fr": "Signal marche/arrêt"
+          },
+          "platz": "y",
+          "warum": {
+            "de": "Das Ausgangssignal des Thermostats ist die Stellgröße; sie hat nur zwei Zustände.",
+            "fr": "Le signal de sortie du thermostat est la grandeur réglante ; elle n’a que deux états."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Thermischer Stellantrieb",
+            "fr": "Servomoteur thermique"
+          },
+          "platz": "stellglied",
+          "warum": {
+            "de": "Er öffnet oder schließt das Ventil des Heizkreises am Verteiler und stellt so den Wärmestrom.",
+            "fr": "Il ouvre ou ferme la vanne du circuit au collecteur et règle ainsi le flux de chaleur."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Wohnzimmer mit Estrich",
+            "fr": "Séjour avec chape"
+          },
+          "platz": "strecke",
+          "warum": {
+            "de": "Raum und Estrich bilden den Prozess, dessen Temperatur verändert wird; der Estrich macht ihn träge.",
+            "fr": "La pièce et la chape forment le processus dont la température est modifiée ; la chape le rend lent."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Sonne durchs Südfenster",
+            "fr": "Soleil par la baie sud"
+          },
+          "platz": "z",
+          "warum": {
+            "de": "Die Sonne erwärmt den Raum von außen, ohne dass der Regler sie beeinflusst: eine Störgröße.",
+            "fr": "Le soleil chauffe la pièce de l’extérieur sans que le régulateur l’influence : c’est une grandeur perturbatrice."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Raumtemperatur",
+            "fr": "Température ambiante"
+          },
+          "platz": "x",
+          "warum": {
+            "de": "Die tatsächliche Raumtemperatur ist die Regelgröße.",
+            "fr": "La température ambiante réelle est la grandeur réglée."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Fühler im Raumthermostat",
+            "fr": "Sonde du thermostat"
+          },
+          "platz": "messglied",
+          "warum": {
+            "de": "Der eingebaute Fühler misst den Istwert und führt ihn zurück.",
+            "fr": "La sonde intégrée mesure la valeur réelle et la renvoie."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Außenfühler Nordwand",
+            "fr": "Sonde extérieure nord"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Die Außentemperatur wird in diesem Raumregelkreis nicht gemessen; ein Außenfühler gehört zur witterungsgeführten Vorlaufregelung.",
+            "fr": "La température extérieure n’est pas mesurée dans cette boucle ; une sonde extérieure appartient à la régulation de départ en fonction de la météo."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Zirkulationspumpe",
+            "fr": "Pompe de bouclage ECS"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Sie wälzt Warmwasser in der Trinkwasserleitung um und hat mit der Raumtemperatur nichts zu tun.",
+            "fr": "Elle fait circuler l’eau chaude sanitaire et n’a rien à voir avec la température ambiante."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Drei Heizungen, drei Sprungantworten",
+        "fr": "Trois chauffages, trois réponses indicielles"
+      },
+      "auftrag": {
+        "de": "Jede Heizung wurde aus dem Beharrungszustand voll eingeschaltet. Aufgezeichnet ist der Anstieg der Raumtemperatur in Prozent ihres Endwerts. Ordne Heizungen und Aussagen dem passenden Verlauf zu.",
+        "fr": "Chaque chauffage a été mis en pleine puissance à partir du régime établi. On a enregistré la montée de la température ambiante en pourcentage de sa valeur finale. Associe les chauffages et les affirmations à la bonne courbe."
+      },
+      "hinweis": {
+        "de": "Verzugszeit Tu und Ausgleichszeit Tg liest man an der Wendetangente ab. Je größer das Verhältnis Tu/Tg, desto schwieriger lässt sich die Strecke regeln.",
+        "fr": "On lit le temps de retard Tu et le temps de compensation Tg sur la tangente au point d’inflexion. Plus le rapport Tu/Tg est grand, plus le système est difficile à réguler."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "a",
+          "t": {
+            "de": "Verlauf A",
+            "fr": "Courbe A"
+          },
+          "bild": {
+            "art": "sprungantwort",
+            "glied": {
+              "ks": 1,
+              "typ": "pt1",
+              "t1": 6
+            },
+            "hoehe": 100,
+            "t0": 10,
+            "dauer": 250,
+            "xachse": {
+              "de": "t in min",
+              "fr": "t en min"
+            },
+            "yachse": "%"
+          }
+        },
+        {
+          "id": "b",
+          "t": {
+            "de": "Verlauf B",
+            "fr": "Courbe B"
+          },
+          "bild": {
+            "art": "sprungantwort",
+            "glied": {
+              "ks": 1,
+              "typ": "pt2",
+              "t1": 20,
+              "t2": 5
+            },
+            "hoehe": 100,
+            "t0": 10,
+            "dauer": 250,
+            "xachse": {
+              "de": "t in min",
+              "fr": "t en min"
+            },
+            "yachse": "%"
+          }
+        },
+        {
+          "id": "c",
+          "t": {
+            "de": "Verlauf C",
+            "fr": "Courbe C"
+          },
+          "bild": {
+            "art": "sprungantwort",
+            "glied": {
+              "ks": 1,
+              "typ": "pt2",
+              "t1": 60,
+              "t2": 15,
+              "tt": 10
+            },
+            "hoehe": 100,
+            "t0": 10,
+            "dauer": 250,
+            "xachse": {
+              "de": "t in min",
+              "fr": "t en min"
+            },
+            "yachse": "%"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Elektrischer Heizlüfter im Bad",
+            "fr": "Radiateur soufflant électrique dans la salle de bains"
+          },
+          "ziel": "a",
+          "warum": {
+            "de": "Die Luft des kleinen Raums erwärmt sich ohne nennenswerten Speicher: Der Verlauf steigt sofort an.",
+            "fr": "L’air de la petite pièce se réchauffe sans stockage notable : la courbe monte immédiatement."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Heizkörper mit Thermostatventil im Schlafzimmer",
+            "fr": "Radiateur avec robinet thermostatique dans la chambre"
+          },
+          "ziel": "b",
+          "warum": {
+            "de": "Erst erwärmt sich das Wasser im Heizkörper, dann die Raumluft: kurze Verzugszeit, Endwert nach gut einer Stunde.",
+            "fr": "L’eau du radiateur se réchauffe d’abord, puis l’air de la pièce : court temps de retard, valeur finale après un peu plus d’une heure."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Fußbodenheizung im 7 cm dicken Estrich",
+            "fr": "Plancher chauffant dans une chape de 7 cm"
+          },
+          "ziel": "c",
+          "warum": {
+            "de": "Der Estrich speichert viel Wärme: Die Raumtemperatur reagiert erst nach rund einer Viertelstunde merklich und braucht Stunden bis zum Endwert.",
+            "fr": "La chape stocke beaucoup de chaleur : la température ne réagit de façon perceptible qu’après environ un quart d’heure et met des heures à atteindre sa valeur finale."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Steigt direkt nach dem Sprung am steilsten an",
+            "fr": "Monte le plus fortement juste après l’échelon"
+          },
+          "ziel": "a",
+          "warum": {
+            "de": "Das kennzeichnet eine Strecke erster Ordnung (PT1) ohne Verzugszeit.",
+            "fr": "C’est la marque d’un système du premier ordre (PT1) sans temps de retard."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "S-förmiger Anstieg mit Verzugszeit von wenigen Minuten",
+            "fr": "Montée en S avec un temps de retard de quelques minutes"
+          },
+          "ziel": "b",
+          "warum": {
+            "de": "Zwei Speicher hintereinander (Heizkörperwasser und Raumluft) ergeben den S-förmigen Verlauf einer PT2-Strecke mit kleinem Tu.",
+            "fr": "Deux accumulateurs en série (eau du radiateur et air de la pièce) donnent la courbe en S d’un système PT2 avec un petit Tu."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Größte Verzugszeit Tu und längste Ausgleichszeit Tg",
+            "fr": "Plus grand temps de retard Tu et plus long temps de compensation Tg"
+          },
+          "ziel": "c",
+          "warum": {
+            "de": "Verlauf C bleibt nach dem Sprung am längsten flach (Tu ≈ 17 min) und steigt am langsamsten (Tg ≈ 95 min).",
+            "fr": "La courbe C reste plate le plus longtemps après l’échelon (Tu ≈ 17 min) et monte le plus lentement (Tg ≈ 95 min)."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Endwert schon rund 30 Minuten nach dem Sprung erreicht",
+            "fr": "Valeur finale atteinte environ 30 minutes après l’échelon"
+          },
+          "ziel": "a",
+          "warum": {
+            "de": "Ein PT1-Glied ist nach etwa fünf Zeitkonstanten am Endwert; hier 5 · 6 min = 30 min.",
+            "fr": "Un élément PT1 atteint sa valeur finale après environ cinq constantes de temps ; ici 5 · 6 min = 30 min."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Ein Zweipunktregler lässt hier die Temperatur am weitesten über die Schaltpunkte laufen",
+            "fr": "Un régulateur tout ou rien laisse ici la température dépasser le plus les points de commutation"
+          },
+          "ziel": "c",
+          "warum": {
+            "de": "Je träger die Strecke, desto länger heizt sie nach dem Ausschalten nach und desto später wirkt das Einschalten.",
+            "fr": "Plus le système est lent, plus il continue à chauffer après l’arrêt et plus la mise en marche agit tard."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Lässt sich am leichtesten regeln (kleinstes Tu/Tg)",
+            "fr": "Le plus facile à réguler (plus petit Tu/Tg)"
+          },
+          "ziel": "a",
+          "warum": {
+            "de": "Ohne Verzugszeit ist Tu/Tg praktisch null; jede Stellgrößenänderung wirkt sofort.",
+            "fr": "Sans temps de retard, Tu/Tg est pratiquement nul ; chaque variation de la grandeur réglante agit immédiatement."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Strecke ohne Ausgleich",
+            "fr": "Système sans compensation"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Alle drei Verläufe laufen auf einen festen Endwert zu: Es sind Strecken mit Ausgleich. Ohne Ausgleich wäre z. B. ein Füllstand bei offenem Zulauf.",
+            "fr": "Les trois courbes tendent vers une valeur finale fixe : ce sont des systèmes avec compensation. Sans compensation, ce serait par exemple un niveau avec arrivée ouverte."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "art": "mc",
+      "feld": "regelung",
+      "titel": {
+        "de": "Der Zweipunktregler an der Fußbodenheizung",
+        "fr": "Le régulateur tout ou rien du plancher chauffant"
+      },
+      "auftrag": {
+        "de": "Der Verlauf zeigt acht Stunden Wohnzimmer: Raumtemperatur x, Sollwert w, Schaltpunkte und den Ausgang des Thermostats y (rechte Achse). Beantworte die Fragen mit Hilfe des Verlaufs.",
+        "fr": "La courbe montre huit heures dans le séjour : température ambiante x, consigne w, points de commutation et sortie du thermostat y (axe de droite). Réponds aux questions à l’aide de la courbe."
+      },
+      "bild": {
+        "art": "regelkreis",
+        "regler": {
+          "typ": "ZWEIPUNKT",
+          "hyst": 1
+        },
+        "strecke": {
+          "typ": "pt2",
+          "ks": 0.1,
+          "t1": 60,
+          "t2": 15,
+          "tt": 10,
+          "basis": 15,
+          "x0": 19
+        },
+        "w": 21,
+        "dauer": 500,
+        "ymin": 18,
+        "ymax": 24,
+        "zeige": [
+          "w",
+          "x",
+          "y"
+        ],
+        "rechts": [
+          "y"
+        ],
+        "y2min": 0,
+        "y2max": 100,
+        "y2achse": {
+          "de": "rechte Achse",
+          "fr": "axe de droite"
+        },
+        "xachse": {
+          "de": "t in min",
+          "fr": "t en min"
+        },
+        "yachse": "°C",
+        "hilfslinien": [
+          {
+            "y": 20.5,
+            "name": {
+              "de": "Schaltpunkte",
+              "fr": "Points de commutation"
+            }
+          },
+          {
+            "y": 21.5
+          }
+        ]
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "f": {
+            "de": "Bei welcher Raumtemperatur schaltet der Thermostat den Stellantrieb ein?",
+            "fr": "À quelle température ambiante le thermostat met-il le servomoteur en marche ?"
+          },
+          "a": [
+            "20,5 °C",
+            "21,5 °C",
+            "21,0 °C",
+            "19,5 °C"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Eingeschaltet wird am unteren Schaltpunkt w − Δ/2 = 21 °C − 0,5 K = 20,5 °C; dort springt y auf 100 %.",
+            "fr": "La mise en marche a lieu au point de commutation inférieur w − Δ/2 = 21 °C − 0,5 K = 20,5 °C ; y y passe à 100 %."
+          }
+        },
+        {
+          "id": "f2",
+          "f": {
+            "de": "Zwischen welchen Werten schwankt die Raumtemperatur im eingeschwungenen Zustand ungefähr?",
+            "fr": "Entre quelles valeurs la température ambiante oscille-t-elle environ en régime établi ?"
+          },
+          "a": [
+            {
+              "de": "zwischen 19,5 °C und 22 °C",
+              "fr": "entre 19,5 °C et 22 °C"
+            },
+            {
+              "de": "zwischen 20,5 °C und 21,5 °C",
+              "fr": "entre 20,5 °C et 21,5 °C"
+            },
+            {
+              "de": "zwischen 20,9 °C und 21,1 °C",
+              "fr": "entre 20,9 °C et 21,1 °C"
+            },
+            {
+              "de": "zwischen 18 °C und 24 °C",
+              "fr": "entre 18 °C et 24 °C"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Der warme Estrich heizt nach dem Ausschalten weiter, und nach dem Einschalten dauert es, bis er wirkt. Die Temperatur läuft über beide Schaltpunkte hinaus; die Schwankung von rund 2,5 K ist viel größer als die Schaltdifferenz von 1 K.",
+            "fr": "La chape chaude continue à chauffer après l’arrêt, et après la mise en marche il faut du temps pour qu’elle agisse. La température dépasse les deux points de commutation ; l’oscillation d’environ 2,5 K est bien plus grande que le différentiel de 1 K."
+          }
+        },
+        {
+          "id": "f3",
+          "f": {
+            "de": "Wie lange dauert ein Schaltspiel (einmal Ein und einmal Aus) ungefähr?",
+            "fr": "Combien de temps dure environ un cycle (une marche et un arrêt) ?"
+          },
+          "a": [
+            {
+              "de": "rund 100 min",
+              "fr": "environ 100 min"
+            },
+            {
+              "de": "rund 60 min",
+              "fr": "environ 60 min"
+            },
+            {
+              "de": "rund 45 min",
+              "fr": "environ 45 min"
+            },
+            {
+              "de": "rund 200 min",
+              "fr": "environ 200 min"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Von einem Einschalten zum nächsten (etwa bei 105 min und 210 min) vergehen rund 100 min. 60 min ist nur die Einschaltdauer, 45 min nur die Pause.",
+            "fr": "D’une mise en marche à la suivante (vers 105 min et 210 min) il s’écoule environ 100 min. 60 min n’est que la durée de marche, 45 min que la pause."
+          }
+        },
+        {
+          "id": "f4",
+          "f": {
+            "de": "Wie lange ist der Stellantrieb je Schaltspiel ungefähr eingeschaltet?",
+            "fr": "Pendant combien de temps le servomoteur est-il environ en marche par cycle ?"
+          },
+          "a": [
+            {
+              "de": "rund 60 min",
+              "fr": "environ 60 min"
+            },
+            {
+              "de": "rund 45 min",
+              "fr": "environ 45 min"
+            },
+            {
+              "de": "rund 100 min",
+              "fr": "environ 100 min"
+            },
+            {
+              "de": "rund 10 min",
+              "fr": "environ 10 min"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "y steht etwa von 105 min bis 165 min auf 100 %, also rund 60 min; danach folgen rund 45 min Pause.",
+            "fr": "y est à 100 % d’environ 105 min à 165 min, donc environ 60 min ; suivent environ 45 min de pause."
+          }
+        },
+        {
+          "id": "f5",
+          "f": {
+            "de": "Die Bewohner verlangen weniger Schwankung. Was bewirkt hier eine Schaltdifferenz von 0,5 K statt 1 K?",
+            "fr": "Les habitants demandent moins d’oscillation. Que produit ici un différentiel de 0,5 K au lieu de 1 K ?"
+          },
+          "a": [
+            {
+              "de": "Der Thermostat schaltet häufiger, die Schwankung wird aber nur wenig kleiner, weil sie vor allem von der Trägheit des Estrichs kommt.",
+              "fr": "Le thermostat commute plus souvent, mais l’oscillation ne diminue que peu, car elle vient surtout de l’inertie de la chape."
+            },
+            {
+              "de": "Die Schwankung halbiert sich genau.",
+              "fr": "L’oscillation est exactement divisée par deux."
+            },
+            {
+              "de": "Die Temperatur bleibt danach konstant bei 21 °C.",
+              "fr": "La température reste ensuite constante à 21 °C."
+            },
+            {
+              "de": "Der Thermostat schaltet seltener.",
+              "fr": "Le thermostat commute moins souvent."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Nachgerechnet sinkt die Schwankung nur von rund 2,6 K auf rund 2,1 K, während die Zahl der Schaltspiele steigt. Die Nachwirkung des Estrichs bleibt gleich.",
+            "fr": "Par le calcul, l’oscillation ne baisse que d’environ 2,6 K à environ 2,1 K, tandis que le nombre de cycles augmente. L’effet retardé de la chape reste le même."
+          }
+        },
+        {
+          "id": "f6",
+          "f": {
+            "de": "Welche Lösung passt besser zur trägen Fußbodenheizung?",
+            "fr": "Quelle solution convient mieux au plancher chauffant lent ?"
+          },
+          "a": [
+            {
+              "de": "Ein stetiger PI-Regler oder ein Heizungsaktor mit Pulsweitenmodulation in kurzen Zyklen",
+              "fr": "Un régulateur PI continu ou un actionneur de chauffage à modulation de largeur d’impulsion en cycles courts"
+            },
+            {
+              "de": "Eine größere Schaltdifferenz",
+              "fr": "Un plus grand différentiel"
+            },
+            {
+              "de": "Ein höherer Sollwert",
+              "fr": "Une consigne plus élevée"
+            },
+            {
+              "de": "Ein Regler ohne Raumfühler",
+              "fr": "Un régulateur sans sonde d’ambiance"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Gibt der Regler die Wärme fein dosiert statt im Stundentakt, folgt die träge Strecke ruhig dem Sollwert. Eine größere Schaltdifferenz vergrößert die Schwankung noch.",
+            "fr": "Si le régulateur dose finement la chaleur au lieu de cycles d’une heure, le système lent suit calmement la consigne. Un plus grand différentiel augmente encore l’oscillation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "art": "mc",
+      "feld": "regelung",
+      "titel": {
+        "de": "Die Kennlinie des Raumthermostats",
+        "fr": "La caractéristique du thermostat d’ambiance"
+      },
+      "auftrag": {
+        "de": "Die Kennlinie zeigt den Ausgang y des Raumthermostats über der Raumtemperatur. Die Pfeile geben die Richtung an, in der die Kennlinie durchlaufen wird. Beantworte die Fragen.",
+        "fr": "La caractéristique montre la sortie y du thermostat d’ambiance en fonction de la température ambiante. Les flèches indiquent le sens de parcours. Réponds aux questions."
+      },
+      "bild": {
+        "art": "kennlinie",
+        "punkte": [
+          [
+            19.5,
+            100
+          ],
+          [
+            20.5,
+            100
+          ],
+          [
+            21.5,
+            100
+          ],
+          [
+            21.5,
+            0
+          ],
+          [
+            20.5,
+            0
+          ],
+          [
+            20.5,
+            100
+          ]
+        ],
+        "pfeile": true,
+        "xmin": 19.5,
+        "xmax": 22.5,
+        "ymin": -14,
+        "ymax": 114,
+        "ymarken": [
+          0,
+          100
+        ],
+        "xachse": {
+          "de": "Raumtemperatur ϑ in °C",
+          "fr": "Température ambiante ϑ en °C"
+        },
+        "yachse": {
+          "de": "y in %",
+          "fr": "y en %"
+        },
+        "name1": {
+          "de": "Ausgang des Raumthermostats",
+          "fr": "Sortie du thermostat d’ambiance"
+        }
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "f": {
+            "de": "Bei welcher Temperatur schaltet der Ausgang ein?",
+            "fr": "À quelle température la sortie passe-t-elle en marche ?"
+          },
+          "a": [
+            "20,5 °C",
+            "21,5 °C",
+            "21,0 °C",
+            "19,5 °C"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Bei fallender Temperatur springt y am linken senkrechten Ast bei 20,5 °C von 0 auf 100 %.",
+            "fr": "Quand la température baisse, y passe de 0 à 100 % sur la branche verticale de gauche, à 20,5 °C."
+          }
+        },
+        {
+          "id": "f2",
+          "f": {
+            "de": "Bei welcher Temperatur schaltet der Ausgang aus?",
+            "fr": "À quelle température la sortie passe-t-elle à l’arrêt ?"
+          },
+          "a": [
+            "21,5 °C",
+            "20,5 °C",
+            "22,5 °C",
+            "21,0 °C"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Bei steigender Temperatur bleibt y auf 100 %, bis am rechten Ast bei 21,5 °C ausgeschaltet wird.",
+            "fr": "Quand la température monte, y reste à 100 % jusqu’à l’arrêt sur la branche de droite, à 21,5 °C."
+          }
+        },
+        {
+          "id": "f3",
+          "f": {
+            "de": "Wie groß ist die Schaltdifferenz (Hysterese)?",
+            "fr": "Quelle est la valeur du différentiel de commutation (hystérésis) ?"
+          },
+          "a": [
+            "1 K",
+            "0,5 K",
+            "2 K",
+            "21 K"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Schaltdifferenz = Ausschaltpunkt − Einschaltpunkt = 21,5 °C − 20,5 °C = 1 K; der Sollwert 21 °C liegt in der Mitte.",
+            "fr": "Différentiel = point d’arrêt − point de marche = 21,5 °C − 20,5 °C = 1 K ; la consigne 21 °C se trouve au milieu."
+          }
+        },
+        {
+          "id": "f4",
+          "daten": {
+            "de": "Die Raumtemperatur beträgt gerade 21,0 °C.",
+            "fr": "La température ambiante est actuellement de 21,0 °C."
+          },
+          "f": {
+            "de": "Welchen Zustand hat der Ausgang?",
+            "fr": "Dans quel état se trouve la sortie ?"
+          },
+          "a": [
+            {
+              "de": "Das hängt davon ab, ob die Temperatur gerade steigt (Ein) oder fällt (Aus).",
+              "fr": "Cela dépend si la température monte (marche) ou baisse (arrêt)."
+            },
+            {
+              "de": "Immer Ein",
+              "fr": "Toujours en marche"
+            },
+            {
+              "de": "Immer Aus",
+              "fr": "Toujours à l’arrêt"
+            },
+            {
+              "de": "Genau 50 %",
+              "fr": "Exactement 50 %"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Innerhalb der Schaltdifferenz behält ein Zweipunktregler seinen letzten Zustand: Kommt die Temperatur von unten, heizt er noch; kommt sie von oben, bleibt er aus.",
+            "fr": "À l’intérieur du différentiel, un régulateur tout ou rien garde son dernier état : si la température vient d’en bas, il chauffe encore ; si elle vient d’en haut, il reste à l’arrêt."
+          }
+        },
+        {
+          "id": "f5",
+          "f": {
+            "de": "Warum hat ein Zweipunktregler überhaupt eine Schaltdifferenz?",
+            "fr": "Pourquoi un régulateur tout ou rien a-t-il un différentiel ?"
+          },
+          "a": [
+            {
+              "de": "Damit das Stellglied nicht bei kleinsten Schwankungen dauernd ein- und ausschaltet (Takten).",
+              "fr": "Pour que l’organe de réglage ne commute pas en permanence à la moindre variation (battement)."
+            },
+            {
+              "de": "Damit die Raumtemperatur genauer wird.",
+              "fr": "Pour que la température ambiante soit plus précise."
+            },
+            {
+              "de": "Damit eine bleibende Regelabweichung entsteht.",
+              "fr": "Pour créer un écart permanent."
+            },
+            {
+              "de": "Weil der Fühler sonst nicht misst.",
+              "fr": "Parce que sinon la sonde ne mesure pas."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Ohne Schaltdifferenz würden Relais, Ventil oder Brenner bei jeder kleinen Messwertänderung schalten. Die Hysterese schützt das Stellglied, macht die Regelung aber gröber.",
+            "fr": "Sans différentiel, le relais, la vanne ou le brûleur commuteraient à chaque petite variation de la mesure. L’hystérésis protège l’organe de réglage, mais rend la régulation plus grossière."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "art": "mc",
+      "feld": "regelung",
+      "titel": {
+        "de": "Das Thermostatventil als P-Regler",
+        "fr": "Le robinet thermostatique comme régulateur P"
+      },
+      "auftrag": {
+        "de": "Das Thermostatventil im Schlafzimmer ist ein Proportionalregler ohne Hilfsenergie. Lies seine Kennlinie und beantworte die Fragen.",
+        "fr": "Le robinet thermostatique de la chambre est un régulateur proportionnel sans énergie auxiliaire. Lis sa caractéristique et réponds aux questions."
+      },
+      "bild": {
+        "art": "kennlinie",
+        "punkte": [
+          [
+            18,
+            100
+          ],
+          [
+            19,
+            100
+          ],
+          [
+            21,
+            0
+          ],
+          [
+            22,
+            0
+          ]
+        ],
+        "xmin": 18,
+        "xmax": 22,
+        "ymin": 0,
+        "ymax": 100,
+        "xmarken": [
+          18,
+          18.5,
+          19,
+          19.5,
+          20,
+          20.5,
+          21,
+          21.5,
+          22
+        ],
+        "xschritt": 0.5,
+        "xachse": {
+          "de": "Raumtemperatur ϑ in °C",
+          "fr": "Température ambiante ϑ en °C"
+        },
+        "yachse": {
+          "de": "Ventilhub in %",
+          "fr": "Course de vanne en %"
+        },
+        "name1": {
+          "de": "Thermostatventil, Sollwert 21 °C",
+          "fr": "Robinet thermostatique, consigne 21 °C"
+        }
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "f": {
+            "de": "In welchem Temperaturbereich verstellt das Ventil seinen Hub (Proportionalbereich Xp)?",
+            "fr": "Dans quelle plage de température la vanne modifie-t-elle sa course (bande proportionnelle Xp) ?"
+          },
+          "a": [
+            {
+              "de": "2 K (von 19 °C bis 21 °C)",
+              "fr": "2 K (de 19 °C à 21 °C)"
+            },
+            {
+              "de": "1 K (von 20 °C bis 21 °C)",
+              "fr": "1 K (de 20 °C à 21 °C)"
+            },
+            {
+              "de": "4 K (von 18 °C bis 22 °C)",
+              "fr": "4 K (de 18 °C à 22 °C)"
+            },
+            "21 K"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Zwischen 19 °C (voll offen) und 21 °C (zu) ändert sich der Hub; Xp = 21 °C − 19 °C = 2 K.",
+            "fr": "La course varie entre 19 °C (grande ouverte) et 21 °C (fermée) ; Xp = 21 °C − 19 °C = 2 K."
+          }
+        },
+        {
+          "id": "f2",
+          "f": {
+            "de": "Wie groß ist die Verstärkung Kp des Thermostatventils?",
+            "fr": "Quel est le gain Kp du robinet thermostatique ?"
+          },
+          "a": [
+            "50 %/K",
+            "2 %/K",
+            "100 %/K",
+            "200 %/K"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Kp = 100 % / Xp = 100 % / 2 K = 50 %/K. 2 %/K erhält, wer Xp und Kp verwechselt.",
+            "fr": "Kp = 100 % / Xp = 100 % / 2 K = 50 %/K. On obtient 2 %/K en confondant Xp et Kp."
+          }
+        },
+        {
+          "id": "f3",
+          "f": {
+            "de": "Bei welcher Raumtemperatur ist das Ventil zu 25 % geöffnet?",
+            "fr": "À quelle température ambiante la vanne est-elle ouverte à 25 % ?"
+          },
+          "a": [
+            "20,5 °C",
+            "19,5 °C",
+            "20,0 °C",
+            "21,5 °C"
+          ],
+          "r": 0,
+          "e": {
+            "de": "25 % Hub brauchen e = 25 % / 50 %/K = 0,5 K Abweichung, also x = 21 °C − 0,5 K = 20,5 °C. 19,5 °C wäre 75 % Hub.",
+            "fr": "Une course de 25 % demande un écart e = 25 % / 50 %/K = 0,5 K, donc x = 21 °C − 0,5 K = 20,5 °C. 19,5 °C correspondrait à 75 % de course."
+          }
+        },
+        {
+          "id": "f4",
+          "daten": {
+            "de": "An einem kalten Tag braucht das Schlafzimmer dauerhaft 50 % Ventilhub, um seine Wärmeverluste zu decken.",
+            "fr": "Par une journée froide, la chambre a besoin en permanence de 50 % de course pour couvrir ses pertes."
+          },
+          "f": {
+            "de": "Welche Raumtemperatur stellt sich ein?",
+            "fr": "Quelle température ambiante s’établit ?"
+          },
+          "a": [
+            "20,0 °C",
+            "21,0 °C",
+            "19,0 °C",
+            "20,5 °C"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Bei 50 % Hub liest man 20 °C ab: e = 50 % / 50 %/K = 1 K. Der P-Regler braucht diese Abweichung, um den Hub zu erzeugen. Das ist die bleibende Regelabweichung, über die sich die Bewohner wundern.",
+            "fr": "Pour 50 % de course, on lit 20 °C : e = 50 % / 50 %/K = 1 K. Le régulateur P a besoin de cet écart pour produire la course. C’est l’écart permanent qui étonne les habitants."
+          }
+        },
+        {
+          "id": "f5",
+          "daten": {
+            "de": "In einer sehr kalten Nacht sind 80 % Hub nötig.",
+            "fr": "Par une nuit très froide, il faut 80 % de course."
+          },
+          "f": {
+            "de": "Wie groß ist die bleibende Regelabweichung jetzt?",
+            "fr": "Quel est maintenant l’écart permanent ?"
+          },
+          "a": [
+            "1,6 K",
+            "0,8 K",
+            "1,0 K",
+            "0 K"
+          ],
+          "r": 0,
+          "e": {
+            "de": "e = 80 % / 50 %/K = 1,6 K, der Raum bleibt bei 19,4 °C. Beim P-Regler wächst die bleibende Abweichung mit der Last.",
+            "fr": "e = 80 % / 50 %/K = 1,6 K, la pièce reste à 19,4 °C. Avec un régulateur P, l’écart permanent augmente avec la charge."
+          }
+        },
+        {
+          "id": "f6",
+          "f": {
+            "de": "Wie verschwindet die bleibende Regelabweichung ganz?",
+            "fr": "Comment l’écart permanent disparaît-il complètement ?"
+          },
+          "a": [
+            {
+              "de": "Mit einem Regler mit I-Anteil, z. B. einem elektronischen PI-Einzelraumregler mit stetigem Stellantrieb",
+              "fr": "Avec un régulateur à action I, p. ex. un régulateur électronique PI par pièce avec servomoteur continu"
+            },
+            {
+              "de": "Mit einem größeren Proportionalbereich Xp",
+              "fr": "Avec une plus grande bande proportionnelle Xp"
+            },
+            {
+              "de": "Mit einem niedrigeren Sollwert",
+              "fr": "Avec une consigne plus basse"
+            },
+            {
+              "de": "Mit einem Fühler direkt am Heizkörper",
+              "fr": "Avec une sonde directement sur le radiateur"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Der I-Anteil summiert die Abweichung auf und verstellt das Ventil, bis e = 0 ist. Ein größeres Xp (kleineres Kp) vergrößert die Abweichung sogar.",
+            "fr": "L’action I intègre l’écart et déplace la vanne jusqu’à ce que e = 0. Une plus grande Xp (plus petit Kp) augmente même l’écart."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Drei Regler am selben Heizkörper",
+        "fr": "Trois régulateurs sur le même radiateur"
+      },
+      "auftrag": {
+        "de": "Das Schlafzimmer wird nach der Nachtabsenkung von 15 °C auf 21 °C aufgeheizt, jedes Mal mit einem anderen Regler. Ordne Reglernamen und Aussagen dem passenden Verlauf der Raumtemperatur zu.",
+        "fr": "La chambre est réchauffée de 15 °C à 21 °C après le réduit de nuit, chaque fois avec un autre régulateur. Associe les noms des régulateurs et les affirmations à la bonne courbe de température."
+      },
+      "hinweis": {
+        "de": "P-Regler: schnell, aber mit bleibender Abweichung. PI-Regler: genau, der I-Anteil beseitigt die Abweichung. Zweipunktregler: einfach, die Regelgröße pendelt um den Sollwert.",
+        "fr": "Régulateur P : rapide, mais avec écart permanent. Régulateur PI : précis, l’action I supprime l’écart. Régulateur tout ou rien : simple, la grandeur réglée oscille autour de la consigne."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "z",
+          "t": {
+            "de": "Verlauf A",
+            "fr": "Courbe A"
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "typ": "ZWEIPUNKT",
+              "hyst": 1
+            },
+            "strecke": {
+              "typ": "pt2",
+              "ks": 0.1,
+              "t1": 20,
+              "t2": 5,
+              "basis": 15,
+              "x0": 15
+            },
+            "w": 21,
+            "dauer": 180,
+            "ymin": 14,
+            "ymax": 22,
+            "xachse": {
+              "de": "t in min",
+              "fr": "t en min"
+            },
+            "yachse": "°C"
+          }
+        },
+        {
+          "id": "pi",
+          "t": {
+            "de": "Verlauf B",
+            "fr": "Courbe B"
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "typ": "PI",
+              "kp": 50,
+              "tn": 20
+            },
+            "strecke": {
+              "typ": "pt2",
+              "ks": 0.1,
+              "t1": 20,
+              "t2": 5,
+              "basis": 15,
+              "x0": 15
+            },
+            "w": 21,
+            "dauer": 180,
+            "ymin": 14,
+            "ymax": 22,
+            "xachse": {
+              "de": "t in min",
+              "fr": "t en min"
+            },
+            "yachse": "°C"
+          }
+        },
+        {
+          "id": "p",
+          "t": {
+            "de": "Verlauf C",
+            "fr": "Courbe C"
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "typ": "P",
+              "kp": 50
+            },
+            "strecke": {
+              "typ": "pt2",
+              "ks": 0.1,
+              "t1": 20,
+              "t2": 5,
+              "basis": 15,
+              "x0": 15
+            },
+            "w": 21,
+            "dauer": 180,
+            "ymin": 14,
+            "ymax": 22,
+            "xachse": {
+              "de": "t in min",
+              "fr": "t en min"
+            },
+            "yachse": "°C"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Raumthermostat mit Schaltdifferenz 1 K",
+            "fr": "Thermostat d’ambiance avec différentiel 1 K"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Ein Zweipunktregler lässt die Temperatur zwischen den Schaltpunkten pendeln, wie in Verlauf A.",
+            "fr": "Un régulateur tout ou rien fait osciller la température entre les points de commutation, comme dans la courbe A."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Thermostatventil (P-Regler, Xp = 2 K)",
+            "fr": "Robinet thermostatique (régulateur P, Xp = 2 K)"
+          },
+          "ziel": "p",
+          "warum": {
+            "de": "Der P-Regler bleibt unter dem Sollwert stehen, weil er für den nötigen Hub eine Abweichung braucht.",
+            "fr": "Le régulateur P reste sous la consigne, car il a besoin d’un écart pour produire la course nécessaire."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Elektronischer PI-Regler mit stetigem Stellantrieb",
+            "fr": "Régulateur électronique PI avec servomoteur continu"
+          },
+          "ziel": "pi",
+          "warum": {
+            "de": "Verlauf B läuft ohne Pendeln genau auf 21 °C.",
+            "fr": "La courbe B atteint exactement 21 °C sans oscillation."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Bleibende Regelabweichung von etwa 1 K",
+            "fr": "Écart permanent d’environ 1 K"
+          },
+          "ziel": "p",
+          "warum": {
+            "de": "Verlauf C endet bei 20 °C: e = 21 °C − 20 °C = 1 K.",
+            "fr": "La courbe C se termine à 20 °C : e = 21 °C − 20 °C = 1 K."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Die Raumtemperatur pendelt dauernd um den Sollwert",
+            "fr": "La température oscille en permanence autour de la consigne"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Der Zweipunktregler kommt nie zur Ruhe; er schaltet zwischen den Schaltpunkten hin und her.",
+            "fr": "Le régulateur tout ou rien ne se stabilise jamais ; il commute entre les points de commutation."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Erreicht 21 °C genau und bleibt dort",
+            "fr": "Atteint exactement 21 °C et y reste"
+          },
+          "ziel": "pi",
+          "warum": {
+            "de": "Der I-Anteil verstellt das Ventil, bis keine Abweichung mehr bleibt.",
+            "fr": "L’action I déplace la vanne jusqu’à ce qu’il ne reste plus d’écart."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Die Stellgröße kennt nur 0 % und 100 %",
+            "fr": "La grandeur réglante ne connaît que 0 % et 100 %"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Das ist das Kennzeichen des Zweipunktreglers (Ein/Aus).",
+            "fr": "C’est la marque du régulateur tout ou rien (marche/arrêt)."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Der Regler verstellt das Ventil so lange, bis e = 0 ist",
+            "fr": "Le régulateur déplace la vanne jusqu’à ce que e = 0"
+          },
+          "ziel": "pi",
+          "warum": {
+            "de": "So arbeitet der I-Anteil: Er summiert die Regeldifferenz über die Zeit auf.",
+            "fr": "C’est ainsi que travaille l’action I : elle intègre l’écart de réglage dans le temps."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Bei größerer Kälte wird die Abweichung größer",
+            "fr": "Par grand froid, l’écart augmente"
+          },
+          "ziel": "p",
+          "warum": {
+            "de": "Mehr Wärmebedarf heißt mehr Hub, und mehr Hub braucht beim P-Regler eine größere Abweichung.",
+            "fr": "Plus de besoin de chaleur signifie plus de course, et plus de course demande un plus grand écart avec un régulateur P."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Schwingt weit über 23 °C hinaus",
+            "fr": "Dépasse largement 23 °C"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Keiner der drei Verläufe steigt über 22 °C.",
+            "fr": "Aucune des trois courbes ne dépasse 22 °C."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "art": "mc",
+      "feld": "regelung",
+      "titel": {
+        "de": "Nachgerechnet",
+        "fr": "Calculs de contrôle"
+      },
+      "auftrag": {
+        "de": "Rechne mit den angegebenen Daten. Achte auf Einheiten und auf den Nullpunkt der Normsignale.",
+        "fr": "Calcule avec les données indiquées. Fais attention aux unités et au point zéro des signaux normalisés."
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "daten": {
+            "de": "Raumfühler 19,5 °C, Sollwert 21 °C",
+            "fr": "Sonde d’ambiance 19,5 °C, consigne 21 °C"
+          },
+          "f": {
+            "de": "Wie groß ist die Regeldifferenz e?",
+            "fr": "Quel est l’écart de réglage e ?"
+          },
+          "a": [
+            "+1,5 K",
+            "−1,5 K",
+            "40,5 K",
+            "19,5 K"
+          ],
+          "r": 0,
+          "e": {
+            "de": "e = w − x = 21 °C − 19,5 °C = +1,5 K. Positiv heißt: Der Raum ist zu kalt, der Regler fordert mehr Wärme.",
+            "fr": "e = w − x = 21 °C − 19,5 °C = +1,5 K. Positif signifie que la pièce est trop froide, le régulateur demande plus de chaleur."
+          }
+        },
+        {
+          "id": "f2",
+          "daten": {
+            "de": "Elektronischer P-Regler, Kp = 40 %/K, e = 1,5 K",
+            "fr": "Régulateur électronique P, Kp = 40 %/K, e = 1,5 K"
+          },
+          "f": {
+            "de": "Welche Stellgröße gibt er aus?",
+            "fr": "Quelle grandeur réglante délivre-t-il ?"
+          },
+          "a": [
+            "60 %",
+            "26,7 %",
+            "40 %",
+            "41,5 %"
+          ],
+          "r": 0,
+          "e": {
+            "de": "y = Kp · e = 40 %/K · 1,5 K = 60 %. 26,7 % erhält, wer durch e teilt statt zu multiplizieren.",
+            "fr": "y = Kp · e = 40 %/K · 1,5 K = 60 %. On obtient 26,7 % en divisant par e au lieu de multiplier."
+          }
+        },
+        {
+          "id": "f3",
+          "daten": {
+            "de": "Stellgröße 60 %, stetiger Stellantrieb 0–10 V",
+            "fr": "Grandeur réglante 60 %, servomoteur continu 0–10 V"
+          },
+          "f": {
+            "de": "Welche Spannung liegt am Stellantrieb?",
+            "fr": "Quelle tension est appliquée au servomoteur ?"
+          },
+          "a": [
+            "6 V",
+            "0,6 V",
+            "4 V",
+            "60 V"
+          ],
+          "r": 0,
+          "e": {
+            "de": "0,60 · 10 V = 6 V.",
+            "fr": "0,60 · 10 V = 6 V."
+          }
+        },
+        {
+          "id": "f4",
+          "daten": {
+            "de": "Stellgröße 60 %, Ausgang 4–20 mA",
+            "fr": "Grandeur réglante 60 %, sortie 4–20 mA"
+          },
+          "f": {
+            "de": "Welcher Strom fließt?",
+            "fr": "Quel courant circule ?"
+          },
+          "a": [
+            "13,6 mA",
+            "12 mA",
+            "9,6 mA",
+            "16 mA"
+          ],
+          "r": 0,
+          "e": {
+            "de": "I = 4 mA + 0,60 · 16 mA = 13,6 mA. 12 mA erhält, wer 0,6 · 20 mA rechnet; 9,6 mA, wer den Nullpunkt 4 mA weglässt.",
+            "fr": "I = 4 mA + 0,60 · 16 mA = 13,6 mA. On obtient 12 mA en calculant 0,6 · 20 mA, et 9,6 mA en oubliant le point zéro de 4 mA."
+          }
+        },
+        {
+          "id": "f5",
+          "daten": {
+            "de": "P-Regler mit Kp = 40 %/K",
+            "fr": "Régulateur P avec Kp = 40 %/K"
+          },
+          "f": {
+            "de": "Wie groß ist sein Proportionalbereich Xp?",
+            "fr": "Quelle est sa bande proportionnelle Xp ?"
+          },
+          "a": [
+            "2,5 K",
+            "0,4 K",
+            "40 K",
+            "4 K"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Xp = 100 % / Kp = 100 % / (40 %/K) = 2,5 K: Über 2,5 K Abweichung durchläuft die Stellgröße den ganzen Bereich.",
+            "fr": "Xp = 100 % / Kp = 100 % / (40 %/K) = 2,5 K : sur 2,5 K d’écart, la grandeur réglante parcourt toute sa plage."
+          }
+        },
+        {
+          "id": "f6",
+          "daten": {
+            "de": "P-Regler Kp = 40 %/K, Strecke (Raum mit Heizkörper) Ks = 0,1 K/%, der Sollwert wird um Δw = 5 K angehoben. Der Verlauf zeigt die Änderung der Raumtemperatur.",
+            "fr": "Régulateur P Kp = 40 %/K, système réglé (pièce avec radiateur) Ks = 0,1 K/%, la consigne est relevée de Δw = 5 K. La courbe montre la variation de la température ambiante."
+          },
+          "f": {
+            "de": "Wie groß ist die bleibende Regelabweichung?",
+            "fr": "Quel est l’écart permanent ?"
+          },
+          "a": [
+            "1 K",
+            "1,25 K",
+            "0 K",
+            "5 K"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Kp · Ks = 40 · 0,1 = 4; e = Δw / (1 + Kp · Ks) = 5 K / 5 = 1 K. Der Verlauf endet bei 4 K statt 5 K. 1,25 K erhält, wer die 1 im Nenner vergisst.",
+            "fr": "Kp · Ks = 40 · 0,1 = 4 ; e = Δw / (1 + Kp · Ks) = 5 K / 5 = 1 K. La courbe se termine à 4 K au lieu de 5 K. On obtient 1,25 K en oubliant le 1 au dénominateur."
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "typ": "P",
+              "kp": 40
+            },
+            "strecke": {
+              "typ": "pt2",
+              "ks": 0.1,
+              "t1": 20,
+              "t2": 5
+            },
+            "w": 5,
+            "dauer": 120,
+            "ymin": 0,
+            "ymax": 6,
+            "xachse": {
+              "de": "t in min",
+              "fr": "t en min"
+            },
+            "yachse": {
+              "de": "Δϑ in K",
+              "fr": "Δϑ en K"
+            }
+          }
+        },
+        {
+          "id": "f7",
+          "daten": {
+            "de": "Wie vorher, aber Kp = 80 %/K",
+            "fr": "Comme avant, mais Kp = 80 %/K"
+          },
+          "f": {
+            "de": "Wie groß ist die bleibende Regelabweichung jetzt?",
+            "fr": "Quel est maintenant l’écart permanent ?"
+          },
+          "a": [
+            "0,56 K",
+            "0,5 K",
+            "0,25 K",
+            "0 K"
+          ],
+          "r": 0,
+          "e": {
+            "de": "e = 5 K / (1 + 80 · 0,1) = 5 K / 9 = 0,56 K. Die doppelte Verstärkung halbiert die Abweichung nicht ganz; verschwinden lässt sie erst ein I-Anteil.",
+            "fr": "e = 5 K / (1 + 80 · 0,1) = 5 K / 9 = 0,56 K. Doubler le gain ne divise pas tout à fait l’écart par deux ; seule une action I le fait disparaître."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Was hilft wogegen?",
+        "fr": "Quelle mesure contre quel problème ?"
+      },
+      "auftrag": {
+        "de": "Die Bewohner haben zwei Probleme: Im Wohnzimmer schwankt die Temperatur (Zweipunktregler, Fußbodenheizung), im Schlafzimmer bleibt sie unter dem Sollwert (Thermostatventil). Ordne jede Maßnahme zu.",
+        "fr": "Les habitants ont deux problèmes : dans le séjour, la température oscille (régulateur tout ou rien, plancher chauffant) ; dans la chambre, elle reste sous la consigne (robinet thermostatique). Classe chaque mesure."
+      },
+      "hinweis": {
+        "de": "Die Schwankung des Zweipunktreglers hängt von Schaltdifferenz, Heizleistung und Trägheit ab. Die bleibende Abweichung des P-Reglers hängt von Verstärkung und Last ab und verschwindet nur mit einem I-Anteil.",
+        "fr": "L’oscillation du régulateur tout ou rien dépend du différentiel, de la puissance de chauffe et de l’inertie. L’écart permanent du régulateur P dépend du gain et de la charge ; seule une action I le supprime."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "schw",
+          "t": {
+            "de": "verringert die Schwankung im Wohnzimmer",
+            "fr": "réduit l’oscillation dans le séjour"
+          }
+        },
+        {
+          "id": "abw",
+          "t": {
+            "de": "verringert die bleibende Abweichung im Schlafzimmer",
+            "fr": "réduit l’écart permanent dans la chambre"
+          }
+        },
+        {
+          "id": "nein",
+          "t": {
+            "de": "hilft bei keinem der beiden Probleme",
+            "fr": "n’aide pour aucun des deux problèmes"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Heizungsaktor mit Pulsweitenmodulation in kurzen Zyklen",
+            "fr": "Actionneur de chauffage à modulation de largeur d’impulsion en cycles courts"
+          },
+          "ziel": "schw",
+          "warum": {
+            "de": "Kurze Ein-Aus-Zyklen dosieren die Wärme fein; der Estrich glättet sie zu einem nahezu stetigen Wärmestrom.",
+            "fr": "Des cycles courts dosent finement la chaleur ; la chape les lisse en un flux presque continu."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Vorlauftemperatur der Fußbodenheizung etwas absenken",
+            "fr": "Abaisser un peu la température de départ du plancher chauffant"
+          },
+          "ziel": "schw",
+          "warum": {
+            "de": "Mit weniger Heizleistung läuft die Temperatur nach dem Ausschalten weniger weit über den oberen Schaltpunkt.",
+            "fr": "Avec moins de puissance, la température dépasse moins le point de commutation supérieur après l’arrêt."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Schaltdifferenz von 1 K auf 0,5 K verkleinern",
+            "fr": "Réduire le différentiel de 1 K à 0,5 K"
+          },
+          "ziel": "schw",
+          "warum": {
+            "de": "Die Schwankung wird etwas kleiner, der Thermostat schaltet dafür häufiger.",
+            "fr": "L’oscillation diminue un peu, mais le thermostat commute plus souvent."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Regler mit I-Anteil (PI) einsetzen",
+            "fr": "Installer un régulateur à action I (PI)"
+          },
+          "ziel": "abw",
+          "warum": {
+            "de": "Der I-Anteil verstellt das Ventil, bis die Abweichung null ist.",
+            "fr": "L’action I déplace la vanne jusqu’à ce que l’écart soit nul."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Thermostatkopf mit kleinerem Xp (größerem Kp)",
+            "fr": "Tête thermostatique avec plus petite Xp (plus grand Kp)"
+          },
+          "ziel": "abw",
+          "warum": {
+            "de": "Bei größerer Verstärkung genügt eine kleinere Abweichung für denselben Hub.",
+            "fr": "Avec un gain plus grand, un écart plus petit suffit pour la même course."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Vorlauftemperatur der Heizkörper etwas anheben",
+            "fr": "Relever un peu la température de départ des radiateurs"
+          },
+          "ziel": "abw",
+          "warum": {
+            "de": "Mit wärmerem Wasser deckt schon ein kleinerer Hub die Verluste; der P-Regler braucht dann weniger Abweichung.",
+            "fr": "Avec une eau plus chaude, une plus petite course couvre déjà les pertes ; le régulateur P a alors besoin de moins d’écart."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Thermostatkopf mit größerem Xp",
+            "fr": "Tête thermostatique avec plus grande Xp"
+          },
+          "ziel": "nein",
+          "warum": {
+            "de": "Ein größerer Proportionalbereich heißt kleinere Verstärkung und vergrößert die bleibende Abweichung sogar.",
+            "fr": "Une plus grande bande proportionnelle signifie un gain plus faible et augmente même l’écart permanent."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Raumthermostat direkt über den Heizkörper setzen",
+            "fr": "Placer le thermostat juste au-dessus du radiateur"
+          },
+          "ziel": "nein",
+          "warum": {
+            "de": "Der Fühler misst dann die warme Luft des Heizkörpers statt der Raumtemperatur; der Raum wird zu kalt.",
+            "fr": "La sonde mesure alors l’air chaud du radiateur au lieu de la température ambiante ; la pièce devient trop froide."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Schaltdifferenz auf 3 K vergrößern",
+            "fr": "Augmenter le différentiel à 3 K"
+          },
+          "ziel": "nein",
+          "warum": {
+            "de": "Der Thermostat schaltet seltener, aber die Temperatur schwankt noch stärker.",
+            "fr": "Le thermostat commute moins souvent, mais la température oscille encore plus."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Tiefere Nachtabsenkung auf 15 °C",
+            "fr": "Réduit de nuit plus profond à 15 °C"
+          },
+          "ziel": "nein",
+          "warum": {
+            "de": "Die Absenkung ändert weder das Pendeln am Tag noch die Abweichung des P-Reglers.",
+            "fr": "Le réduit ne change ni l’oscillation de jour ni l’écart du régulateur P."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "art": "reihenfolge",
+      "feld": "regelung",
+      "titel": {
+        "de": "Fehlersuche: Das Bad wird nie warm",
+        "fr": "Dépannage : la salle de bains ne chauffe jamais"
+      },
+      "auftrag": {
+        "de": "Im Bad bleibt der Heizkörper kalt, obwohl der Einzelraumregler Wärme anfordert. Bringe die Prüfschritte in eine sinnvolle Reihenfolge, von einfach nach aufwendig.",
+        "fr": "Dans la salle de bains, le radiateur reste froid alors que le régulateur demande de la chaleur. Mets les étapes de contrôle dans un ordre logique, du simple au complexe."
+      },
+      "glieder": [
+        {
+          "id": "g1",
+          "t": {
+            "de": "Stromversorgung prüfen",
+            "fr": "Vérifier l’alimentation"
+          }
+        },
+        {
+          "id": "g2",
+          "t": {
+            "de": "Fühlerwert nachmessen",
+            "fr": "Contrôler la mesure de la sonde"
+          }
+        },
+        {
+          "id": "g3",
+          "t": {
+            "de": "Ventil von Hand öffnen",
+            "fr": "Ouvrir la vanne à la main"
+          }
+        },
+        {
+          "id": "g4",
+          "t": {
+            "de": "Reglerparameter prüfen",
+            "fr": "Vérifier les paramètres du régulateur"
+          }
+        },
+        {
+          "id": "g5",
+          "t": {
+            "de": "Bus und Netz prüfen",
+            "fr": "Vérifier le bus et le réseau"
+          }
+        }
+      ],
+      "warum": {
+        "de": "Von einfach nach komplex: zuerst Versorgung und Fühler, dann das Stellglied im Handbetrieb, danach die Parametrierung und zuletzt die Kommunikation. Meist ist ein Fühler, ein Ventil oder eine Sicherung schuld, selten die Software.",
+        "fr": "Du simple au complexe : d’abord l’alimentation et la sonde, puis l’organe de réglage en mode manuel, ensuite le paramétrage et enfin la communication. Le plus souvent, c’est une sonde, une vanne ou un fusible, rarement le logiciel."
+      }
+    },
+    {
+      "id": "s10",
+      "art": "mc",
+      "feld": "regelung",
+      "titel": {
+        "de": "Fenster auf, Fenster zu",
+        "fr": "Fenêtre ouverte, fenêtre fermée"
+      },
+      "auftrag": {
+        "de": "Im Schlafzimmer mit PI-Regler wird bei 30 min das Fenster für eine Viertelstunde geöffnet (Marken z). Der Verlauf zeigt Raumtemperatur x, Sollwert w und Ventilstellung y (rechte Achse).",
+        "fr": "Dans la chambre équipée d’un régulateur PI, la fenêtre est ouverte pendant un quart d’heure à 30 min (repères z). La courbe montre la température ambiante x, la consigne w et la position de vanne y (axe de droite)."
+      },
+      "bild": {
+        "art": "regelkreis",
+        "regler": {
+          "typ": "PI",
+          "kp": 50,
+          "tn": 20,
+          "y0": 60
+        },
+        "strecke": {
+          "typ": "pt2",
+          "ks": 0.1,
+          "t1": 20,
+          "t2": 5,
+          "basis": 15,
+          "x0": 21
+        },
+        "w0": 21,
+        "w": 21,
+        "stoer": {
+          "t": 30,
+          "bis": 45,
+          "wert": -40
+        },
+        "dauer": 120,
+        "ymin": 19,
+        "ymax": 22,
+        "zeige": [
+          "w",
+          "x",
+          "y"
+        ],
+        "rechts": [
+          "y"
+        ],
+        "y2min": 0,
+        "y2max": 100,
+        "y2achse": {
+          "de": "rechte Achse",
+          "fr": "axe de droite"
+        },
+        "xachse": {
+          "de": "t in min",
+          "fr": "t en min"
+        },
+        "yachse": "°C"
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "f": {
+            "de": "Welche Größe des Regelkreises ist die einströmende kalte Luft?",
+            "fr": "Quelle grandeur de la boucle correspond à l’air froid qui entre ?"
+          },
+          "a": [
+            {
+              "de": "Störgröße z",
+              "fr": "Grandeur perturbatrice z"
+            },
+            {
+              "de": "Stellgröße y",
+              "fr": "Grandeur réglante y"
+            },
+            {
+              "de": "Führungsgröße w",
+              "fr": "Grandeur de consigne w"
+            },
+            {
+              "de": "Regeldifferenz e",
+              "fr": "Écart de réglage e"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Die kalte Luft wirkt von außen auf die Regelgröße, ohne vom Regler beeinflusst zu werden.",
+            "fr": "L’air froid agit de l’extérieur sur la grandeur réglée sans être influencé par le régulateur."
+          }
+        },
+        {
+          "id": "f2",
+          "f": {
+            "de": "Wie reagiert der Regler, während das Fenster offen ist?",
+            "fr": "Comment réagit le régulateur pendant que la fenêtre est ouverte ?"
+          },
+          "a": [
+            {
+              "de": "Er öffnet das Ventil bis 100 % und heizt gegen das offene Fenster an.",
+              "fr": "Il ouvre la vanne jusqu’à 100 % et chauffe contre la fenêtre ouverte."
+            },
+            {
+              "de": "Er schließt das Ventil.",
+              "fr": "Il ferme la vanne."
+            },
+            {
+              "de": "Er lässt die Ventilstellung unverändert.",
+              "fr": "Il laisse la position de vanne inchangée."
+            },
+            {
+              "de": "Er senkt den Sollwert.",
+              "fr": "Il abaisse la consigne."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Die Temperatur fällt, e wird positiv, P- und I-Anteil öffnen das Ventil; bei etwa 40 min erreicht y die Begrenzung 100 %. Die Wärme geht durchs Fenster verloren.",
+            "fr": "La température baisse, e devient positif, les actions P et I ouvrent la vanne ; vers 40 min, y atteint la limite de 100 %. La chaleur est perdue par la fenêtre."
+          }
+        },
+        {
+          "id": "f3",
+          "f": {
+            "de": "Was geschieht nach dem Schließen des Fensters?",
+            "fr": "Que se passe-t-il après la fermeture de la fenêtre ?"
+          },
+          "a": [
+            {
+              "de": "Die Temperatur steigt kurz über 21 °C, weil das Ventil noch weit offen ist, und wird dann ausgeregelt.",
+              "fr": "La température dépasse brièvement 21 °C, car la vanne est encore très ouverte, puis l’écart est corrigé."
+            },
+            {
+              "de": "Die Temperatur bleibt dauerhaft unter 21 °C.",
+              "fr": "La température reste durablement sous 21 °C."
+            },
+            {
+              "de": "Die Temperatur steigt dauerhaft auf 22 °C.",
+              "fr": "La température monte durablement à 22 °C."
+            },
+            {
+              "de": "Das Ventil bleibt bis zum Ende auf 100 %.",
+              "fr": "La vanne reste à 100 % jusqu’à la fin."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Bei etwa 60 min erreicht x rund 21,3 °C; danach nimmt der I-Anteil wieder ab und das Ventil geht auf seine alten 60 % zurück. Ein PI-Regler hat keine bleibende Abweichung.",
+            "fr": "Vers 60 min, x atteint environ 21,3 °C ; ensuite l’action I diminue et la vanne revient à ses 60 % initiaux. Un régulateur PI n’a pas d’écart permanent."
+          }
+        },
+        {
+          "id": "f4",
+          "f": {
+            "de": "Welche Zusatzfunktion verhindert das Anheizen gegen das offene Fenster?",
+            "fr": "Quelle fonction supplémentaire évite de chauffer contre la fenêtre ouverte ?"
+          },
+          "a": [
+            {
+              "de": "Fenster-offen-Erkennung: Fensterkontakt oder schneller Temperatursturz schließt das Ventil",
+              "fr": "Détection de fenêtre ouverte : un contact de fenêtre ou une chute rapide de température ferme la vanne"
+            },
+            {
+              "de": "Eine kürzere Nachstellzeit",
+              "fr": "Un temps d’intégration plus court"
+            },
+            {
+              "de": "Ein höherer Sollwert",
+              "fr": "Une consigne plus élevée"
+            },
+            {
+              "de": "Ein Fühler im Fensterrahmen als Messglied",
+              "fr": "Une sonde dans le cadre de la fenêtre comme organe de mesure"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Die Fenster-offen-Erkennung schaltet den Regler vorübergehend ab; das spart Energie und vermeidet das Überschwingen nach dem Schließen.",
+            "fr": "La détection de fenêtre ouverte met le régulateur temporairement hors service ; cela économise de l’énergie et évite le dépassement après la fermeture."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -11,7 +11,13 @@
     "h1-einfamilienhaus",
     "h2-altbau-nachruestung",
     "h3-energiehaus",
-    "h4-mehrfamilienhaus"
+    "h4-mehrfamilienhaus",
+    "r1-raumtemperatur",
+    "r2-heizkreis-speicher",
+    "r3-lueftung",
+    "r4-co2-licht",
+    "r5-schwimmbad",
+    "r6-regler-einstellen"
   ],
   "theorie": [
     "aktoren",

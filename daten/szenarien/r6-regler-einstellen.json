@@ -1,0 +1,1601 @@
+{
+  "id": "r6-regler-einstellen",
+  "welt": "regelung",
+  "nr": 6,
+  "titel": {
+    "de": "Regler einstellen und Fehler finden",
+    "fr": "Régler un régulateur et trouver les défauts"
+  },
+  "kurz": {
+    "de": "Sprungversuch am Lufterhitzer, Tu, Tg und Ks ablesen, Startwerte nach Chien/Hrones/Reswick und typische Fehlerbilder: Schwingen, Rauschen, Windup, falscher Wirksinn.",
+    "fr": "Essai indiciel sur la batterie de chauffe, lecture de Tu, Tg et Ks, valeurs de départ selon Chien/Hrones/Reswick et défauts typiques : oscillation, bruit, emballement de l’intégrale, mauvais sens d’action."
+  },
+  "lage": {
+    "de": "Die Zulufttemperatur eines Lüftungsgeräts soll auf 20 °C geregelt werden; im Sommer wird der Sollwert auf 25 °C angehoben. Stellglied ist das Ventil des Warmwasser-Lufterhitzers, die Regelung läuft in einem frei programmierbaren DDC-Regler (Direct Digital Control). Nach dem Tausch des Reglers schwingt die Temperatur. Du vermisst die Strecke mit einem Sprungversuch, bestimmst Startwerte nach dem Skript, erkennst Fehlerbilder in den Aufzeichnungen und stellst den Regler fein ein.",
+    "fr": "La température de soufflage d’une centrale de traitement d’air doit être réglée à 20 °C ; en été, la consigne passe à 25 °C. L’organe de réglage est la vanne de la batterie de chauffe à eau chaude, la régulation tourne dans un régulateur DDC (Direct Digital Control) librement programmable. Après le remplacement du régulateur, la température oscille. Tu mesures le système par un essai indiciel, tu détermines des valeurs de départ d’après le cours, tu reconnais les défauts dans les enregistrements et tu affines le réglage."
+  },
+  "eckdaten": [
+    {
+      "k": {
+        "de": "Regelgröße",
+        "fr": "Grandeur réglée"
+      },
+      "v": {
+        "de": "Zulufttemperatur, Sollwert 20 °C bzw. 25 °C",
+        "fr": "Température de soufflage, consigne 20 °C ou 25 °C"
+      }
+    },
+    {
+      "k": {
+        "de": "Stellglied",
+        "fr": "Organe de réglage"
+      },
+      "v": {
+        "de": "Ventil Lufterhitzer, 0–100 %",
+        "fr": "Vanne de la batterie, 0–100 %"
+      }
+    },
+    {
+      "k": {
+        "de": "Regler",
+        "fr": "Régulateur"
+      },
+      "v": {
+        "de": "DDC-Regler, PI oder PID, Kp in %/K",
+        "fr": "Régulateur DDC, PI ou PID, Kp en %/K"
+      }
+    },
+    {
+      "k": {
+        "de": "Einstellregeln",
+        "fr": "Règles de réglage"
+      },
+      "v": {
+        "de": "Chien/Hrones/Reswick, Skript Tabelle 1",
+        "fr": "Chien/Hrones/Reswick, cours tableau 1"
+      }
+    },
+    {
+      "k": {
+        "de": "Abtastung",
+        "fr": "Échantillonnage"
+      },
+      "v": {
+        "de": "Messwert 1 s, leichtes Messrauschen",
+        "fr": "Mesure 1 s, léger bruit de mesure"
+      }
+    }
+  ],
+  "bild": {
+    "art": "regelkreis",
+    "regler": {
+      "typ": "PI",
+      "kp": 20,
+      "tn": 72,
+      "min": 0,
+      "max": 100,
+      "y0": 12.5
+    },
+    "strecke": {
+      "typ": "pt1",
+      "ks": 0.4,
+      "t1": 60,
+      "tt": 10,
+      "basis": 15,
+      "x0": 20
+    },
+    "w0": 20,
+    "w": 25,
+    "tw": 10,
+    "dauer": 600,
+    "ymin": 18,
+    "ymax": 30
+  },
+  "stationen": [
+    {
+      "id": "s1",
+      "art": "mc",
+      "feld": "regelung",
+      "titel": {
+        "de": "Sprungversuch auswerten",
+        "fr": "Exploiter l’essai indiciel"
+      },
+      "auftrag": {
+        "de": "Der Regler steht auf Hand. Bei 10 s wird das Ventil von 0 % auf 25 % geöffnet. Die Abbildung zeigt die Zulufttemperatur mit Wendetangente.",
+        "fr": "Le régulateur est en manuel. À 10 s, la vanne est ouverte de 0 % à 25 %. La figure montre la température de soufflage avec la tangente au point d’inflexion."
+      },
+      "bild": {
+        "art": "sprungantwort",
+        "glied": {
+          "typ": "pt1",
+          "ks": 0.4,
+          "t1": 60,
+          "tt": 10,
+          "basis": 15
+        },
+        "hoehe": 25,
+        "t0": 10,
+        "dauer": 240,
+        "zeige": [
+          "v"
+        ],
+        "tangente": true,
+        "xmarken": [
+          0,
+          20,
+          40,
+          60,
+          80,
+          100,
+          120,
+          140,
+          160,
+          180,
+          200,
+          220,
+          240
+        ],
+        "ymin": 12,
+        "ymax": 26,
+        "xachse": {
+          "de": "t in s",
+          "fr": "t en s"
+        },
+        "yachse": {
+          "de": "ϑ in °C",
+          "fr": "ϑ en °C"
+        }
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "f": {
+            "de": "Wie groß ist die Verzugszeit Tu?",
+            "fr": "Quel est le temps de retard Tu ?"
+          },
+          "a": [
+            "10 s",
+            "20 s",
+            "60 s",
+            "80 s"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Die Tangente schneidet die Anfangslinie bei 20 s; der Sprung kam bei 10 s: Tu = 20 s − 10 s = 10 s.",
+            "fr": "La tangente coupe la ligne initiale à 20 s ; l’échelon a eu lieu à 10 s : Tu = 20 s − 10 s = 10 s."
+          }
+        },
+        {
+          "id": "f2",
+          "f": {
+            "de": "Wie groß ist die Ausgleichszeit Tg?",
+            "fr": "Quel est le temps de compensation Tg ?"
+          },
+          "a": [
+            "60 s",
+            "80 s",
+            "70 s",
+            "10 s"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Die Tangente erreicht die Endwertlinie bei etwa 80 s: Tg = 80 s − 20 s = 60 s. 80 s erhält, wer vom Nullpunkt misst.",
+            "fr": "La tangente atteint la ligne finale vers 80 s : Tg = 80 s − 20 s = 60 s. On obtient 80 s en mesurant depuis l’origine."
+          }
+        },
+        {
+          "id": "f3",
+          "f": {
+            "de": "Wie groß ist die Streckenverstärkung Ks?",
+            "fr": "Quel est le gain statique Ks ?"
+          },
+          "a": [
+            "0,4 K/%",
+            "2,5 K/%",
+            "10 K/%",
+            "1 K/%"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Ks = Δx / Δy = (25 °C − 15 °C) / 25 % = 0,4 K/%. 2,5 K/% ist der Kehrwert.",
+            "fr": "Ks = Δx / Δy = (25 °C − 15 °C) / 25 % = 0,4 K/%. 2,5 K/% est l’inverse."
+          }
+        },
+        {
+          "id": "f4",
+          "f": {
+            "de": "Wie ist die Strecke zu beurteilen?",
+            "fr": "Comment juger le système ?"
+          },
+          "a": [
+            {
+              "de": "Tu/Tg ≈ 0,17: mittel, gut mit PI regelbar",
+              "fr": "Tu/Tg ≈ 0,17 : moyen, facile à réguler avec un PI"
+            },
+            {
+              "de": "Tu/Tg = 6: nicht regelbar",
+              "fr": "Tu/Tg = 6 : impossible à réguler"
+            },
+            {
+              "de": "Tu/Tg = 0,4: sehr schwierig",
+              "fr": "Tu/Tg = 0,4 : très difficile"
+            },
+            {
+              "de": "Strecke ohne Ausgleich",
+              "fr": "Système sans compensation"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "10 s / 60 s ≈ 0,17 liegt zwischen 0,1 und 0,3. Die Strecke erreicht einen Endwert, hat also Ausgleich.",
+            "fr": "10 s / 60 s ≈ 0,17 se situe entre 0,1 et 0,3. Le système atteint une valeur finale, il est donc avec compensation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "art": "mc",
+      "feld": "regelung",
+      "titel": {
+        "de": "Startwerte nach Tabelle 1",
+        "fr": "Valeurs de départ selon le tableau 1"
+      },
+      "auftrag": {
+        "de": "Bestimme mit Tu = 10 s, Tg = 60 s und Ks = 0,4 K/% die Startwerte nach Chien/Hrones/Reswick (Skript, Tabelle 1, aperiodischer Verlauf).",
+        "fr": "Détermine avec Tu = 10 s, Tg = 60 s et Ks = 0,4 K/% les valeurs de départ selon Chien/Hrones/Reswick (cours, tableau 1, réponse apériodique)."
+      },
+      "hinweis": {
+        "de": "Alle Formeln enthalten Tg / (Tu · Ks) = 60 s / (10 s · 0,4 K/%) = 15 %/K. Optimierung auf Führung: Der Sollwert ändert sich (25 °C im Sommer). Optimierung auf Störung: Der Sollwert bleibt, Störungen sollen schnell weg.",
+        "fr": "Toutes les formules contiennent Tg / (Tu · Ks) = 60 s / (10 s · 0,4 K/%) = 15 %/K. Optimisation en poursuite : la consigne change (25 °C en été). Optimisation en régulation : la consigne reste, les perturbations doivent disparaître vite."
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "daten": {
+            "de": "PI, Optimierung auf Störung: Kp = 0,6 · Tg / (Tu · Ks), Tn = 4 · Tu",
+            "fr": "PI, optimisation en régulation : Kp = 0,6 · Tg / (Tu · Ks), Tn = 4 · Tu"
+          },
+          "f": {
+            "de": "Welche Werte ergeben sich?",
+            "fr": "Quelles valeurs obtient-on ?"
+          },
+          "a": [
+            {
+              "de": "Kp = 9 %/K, Tn = 40 s",
+              "fr": "Kp = 9 %/K, Tn = 40 s"
+            },
+            {
+              "de": "Kp = 9 %/K, Tn = 72 s",
+              "fr": "Kp = 9 %/K, Tn = 72 s"
+            },
+            {
+              "de": "Kp = 0,1 %/K, Tn = 40 s",
+              "fr": "Kp = 0,1 %/K, Tn = 40 s"
+            },
+            {
+              "de": "Kp = 36 %/K, Tn = 10 s",
+              "fr": "Kp = 36 %/K, Tn = 10 s"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "0,6 · 15 %/K = 9 %/K; Tn = 4 · 10 s = 40 s.",
+            "fr": "0,6 · 15 %/K = 9 %/K ; Tn = 4 · 10 s = 40 s."
+          }
+        },
+        {
+          "id": "f2",
+          "daten": {
+            "de": "PI, Optimierung auf Führung: Kp = 0,35 · Tg / (Tu · Ks), Tn = 1,2 · Tg",
+            "fr": "PI, optimisation en poursuite : Kp = 0,35 · Tg / (Tu · Ks), Tn = 1,2 · Tg"
+          },
+          "f": {
+            "de": "Welche Werte ergeben sich?",
+            "fr": "Quelles valeurs obtient-on ?"
+          },
+          "a": [
+            {
+              "de": "Kp = 5,25 %/K, Tn = 72 s",
+              "fr": "Kp = 5,25 %/K, Tn = 72 s"
+            },
+            {
+              "de": "Kp = 5,25 %/K, Tn = 12 s",
+              "fr": "Kp = 5,25 %/K, Tn = 12 s"
+            },
+            {
+              "de": "Kp = 9 %/K, Tn = 72 s",
+              "fr": "Kp = 9 %/K, Tn = 72 s"
+            },
+            {
+              "de": "Kp = 0,35 %/K, Tn = 60 s",
+              "fr": "Kp = 0,35 %/K, Tn = 60 s"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "0,35 · 15 %/K = 5,25 %/K; Tn = 1,2 · 60 s = 72 s. 12 s entsteht mit 1,2 · Tu.",
+            "fr": "0,35 · 15 %/K = 5,25 %/K ; Tn = 1,2 · 60 s = 72 s. 12 s vient de 1,2 · Tu."
+          }
+        },
+        {
+          "id": "f3",
+          "daten": {
+            "de": "PID, Optimierung auf Störung: Kp = 0,95 · Tg / (Tu · Ks), Tn = 2,4 · Tu, Tv = 0,42 · Tu",
+            "fr": "PID, optimisation en régulation : Kp = 0,95 · Tg / (Tu · Ks), Tn = 2,4 · Tu, Tv = 0,42 · Tu"
+          },
+          "f": {
+            "de": "Welche Werte ergeben sich?",
+            "fr": "Quelles valeurs obtient-on ?"
+          },
+          "a": [
+            {
+              "de": "Kp = 14,25 %/K, Tn = 24 s, Tv = 4,2 s",
+              "fr": "Kp = 14,25 %/K, Tn = 24 s, Tv = 4,2 s"
+            },
+            {
+              "de": "Kp = 14,25 %/K, Tn = 144 s, Tv = 25,2 s",
+              "fr": "Kp = 14,25 %/K, Tn = 144 s, Tv = 25,2 s"
+            },
+            {
+              "de": "Kp = 9 %/K, Tn = 24 s, Tv = 4,2 s",
+              "fr": "Kp = 9 %/K, Tn = 24 s, Tv = 4,2 s"
+            },
+            {
+              "de": "Kp = 1,4 %/K, Tn = 2,4 s, Tv = 0,4 s",
+              "fr": "Kp = 1,4 %/K, Tn = 2,4 s, Tv = 0,4 s"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "0,95 · 15 %/K = 14,25 %/K; Tn = 2,4 · 10 s = 24 s; Tv = 0,42 · 10 s = 4,2 s. Die zweite Antwort rechnet mit Tg statt Tu.",
+            "fr": "0,95 · 15 %/K = 14,25 %/K ; Tn = 2,4 · 10 s = 24 s ; Tv = 0,42 · 10 s = 4,2 s. La deuxième réponse calcule avec Tg au lieu de Tu."
+          }
+        },
+        {
+          "id": "f4",
+          "daten": {
+            "de": "P-Regler: Kp = 0,3 · Tg / (Tu · Ks)",
+            "fr": "Régulateur P : Kp = 0,3 · Tg / (Tu · Ks)"
+          },
+          "f": {
+            "de": "Welche Verstärkung ergibt sich, und was bleibt beim Sprung von 20 °C auf 25 °C?",
+            "fr": "Quel gain obtient-on et que reste-t-il lors du passage de 20 °C à 25 °C ?"
+          },
+          "a": [
+            {
+              "de": "Kp = 4,5 %/K; es bleibt eine Abweichung von knapp 1,8 K",
+              "fr": "Kp = 4,5 %/K ; il reste un écart d’environ 1,8 K"
+            },
+            {
+              "de": "Kp = 4,5 %/K; keine Abweichung",
+              "fr": "Kp = 4,5 %/K ; aucun écart"
+            },
+            {
+              "de": "Kp = 0,3 %/K; Abweichung 5 K",
+              "fr": "Kp = 0,3 %/K ; écart de 5 K"
+            },
+            {
+              "de": "Kp = 45 %/K; Abweichung 0,1 K",
+              "fr": "Kp = 45 %/K ; écart de 0,1 K"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "0,3 · 15 %/K = 4,5 %/K. Kp · Ks = 1,8; nachgerechnet endet x bei 23,2 °C, also 1,8 K unter dem Sollwert. Der P-Regler allein reicht hier nicht.",
+            "fr": "0,3 · 15 %/K = 4,5 %/K. Kp · Ks = 1,8 ; selon la simulation, x se termine à 23,2 °C, soit 1,8 K sous la consigne. Le régulateur P seul ne suffit pas ici."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Drei Einstellungen im Vergleich",
+        "fr": "Trois réglages comparés"
+      },
+      "auftrag": {
+        "de": "Bei 10 s wird der Sollwert von 20 °C auf 25 °C angehoben. Ordne Einstellungen und Beobachtungen dem passenden Verlauf der Zulufttemperatur zu.",
+        "fr": "À 10 s, la consigne passe de 20 °C à 25 °C. Associe réglages et observations à la bonne courbe de température de soufflage."
+      },
+      "hinweis": {
+        "de": "Die Schwingungsdauer verrät die Ursache: Ein zu großes Kp lässt den Kreis schnell schwingen (Periode im Bereich von 4 · Tu bis 5 · Tu), ein zu kleines Tn erzeugt langsame, weit ausholende Schwingungen.",
+        "fr": "La période trahit la cause : un Kp trop grand fait osciller la boucle rapidement (période de l’ordre de 4 · Tu à 5 · Tu), un Tn trop petit crée des oscillations lentes et amples."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "k",
+          "t": {
+            "de": "Verlauf A",
+            "fr": "Courbe A"
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "min": 0,
+              "max": 100,
+              "y0": 12.5,
+              "typ": "PI",
+              "kp": 20,
+              "tn": 72
+            },
+            "strecke": {
+              "typ": "pt1",
+              "ks": 0.4,
+              "t1": 60,
+              "tt": 10,
+              "basis": 15,
+              "x0": 20
+            },
+            "w0": 20,
+            "w": 25,
+            "tw": 10,
+            "dauer": 600,
+            "ymin": 18,
+            "ymax": 30,
+            "xachse": {
+              "de": "t in s",
+              "fr": "t en s"
+            },
+            "yachse": {
+              "de": "ϑ in °C",
+              "fr": "ϑ en °C"
+            }
+          }
+        },
+        {
+          "id": "g",
+          "t": {
+            "de": "Verlauf B",
+            "fr": "Courbe B"
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "min": 0,
+              "max": 100,
+              "y0": 12.5,
+              "typ": "PI",
+              "kp": 5.25,
+              "tn": 72
+            },
+            "strecke": {
+              "typ": "pt1",
+              "ks": 0.4,
+              "t1": 60,
+              "tt": 10,
+              "basis": 15,
+              "x0": 20
+            },
+            "w0": 20,
+            "w": 25,
+            "tw": 10,
+            "dauer": 600,
+            "ymin": 18,
+            "ymax": 30,
+            "xachse": {
+              "de": "t in s",
+              "fr": "t en s"
+            },
+            "yachse": {
+              "de": "ϑ in °C",
+              "fr": "ϑ en °C"
+            }
+          }
+        },
+        {
+          "id": "n",
+          "t": {
+            "de": "Verlauf C",
+            "fr": "Courbe C"
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "min": 0,
+              "max": 100,
+              "y0": 12.5,
+              "typ": "PI",
+              "kp": 5.25,
+              "tn": 12
+            },
+            "strecke": {
+              "typ": "pt1",
+              "ks": 0.4,
+              "t1": 60,
+              "tt": 10,
+              "basis": 15,
+              "x0": 20
+            },
+            "w0": 20,
+            "w": 25,
+            "tw": 10,
+            "dauer": 600,
+            "ymin": 18,
+            "ymax": 30,
+            "xachse": {
+              "de": "t in s",
+              "fr": "t en s"
+            },
+            "yachse": {
+              "de": "ϑ in °C",
+              "fr": "ϑ en °C"
+            }
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Kp = 20 %/K, Tn = 72 s",
+            "fr": "Kp = 20 %/K, Tn = 72 s"
+          },
+          "ziel": "k",
+          "warum": {
+            "de": "Fast die vierfache Verstärkung der Startwerte: kurze, schnelle Schwingungen.",
+            "fr": "Presque quatre fois le gain de départ : oscillations courtes et rapides."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Kp = 5,25 %/K, Tn = 72 s",
+            "fr": "Kp = 5,25 %/K, Tn = 72 s"
+          },
+          "ziel": "g",
+          "warum": {
+            "de": "Die Startwerte für Führung: aperiodischer Verlauf ohne Überschwingen.",
+            "fr": "Les valeurs de départ en poursuite : réponse apériodique sans dépassement."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Kp = 5,25 %/K, Tn = 12 s",
+            "fr": "Kp = 5,25 %/K, Tn = 12 s"
+          },
+          "ziel": "n",
+          "warum": {
+            "de": "Der I-Anteil ist sechsmal zu stark und schaukelt den Kreis langsam auf.",
+            "fr": "L’action I est six fois trop forte et fait osciller la boucle lentement."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Schwingt mit einer Periode von knapp 50 s",
+            "fr": "Oscille avec une période d’un peu moins de 50 s"
+          },
+          "ziel": "k",
+          "warum": {
+            "de": "Die Spitzen liegen bei etwa 38 s, 86 s und 127 s.",
+            "fr": "Les pics sont vers 38 s, 86 s et 127 s."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Schwingt mit einer Periode von gut 100 s",
+            "fr": "Oscille avec une période d’un peu plus de 100 s"
+          },
+          "ziel": "n",
+          "warum": {
+            "de": "Die Spitzen liegen bei etwa 63 s, 167 s und 272 s.",
+            "fr": "Les pics sont vers 63 s, 167 s et 272 s."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Überschwingt am weitesten, bis über 28 °C",
+            "fr": "Dépasse le plus, au-delà de 28 °C"
+          },
+          "ziel": "n",
+          "warum": {
+            "de": "Höchstwert rund 28,5 °C, also 69 % Überschwingen.",
+            "fr": "Maximum environ 28,5 °C, soit 69 % de dépassement."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Kein Überschwingen, nach gut 2 min eingeregelt",
+            "fr": "Pas de dépassement, stabilisé après un peu plus de 2 min"
+          },
+          "ziel": "g",
+          "warum": {
+            "de": "x läuft ruhig auf 25 °C.",
+            "fr": "x monte calmement à 25 °C."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Abhilfe: Kp verkleinern",
+            "fr": "Remède : réduire Kp"
+          },
+          "ziel": "k",
+          "warum": {
+            "de": "Zuerst die Verstärkung zurücknehmen.",
+            "fr": "Réduire d’abord le gain."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Abhilfe: Tn vergrößern",
+            "fr": "Remède : augmenter Tn"
+          },
+          "ziel": "n",
+          "warum": {
+            "de": "Längere Nachstellzeit, also schwächerer I-Anteil.",
+            "fr": "Temps d’intégration plus long, donc action I plus faible."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Bleibende Abweichung von 1,8 K",
+            "fr": "Écart permanent de 1,8 K"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Alle drei Verläufe enden bei 25 °C, weil alle Regler einen I-Anteil haben.",
+            "fr": "Les trois courbes finissent à 25 °C, car tous les régulateurs ont une action I."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Rauschen, Windup, Wirksinn",
+        "fr": "Bruit, emballement, sens d’action"
+      },
+      "auftrag": {
+        "de": "Drei Aufzeichnungen aus der Inbetriebnahme zeigen Sollwert w, Zulufttemperatur x und Ventilstellung y (rechte Achse). Ordne Ursachen und Aussagen zu.",
+        "fr": "Trois enregistrements de la mise en service montrent la consigne w, la température de soufflage x et la position de vanne y (axe de droite). Associe causes et affirmations."
+      },
+      "hinweis": {
+        "de": "Ein D-Anteil verstärkt jede schnelle Änderung des Messwerts, also auch das Rauschen. Windup: Der I-Anteil wächst weiter, während das Ventil schon am Anschlag steht. Falscher Wirksinn: Der Regler arbeitet in die falsche Richtung, x läuft weg.",
+        "fr": "Une action D amplifie toute variation rapide de la mesure, donc aussi le bruit. Emballement de l’intégrale : l’action I continue de croître alors que la vanne est déjà en butée. Mauvais sens d’action : le régulateur agit dans le mauvais sens, x diverge."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "d",
+          "t": {
+            "de": "Aufzeichnung A",
+            "fr": "Enregistrement A"
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "min": 0,
+              "max": 100,
+              "y0": 12.5,
+              "typ": "PID",
+              "kp": 9,
+              "tn": 40,
+              "tv": 30
+            },
+            "strecke": {
+              "typ": "pt1",
+              "ks": 0.4,
+              "t1": 60,
+              "tt": 10,
+              "basis": 15,
+              "x0": 20
+            },
+            "w0": 20,
+            "w": 25,
+            "tw": 10,
+            "dauer": 600,
+            "ymin": 18,
+            "ymax": 30,
+            "xachse": {
+              "de": "t in s",
+              "fr": "t en s"
+            },
+            "yachse": {
+              "de": "ϑ in °C",
+              "fr": "ϑ en °C"
+            },
+            "rauschen": 0.08,
+            "saat": 3,
+            "zeige": [
+              "w",
+              "x",
+              "y"
+            ],
+            "rechts": [
+              "y"
+            ],
+            "y2min": 0,
+            "y2max": 100,
+            "y2achse": {
+              "de": "rechte Achse",
+              "fr": "axe de droite"
+            }
+          }
+        },
+        {
+          "id": "w",
+          "t": {
+            "de": "Aufzeichnung B",
+            "fr": "Enregistrement B"
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "typ": "PI",
+              "kp": 9,
+              "tn": 40,
+              "min": 0,
+              "max": 100,
+              "y0": 12.5,
+              "windup": true
+            },
+            "strecke": {
+              "typ": "pt1",
+              "ks": 0.4,
+              "t1": 60,
+              "tt": 10,
+              "basis": 15,
+              "x0": 20
+            },
+            "w0": 20,
+            "w": 20,
+            "stoer": {
+              "t": 30,
+              "bis": 330,
+              "wert": -95
+            },
+            "dauer": 900,
+            "ymin": 5,
+            "ymax": 45,
+            "xachse": {
+              "de": "t in s",
+              "fr": "t en s"
+            },
+            "yachse": {
+              "de": "ϑ in °C",
+              "fr": "ϑ en °C"
+            },
+            "zeige": [
+              "w",
+              "x",
+              "y"
+            ],
+            "rechts": [
+              "y"
+            ],
+            "y2min": 0,
+            "y2max": 100,
+            "y2achse": {
+              "de": "rechte Achse",
+              "fr": "axe de droite"
+            }
+          }
+        },
+        {
+          "id": "s",
+          "t": {
+            "de": "Aufzeichnung C",
+            "fr": "Enregistrement C"
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "min": 0,
+              "max": 100,
+              "y0": 12.5,
+              "typ": "PI",
+              "kp": -5.25,
+              "tn": 72
+            },
+            "strecke": {
+              "typ": "pt1",
+              "ks": 0.4,
+              "t1": 60,
+              "tt": 10,
+              "basis": 15,
+              "x0": 20
+            },
+            "w0": 20,
+            "w": 25,
+            "tw": 10,
+            "dauer": 600,
+            "ymin": 10,
+            "ymax": 30,
+            "xachse": {
+              "de": "t in s",
+              "fr": "t en s"
+            },
+            "yachse": {
+              "de": "ϑ in °C",
+              "fr": "ϑ en °C"
+            },
+            "zeige": [
+              "w",
+              "x",
+              "y"
+            ],
+            "rechts": [
+              "y"
+            ],
+            "y2min": 0,
+            "y2max": 100,
+            "y2achse": {
+              "de": "rechte Achse",
+              "fr": "axe de droite"
+            }
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "PID mit Tv = 30 s bei leicht verrauschtem Fühler",
+            "fr": "PID avec Tv = 30 s et sonde légèrement bruitée"
+          },
+          "ziel": "d",
+          "warum": {
+            "de": "Der große Vorhalt macht aus 0,1 K Rauschen große Ventilsprünge.",
+            "fr": "La grande action dérivée transforme 0,1 K de bruit en grands sauts de vanne."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Ventil zappelt zwischen 0 % und knapp 70 %",
+            "fr": "La vanne s’agite entre 0 % et presque 70 %"
+          },
+          "ziel": "d",
+          "warum": {
+            "de": "Der Antrieb verschleißt schnell, obwohl x fast ruhig ist.",
+            "fr": "Le servomoteur s’use vite, alors que x est presque calme."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Abhilfe: Tv verkleinern oder abschalten, Messwert filtern",
+            "fr": "Remède : réduire ou supprimer Tv, filtrer la mesure"
+          },
+          "ziel": "d",
+          "warum": {
+            "de": "Bei Lufttemperaturen genügt meist ein PI-Regler.",
+            "fr": "Pour les températures d’air, un PI suffit généralement."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Kalte Außenluft, Ventil 5 min lang auf 100 %",
+            "fr": "Air extérieur froid, vanne à 100 % pendant 5 min"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Von 30 s bis 330 s reicht die Heizleistung nicht; der Regler steht am Anschlag.",
+            "fr": "De 30 s à 330 s, la puissance ne suffit pas ; le régulateur est en butée."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Nach der Störung schießt x bis fast 40 °C hoch",
+            "fr": "Après la perturbation, x monte jusqu’à près de 40 °C"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Der aufgelaufene I-Anteil hält das Ventil noch über 30 s ganz offen, obwohl x schon über 20 °C liegt.",
+            "fr": "L’action I accumulée maintient la vanne grande ouverte encore plus de 30 s, alors que x dépasse déjà 20 °C."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Abhilfe: Begrenzung des I-Anteils (Anti-Windup) einschalten",
+            "fr": "Remède : activer la limitation de l’action I (anti-emballement)"
+          },
+          "ziel": "w",
+          "warum": {
+            "de": "Mit Begrenzung erreicht x nachgerechnet nur noch rund 26 °C.",
+            "fr": "Avec la limitation, x n’atteint plus qu’environ 26 °C selon la simulation."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Ventil schließt, obwohl es zu kalt ist",
+            "fr": "La vanne se ferme alors qu’il fait trop froid"
+          },
+          "ziel": "s",
+          "warum": {
+            "de": "y fällt auf 0 %, x sinkt auf 15 °C.",
+            "fr": "y tombe à 0 %, x descend à 15 °C."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Abhilfe: Wirksinn des Reglers umstellen",
+            "fr": "Remède : inverser le sens d’action du régulateur"
+          },
+          "ziel": "s",
+          "warum": {
+            "de": "Heizen braucht direkten Wirksinn: e positiv, y steigt.",
+            "fr": "Le chauffage demande un sens d’action direct : e positif, y augmente."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Kp ist nur etwas zu groß",
+            "fr": "Kp est seulement un peu trop grand"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Ein etwas zu großes Kp zeigt sich als gedämpfte Schwingung um den Sollwert; das zeigt keine der drei Aufzeichnungen.",
+            "fr": "Un Kp un peu trop grand se traduit par une oscillation amortie autour de la consigne ; aucun des trois enregistrements ne le montre."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "art": "mc",
+      "feld": "regelung",
+      "titel": {
+        "de": "Kennwerte einer Führungsantwort",
+        "fr": "Caractéristiques d’une réponse en poursuite"
+      },
+      "auftrag": {
+        "de": "Der Regler arbeitet mit den Startwerten für Störung (Kp = 9 %/K, Tn = 40 s). Bei 10 s steigt der Sollwert von 20 °C auf 25 °C. Die gepunkteten Linien zeigen ein Toleranzband von ±0,5 K.",
+        "fr": "Le régulateur fonctionne avec les valeurs de départ en régulation (Kp = 9 %/K, Tn = 40 s). À 10 s, la consigne passe de 20 °C à 25 °C. Les lignes pointillées montrent une bande de tolérance de ±0,5 K."
+      },
+      "bild": {
+        "art": "regelkreis",
+        "regler": {
+          "min": 0,
+          "max": 100,
+          "y0": 12.5,
+          "typ": "PI",
+          "kp": 9,
+          "tn": 40
+        },
+        "strecke": {
+          "typ": "pt1",
+          "ks": 0.4,
+          "t1": 60,
+          "tt": 10,
+          "basis": 15,
+          "x0": 20
+        },
+        "w0": 20,
+        "w": 25,
+        "tw": 10,
+        "dauer": 200,
+        "ymin": 19,
+        "ymax": 27,
+        "xachse": {
+          "de": "t in s",
+          "fr": "t en s"
+        },
+        "yachse": {
+          "de": "ϑ in °C",
+          "fr": "ϑ en °C"
+        },
+        "yschritt": 1,
+        "hilfslinien": [
+          {
+            "y": 25.5,
+            "name": {
+              "de": "Toleranzband ±0,5 K",
+              "fr": "Bande de tolérance ±0,5 K"
+            }
+          },
+          {
+            "y": 24.5
+          }
+        ],
+        "xmarken": [
+          0,
+          25,
+          50,
+          75,
+          100,
+          125,
+          150,
+          175,
+          200
+        ]
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "f": {
+            "de": "Wie groß ist die Überschwingweite?",
+            "fr": "Quel est le dépassement ?"
+          },
+          "a": [
+            {
+              "de": "rund 1,2 K, also etwa 24 % des Sprungs",
+              "fr": "environ 1,2 K, soit environ 24 % de l’échelon"
+            },
+            {
+              "de": "rund 6 K",
+              "fr": "environ 6 K"
+            },
+            {
+              "de": "0 K",
+              "fr": "0 K"
+            },
+            {
+              "de": "rund 0,5 K",
+              "fr": "environ 0,5 K"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Der Höchstwert liegt bei etwa 26,2 °C: 1,2 K über 25 °C; bezogen auf den Sprung von 5 K sind das rund 24 %.",
+            "fr": "Le maximum est vers 26,2 °C : 1,2 K au-dessus de 25 °C ; rapporté à l’échelon de 5 K, cela fait environ 24 %."
+          }
+        },
+        {
+          "id": "f2",
+          "f": {
+            "de": "Wann erreicht x seinen Höchstwert?",
+            "fr": "Quand x atteint-il son maximum ?"
+          },
+          "a": [
+            {
+              "de": "bei etwa 50 s",
+              "fr": "vers 50 s"
+            },
+            {
+              "de": "bei etwa 40 s",
+              "fr": "vers 40 s"
+            },
+            {
+              "de": "bei etwa 100 s",
+              "fr": "vers 100 s"
+            },
+            {
+              "de": "bei 10 s",
+              "fr": "à 10 s"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Die Spitze liegt auf der Gitterlinie 50 s, also 40 s nach dem Sollwertsprung.",
+            "fr": "Le pic est sur la ligne de grille 50 s, soit 40 s après le changement de consigne."
+          }
+        },
+        {
+          "id": "f3",
+          "f": {
+            "de": "Ab wann bleibt x im Toleranzband (Ausregelzeit, gerechnet ab dem Sprung)?",
+            "fr": "À partir de quand x reste-t-il dans la bande (temps de réponse, compté depuis l’échelon) ?"
+          },
+          "a": [
+            {
+              "de": "knapp 60 s nach dem Sprung",
+              "fr": "un peu moins de 60 s après l’échelon"
+            },
+            {
+              "de": "etwa 30 s nach dem Sprung",
+              "fr": "environ 30 s après l’échelon"
+            },
+            {
+              "de": "nie",
+              "fr": "jamais"
+            },
+            {
+              "de": "etwa 190 s nach dem Sprung",
+              "fr": "environ 190 s après l’échelon"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "x tritt bei etwa 67 s endgültig unter 25,5 °C; abzüglich 10 s sind das knapp 60 s. Bei etwa 37 s erreicht x zwar erstmals 25 °C, verlässt das Band danach aber wieder.",
+            "fr": "x passe définitivement sous 25,5 °C vers 67 s ; moins 10 s, cela fait un peu moins de 60 s. Vers 37 s, x atteint certes 25 °C pour la première fois, mais quitte de nouveau la bande ensuite."
+          }
+        },
+        {
+          "id": "f4",
+          "f": {
+            "de": "Was zeigt der Vergleich mit Verlauf B der Station „Drei Einstellungen im Vergleich“ (Startwerte für Führung)?",
+            "fr": "Que montre la comparaison avec la courbe B de la station « Trois réglages comparés » (valeurs de départ en poursuite) ?"
+          },
+          "a": [
+            {
+              "de": "Die Störwerte sind schärfer: Sie lassen x bei Sollwertsprüngen überschwingen, die Führungswerte nicht.",
+              "fr": "Les valeurs en régulation sont plus vives : elles font dépasser x lors des changements de consigne, les valeurs en poursuite non."
+            },
+            {
+              "de": "Beide Einstellungen verhalten sich gleich.",
+              "fr": "Les deux réglages se comportent de la même manière."
+            },
+            {
+              "de": "Die Führungswerte schwingen stärker.",
+              "fr": "Les valeurs en poursuite oscillent davantage."
+            },
+            {
+              "de": "Mit den Störwerten bleibt eine Abweichung.",
+              "fr": "Avec les valeurs en régulation, il reste un écart."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Kp = 9 %/K statt 5,25 %/K und Tn = 40 s statt 72 s: Der Regler greift stärker ein. Bei einem Sollwertsprung führt das zu 24 % Überschwingen.",
+            "fr": "Kp = 9 %/K au lieu de 5,25 %/K et Tn = 40 s au lieu de 72 s : le régulateur agit plus fort. Lors d’un changement de consigne, cela donne 24 % de dépassement."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "art": "mc",
+      "feld": "regelung",
+      "titel": {
+        "de": "Führung oder Störung?",
+        "fr": "Poursuite ou régulation ?"
+      },
+      "auftrag": {
+        "de": "Bei 10 s schaltet die Wärmerückgewinnung ab; die Zuluft wird kälter (Störung, Marke z). Der Sollwert bleibt 20 °C. Vergleiche die beiden PI-Einstellungen.",
+        "fr": "À 10 s, la récupération de chaleur s’arrête ; l’air soufflé se refroidit (perturbation, repère z). La consigne reste 20 °C. Compare les deux réglages PI."
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "daten": {
+            "de": "Einstellung für Führung: Kp = 5,25 %/K, Tn = 72 s",
+            "fr": "Réglage en poursuite : Kp = 5,25 %/K, Tn = 72 s"
+          },
+          "f": {
+            "de": "Wie weit fällt die Temperatur, und wann ist sie wieder im Band ±0,5 K?",
+            "fr": "Jusqu’où la température descend-elle et quand revient-elle dans la bande ±0,5 K ?"
+          },
+          "a": [
+            {
+              "de": "auf etwa 17 °C; erst nach gut 3 min (rund 200 s nach der Störung)",
+              "fr": "à environ 17 °C ; seulement après un peu plus de 3 min (environ 200 s après la perturbation)"
+            },
+            {
+              "de": "auf etwa 19,5 °C; nach 20 s",
+              "fr": "à environ 19,5 °C ; après 20 s"
+            },
+            {
+              "de": "auf 15 °C; nie",
+              "fr": "à 15 °C ; jamais"
+            },
+            {
+              "de": "gar nicht",
+              "fr": "pas du tout"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Der Tiefpunkt liegt bei rund 17,0 °C; x kriecht langsam zurück und ist erst bei etwa 209 s wieder über 19,5 °C.",
+            "fr": "Le minimum est d’environ 17,0 °C ; x remonte lentement et ne repasse au-dessus de 19,5 °C que vers 209 s."
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "min": 0,
+              "max": 100,
+              "y0": 12.5,
+              "typ": "PI",
+              "kp": 5.25,
+              "tn": 72
+            },
+            "strecke": {
+              "typ": "pt1",
+              "ks": 0.4,
+              "t1": 60,
+              "tt": 10,
+              "basis": 15,
+              "x0": 20
+            },
+            "w0": 20,
+            "w": 20,
+            "stoer": {
+              "t": 10,
+              "wert": -25
+            },
+            "dauer": 400,
+            "ymin": 16,
+            "ymax": 22,
+            "xachse": {
+              "de": "t in s",
+              "fr": "t en s"
+            },
+            "yachse": {
+              "de": "ϑ in °C",
+              "fr": "ϑ en °C"
+            }
+          }
+        },
+        {
+          "id": "f2",
+          "daten": {
+            "de": "Einstellung für Störung: Kp = 9 %/K, Tn = 40 s",
+            "fr": "Réglage en régulation : Kp = 9 %/K, Tn = 40 s"
+          },
+          "f": {
+            "de": "Wie verhält sich die Temperatur jetzt?",
+            "fr": "Comment se comporte maintenant la température ?"
+          },
+          "a": [
+            {
+              "de": "Sie fällt nur auf etwa 17,6 °C und ist nach gut 1 min wieder im Band.",
+              "fr": "Elle ne descend qu’à environ 17,6 °C et revient dans la bande après un peu plus d’1 min."
+            },
+            {
+              "de": "Sie fällt tiefer als mit der Führungseinstellung.",
+              "fr": "Elle descend plus bas qu’avec le réglage en poursuite."
+            },
+            {
+              "de": "Sie schwingt dauernd.",
+              "fr": "Elle oscille en permanence."
+            },
+            {
+              "de": "Sie bleibt 2 K zu tief.",
+              "fr": "Elle reste 2 K trop basse."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Tiefpunkt rund 17,6 °C, bei etwa 86 s wieder über 19,5 °C: Die Störung ist mehr als doppelt so schnell ausgeregelt.",
+            "fr": "Minimum environ 17,6 °C, de nouveau au-dessus de 19,5 °C vers 86 s : la perturbation est compensée plus de deux fois plus vite."
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "min": 0,
+              "max": 100,
+              "y0": 12.5,
+              "typ": "PI",
+              "kp": 9,
+              "tn": 40
+            },
+            "strecke": {
+              "typ": "pt1",
+              "ks": 0.4,
+              "t1": 60,
+              "tt": 10,
+              "basis": 15,
+              "x0": 20
+            },
+            "w0": 20,
+            "w": 20,
+            "stoer": {
+              "t": 10,
+              "wert": -25
+            },
+            "dauer": 400,
+            "ymin": 16,
+            "ymax": 22,
+            "xachse": {
+              "de": "t in s",
+              "fr": "t en s"
+            },
+            "yachse": {
+              "de": "ϑ in °C",
+              "fr": "ϑ en °C"
+            }
+          }
+        },
+        {
+          "id": "f3",
+          "f": {
+            "de": "Welche Einstellung passt zu dieser Zuluftregelung?",
+            "fr": "Quel réglage convient à cette régulation de soufflage ?"
+          },
+          "a": [
+            {
+              "de": "Die auf Störung optimierte, weil der Sollwert selten wechselt, Störungen aber oft kommen",
+              "fr": "Celui optimisé en régulation, car la consigne change rarement mais les perturbations sont fréquentes"
+            },
+            {
+              "de": "Die auf Führung optimierte, weil der Sollwert ständig springt",
+              "fr": "Celui optimisé en poursuite, car la consigne change sans cesse"
+            },
+            {
+              "de": "Ein P-Regler mit Kp = 4,5 %/K",
+              "fr": "Un régulateur P avec Kp = 4,5 %/K"
+            },
+            {
+              "de": "Keine, Zuluft braucht keine Regelung",
+              "fr": "Aucun, le soufflage n’a pas besoin de régulation"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Außenluft, Wärmerückgewinnung und Volumenstrom ändern sich laufend; der Sollwert nur zweimal im Jahr. Das Überschwingen beim seltenen Sollwertwechsel ist hinnehmbar.",
+            "fr": "L’air extérieur, la récupération et le débit changent sans cesse ; la consigne seulement deux fois par an. Le dépassement lors du rare changement de consigne est acceptable."
+          }
+        },
+        {
+          "id": "f4",
+          "f": {
+            "de": "Warum fällt die Temperatur mit beiden Einstellungen zunächst um fast 3 K?",
+            "fr": "Pourquoi la température baisse-t-elle d’abord de presque 3 K avec les deux réglages ?"
+          },
+          "a": [
+            {
+              "de": "Wegen der Verzugszeit: Der Regler bemerkt die Störung erst, wenn x fällt, und sein Gegeneingriff braucht wieder rund 10 s.",
+              "fr": "À cause du temps de retard : le régulateur ne remarque la perturbation que lorsque x baisse, et sa correction demande de nouveau environ 10 s."
+            },
+            {
+              "de": "Weil beide Regler falschen Wirksinn haben.",
+              "fr": "Parce que les deux régulateurs ont un mauvais sens d’action."
+            },
+            {
+              "de": "Weil das Ventil schon bei 100 % steht.",
+              "fr": "Parce que la vanne est déjà à 100 %."
+            },
+            {
+              "de": "Weil der Fühler defekt ist.",
+              "fr": "Parce que la sonde est défectueuse."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Bis etwa 20 s bleibt y bei 12,5 %, weil x noch nicht gefallen ist; was der Regler dann öffnet, wirkt erst nach Tu. Einen Teil jeder Störung kann deshalb kein Regler verhindern; helfen nur eine Störgrößenaufschaltung oder eine kürzere Verzugszeit.",
+            "fr": "Jusqu’à environ 20 s, y reste à 12,5 %, car x n’a pas encore baissé ; ce que le régulateur ouvre ensuite n’agit qu’après Tu. Aucun régulateur ne peut donc empêcher une partie de chaque perturbation ; seules une compensation de la perturbation ou un temps de retard plus court aident."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Symptom und Abhilfe",
+        "fr": "Symptôme et remède"
+      },
+      "auftrag": {
+        "de": "Ordne jede Beobachtung an einer Anlage der passenden Abhilfe zu.",
+        "fr": "Associe chaque observation sur une installation au remède approprié."
+      },
+      "hinweis": {
+        "de": "Immer nur einen Parameter ändern und danach einen neuen Sprung beobachten. Vorher prüfen, ob Fühler, Antrieb und Wirksinn stimmen – erst dann an den Parametern drehen.",
+        "fr": "Ne modifier qu’un paramètre à la fois et observer ensuite un nouvel échelon. Vérifier auparavant la sonde, le servomoteur et le sens d’action – ensuite seulement modifier les paramètres."
+      },
+      "layout": "stapel",
+      "ziele": [
+        {
+          "id": "kp",
+          "t": {
+            "de": "Kp verkleinern",
+            "fr": "Réduire Kp"
+          }
+        },
+        {
+          "id": "tn",
+          "t": {
+            "de": "Tn vergrößern",
+            "fr": "Augmenter Tn"
+          }
+        },
+        {
+          "id": "tv",
+          "t": {
+            "de": "Tv verkleinern, Messwert filtern",
+            "fr": "Réduire Tv, filtrer la mesure"
+          }
+        },
+        {
+          "id": "aw",
+          "t": {
+            "de": "Anti-Windup einschalten",
+            "fr": "Activer l’anti-emballement"
+          }
+        },
+        {
+          "id": "ws",
+          "t": {
+            "de": "Wirksinn umkehren",
+            "fr": "Inverser le sens d’action"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Schnelle Schwingung mit einer Periode von etwa 4 · Tu",
+            "fr": "Oscillation rapide avec une période d’environ 4 · Tu"
+          },
+          "ziel": "kp",
+          "warum": {
+            "de": "Typisch für zu hohe Verstärkung.",
+            "fr": "Typique d’un gain trop élevé."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Ventil reagiert heftig auf jede kleine Abweichung",
+            "fr": "La vanne réagit fortement au moindre écart"
+          },
+          "ziel": "kp",
+          "warum": {
+            "de": "Der P-Anteil ist zu stark.",
+            "fr": "L’action P est trop forte."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Langsame, weit ausholende Schwingung",
+            "fr": "Oscillation lente et ample"
+          },
+          "ziel": "tn",
+          "warum": {
+            "de": "Der I-Anteil integriert zu schnell.",
+            "fr": "L’action I intègre trop vite."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Großes Überschwingen nach jedem Sollwertsprung, obwohl Kp klein ist",
+            "fr": "Grand dépassement après chaque changement de consigne, bien que Kp soit petit"
+          },
+          "ziel": "tn",
+          "warum": {
+            "de": "Zu kurze Nachstellzeit; das Überschwingen kommt vom I-Anteil.",
+            "fr": "Temps d’intégration trop court ; le dépassement vient de l’action I."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Stellantrieb zittert dauernd, Temperatur ist ruhig",
+            "fr": "Le servomoteur tremble sans cesse, la température est calme"
+          },
+          "ziel": "tv",
+          "warum": {
+            "de": "Der D-Anteil verstärkt das Messrauschen.",
+            "fr": "L’action D amplifie le bruit de mesure."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Starkes Überschwingen nach langer Zeit am Anschlag",
+            "fr": "Fort dépassement après une longue période en butée"
+          },
+          "ziel": "aw",
+          "warum": {
+            "de": "Der I-Anteil ist während der Begrenzung weitergelaufen.",
+            "fr": "L’action I a continué pendant la limitation."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Nach dem Anfahren am Morgen schießt die Temperatur weit über den Sollwert",
+            "fr": "Après la mise en marche du matin, la température dépasse largement la consigne"
+          },
+          "ziel": "aw",
+          "warum": {
+            "de": "Über Nacht stand das Ventil am Anschlag, der I-Anteil ist hochgelaufen.",
+            "fr": "Pendant la nuit, la vanne était en butée, l’action I s’est emballée."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Stellgröße läuft an den falschen Anschlag, x entfernt sich vom Sollwert",
+            "fr": "La grandeur réglante va à la mauvaise butée, x s’éloigne de la consigne"
+          },
+          "ziel": "ws",
+          "warum": {
+            "de": "Der Regler wirkt in die falsche Richtung.",
+            "fr": "Le régulateur agit dans le mauvais sens."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Kühlventil öffnet, wenn es zu kalt wird",
+            "fr": "La vanne froide s’ouvre quand il fait trop froid"
+          },
+          "ziel": "ws",
+          "warum": {
+            "de": "Kühlen braucht umgekehrten Wirksinn: steigt x über w, muss y steigen.",
+            "fr": "Le refroidissement demande un sens d’action inversé : si x dépasse w, y doit augmenter."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "art": "reihenfolge",
+      "feld": "regelung",
+      "titel": {
+        "de": "Regler einstellen: Vorgehen",
+        "fr": "Régler un régulateur : démarche"
+      },
+      "auftrag": {
+        "de": "Bringe die Schritte zum Einstellen nach Sprungantwort in die Reihenfolge aus dem Skript.",
+        "fr": "Mets les étapes du réglage d’après la réponse indicielle dans l’ordre du cours."
+      },
+      "glieder": [
+        {
+          "id": "g1",
+          "t": {
+            "de": "Fühler und Antrieb prüfen",
+            "fr": "Vérifier sonde et moteur"
+          }
+        },
+        {
+          "id": "g2",
+          "t": {
+            "de": "Regler auf Hand stellen",
+            "fr": "Passer en manuel"
+          }
+        },
+        {
+          "id": "g3",
+          "t": {
+            "de": "Stellgröße springen lassen",
+            "fr": "Changer y par échelon"
+          }
+        },
+        {
+          "id": "g4",
+          "t": {
+            "de": "Verlauf aufzeichnen",
+            "fr": "Enregistrer la courbe"
+          }
+        },
+        {
+          "id": "g5",
+          "t": {
+            "de": "Wendetangente einzeichnen",
+            "fr": "Tracer la tangente"
+          }
+        },
+        {
+          "id": "g6",
+          "t": {
+            "de": "Tu, Tg und Ks ablesen",
+            "fr": "Lire Tu, Tg et Ks"
+          }
+        },
+        {
+          "id": "g7",
+          "t": {
+            "de": "Tabellenwerte einstellen",
+            "fr": "Régler selon le tableau"
+          }
+        },
+        {
+          "id": "g8",
+          "t": {
+            "de": "Automatik, nachjustieren",
+            "fr": "Auto, puis affiner"
+          }
+        }
+      ],
+      "warum": {
+        "de": "Erst muss die Technik stimmen; dann wird die Strecke im Handbetrieb vermessen, aus der Sprungantwort mit Wendetangente werden Tu, Tg und Ks bestimmt und die Startwerte aus der Tabelle eingestellt. Im Automatikbetrieb wird zum Schluss mit Sprüngen nachjustiert: schwingt der Kreis, Kp kleiner und Tn größer.",
+        "fr": "La technique doit d’abord être correcte ; ensuite on mesure le système en manuel, on détermine Tu, Tg et Ks à partir de la réponse avec la tangente et on règle les valeurs du tableau. Enfin, en automatique, on affine avec des échelons : si la boucle oscille, Kp plus petit et Tn plus grand."
+      }
+    }
+  ]
+}

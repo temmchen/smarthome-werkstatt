@@ -1,0 +1,1453 @@
+{
+  "id": "r4-co2-licht",
+  "welt": "regelung",
+  "nr": 4,
+  "titel": {
+    "de": "CO₂-geführte Lüftung und Konstantlicht im Klassenraum",
+    "fr": "Ventilation pilotée par le CO₂ et éclairage constant en salle de classe"
+  },
+  "kurz": {
+    "de": "Langsame gegen schnelle Strecke: Volumenstrom nach CO₂, Konstantlichtregelung mit I-Regler, Totzeit des Messwerts.",
+    "fr": "Système lent contre système rapide : débit selon le CO₂, régulation à lumière constante avec régulateur I, temps mort de la mesure."
+  },
+  "lage": {
+    "de": "Ein Lyzeum saniert seine Klassenräume. Jeder Raum mit 200 m³ erhält einen Volumenstromregler, der nach dem CO₂-Gehalt der Raumluft geführt wird (Sollwert 1000 ppm, Mindestvolumenstrom 20 %). Die LED-Leuchten werden über DALI gedimmt; ein Lichtsensor an der Decke hält am Arbeitsplatz 500 lx, auch wenn Tageslicht einfällt. Bei der Abnahme fallen ein pumpendes Licht und ein später reagierender CO₂-Regler auf. Du vergleichst die beiden Strecken und stellst die Regler richtig ein.",
+    "fr": "Un lycée rénove ses salles de classe. Chaque salle de 200 m³ reçoit un régulateur de débit piloté par la teneur en CO₂ de l’air (consigne 1000 ppm, débit minimal 20 %). Les luminaires LED sont gradués via DALI ; un capteur de lumière au plafond maintient 500 lx au poste de travail, même avec la lumière du jour. À la réception, on remarque un éclairage qui pompe et un régulateur CO₂ qui réagit tard. Tu compares les deux systèmes et tu règles correctement les régulateurs."
+  },
+  "eckdaten": [
+    {
+      "k": {
+        "de": "Klassenraum",
+        "fr": "Salle de classe"
+      },
+      "v": {
+        "de": "200 m³, 28 Lernende",
+        "fr": "200 m³, 28 élèves"
+      }
+    },
+    {
+      "k": {
+        "de": "CO₂-Sollwert",
+        "fr": "Consigne CO₂"
+      },
+      "v": "1000 ppm"
+    },
+    {
+      "k": {
+        "de": "CO₂-Fühler",
+        "fr": "Sonde CO₂"
+      },
+      "v": {
+        "de": "0–2000 ppm, 0–10 V",
+        "fr": "0–2000 ppm, 0–10 V"
+      }
+    },
+    {
+      "k": {
+        "de": "VAV-Regler",
+        "fr": "Régulateur VAV"
+      },
+      "v": {
+        "de": "0–1000 m³/h, Minimum 20 %",
+        "fr": "0–1000 m³/h, minimum 20 %"
+      }
+    },
+    {
+      "k": {
+        "de": "Beleuchtung",
+        "fr": "Éclairage"
+      },
+      "v": {
+        "de": "DALI, 100 % ergeben 600 lx",
+        "fr": "DALI, 100 % donnent 600 lx"
+      }
+    },
+    {
+      "k": {
+        "de": "Lichtsollwert",
+        "fr": "Consigne d’éclairement"
+      },
+      "v": {
+        "de": "500 lx am Tisch",
+        "fr": "500 lx sur la table"
+      }
+    }
+  ],
+  "bild": {
+    "art": "regelkreis",
+    "regler": {
+      "typ": "PI",
+      "kp": -0.3,
+      "tn": 10,
+      "min": 20,
+      "max": 100
+    },
+    "strecke": {
+      "typ": "pt1",
+      "basis": 580,
+      "ks": -8,
+      "t1": 15,
+      "tt": 1,
+      "x0": 420
+    },
+    "w0": 1000,
+    "w": 1000,
+    "stoer": {
+      "t": 10,
+      "wert": -110
+    },
+    "dauer": 120,
+    "ymin": 400,
+    "ymax": 1200
+  },
+  "stationen": [
+    {
+      "id": "s1",
+      "art": "plan",
+      "feld": "regelung",
+      "titel": {
+        "de": "Regelkreis Konstantlicht",
+        "fr": "Boucle de lumière constante"
+      },
+      "auftrag": {
+        "de": "Baue den Regelkreis der Konstantlichtregelung auf. Zwei Karten gehören nicht hinein.",
+        "fr": "Construis la boucle de régulation à lumière constante. Deux cartes n’en font pas partie."
+      },
+      "hinweis": {
+        "de": "Das Tageslicht ist die typische Störgröße: Der Sensor misst die Summe aus Kunst- und Tageslicht, der Regler dimmt das Kunstlicht so weit zurück, dass die Summe 500 lx bleibt.",
+        "fr": "La lumière du jour est la perturbation typique : le capteur mesure la somme de la lumière artificielle et naturelle, le régulateur réduit l’éclairage artificiel pour que la somme reste à 500 lx."
+      },
+      "plan": {
+        "vorlage": "regelkreis"
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "500 lx am Arbeitsplatz",
+            "fr": "500 lx au poste de travail"
+          },
+          "platz": "w",
+          "warum": {
+            "de": "Die geforderte Beleuchtungsstärke ist die Führungsgröße.",
+            "fr": "L’éclairement exigé est la grandeur de consigne."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "500 lx minus Istwert",
+            "fr": "500 lx moins valeur réelle"
+          },
+          "platz": "e",
+          "warum": {
+            "de": "e = w − x.",
+            "fr": "e = w − x."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "I-Regler im Steuergerät",
+            "fr": "Régulateur I du gestionnaire"
+          },
+          "platz": "regler",
+          "warum": {
+            "de": "Das Lichtsteuergerät führt den Dimmwert langsam nach.",
+            "fr": "Le gestionnaire d’éclairage ajuste lentement la valeur de gradation."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "DALI-Dimmbefehl",
+            "fr": "Commande de gradation DALI"
+          },
+          "platz": "y",
+          "warum": {
+            "de": "Der Dimmwert, der über den DALI-Bus geht, ist die Stellgröße.",
+            "fr": "La valeur de gradation envoyée sur le bus DALI est la grandeur réglante."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "LED-Betriebsgerät",
+            "fr": "Driver LED"
+          },
+          "platz": "stellglied",
+          "warum": {
+            "de": "Es setzt den Dimmbefehl in Lampenstrom um.",
+            "fr": "Il transforme la commande en courant de lampe."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Klassenraum mit Leuchten",
+            "fr": "Salle avec luminaires"
+          },
+          "platz": "strecke",
+          "warum": {
+            "de": "Leuchten, Raum und Oberflächen bestimmen, wie viel Licht am Tisch ankommt.",
+            "fr": "Les luminaires, la pièce et les surfaces déterminent la lumière qui arrive sur la table."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Tageslicht durchs Fenster",
+            "fr": "Lumière du jour"
+          },
+          "platz": "z",
+          "warum": {
+            "de": "Es verändert die Beleuchtungsstärke von außen.",
+            "fr": "Elle modifie l’éclairement de l’extérieur."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Helligkeit am Tisch",
+            "fr": "Éclairement sur la table"
+          },
+          "platz": "x",
+          "warum": {
+            "de": "Sie soll konstant bleiben: die Regelgröße.",
+            "fr": "Il doit rester constant : c’est la grandeur réglée."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Lichtsensor an der Decke",
+            "fr": "Capteur de lumière plafond"
+          },
+          "platz": "messglied",
+          "warum": {
+            "de": "Er misst das reflektierte Licht und führt es zurück.",
+            "fr": "Il mesure la lumière réfléchie et la renvoie."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "CO₂-Fühler",
+            "fr": "Sonde CO₂"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Er gehört zum Lüftungsregelkreis.",
+            "fr": "Elle appartient à la boucle de ventilation."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Wandtaster Ein/Aus",
+            "fr": "Bouton mural marche/arrêt"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Der Taster schaltet die Regelung frei oder ab; er ist kein Glied des Kreises.",
+            "fr": "Le bouton active ou désactive la régulation ; il n’est pas un élément de la boucle."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Sofort, verzögert, verspätet",
+        "fr": "Immédiat, retardé, avec temps mort"
+      },
+      "auftrag": {
+        "de": "Bei 5 min wurde jeweils die Stellgröße sprunghaft geändert. Ordne Strecken und Aussagen dem passenden Verlauf zu (Ausgang in Prozent der Endänderung).",
+        "fr": "À 5 min, la grandeur réglante a été modifiée brusquement. Associe systèmes et affirmations à la bonne courbe (sortie en pourcentage de la variation finale)."
+      },
+      "hinweis": {
+        "de": "Eine Totzeit verschiebt die ganze Antwort nach rechts: Bis dahin sieht der Regler keine Wirkung seines Eingriffs. Totzeit ist für jeden Regler das größte Hindernis.",
+        "fr": "Un temps mort décale toute la réponse vers la droite : jusque-là, le régulateur ne voit aucun effet de son action. Le temps mort est le plus grand obstacle pour tout régulateur."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "a",
+          "t": {
+            "de": "Verlauf A",
+            "fr": "Courbe A"
+          },
+          "bild": {
+            "art": "sprungantwort",
+            "glied": {
+              "ks": 1,
+              "typ": "p"
+            },
+            "hoehe": 100,
+            "t0": 5,
+            "dauer": 60,
+            "xachse": {
+              "de": "t in min",
+              "fr": "t en min"
+            },
+            "yachse": "%"
+          }
+        },
+        {
+          "id": "b",
+          "t": {
+            "de": "Verlauf B",
+            "fr": "Courbe B"
+          },
+          "bild": {
+            "art": "sprungantwort",
+            "glied": {
+              "ks": 1,
+              "typ": "pt1",
+              "t1": 12
+            },
+            "hoehe": 100,
+            "t0": 5,
+            "dauer": 60,
+            "xachse": {
+              "de": "t in min",
+              "fr": "t en min"
+            },
+            "yachse": "%"
+          }
+        },
+        {
+          "id": "c",
+          "t": {
+            "de": "Verlauf C",
+            "fr": "Courbe C"
+          },
+          "bild": {
+            "art": "sprungantwort",
+            "glied": {
+              "ks": 1,
+              "typ": "pt1",
+              "t1": 12,
+              "tt": 6
+            },
+            "hoehe": 100,
+            "t0": 5,
+            "dauer": 60,
+            "xachse": {
+              "de": "t in min",
+              "fr": "t en min"
+            },
+            "yachse": "%"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Beleuchtungsstärke nach einem Dimmsprung",
+            "fr": "Éclairement après un saut de gradation"
+          },
+          "ziel": "a",
+          "warum": {
+            "de": "Licht folgt dem Dimmwert praktisch sofort; im Minutenmaßstab ist kein Verzug zu sehen.",
+            "fr": "La lumière suit pratiquement immédiatement ; à l’échelle des minutes, aucun retard n’est visible."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "CO₂ im Raum nach einem Volumenstromsprung, Fühler im Raum",
+            "fr": "CO₂ dans la salle après un saut de débit, sonde dans la salle"
+          },
+          "ziel": "b",
+          "warum": {
+            "de": "Das Raumvolumen wirkt als Speicher: PT1-Verlauf mit einer Zeitkonstante von 12 min.",
+            "fr": "Le volume de la salle agit comme un accumulateur : courbe PT1 avec une constante de temps de 12 min."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "CO₂ gemessen im Abluftkanal hinter langer Leitung",
+            "fr": "CO₂ mesuré dans la gaine d’extraction après une longue conduite"
+          },
+          "ziel": "c",
+          "warum": {
+            "de": "Bis die veränderte Luft am Fühler ankommt, vergeht Zeit: Die Antwort beginnt erst nach 6 min.",
+            "fr": "Il faut du temps pour que l’air modifié arrive à la sonde : la réponse ne commence qu’après 6 min."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "P-Strecke ohne Verzögerung",
+            "fr": "Système P sans retard"
+          },
+          "ziel": "a",
+          "warum": {
+            "de": "Ausgang = Ks · Eingang, ohne Zeitverhalten.",
+            "fr": "Sortie = Ks · entrée, sans comportement temporel."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "PT1-Strecke: steigt sofort, am Anfang am steilsten",
+            "fr": "Système PT1 : monte immédiatement, le plus fort au début"
+          },
+          "ziel": "b",
+          "warum": {
+            "de": "Typisch für einen einzelnen Speicher.",
+            "fr": "Typique d’un seul accumulateur."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Totzeit: nach dem Sprung zunächst gar keine Reaktion",
+            "fr": "Temps mort : d’abord aucune réaction après l’échelon"
+          },
+          "ziel": "c",
+          "warum": {
+            "de": "Der Ausgang bleibt 6 min lang unverändert.",
+            "fr": "La sortie reste inchangée pendant 6 min."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Nach etwa 5 · 12 min = 60 min am Endwert",
+            "fr": "Valeur finale après environ 5 · 12 min = 60 min"
+          },
+          "ziel": "b",
+          "warum": {
+            "de": "Fünf Zeitkonstanten nach dem Sprung ist ein PT1-Glied praktisch am Endwert.",
+            "fr": "Cinq constantes de temps après l’échelon, un élément PT1 est pratiquement à sa valeur finale."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Am schwersten zu regeln",
+            "fr": "Le plus difficile à réguler"
+          },
+          "ziel": "c",
+          "warum": {
+            "de": "Tu/Tg = 6 min / 12 min = 0,5 liegt weit über 0,3: schwierig.",
+            "fr": "Tu/Tg = 6 min / 12 min = 0,5, bien au-dessus de 0,3 : difficile."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Strecke ohne Ausgleich (I-Strecke)",
+            "fr": "Système sans compensation (système I)"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Alle drei erreichen einen festen Endwert.",
+            "fr": "Les trois atteignent une valeur finale fixe."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "art": "mc",
+      "feld": "regelung",
+      "titel": {
+        "de": "Die Klasse kommt: CO₂-Verlauf lesen",
+        "fr": "La classe arrive : lire la courbe de CO₂"
+      },
+      "auftrag": {
+        "de": "Bei 10 min betritt die Klasse den Raum (Marke z). Der Verlauf zeigt CO₂-Gehalt x, Sollwert w und Stellung des VAV-Reglers y (rechte Achse). Der PI-Regler arbeitet mit umgekehrtem Wirksinn.",
+        "fr": "À 10 min, la classe entre dans la salle (repère z). La courbe montre la teneur en CO₂ x, la consigne w et la position du régulateur VAV y (axe de droite). Le régulateur PI travaille en sens d’action inversé."
+      },
+      "bild": {
+        "art": "regelkreis",
+        "regler": {
+          "typ": "PI",
+          "kp": -0.3,
+          "tn": 10,
+          "min": 20,
+          "max": 100
+        },
+        "strecke": {
+          "typ": "pt1",
+          "basis": 580,
+          "ks": -8,
+          "t1": 15,
+          "tt": 1,
+          "x0": 420
+        },
+        "w0": 1000,
+        "w": 1000,
+        "stoer": {
+          "t": 10,
+          "wert": -110
+        },
+        "dauer": 120,
+        "ymin": 400,
+        "ymax": 1200,
+        "zeige": [
+          "w",
+          "x",
+          "y"
+        ],
+        "rechts": [
+          "y"
+        ],
+        "y2min": 0,
+        "y2max": 100,
+        "y2achse": {
+          "de": "rechte Achse",
+          "fr": "axe de droite"
+        },
+        "xachse": {
+          "de": "t in min",
+          "fr": "t en min"
+        },
+        "yachse": {
+          "de": "CO₂ in ppm",
+          "fr": "CO₂ en ppm"
+        }
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "f": {
+            "de": "Warum bleibt der VAV-Regler bis etwa 30 min auf 20 %?",
+            "fr": "Pourquoi le régulateur VAV reste-t-il à 20 % jusqu’à environ 30 min ?"
+          },
+          "a": [
+            {
+              "de": "Der CO₂-Gehalt liegt bis dahin unter oder knapp über dem Sollwert; der Regler hält die untere Stellgrößenbegrenzung (Mindestvolumenstrom).",
+              "fr": "La teneur en CO₂ est jusque-là sous la consigne ou juste au-dessus ; le régulateur reste à la limite inférieure (débit minimal)."
+            },
+            {
+              "de": "Der Fühler ist defekt.",
+              "fr": "La sonde est défectueuse."
+            },
+            {
+              "de": "Der Regler hat eine Totzeit von 30 min.",
+              "fr": "Le régulateur a un temps mort de 30 min."
+            },
+            {
+              "de": "Der VAV-Regler kann nur 20 %.",
+              "fr": "Le régulateur VAV ne peut faire que 20 %."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Solange x unter w liegt, will der Regler weniger Luft, als das Minimum erlaubt. Erst wenn x deutlich über 1000 ppm steigt, öffnet er.",
+            "fr": "Tant que x est sous w, le régulateur voudrait moins d’air que le minimum autorisé. Ce n’est que lorsque x dépasse nettement 1000 ppm qu’il ouvre."
+          }
+        },
+        {
+          "id": "f2",
+          "f": {
+            "de": "Welchen Höchstwert erreicht der CO₂-Gehalt ungefähr?",
+            "fr": "Quelle valeur maximale la teneur en CO₂ atteint-elle environ ?"
+          },
+          "a": [
+            "1100 ppm",
+            "1000 ppm",
+            "1300 ppm",
+            "2000 ppm"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Bei etwa 36 min liegt x bei rund 1100 ppm. Die träge Raumluft und der späte Einsatz des Reglers lassen x über den Sollwert laufen.",
+            "fr": "Vers 36 min, x est d’environ 1100 ppm. L’air lent de la salle et l’intervention tardive du régulateur font dépasser la consigne."
+          }
+        },
+        {
+          "id": "f3",
+          "f": {
+            "de": "Auf welche Stellung fährt der VAV-Regler am Ende?",
+            "fr": "Sur quelle position le régulateur VAV se stabilise-t-il ?"
+          },
+          "a": [
+            {
+              "de": "knapp 60 %",
+              "fr": "presque 60 %"
+            },
+            {
+              "de": "20 %",
+              "fr": "20 %"
+            },
+            {
+              "de": "100 %",
+              "fr": "100 %"
+            },
+            {
+              "de": "rund 35 %",
+              "fr": "environ 35 %"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "y endet bei rund 57,5 %: so viel Außenluft braucht die Klasse für 1000 ppm. Der I-Anteil beseitigt die Abweichung.",
+            "fr": "y se termine vers 57,5 % : c’est l’air neuf dont la classe a besoin pour 1000 ppm. L’action I supprime l’écart."
+          }
+        },
+        {
+          "id": "f4",
+          "f": {
+            "de": "Was bedeutet hier „umgekehrter Wirksinn“?",
+            "fr": "Que signifie ici « sens d’action inversé » ?"
+          },
+          "a": [
+            {
+              "de": "Steigt die Regelgröße über den Sollwert (e negativ), muss die Stellgröße steigen.",
+              "fr": "Si la grandeur réglée dépasse la consigne (e négatif), la grandeur réglante doit augmenter."
+            },
+            {
+              "de": "Der Regler arbeitet nur rückwärts in der Zeit.",
+              "fr": "Le régulateur ne travaille qu’à rebours dans le temps."
+            },
+            {
+              "de": "Der Fühler ist verkehrt angeschlossen.",
+              "fr": "La sonde est branchée à l’envers."
+            },
+            {
+              "de": "Der Sollwert wird von x abgezogen.",
+              "fr": "La consigne est soustraite de x."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Bei der Heizung bewirkt mehr Stellgröße mehr x. Bei der Lüftung senkt mehr Luft den CO₂-Gehalt. Der Wirksinn des Reglers muss dazu passen, sonst läuft der Kreis weg.",
+            "fr": "Pour le chauffage, plus de grandeur réglante donne plus de x. Pour la ventilation, plus d’air abaisse le CO₂. Le sens d’action du régulateur doit correspondre, sinon la boucle diverge."
+          }
+        },
+        {
+          "id": "f5",
+          "f": {
+            "de": "Warum ist der CO₂-Gehalt eine langsame Strecke?",
+            "fr": "Pourquoi la teneur en CO₂ est-elle un système lent ?"
+          },
+          "a": [
+            {
+              "de": "200 m³ Raumluft müssen mehrfach ausgetauscht werden, bis sich ein neuer Beharrungswert einstellt.",
+              "fr": "200 m³ d’air doivent être renouvelés plusieurs fois avant qu’un nouvel état établi s’installe."
+            },
+            {
+              "de": "Weil CO₂-Fühler nur einmal pro Stunde messen.",
+              "fr": "Parce que les sondes CO₂ ne mesurent qu’une fois par heure."
+            },
+            {
+              "de": "Weil Lernende langsam atmen.",
+              "fr": "Parce que les élèves respirent lentement."
+            },
+            {
+              "de": "Weil der Regler ein Zweipunktregler ist.",
+              "fr": "Parce que le régulateur est un tout ou rien."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Das große Luftvolumen ist der Speicher der Strecke. Bei 500 m³/h und 200 m³ dauert ein Luftwechsel rund 24 min.",
+            "fr": "Le grand volume d’air est l’accumulateur du système. Avec 500 m³/h et 200 m³, un renouvellement d’air dure environ 24 min."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Wolke weg: drei Lichtregler",
+        "fr": "Le nuage passe : trois régulateurs d’éclairage"
+      },
+      "auftrag": {
+        "de": "Bei 5 s kommt die Sonne hinter einer Wolke hervor (Marke z), das Tageslicht steigt um 180 lx. Ordne Reglereinstellungen und Aussagen dem passenden Verlauf der Beleuchtungsstärke zu.",
+        "fr": "À 5 s, le soleil sort d’un nuage (repère z), la lumière du jour augmente de 180 lx. Associe réglages et affirmations à la bonne courbe d’éclairement."
+      },
+      "hinweis": {
+        "de": "Der I-Regler eignet sich für die schnelle Lichtstrecke, weil er ohne bleibende Abweichung und ohne sichtbare Sprünge nachdimmt. Zu kurz eingestellt, lässt er das Licht pumpen.",
+        "fr": "Le régulateur I convient au système rapide de l’éclairage, car il corrige sans écart permanent et sans sauts visibles. Réglé trop court, il fait pomper la lumière."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "i",
+          "t": {
+            "de": "Verlauf A",
+            "fr": "Courbe A"
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "typ": "I",
+              "tn": 8,
+              "y0": 83.33
+            },
+            "strecke": {
+              "typ": "pt1",
+              "ks": 6,
+              "t1": 0.5,
+              "tt": 0.5,
+              "x0": 500
+            },
+            "w0": 500,
+            "w": 500,
+            "stoer": {
+              "t": 5,
+              "wert": 30
+            },
+            "dauer": 40,
+            "ymin": 200,
+            "ymax": 800,
+            "yachse": {
+              "de": "E in lx",
+              "fr": "E en lx"
+            }
+          }
+        },
+        {
+          "id": "p",
+          "t": {
+            "de": "Verlauf B",
+            "fr": "Courbe B"
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "typ": "P",
+              "kp": 0.25,
+              "y0": 83.33
+            },
+            "strecke": {
+              "typ": "pt1",
+              "ks": 6,
+              "t1": 0.5,
+              "tt": 0.5,
+              "x0": 500
+            },
+            "w0": 500,
+            "w": 500,
+            "stoer": {
+              "t": 5,
+              "wert": 30
+            },
+            "dauer": 40,
+            "ymin": 200,
+            "ymax": 800,
+            "yachse": {
+              "de": "E in lx",
+              "fr": "E en lx"
+            }
+          }
+        },
+        {
+          "id": "i2",
+          "t": {
+            "de": "Verlauf C",
+            "fr": "Courbe C"
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "typ": "I",
+              "tn": 2,
+              "y0": 83.33
+            },
+            "strecke": {
+              "typ": "pt1",
+              "ks": 6,
+              "t1": 0.5,
+              "tt": 0.5,
+              "x0": 500
+            },
+            "w0": 500,
+            "w": 500,
+            "stoer": {
+              "t": 5,
+              "wert": 30
+            },
+            "dauer": 40,
+            "ymin": 200,
+            "ymax": 800,
+            "yachse": {
+              "de": "E in lx",
+              "fr": "E en lx"
+            }
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Reiner P-Regler",
+            "fr": "Régulateur P seul"
+          },
+          "ziel": "p",
+          "warum": {
+            "de": "Der Raum bleibt bei rund 570 lx zu hell: bleibende Abweichung.",
+            "fr": "La salle reste trop éclairée vers 570 lx : écart permanent."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "I-Regler, gut eingestellt",
+            "fr": "Régulateur I bien réglé"
+          },
+          "ziel": "i",
+          "warum": {
+            "de": "Nach dem Lichtsprung dimmt er in wenigen Sekunden auf 500 lx zurück.",
+            "fr": "Après le saut de lumière, il revient à 500 lx en quelques secondes."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "I-Regler mit viel zu kurzer Integrierzeit",
+            "fr": "Régulateur I avec temps d’intégration beaucoup trop court"
+          },
+          "ziel": "i2",
+          "warum": {
+            "de": "Er stellt zu schnell nach; mit der Verzögerung der Strecke entsteht eine Dauerschwingung.",
+            "fr": "Il corrige trop vite ; avec le retard du système, il en résulte une oscillation permanente."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Das Licht pumpt sichtbar",
+            "fr": "La lumière pompe visiblement"
+          },
+          "ziel": "i2",
+          "warum": {
+            "de": "Die Beleuchtungsstärke schwingt dauernd zwischen etwa 260 lx und 710 lx.",
+            "fr": "L’éclairement oscille en permanence entre environ 260 lx et 710 lx."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Bleibt rund 70 lx über dem Sollwert",
+            "fr": "Reste environ 70 lx au-dessus de la consigne"
+          },
+          "ziel": "p",
+          "warum": {
+            "de": "180 lx / (1 + Kp · Ks) = 180 lx / 2,5 = 72 lx.",
+            "fr": "180 lx / (1 + Kp · Ks) = 180 lx / 2,5 = 72 lx."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Störung wird vollständig ausgeregelt",
+            "fr": "La perturbation est entièrement compensée"
+          },
+          "ziel": "i",
+          "warum": {
+            "de": "Der I-Anteil verstellt den Dimmwert, bis e = 0 ist.",
+            "fr": "L’action I modifie la gradation jusqu’à ce que e = 0."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Dimmwert sinkt in Ruhe von 83 % auf 53 %",
+            "fr": "La gradation descend calmement de 83 % à 53 %"
+          },
+          "ziel": "i",
+          "warum": {
+            "de": "Mit 180 lx Tageslicht braucht es 30 % weniger Kunstlicht (180 lx / 6 lx/%).",
+            "fr": "Avec 180 lx de lumière du jour, il faut 30 % de lumière artificielle en moins (180 lx / 6 lx/%)."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Energie wird verschenkt, obwohl Tageslicht da ist",
+            "fr": "De l’énergie est gaspillée alors que la lumière du jour est là"
+          },
+          "ziel": "p",
+          "warum": {
+            "de": "Der P-Regler dimmt nicht ganz zurück; die Leuchten liefern mehr Licht als nötig.",
+            "fr": "Le régulateur P ne réduit pas complètement ; les luminaires fournissent plus de lumière que nécessaire."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Zweipunktregler (Dämmerungsschalter)",
+            "fr": "Tout ou rien (interrupteur crépusculaire)"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Keiner der Verläufe zeigt ein Ein-Aus-Schalten; alle dimmen stetig.",
+            "fr": "Aucune courbe ne montre de marche-arrêt ; toutes varient de façon continue."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "art": "mc",
+      "feld": "regelung",
+      "titel": {
+        "de": "Totzeit im Abluftkanal",
+        "fr": "Temps mort dans la gaine d’extraction"
+      },
+      "auftrag": {
+        "de": "Der CO₂-Fühler sitzt im Abluftkanal hinter einer langen Leitung. Bei 5 min wird der Volumenstrom von Hand um 30 % erhöht. Die Abbildung zeigt den gemessenen CO₂-Gehalt mit Wendetangente.",
+        "fr": "La sonde CO₂ est placée dans la gaine d’extraction après une longue conduite. À 5 min, le débit est augmenté à la main de 30 %. La figure montre le CO₂ mesuré avec la tangente au point d’inflexion."
+      },
+      "bild": {
+        "art": "sprungantwort",
+        "glied": {
+          "typ": "pt1",
+          "ks": -10,
+          "t1": 12,
+          "tt": 6,
+          "basis": 1000
+        },
+        "hoehe": 30,
+        "t0": 5,
+        "dauer": 50,
+        "xmarken": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50
+        ],
+        "zeige": [
+          "v"
+        ],
+        "tangente": true,
+        "xachse": {
+          "de": "t in min",
+          "fr": "t en min"
+        },
+        "yachse": {
+          "de": "CO₂ in ppm",
+          "fr": "CO₂ en ppm"
+        },
+        "ymin": 600,
+        "ymax": 1050
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "f": {
+            "de": "Wie groß ist die Verzugszeit Tu?",
+            "fr": "Quel est le temps de retard Tu ?"
+          },
+          "a": [
+            {
+              "de": "rund 6 min",
+              "fr": "environ 6 min"
+            },
+            {
+              "de": "rund 11 min",
+              "fr": "environ 11 min"
+            },
+            {
+              "de": "rund 18 min",
+              "fr": "environ 18 min"
+            },
+            {
+              "de": "0 min",
+              "fr": "0 min"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Die Tangente schneidet die Anfangslinie bei etwa 11 min; der Sprung war bei 5 min: Tu ≈ 6 min. Hier ist Tu fast reine Totzeit. 11 min erhält, wer vom Nullpunkt der Achse misst.",
+            "fr": "La tangente coupe la ligne initiale vers 11 min ; l’échelon a eu lieu à 5 min : Tu ≈ 6 min. Ici, Tu est presque un pur temps mort. On obtient 11 min en mesurant depuis l’origine de l’axe."
+          }
+        },
+        {
+          "id": "f2",
+          "f": {
+            "de": "Wie groß ist die Ausgleichszeit Tg?",
+            "fr": "Quel est le temps de compensation Tg ?"
+          },
+          "a": [
+            {
+              "de": "rund 12 min",
+              "fr": "environ 12 min"
+            },
+            {
+              "de": "rund 6 min",
+              "fr": "environ 6 min"
+            },
+            {
+              "de": "rund 23 min",
+              "fr": "environ 23 min"
+            },
+            {
+              "de": "rund 60 min",
+              "fr": "environ 60 min"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Die Tangente läuft von etwa 11 min bis etwa 23 min zur Endwertlinie: Tg ≈ 12 min.",
+            "fr": "La tangente va d’environ 11 min à environ 23 min jusqu’à la ligne de valeur finale : Tg ≈ 12 min."
+          }
+        },
+        {
+          "id": "f3",
+          "f": {
+            "de": "Wie groß ist die Streckenverstärkung Ks?",
+            "fr": "Quel est le gain statique Ks ?"
+          },
+          "a": [
+            "−10 ppm/%",
+            "+10 ppm/%",
+            "−300 ppm/%",
+            "−23 ppm/%"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Ks = (700 ppm − 1000 ppm) / 30 % = −10 ppm/%. Das Minus zeigt den umgekehrten Wirksinn: mehr Luft, weniger CO₂.",
+            "fr": "Ks = (700 ppm − 1000 ppm) / 30 % = −10 ppm/%. Le signe moins indique le sens d’action inversé : plus d’air, moins de CO₂."
+          }
+        },
+        {
+          "id": "f4",
+          "f": {
+            "de": "Wie ist diese Strecke nach dem Verhältnis Tu/Tg zu beurteilen?",
+            "fr": "Comment juger ce système d’après le rapport Tu/Tg ?"
+          },
+          "a": [
+            {
+              "de": "Tu/Tg = 0,5: schwierig zu regeln; Fühler besser in den Raum setzen oder den Regler sehr vorsichtig einstellen",
+              "fr": "Tu/Tg = 0,5 : difficile à réguler ; mieux vaut placer la sonde dans la salle ou régler très prudemment"
+            },
+            {
+              "de": "Tu/Tg = 0,05: sehr gut regelbar",
+              "fr": "Tu/Tg = 0,05 : très facile à réguler"
+            },
+            {
+              "de": "Tu/Tg = 2: gut regelbar",
+              "fr": "Tu/Tg = 2 : facile à réguler"
+            },
+            {
+              "de": "Das Verhältnis spielt keine Rolle.",
+              "fr": "Le rapport n’a pas d’importance."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "6 min / 12 min = 0,5, also mehr als 0,3. Die Totzeit kommt aus dem Messweg; ein Fühler im Raum würde sie fast beseitigen.",
+            "fr": "6 min / 12 min = 0,5, donc plus que 0,3. Le temps mort vient du trajet de mesure ; une sonde dans la salle le supprimerait presque."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Wie schnell reagiert die Strecke?",
+        "fr": "À quelle vitesse le système réagit-il ?"
+      },
+      "auftrag": {
+        "de": "Ordne jede Regelstrecke im Gebäude nach der Zeit, in der sie auf einen Stellsprung weitgehend reagiert hat.",
+        "fr": "Classe chaque système réglé du bâtiment selon le temps qu’il met à réagir en grande partie à un échelon."
+      },
+      "hinweis": {
+        "de": "Die Zeit der Strecke bestimmt die Einstellung des Reglers: Nachstellzeiten von Sekunden für Licht und Druck, von Minuten für Luftqualität und Zuluft, von Stunden für Bauteilmassen.",
+        "fr": "Le temps du système détermine le réglage du régulateur : temps d’intégration de secondes pour l’éclairage et la pression, de minutes pour la qualité d’air et le soufflage, d’heures pour les masses de construction."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "s",
+          "t": {
+            "de": "Sekunden",
+            "fr": "Secondes"
+          }
+        },
+        {
+          "id": "m",
+          "t": {
+            "de": "Minuten",
+            "fr": "Minutes"
+          }
+        },
+        {
+          "id": "h",
+          "t": {
+            "de": "Stunden",
+            "fr": "Heures"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Beleuchtungsstärke am Arbeitsplatz",
+            "fr": "Éclairement au poste de travail"
+          },
+          "ziel": "s",
+          "warum": {
+            "de": "Licht wirkt sofort; Verzögerung bringen nur Sensorfilter und Dimmrampe.",
+            "fr": "La lumière agit immédiatement ; seuls le filtre du capteur et la rampe de gradation retardent."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Kanaldruck im Zuluftnetz",
+            "fr": "Pression dans le réseau de soufflage"
+          },
+          "ziel": "s",
+          "warum": {
+            "de": "Luft hat wenig Speicher; der Druck folgt der Drehzahl in Sekunden.",
+            "fr": "L’air stocke peu ; la pression suit la vitesse en quelques secondes."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Volumenstrom im VAV-Regler",
+            "fr": "Débit dans le régulateur VAV"
+          },
+          "ziel": "s",
+          "warum": {
+            "de": "Die Klappe verändert den Volumenstrom fast sofort; maßgebend ist die Laufzeit des Antriebs.",
+            "fr": "Le clapet modifie le débit presque immédiatement ; c’est le temps de course du servomoteur qui compte."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "CO₂-Gehalt im Klassenraum",
+            "fr": "Teneur en CO₂ dans la salle"
+          },
+          "ziel": "m",
+          "warum": {
+            "de": "Zeitkonstante im Bereich von 10 bis 20 Minuten.",
+            "fr": "Constante de temps de l’ordre de 10 à 20 minutes."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Zulufttemperatur hinter dem Heizregister",
+            "fr": "Température de soufflage après la batterie"
+          },
+          "ziel": "m",
+          "warum": {
+            "de": "Register und Fühler reagieren in rund einer Minute.",
+            "fr": "La batterie et la sonde réagissent en environ une minute."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Vorlauftemperatur hinter dem Mischer",
+            "fr": "Température de départ après la vanne mélangeuse"
+          },
+          "ziel": "m",
+          "warum": {
+            "de": "Mischen, Leitung und Fühler ergeben Sekunden bis wenige Minuten; maßgebend ist hier der Mischerantrieb.",
+            "fr": "Mélange, conduite et sonde donnent de quelques secondes à quelques minutes ; c’est le moteur de vanne qui compte."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Raumtemperatur mit Heizkörper",
+            "fr": "Température ambiante avec radiateur"
+          },
+          "ziel": "m",
+          "warum": {
+            "de": "Tg von rund einer halben Stunde.",
+            "fr": "Tg d’environ une demi-heure."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Raumtemperatur mit Fußbodenheizung",
+            "fr": "Température ambiante avec plancher chauffant"
+          },
+          "ziel": "h",
+          "warum": {
+            "de": "Der Estrich verzögert stark; der neue Beharrungswert stellt sich nach Stunden ein.",
+            "fr": "La chape retarde fortement ; le nouvel état s’établit après des heures."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Betonkernaktivierung in der Decke",
+            "fr": "Activation thermique du béton"
+          },
+          "ziel": "h",
+          "warum": {
+            "de": "Massive Betondecken brauchen viele Stunden bis Tage.",
+            "fr": "Les dalles massives demandent de nombreuses heures, voire des jours."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Warmwasserspeicher 500 l ohne Zapfung",
+            "fr": "Ballon de 500 l sans puisage"
+          },
+          "ziel": "h",
+          "warum": {
+            "de": "Die große Wassermasse kühlt nur sehr langsam aus.",
+            "fr": "La grande masse d’eau ne refroidit que très lentement."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Wassertemperatur eines Schwimmbeckens",
+            "fr": "Température de l’eau d’un bassin"
+          },
+          "ziel": "h",
+          "warum": {
+            "de": "Hunderte Kubikmeter Wasser ändern ihre Temperatur nur um Zehntelgrad je Stunde.",
+            "fr": "Des centaines de mètres cubes d’eau ne changent que de quelques dixièmes de degré par heure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "art": "mc",
+      "feld": "regelung",
+      "titel": {
+        "de": "Nachgerechnet im Klassenraum",
+        "fr": "Calculs dans la salle de classe"
+      },
+      "auftrag": {
+        "de": "Rechne mit den Eckdaten des Klassenraums.",
+        "fr": "Calcule avec les caractéristiques de la salle."
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "daten": {
+            "de": "CO₂-Fühler 0–2000 ppm, 0–10 V, gemessen 5,8 V",
+            "fr": "Sonde CO₂ 0–2000 ppm, 0–10 V, mesure 5,8 V"
+          },
+          "f": {
+            "de": "Welcher CO₂-Gehalt liegt vor?",
+            "fr": "Quelle teneur en CO₂ y a-t-il ?"
+          },
+          "a": [
+            "1160 ppm",
+            "580 ppm",
+            "1450 ppm",
+            "840 ppm"
+          ],
+          "r": 0,
+          "e": {
+            "de": "5,8 V / 10 V · 2000 ppm = 1160 ppm. 1450 ppm erhält, wer mit 2–10 V rechnet.",
+            "fr": "5,8 V / 10 V · 2000 ppm = 1160 ppm. On obtient 1450 ppm en calculant avec 2–10 V."
+          }
+        },
+        {
+          "id": "f2",
+          "daten": {
+            "de": "28 Lernende und eine Lehrkraft, Außenluftrate 25 m³/h je Person",
+            "fr": "28 élèves et un enseignant, débit d’air neuf 25 m³/h par personne"
+          },
+          "f": {
+            "de": "Welcher Außenluftvolumenstrom ist nötig?",
+            "fr": "Quel débit d’air neuf faut-il ?"
+          },
+          "a": [
+            "725 m³/h",
+            "700 m³/h",
+            "29 m³/h",
+            "1000 m³/h"
+          ],
+          "r": 0,
+          "e": {
+            "de": "29 Personen · 25 m³/h = 725 m³/h. 700 m³/h vergisst die Lehrkraft.",
+            "fr": "29 personnes · 25 m³/h = 725 m³/h. 700 m³/h oublie l’enseignant."
+          }
+        },
+        {
+          "id": "f3",
+          "daten": {
+            "de": "VAV-Regler: 0–10 V entspricht 0–1000 m³/h",
+            "fr": "Régulateur VAV : 0–10 V correspond à 0–1000 m³/h"
+          },
+          "f": {
+            "de": "Welche Sollwertspannung braucht er für 725 m³/h?",
+            "fr": "Quelle tension de consigne faut-il pour 725 m³/h ?"
+          },
+          "a": [
+            "7,25 V",
+            "7,8 V",
+            "2,75 V",
+            "72,5 V"
+          ],
+          "r": 0,
+          "e": {
+            "de": "725 / 1000 · 10 V = 7,25 V.",
+            "fr": "725 / 1000 · 10 V = 7,25 V."
+          }
+        },
+        {
+          "id": "f4",
+          "daten": {
+            "de": "Messleitung vom Raum zum Fühler 30 m, Luftgeschwindigkeit 3 m/s",
+            "fr": "Conduite de mesure de la salle à la sonde 30 m, vitesse d’air 3 m/s"
+          },
+          "f": {
+            "de": "Wie groß ist die Totzeit des Messwegs?",
+            "fr": "Quel est le temps mort du trajet de mesure ?"
+          },
+          "a": [
+            "10 s",
+            "90 s",
+            "0,1 s",
+            "33 s"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Tt = Weg / Geschwindigkeit = 30 m / 3 m/s = 10 s.",
+            "fr": "Tt = distance / vitesse = 30 m / 3 m/s = 10 s."
+          }
+        },
+        {
+          "id": "f5",
+          "daten": {
+            "de": "Leuchten bei 100 % ergeben 600 lx am Tisch; Tageslicht liefert gerade 300 lx; Sollwert 500 lx",
+            "fr": "Les luminaires à 100 % donnent 600 lx sur la table ; la lumière du jour fournit 300 lx ; consigne 500 lx"
+          },
+          "f": {
+            "de": "Auf welchen Dimmwert regelt die Konstantlichtregelung?",
+            "fr": "Sur quelle valeur de gradation la régulation se stabilise-t-elle ?"
+          },
+          "a": [
+            "33 %",
+            "83 %",
+            "50 %",
+            "0 %"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Kunstlicht muss 500 lx − 300 lx = 200 lx liefern: 200 / 600 = 0,33, also 33 %. 83 % wäre der Wert ohne Tageslicht.",
+            "fr": "L’éclairage artificiel doit fournir 500 lx − 300 lx = 200 lx : 200 / 600 = 0,33, donc 33 %. 83 % serait la valeur sans lumière du jour."
+          }
+        },
+        {
+          "id": "f6",
+          "daten": {
+            "de": "I-Regler für das Licht: Die Stellgröße ändert sich um 0,125 % je Sekunde und je Lux Regeldifferenz; e = −40 lx",
+            "fr": "Régulateur I pour l’éclairage : la grandeur réglante varie de 0,125 % par seconde et par lux d’écart ; e = −40 lx"
+          },
+          "f": {
+            "de": "Wie ändert sich der Dimmwert in 4 s?",
+            "fr": "Comment la gradation varie-t-elle en 4 s ?"
+          },
+          "a": [
+            {
+              "de": "um −20 %",
+              "fr": "de −20 %"
+            },
+            {
+              "de": "um −5 %",
+              "fr": "de −5 %"
+            },
+            {
+              "de": "um +20 %",
+              "fr": "de +20 %"
+            },
+            {
+              "de": "gar nicht",
+              "fr": "pas du tout"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "−40 lx · 0,125 %/(lx · s) = −5 % je Sekunde; in 4 s sind das −20 %. Der I-Regler dimmt, solange e besteht.",
+            "fr": "−40 lx · 0,125 %/(lx · s) = −5 % par seconde ; en 4 s, cela fait −20 %. Le régulateur I continue tant que e subsiste."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "art": "reihenfolge",
+      "feld": "regelung",
+      "titel": {
+        "de": "Konstantlicht einmessen",
+        "fr": "Étalonner la lumière constante"
+      },
+      "auftrag": {
+        "de": "Bringe die Schritte zum Einmessen der Konstantlichtregelung in die richtige Reihenfolge.",
+        "fr": "Mets les étapes d’étalonnage de la lumière constante dans le bon ordre."
+      },
+      "glieder": [
+        {
+          "id": "g1",
+          "t": {
+            "de": "Tageslicht ausschließen",
+            "fr": "Exclure la lumière du jour"
+          }
+        },
+        {
+          "id": "g2",
+          "t": {
+            "de": "Luxmeter auf den Tisch",
+            "fr": "Luxmètre sur la table"
+          }
+        },
+        {
+          "id": "g3",
+          "t": {
+            "de": "Auf 500 lx dimmen",
+            "fr": "Graduer jusqu’à 500 lx"
+          }
+        },
+        {
+          "id": "g4",
+          "t": {
+            "de": "Sensorwert einlernen",
+            "fr": "Apprendre la valeur du capteur"
+          }
+        },
+        {
+          "id": "g5",
+          "t": {
+            "de": "Regelung einschalten",
+            "fr": "Activer la régulation"
+          }
+        },
+        {
+          "id": "g6",
+          "t": {
+            "de": "Mit Tageslicht prüfen",
+            "fr": "Contrôler avec lumière du jour"
+          }
+        }
+      ],
+      "warum": {
+        "de": "Der Deckensensor misst nicht direkt am Tisch. Darum wird bei reinem Kunstlicht mit einem Luxmeter auf 500 lx gedimmt und dieser Sensorwert als Sollwert gelernt; erst dann wird die Regelung mit Tageslicht geprüft.",
+        "fr": "Le capteur de plafond ne mesure pas directement sur la table. On gradue donc, en lumière artificielle seule, jusqu’à 500 lx au luxmètre et on apprend cette valeur comme consigne ; ensuite seulement, on contrôle la régulation avec la lumière du jour."
+      }
+    }
+  ]
+}

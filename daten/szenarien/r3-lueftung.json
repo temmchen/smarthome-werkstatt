@@ -1,0 +1,1476 @@
+{
+  "id": "r3-lueftung",
+  "welt": "regelung",
+  "nr": 3,
+  "titel": {
+    "de": "Lüftungsanlage: Kanaldruck und Zulufttemperatur",
+    "fr": "Centrale de ventilation : pression en gaine et température de soufflage"
+  },
+  "kurz": {
+    "de": "Schnelle Strecke mit Frequenzumrichter, PI-Regler, Störung durch Klappen und Türen, Stellgrößenbegrenzung beim Heizregister.",
+    "fr": "Système rapide avec variateur de fréquence, régulateur PI, perturbation par clapets et portes, limitation de la grandeur réglante sur la batterie de chauffe."
+  },
+  "lage": {
+    "de": "Ein Bürogebäude erhält ein neues Lüftungsgerät mit 6000 m³/h, Wärmerückgewinnung und einem Heizregister mit Warmwasser. Der Zuluftventilator wird über einen Frequenzumrichter so geregelt, dass im Kanal 250 Pa anstehen; die Räume haben Volumenstromregler (VAV), deren Klappen je nach Belegung öffnen. Die Zulufttemperatur soll 20 °C betragen. Bei der Inbetriebnahme schwankt der Druck beim Öffnen der Klappen, und an kalten Morgen erreicht die Zuluft ihren Sollwert nicht. Du wertest die Trendkurven der Gebäudeleittechnik aus.",
+    "fr": "Un immeuble de bureaux reçoit une nouvelle centrale de ventilation de 6000 m³/h avec récupération de chaleur et batterie de chauffe à eau chaude. Le ventilateur de soufflage est régulé par un variateur de fréquence de façon à maintenir 250 Pa dans la gaine ; les locaux ont des régulateurs de débit variable (VAV) dont les clapets s’ouvrent selon l’occupation. La température de soufflage doit être de 20 °C. À la mise en service, la pression varie à l’ouverture des clapets, et les matins froids l’air soufflé n’atteint pas sa consigne. Tu analyses les courbes de tendance de la gestion technique du bâtiment."
+  },
+  "eckdaten": [
+    {
+      "k": {
+        "de": "Nennvolumenstrom",
+        "fr": "Débit nominal"
+      },
+      "v": "6000 m³/h"
+    },
+    {
+      "k": {
+        "de": "Kanaldruck-Sollwert",
+        "fr": "Consigne de pression en gaine"
+      },
+      "v": "250 Pa"
+    },
+    {
+      "k": {
+        "de": "Drucktransmitter",
+        "fr": "Transmetteur de pression"
+      },
+      "v": {
+        "de": "0–500 Pa, 4–20 mA",
+        "fr": "0–500 Pa, 4–20 mA"
+      }
+    },
+    {
+      "k": {
+        "de": "Frequenzumrichter",
+        "fr": "Variateur de fréquence"
+      },
+      "v": {
+        "de": "0–10 V entspricht 0–50 Hz",
+        "fr": "0–10 V correspond à 0–50 Hz"
+      }
+    },
+    {
+      "k": {
+        "de": "Zuluft-Sollwert",
+        "fr": "Consigne de soufflage"
+      },
+      "v": "20 °C"
+    },
+    {
+      "k": {
+        "de": "Heizregister",
+        "fr": "Batterie de chauffe"
+      },
+      "v": {
+        "de": "Warmwasser, Ventil 0–10 V",
+        "fr": "Eau chaude, vanne 0–10 V"
+      }
+    }
+  ],
+  "bild": {
+    "art": "regelkreis",
+    "regler": {
+      "typ": "PI",
+      "kp": 0.2,
+      "tn": 1.5,
+      "y0": 62.5
+    },
+    "strecke": {
+      "typ": "pt1",
+      "ks": 4,
+      "t1": 1.5,
+      "tt": 0.3,
+      "x0": 250
+    },
+    "w0": 250,
+    "w": 250,
+    "stoer": {
+      "t": 5,
+      "bis": 25,
+      "wert": -10
+    },
+    "dauer": 40,
+    "ymin": 220,
+    "ymax": 280
+  },
+  "stationen": [
+    {
+      "id": "s1",
+      "art": "plan",
+      "feld": "regelung",
+      "titel": {
+        "de": "Regelkreis Kanaldruck",
+        "fr": "Boucle de pression en gaine"
+      },
+      "auftrag": {
+        "de": "Baue den Regelkreis der Kanaldruckregelung auf. Zwei Karten gehören nicht hinein.",
+        "fr": "Construis la boucle de régulation de la pression en gaine. Deux cartes n’en font pas partie."
+      },
+      "hinweis": {
+        "de": "Stellglied ist der Frequenzumrichter mit dem Ventilator; die öffnenden VAV-Klappen der Räume sind für diesen Kreis Störgrößen.",
+        "fr": "L’organe de réglage est le variateur de fréquence avec le ventilateur ; l’ouverture des clapets VAV des locaux est une perturbation pour cette boucle."
+      },
+      "plan": {
+        "vorlage": "regelkreis"
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Druck-Sollwert 250 Pa",
+            "fr": "Consigne 250 Pa"
+          },
+          "platz": "w",
+          "warum": {
+            "de": "Der geforderte Kanaldruck ist die Führungsgröße.",
+            "fr": "La pression exigée dans la gaine est la grandeur de consigne."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "250 Pa minus Ist-Druck",
+            "fr": "250 Pa moins pression réelle"
+          },
+          "platz": "e",
+          "warum": {
+            "de": "e = w − x: Sollwert minus gemessener Druck.",
+            "fr": "e = w − x : consigne moins pression mesurée."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "PI-Regler in der DDC",
+            "fr": "Régulateur PI dans la DDC"
+          },
+          "platz": "regler",
+          "warum": {
+            "de": "Der Regler in der Automationsstation berechnet aus e das Drehzahlsignal.",
+            "fr": "Le régulateur de la station d’automatisation calcule le signal de vitesse à partir de e."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Drehzahlsignal 0–10 V",
+            "fr": "Signal de vitesse 0–10 V"
+          },
+          "platz": "y",
+          "warum": {
+            "de": "Das Analogsignal an den Umrichter ist die Stellgröße.",
+            "fr": "Le signal analogique vers le variateur est la grandeur réglante."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Frequenzumrichter",
+            "fr": "Variateur de fréquence"
+          },
+          "platz": "stellglied",
+          "warum": {
+            "de": "Er setzt das Signal in Frequenz und damit in Ventilatordrehzahl um.",
+            "fr": "Il transforme le signal en fréquence et donc en vitesse du ventilateur."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Zuluftkanalnetz",
+            "fr": "Réseau de gaines de soufflage"
+          },
+          "platz": "strecke",
+          "warum": {
+            "de": "Im Kanalnetz baut sich der Druck auf, der geregelt wird.",
+            "fr": "C’est dans le réseau de gaines que s’établit la pression régulée."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "VAV-Klappen öffnen",
+            "fr": "Les clapets VAV s’ouvrent"
+          },
+          "platz": "z",
+          "warum": {
+            "de": "Öffnende Klappen lassen mehr Luft abströmen; der Druck fällt, ohne dass der Regler das veranlasst hat.",
+            "fr": "Des clapets qui s’ouvrent laissent sortir plus d’air ; la pression baisse sans que le régulateur l’ait provoqué."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Kanaldruck",
+            "fr": "Pression en gaine"
+          },
+          "platz": "x",
+          "warum": {
+            "de": "Der statische Druck im Kanal ist die Regelgröße.",
+            "fr": "La pression statique dans la gaine est la grandeur réglée."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Differenzdrucktransmitter",
+            "fr": "Transmetteur de pression diff."
+          },
+          "platz": "messglied",
+          "warum": {
+            "de": "Er misst den Druck gegenüber der Umgebung und meldet ihn als 4–20 mA zurück.",
+            "fr": "Il mesure la pression par rapport à l’ambiance et la renvoie en 4–20 mA."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Frostschutzthermostat",
+            "fr": "Thermostat antigel"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Er schützt das Heizregister und schaltet im Notfall ab; mit dem Kanaldruck hat er nichts zu tun.",
+            "fr": "Il protège la batterie de chauffe et coupe en cas d’urgence ; il n’a rien à voir avec la pression."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Zulufttemperaturfühler",
+            "fr": "Sonde de soufflage"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Er ist das Messglied des Temperaturregelkreises, nicht des Druckregelkreises.",
+            "fr": "C’est l’organe de mesure de la boucle de température, pas de celle de pression."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "art": "mc",
+      "feld": "regelung",
+      "titel": {
+        "de": "Wie schnell ist der Kanal?",
+        "fr": "Quelle est la rapidité de la gaine ?"
+      },
+      "auftrag": {
+        "de": "Bei 1 s wird die Drehzahl am Umrichter von Hand um 20 % erhöht (Sprungversuch). Der Verlauf zeigt den Kanaldruck.",
+        "fr": "À 1 s, la vitesse est augmentée à la main de 20 % sur le variateur (essai indiciel). La courbe montre la pression en gaine."
+      },
+      "bild": {
+        "art": "sprungantwort",
+        "glied": {
+          "typ": "pt1",
+          "ks": 4,
+          "t1": 1.5,
+          "basis": 150
+        },
+        "hoehe": 20,
+        "t0": 1,
+        "dauer": 10,
+        "zeige": [
+          "v"
+        ],
+        "ymin": 140,
+        "ymax": 240,
+        "yachse": {
+          "de": "p in Pa",
+          "fr": "p en Pa"
+        }
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "f": {
+            "de": "Wie groß ist die Streckenverstärkung Ks?",
+            "fr": "Quel est le gain statique Ks du système ?"
+          },
+          "a": [
+            "4 Pa/%",
+            "0,25 Pa/%",
+            "11,5 Pa/%",
+            "80 Pa/%"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Ks = Δx / Δy = (230 Pa − 150 Pa) / 20 % = 4 Pa/%. 11,5 Pa/% erhält, wer 230 Pa / 20 % rechnet und den Anfangswert vergisst.",
+            "fr": "Ks = Δx / Δy = (230 Pa − 150 Pa) / 20 % = 4 Pa/%. On obtient 11,5 Pa/% en calculant 230 Pa / 20 % et en oubliant la valeur initiale."
+          }
+        },
+        {
+          "id": "f2",
+          "f": {
+            "de": "Nach welcher Zeit hat der Druck 63 % seiner Änderung erreicht (Zeitkonstante T)?",
+            "fr": "Après combien de temps la pression a-t-elle atteint 63 % de sa variation (constante de temps T) ?"
+          },
+          "a": [
+            "1,5 s",
+            "0,3 s",
+            "5 s",
+            "15 s"
+          ],
+          "r": 0,
+          "e": {
+            "de": "63 % von 80 Pa sind rund 50 Pa, also 200 Pa; das ist bei etwa 2,5 s erreicht, 1,5 s nach dem Sprung. Der Kanal ist eine schnelle PT1-Strecke.",
+            "fr": "63 % de 80 Pa font environ 50 Pa, donc 200 Pa ; c’est atteint vers 2,5 s, soit 1,5 s après l’échelon. La gaine est un système PT1 rapide."
+          }
+        },
+        {
+          "id": "f3",
+          "f": {
+            "de": "Wie lange dauert es ungefähr, bis der neue Druck praktisch erreicht ist?",
+            "fr": "Combien de temps faut-il environ pour atteindre pratiquement la nouvelle pression ?"
+          },
+          "a": [
+            {
+              "de": "rund 7,5 s (5 · T)",
+              "fr": "environ 7,5 s (5 · T)"
+            },
+            {
+              "de": "rund 1,5 s",
+              "fr": "environ 1,5 s"
+            },
+            {
+              "de": "rund 1 min",
+              "fr": "environ 1 min"
+            },
+            {
+              "de": "rund 1 h",
+              "fr": "environ 1 h"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Nach etwa fünf Zeitkonstanten ist ein PT1-Glied am Endwert: 5 · 1,5 s = 7,5 s, also bei rund 8,5 s im Bild.",
+            "fr": "Après environ cinq constantes de temps, un élément PT1 atteint sa valeur finale : 5 · 1,5 s = 7,5 s, donc vers 8,5 s sur la figure."
+          }
+        },
+        {
+          "id": "f4",
+          "f": {
+            "de": "Welcher Regler passt zu dieser Strecke?",
+            "fr": "Quel régulateur convient à ce système ?"
+          },
+          "a": [
+            {
+              "de": "PI-Regler ohne D-Anteil",
+              "fr": "Régulateur PI sans action D"
+            },
+            {
+              "de": "Zweipunktregler mit 50 Pa Schaltdifferenz",
+              "fr": "Régulateur tout ou rien avec 50 Pa de différentiel"
+            },
+            {
+              "de": "PID-Regler mit großem Tv",
+              "fr": "Régulateur PID avec grand Tv"
+            },
+            {
+              "de": "Reiner P-Regler",
+              "fr": "Régulateur P seul"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Druck ist schnell und das Messsignal unruhig. Der PI-Regler regelt ohne bleibende Abweichung; ein D-Anteil würde das Rauschen verstärken, ein Zweipunktregler ließe den Ventilator takten.",
+            "fr": "La pression est rapide et le signal de mesure agité. Le PI régule sans écart permanent ; une action D amplifierait le bruit, un tout ou rien ferait battre le ventilateur."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Klappen öffnen: steuern, P oder PI?",
+        "fr": "Les clapets s’ouvrent : commande, P ou PI ?"
+      },
+      "auftrag": {
+        "de": "Bei 5 s öffnen mehrere VAV-Klappen (Marke z). Die Verläufe zeigen den Kanaldruck mit drei verschiedenen Betriebsarten. Ordne Betriebsarten und Aussagen zu.",
+        "fr": "À 5 s, plusieurs clapets VAV s’ouvrent (repère z). Les courbes montrent la pression en gaine avec trois modes de fonctionnement. Associe modes et affirmations."
+      },
+      "hinweis": {
+        "de": "Ohne Rückführung bleibt der volle Störeinfluss. Der P-Regler verkleinert ihn auf einen Bruchteil, der PI-Regler regelt ihn ganz aus.",
+        "fr": "Sans retour, l’effet de la perturbation reste entier. Le régulateur P le réduit à une fraction, le régulateur PI le compense entièrement."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "pi",
+          "t": {
+            "de": "Verlauf A",
+            "fr": "Courbe A"
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "typ": "PI",
+              "kp": 0.2,
+              "tn": 1.5,
+              "y0": 62.5
+            },
+            "strecke": {
+              "typ": "pt1",
+              "ks": 4,
+              "t1": 1.5,
+              "tt": 0.3,
+              "x0": 250
+            },
+            "w0": 250,
+            "w": 250,
+            "stoer": {
+              "t": 5,
+              "wert": -10
+            },
+            "dauer": 20,
+            "ymin": 200,
+            "ymax": 260,
+            "yachse": {
+              "de": "p in Pa",
+              "fr": "p en Pa"
+            }
+          }
+        },
+        {
+          "id": "st",
+          "t": {
+            "de": "Verlauf B",
+            "fr": "Courbe B"
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "typ": "P",
+              "kp": 0,
+              "y0": 62.5
+            },
+            "strecke": {
+              "typ": "pt1",
+              "ks": 4,
+              "t1": 1.5,
+              "tt": 0.3,
+              "x0": 250
+            },
+            "w0": 250,
+            "w": 250,
+            "stoer": {
+              "t": 5,
+              "wert": -10
+            },
+            "dauer": 20,
+            "ymin": 200,
+            "ymax": 260,
+            "yachse": {
+              "de": "p in Pa",
+              "fr": "p en Pa"
+            }
+          }
+        },
+        {
+          "id": "p",
+          "t": {
+            "de": "Verlauf C",
+            "fr": "Courbe C"
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "typ": "P",
+              "kp": 0.5,
+              "y0": 62.5
+            },
+            "strecke": {
+              "typ": "pt1",
+              "ks": 4,
+              "t1": 1.5,
+              "tt": 0.3,
+              "x0": 250
+            },
+            "w0": 250,
+            "w": 250,
+            "stoer": {
+              "t": 5,
+              "wert": -10
+            },
+            "dauer": 20,
+            "ymin": 200,
+            "ymax": 260,
+            "yachse": {
+              "de": "p in Pa",
+              "fr": "p en Pa"
+            }
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Feste Drehzahl am Umrichter, kein Drucksignal",
+            "fr": "Vitesse fixe sur le variateur, sans signal de pression"
+          },
+          "ziel": "st",
+          "warum": {
+            "de": "Ohne Rückführung fällt der Druck um den vollen Störbetrag auf 210 Pa und bleibt dort.",
+            "fr": "Sans retour, la pression baisse de tout l’effet de la perturbation, à 210 Pa, et y reste."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "P-Regler",
+            "fr": "Régulateur P"
+          },
+          "ziel": "p",
+          "warum": {
+            "de": "Der Druck bleibt nach der Störung bei rund 237 Pa stehen.",
+            "fr": "Après la perturbation, la pression reste vers 237 Pa."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "PI-Regler",
+            "fr": "Régulateur PI"
+          },
+          "ziel": "pi",
+          "warum": {
+            "de": "Nach einem kurzen Einbruch steht der Druck wieder genau auf 250 Pa.",
+            "fr": "Après une brève chute, la pression revient exactement à 250 Pa."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Druck fällt um den vollen Störbetrag",
+            "fr": "La pression baisse de tout l’effet de la perturbation"
+          },
+          "ziel": "st",
+          "warum": {
+            "de": "Kein Regler wirkt dagegen: offene Wirkungskette.",
+            "fr": "Aucun régulateur ne s’y oppose : chaîne ouverte."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Bleibende Abweichung von gut 13 Pa",
+            "fr": "Écart permanent d’un peu plus de 13 Pa"
+          },
+          "ziel": "p",
+          "warum": {
+            "de": "40 Pa / (1 + Kp · Ks) = 40 Pa / 3 ≈ 13 Pa: Der P-Regler verkleinert die Störwirkung, beseitigt sie aber nicht.",
+            "fr": "40 Pa / (1 + Kp · Ks) = 40 Pa / 3 ≈ 13 Pa : le régulateur P réduit l’effet de la perturbation sans le supprimer."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Störung wird vollständig ausgeregelt",
+            "fr": "La perturbation est entièrement compensée"
+          },
+          "ziel": "pi",
+          "warum": {
+            "de": "Der I-Anteil erhöht die Drehzahl, bis e wieder null ist.",
+            "fr": "L’action I augmente la vitesse jusqu’à ce que e soit de nouveau nul."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Kurzer Einbruch, nach etwa 7 s wieder im Toleranzband",
+            "fr": "Brève chute, de retour dans la tolérance après environ 7 s"
+          },
+          "ziel": "pi",
+          "warum": {
+            "de": "Der schnelle Kanal erlaubt ein schnelles Ausregeln.",
+            "fr": "La gaine rapide permet une correction rapide."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Drehzahl bleibt trotz Druckabfall gleich",
+            "fr": "La vitesse reste la même malgré la chute de pression"
+          },
+          "ziel": "st",
+          "warum": {
+            "de": "Bei fester Drehzahl wird der Druck nicht gemessen und nicht nachgeführt.",
+            "fr": "À vitesse fixe, la pression n’est ni mesurée ni corrigée."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Druck steigt nach der Störung über 260 Pa",
+            "fr": "La pression dépasse 260 Pa après la perturbation"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Bei keiner Betriebsart steigt der Druck über den Sollwert.",
+            "fr": "Dans aucun mode, la pression ne dépasse la consigne."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "art": "mc",
+      "feld": "regelung",
+      "titel": {
+        "de": "Kalter Morgen: Das Ventil ist am Anschlag",
+        "fr": "Matin froid : la vanne est en butée"
+      },
+      "auftrag": {
+        "de": "Der Verlauf zeigt Zulufttemperatur x, Sollwert w und Ventilstellung y des Heizregisters (rechte Achse). Bei 400 s wird die Außenluft milder (Marke z).",
+        "fr": "La courbe montre la température de soufflage x, la consigne w et la position y de la vanne de la batterie (axe de droite). À 400 s, l’air extérieur devient plus doux (repère z)."
+      },
+      "bild": {
+        "art": "regelkreis",
+        "regler": {
+          "typ": "PI",
+          "kp": 10,
+          "tn": 60,
+          "y0": 57.5
+        },
+        "strecke": {
+          "typ": "pt2",
+          "ks": 0.08,
+          "t1": 60,
+          "t2": 10,
+          "basis": 10,
+          "x0": 17
+        },
+        "w0": 20,
+        "w": 20,
+        "stoer": {
+          "t": 400,
+          "wert": 60
+        },
+        "dauer": 800,
+        "ymin": 16,
+        "ymax": 22,
+        "zeige": [
+          "w",
+          "x",
+          "y"
+        ],
+        "rechts": [
+          "y"
+        ],
+        "y2min": 0,
+        "y2max": 100,
+        "y2achse": {
+          "de": "rechte Achse",
+          "fr": "axe de droite"
+        },
+        "yachse": "°C"
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "f": {
+            "de": "Was geschieht mit der Stellgröße in den ersten 400 s?",
+            "fr": "Que se passe-t-il avec la grandeur réglante pendant les 400 premières secondes ?"
+          },
+          "a": [
+            {
+              "de": "Sie erreicht schon nach etwa 30 s ihre Begrenzung von 100 % und bleibt dort.",
+              "fr": "Elle atteint dès environ 30 s sa limite de 100 % et y reste."
+            },
+            {
+              "de": "Sie schwingt zwischen 0 % und 100 %.",
+              "fr": "Elle oscille entre 0 % et 100 %."
+            },
+            {
+              "de": "Sie bleibt bei 50 %.",
+              "fr": "Elle reste à 50 %."
+            },
+            {
+              "de": "Sie sinkt auf 0 %.",
+              "fr": "Elle descend à 0 %."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Die Zuluft ist zu kalt, der Regler öffnet das Ventil ganz. Mehr als 100 % gibt es nicht: Die Stellgröße ist begrenzt.",
+            "fr": "L’air soufflé est trop froid, le régulateur ouvre la vanne entièrement. Il n’y a pas plus de 100 % : la grandeur réglante est limitée."
+          }
+        },
+        {
+          "id": "f2",
+          "f": {
+            "de": "Welche Zulufttemperatur wird mit voll offenem Ventil höchstens erreicht?",
+            "fr": "Quelle température de soufflage est atteinte au maximum avec la vanne grande ouverte ?"
+          },
+          "a": [
+            "18 °C",
+            "20 °C",
+            "17 °C",
+            "22 °C"
+          ],
+          "r": 0,
+          "e": {
+            "de": "x nähert sich 18 °C. Das Heizregister schafft bei dieser Außenluft nicht mehr; es bleiben 2 K Abweichung, obwohl ein PI-Regler arbeitet.",
+            "fr": "x tend vers 18 °C. La batterie ne fournit pas plus avec cet air extérieur ; il reste 2 K d’écart, bien qu’un régulateur PI travaille."
+          }
+        },
+        {
+          "id": "f3",
+          "f": {
+            "de": "Warum regelt der I-Anteil diese 2 K nicht aus?",
+            "fr": "Pourquoi l’action I ne compense-t-elle pas ces 2 K ?"
+          },
+          "a": [
+            {
+              "de": "Weil das Stellglied am Anschlag ist: Mehr Stellgröße hätte keine Wirkung.",
+              "fr": "Parce que l’organe de réglage est en butée : plus de grandeur réglante n’aurait pas d’effet."
+            },
+            {
+              "de": "Weil die Nachstellzeit zu kurz ist.",
+              "fr": "Parce que le temps d’intégration est trop court."
+            },
+            {
+              "de": "Weil der Fühler defekt ist.",
+              "fr": "Parce que la sonde est défectueuse."
+            },
+            {
+              "de": "Weil ein P-Regler eingebaut ist.",
+              "fr": "Parce qu’un régulateur P est installé."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Jeder Regler ist an die Grenzen seines Stellglieds gebunden. Bleibt e dauerhaft, obwohl y = 100 %, ist die Anlage zu klein oder der Vorlauf zu kalt.",
+            "fr": "Tout régulateur est limité par son organe de réglage. Si e persiste alors que y = 100 %, l’installation est trop petite ou le départ trop froid."
+          }
+        },
+        {
+          "id": "f4",
+          "f": {
+            "de": "Wie reagiert der Regler, nachdem die Außenluft milder geworden ist?",
+            "fr": "Comment réagit le régulateur une fois l’air extérieur plus doux ?"
+          },
+          "a": [
+            {
+              "de": "Er nimmt das Ventil sofort zurück; x schwingt kurz bis etwa 20,8 °C und erreicht dann 20 °C bei rund 65 % Ventilstellung.",
+              "fr": "Il referme aussitôt la vanne ; x dépasse brièvement jusqu’à environ 20,8 °C puis atteint 20 °C avec une vanne vers 65 %."
+            },
+            {
+              "de": "Das Ventil bleibt noch Minuten auf 100 %, x steigt weit über 25 °C.",
+              "fr": "La vanne reste encore des minutes à 100 %, x monte bien au-delà de 25 °C."
+            },
+            {
+              "de": "Nichts, x bleibt bei 18 °C.",
+              "fr": "Rien, x reste à 18 °C."
+            },
+            {
+              "de": "Das Ventil schließt ganz.",
+              "fr": "La vanne se ferme complètement."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Der Regler hat während der Begrenzung den I-Anteil angehalten (Anti-Windup). Darum kann er sofort zurücknehmen; ohne diese Funktion würde x weit überschwingen.",
+            "fr": "Pendant la limitation, le régulateur a figé l’action I (anti-windup). Il peut donc reculer aussitôt ; sans cette fonction, x dépasserait fortement."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Stellgröße oder Störgröße?",
+        "fr": "Grandeur réglante ou perturbatrice ?"
+      },
+      "auftrag": {
+        "de": "Die Lüftungsanlage hat zwei Regelkreise: Kanaldruck (Stellgröße Drehzahl) und Zulufttemperatur (Stellgröße Ventil Heizregister). Ordne jede Größe zu.",
+        "fr": "La centrale a deux boucles : pression en gaine (grandeur réglante vitesse) et température de soufflage (grandeur réglante vanne de la batterie). Classe chaque grandeur."
+      },
+      "hinweis": {
+        "de": "Störgrößen wirken von außen auf die Regelgröße, Stellgrößen gibt der Regler selbst aus. Dieselbe physikalische Größe kann für den einen Kreis Stellgröße, für den anderen Störgröße sein.",
+        "fr": "Les perturbations agissent de l’extérieur sur la grandeur réglée, les grandeurs réglantes sont produites par le régulateur. Une même grandeur physique peut être réglante pour une boucle et perturbatrice pour l’autre."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "zd",
+          "t": {
+            "de": "Störgröße für den Kanaldruck",
+            "fr": "Perturbation pour la pression"
+          }
+        },
+        {
+          "id": "zt",
+          "t": {
+            "de": "Störgröße für die Zulufttemperatur",
+            "fr": "Perturbation pour le soufflage"
+          }
+        },
+        {
+          "id": "y",
+          "t": {
+            "de": "Stellgröße eines der beiden Kreise",
+            "fr": "Grandeur réglante de l’une des boucles"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Klappen der VAV-Regler öffnen bei Belegung",
+            "fr": "Les clapets VAV s’ouvrent selon l’occupation"
+          },
+          "ziel": "zd",
+          "warum": {
+            "de": "Mehr offene Klappen lassen den Druck fallen.",
+            "fr": "Plus de clapets ouverts font baisser la pression."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Zuluftfilter verschmutzt zunehmend",
+            "fr": "Le filtre de soufflage s’encrasse"
+          },
+          "ziel": "zd",
+          "warum": {
+            "de": "Der wachsende Filterwiderstand senkt den Druck hinter dem Filter.",
+            "fr": "La résistance croissante du filtre abaisse la pression en aval."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Brandschutzklappe in einem Strang schließt",
+            "fr": "Un clapet coupe-feu se ferme dans une branche"
+          },
+          "ziel": "zd",
+          "warum": {
+            "de": "Ein geschlossener Strang lässt den Druck im übrigen Netz steigen.",
+            "fr": "Une branche fermée fait monter la pression dans le reste du réseau."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Außentemperatur fällt in der Nacht auf −8 °C",
+            "fr": "La température extérieure tombe à −8 °C la nuit"
+          },
+          "ziel": "zt",
+          "warum": {
+            "de": "Kältere Außenluft kühlt die Zuluft vor dem Heizregister ab.",
+            "fr": "Un air extérieur plus froid refroidit l’air avant la batterie."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Wärmerückgewinnung fällt aus",
+            "fr": "La récupération de chaleur tombe en panne"
+          },
+          "ziel": "zt",
+          "warum": {
+            "de": "Ohne Rückgewinnung kommt kältere Luft am Heizregister an.",
+            "fr": "Sans récupération, de l’air plus froid arrive à la batterie."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Heizungsvorlauf kommt nur mit 45 °C statt 60 °C",
+            "fr": "Le départ de chauffage n’arrive qu’à 45 °C au lieu de 60 °C"
+          },
+          "ziel": "zt",
+          "warum": {
+            "de": "Bei gleicher Ventilstellung gibt das Register weniger Wärme ab.",
+            "fr": "À position égale, la batterie fournit moins de chaleur."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Drehzahl des Zuluftventilators",
+            "fr": "Vitesse du ventilateur de soufflage"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Sie wird vom Druckregler über den Umrichter vorgegeben.",
+            "fr": "Elle est imposée par le régulateur de pression via le variateur."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Stellung des Heizregisterventils",
+            "fr": "Position de la vanne de la batterie"
+          },
+          "ziel": "y",
+          "warum": {
+            "de": "Sie wird vom Zulufttemperaturregler vorgegeben.",
+            "fr": "Elle est imposée par le régulateur de soufflage."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Sollwert 250 Pa",
+            "fr": "Consigne 250 Pa"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Der Sollwert ist die Führungsgröße, weder Stell- noch Störgröße.",
+            "fr": "La consigne est la grandeur de consigne, ni réglante ni perturbatrice."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Ausgangssignal des Drucktransmitters",
+            "fr": "Signal de sortie du transmetteur de pression"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Es ist der gemessene Istwert, also die zurückgeführte Regelgröße.",
+            "fr": "C’est la valeur réelle mesurée, donc la grandeur réglée renvoyée."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "art": "reihenfolge",
+      "feld": "regelung",
+      "titel": {
+        "de": "Einmal durch den Druckregelkreis",
+        "fr": "Un tour de la boucle de pression"
+      },
+      "auftrag": {
+        "de": "Eine VAV-Klappe hat geöffnet und der Druck ist gefallen. Bringe die Glieder der Wirkungskette in die richtige Reihenfolge.",
+        "fr": "Un clapet VAV s’est ouvert et la pression a baissé. Mets les maillons de la chaîne d’action dans le bon ordre."
+      },
+      "glieder": [
+        {
+          "id": "g1",
+          "t": {
+            "de": "Transmitter misst 230 Pa",
+            "fr": "Le transmetteur mesure 230 Pa"
+          }
+        },
+        {
+          "id": "g2",
+          "t": {
+            "de": "DDC bildet e = +20 Pa",
+            "fr": "La DDC forme e = +20 Pa"
+          }
+        },
+        {
+          "id": "g3",
+          "t": {
+            "de": "PI erhöht die Stellgröße",
+            "fr": "Le PI augmente y"
+          }
+        },
+        {
+          "id": "g4",
+          "t": {
+            "de": "Mehr Volt zum Umrichter",
+            "fr": "Plus de volts au variateur"
+          }
+        },
+        {
+          "id": "g5",
+          "t": {
+            "de": "Frequenz steigt",
+            "fr": "La fréquence augmente"
+          }
+        },
+        {
+          "id": "g6",
+          "t": {
+            "de": "Ventilator dreht schneller",
+            "fr": "Le ventilateur accélère"
+          }
+        },
+        {
+          "id": "g7",
+          "t": {
+            "de": "Kanaldruck steigt",
+            "fr": "La pression remonte"
+          }
+        }
+      ],
+      "warum": {
+        "de": "Messen, Vergleichen, Stellgröße berechnen, Signal an das Stellglied, Wirkung auf die Strecke: Der Kreis schließt sich, wenn der Transmitter den steigenden Druck wieder meldet.",
+        "fr": "Mesurer, comparer, calculer la grandeur réglante, signal vers l’organe de réglage, effet sur le système : la boucle se ferme quand le transmetteur annonce de nouveau la pression qui monte."
+      }
+    },
+    {
+      "id": "s7",
+      "art": "mc",
+      "feld": "regelung",
+      "titel": {
+        "de": "Tür auf, Tür zu",
+        "fr": "Porte ouverte, porte fermée"
+      },
+      "auftrag": {
+        "de": "Von 5 s bis 25 s steht die Tür eines Großraumbüros offen, mehrere Klappen fahren auf (Marken z). Der Verlauf zeigt Kanaldruck x, Sollwert w und Drehzahlsignal y (rechte Achse, beachte den Ausschnitt 50–80 %).",
+        "fr": "De 5 s à 25 s, la porte d’un open space reste ouverte et plusieurs clapets s’ouvrent (repères z). La courbe montre la pression x, la consigne w et le signal de vitesse y (axe de droite, attention à l’échelle 50–80 %)."
+      },
+      "bild": {
+        "art": "regelkreis",
+        "regler": {
+          "typ": "PI",
+          "kp": 0.2,
+          "tn": 1.5,
+          "y0": 62.5
+        },
+        "strecke": {
+          "typ": "pt1",
+          "ks": 4,
+          "t1": 1.5,
+          "tt": 0.3,
+          "x0": 250
+        },
+        "w0": 250,
+        "w": 250,
+        "stoer": {
+          "t": 5,
+          "bis": 25,
+          "wert": -10
+        },
+        "dauer": 40,
+        "ymin": 220,
+        "ymax": 280,
+        "zeige": [
+          "w",
+          "x",
+          "y"
+        ],
+        "rechts": [
+          "y"
+        ],
+        "y2min": 50,
+        "y2max": 80,
+        "y2achse": {
+          "de": "rechte Achse",
+          "fr": "axe de droite"
+        },
+        "yachse": {
+          "de": "p in Pa",
+          "fr": "p en Pa"
+        }
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "f": {
+            "de": "Wie tief bricht der Druck nach dem Öffnen ungefähr ein?",
+            "fr": "De combien la pression chute-t-elle environ après l’ouverture ?"
+          },
+          "a": [
+            {
+              "de": "auf rund 232 Pa, also etwa 18 Pa unter den Sollwert",
+              "fr": "à environ 232 Pa, soit environ 18 Pa sous la consigne"
+            },
+            {
+              "de": "auf 210 Pa",
+              "fr": "à 210 Pa"
+            },
+            {
+              "de": "auf 0 Pa",
+              "fr": "à 0 Pa"
+            },
+            {
+              "de": "gar nicht",
+              "fr": "pas du tout"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Der tiefste Punkt liegt bei etwa 7 s mit rund 232 Pa. Ohne Regler wären es 210 Pa gewesen.",
+            "fr": "Le point le plus bas est vers 7 s avec environ 232 Pa. Sans régulateur, ce serait 210 Pa."
+          }
+        },
+        {
+          "id": "f2",
+          "f": {
+            "de": "Auf welchen Wert stellt sich das Drehzahlsignal bei offener Tür ein?",
+            "fr": "À quelle valeur le signal de vitesse se stabilise-t-il porte ouverte ?"
+          },
+          "a": [
+            "72,5 %",
+            "62,5 %",
+            "100 %",
+            "52,5 %"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Von 62,5 % steigt y auf 72,5 %: 10 % mehr Drehzahl gleichen die geöffneten Klappen genau aus.",
+            "fr": "De 62,5 %, y monte à 72,5 % : 10 % de vitesse en plus compensent exactement les clapets ouverts."
+          }
+        },
+        {
+          "id": "f3",
+          "f": {
+            "de": "Was passiert beim Schließen der Tür bei 25 s?",
+            "fr": "Que se passe-t-il à la fermeture de la porte à 25 s ?"
+          },
+          "a": [
+            {
+              "de": "Der Druck steigt kurz auf etwa 268 Pa, weil die Drehzahl noch hoch ist, und wird dann wieder auf 250 Pa geregelt.",
+              "fr": "La pression monte brièvement vers 268 Pa, car la vitesse est encore élevée, puis revient à 250 Pa."
+            },
+            {
+              "de": "Der Druck bleibt bei 268 Pa.",
+              "fr": "La pression reste à 268 Pa."
+            },
+            {
+              "de": "Der Druck fällt auf 232 Pa.",
+              "fr": "La pression tombe à 232 Pa."
+            },
+            {
+              "de": "Der Umrichter schaltet ab.",
+              "fr": "Le variateur s’arrête."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Die Störung verschwindet sprunghaft; der Regler nimmt die Drehzahl in wenigen Sekunden auf 62,5 % zurück.",
+            "fr": "La perturbation disparaît brusquement ; le régulateur ramène la vitesse à 62,5 % en quelques secondes."
+          }
+        },
+        {
+          "id": "f4",
+          "f": {
+            "de": "Wie lange dauert es nach dem Öffnen ungefähr, bis der Druck wieder innerhalb von ± 1 % (± 2,5 Pa) liegt?",
+            "fr": "Combien de temps faut-il environ après l’ouverture pour que la pression revienne à ± 1 % (± 2,5 Pa) ?"
+          },
+          "a": [
+            {
+              "de": "rund 7 s",
+              "fr": "environ 7 s"
+            },
+            {
+              "de": "rund 1 s",
+              "fr": "environ 1 s"
+            },
+            {
+              "de": "rund 20 s",
+              "fr": "environ 20 s"
+            },
+            {
+              "de": "rund 2 min",
+              "fr": "environ 2 min"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Ab etwa 12 s bleibt der Druck über 247,5 Pa, also rund 7 s nach dem Öffnen bei 5 s. Das ist die Ausregelzeit der Störung.",
+            "fr": "À partir d’environ 12 s, la pression reste au-dessus de 247,5 Pa, donc environ 7 s après l’ouverture à 5 s. C’est le temps de correction de la perturbation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "art": "mc",
+      "feld": "signale",
+      "titel": {
+        "de": "Signale und Zahlen der Lüftung",
+        "fr": "Signaux et chiffres de la ventilation"
+      },
+      "auftrag": {
+        "de": "Rechne mit den Eckdaten der Anlage.",
+        "fr": "Calcule avec les caractéristiques de l’installation."
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "daten": {
+            "de": "Drucktransmitter 0–500 Pa, 4–20 mA, gemessen 12 mA",
+            "fr": "Transmetteur 0–500 Pa, 4–20 mA, mesure 12 mA"
+          },
+          "f": {
+            "de": "Welcher Druck steht im Kanal an?",
+            "fr": "Quelle pression règne dans la gaine ?"
+          },
+          "a": [
+            "250 Pa",
+            "300 Pa",
+            "240 Pa",
+            "200 Pa"
+          ],
+          "r": 0,
+          "e": {
+            "de": "(12 mA − 4 mA) / 16 mA = 0,5; 0,5 · 500 Pa = 250 Pa. 300 Pa erhält, wer 12/20 rechnet.",
+            "fr": "(12 mA − 4 mA) / 16 mA = 0,5 ; 0,5 · 500 Pa = 250 Pa. On obtient 300 Pa en calculant 12/20."
+          }
+        },
+        {
+          "id": "f2",
+          "daten": {
+            "de": "Umrichter 0–10 V entspricht 0–50 Hz, Stellgröße 72,5 %",
+            "fr": "Variateur 0–10 V correspond à 0–50 Hz, grandeur réglante 72,5 %"
+          },
+          "f": {
+            "de": "Welche Frequenz gibt der Umrichter aus?",
+            "fr": "Quelle fréquence le variateur délivre-t-il ?"
+          },
+          "a": [
+            "36,25 Hz",
+            "72,5 Hz",
+            "7,25 Hz",
+            "13,75 Hz"
+          ],
+          "r": 0,
+          "e": {
+            "de": "0,725 · 50 Hz = 36,25 Hz (7,25 V am Eingang).",
+            "fr": "0,725 · 50 Hz = 36,25 Hz (7,25 V à l’entrée)."
+          }
+        },
+        {
+          "id": "f3",
+          "daten": {
+            "de": "PI-Regler Kp = 0,2 %/Pa",
+            "fr": "Régulateur PI Kp = 0,2 %/Pa"
+          },
+          "f": {
+            "de": "Wie groß ist der Proportionalbereich Xp?",
+            "fr": "Quelle est la bande proportionnelle Xp ?"
+          },
+          "a": [
+            "500 Pa",
+            "20 Pa",
+            "0,2 Pa",
+            "50 Pa"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Xp = 100 % / Kp = 100 % / (0,2 %/Pa) = 500 Pa.",
+            "fr": "Xp = 100 % / Kp = 100 % / (0,2 %/Pa) = 500 Pa."
+          }
+        },
+        {
+          "id": "f4",
+          "daten": {
+            "de": "Kp = 0,2 %/Pa, Regeldifferenz springt auf e = 20 Pa",
+            "fr": "Kp = 0,2 %/Pa, l’écart passe à e = 20 Pa"
+          },
+          "f": {
+            "de": "Um wie viel springt die Stellgröße sofort durch den P-Anteil?",
+            "fr": "De combien la grandeur réglante saute-t-elle immédiatement par l’action P ?"
+          },
+          "a": [
+            "4 %",
+            "0,2 %",
+            "20 %",
+            "100 %"
+          ],
+          "r": 0,
+          "e": {
+            "de": "ΔyP = Kp · e = 0,2 %/Pa · 20 Pa = 4 %. Danach wächst der I-Anteil weiter, solange e bestehen bleibt.",
+            "fr": "ΔyP = Kp · e = 0,2 %/Pa · 20 Pa = 4 %. Ensuite, l’action I continue de croître tant que e subsiste."
+          }
+        },
+        {
+          "id": "f5",
+          "daten": {
+            "de": "Der Umrichter darf aus Herstellergründen nicht unter 15 Hz laufen.",
+            "fr": "Pour des raisons de fabricant, le variateur ne doit pas descendre sous 15 Hz."
+          },
+          "f": {
+            "de": "Welche untere Stellgrößenbegrenzung stellst du im Regler ein?",
+            "fr": "Quelle limite inférieure de la grandeur réglante règles-tu dans le régulateur ?"
+          },
+          "a": [
+            {
+              "de": "30 % (3 V)",
+              "fr": "30 % (3 V)"
+            },
+            {
+              "de": "15 % (1,5 V)",
+              "fr": "15 % (1,5 V)"
+            },
+            {
+              "de": "0 %",
+              "fr": "0 %"
+            },
+            {
+              "de": "50 % (5 V)",
+              "fr": "50 % (5 V)"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "15 Hz / 50 Hz = 0,3, also 30 % oder 3 V. Die Begrenzung schützt Motor und Lager; mit Anti-Windup läuft der I-Anteil dabei nicht weg.",
+            "fr": "15 Hz / 50 Hz = 0,3, donc 30 % ou 3 V. La limite protège le moteur et les paliers ; avec l’anti-windup, l’action I ne dérive pas."
+          }
+        },
+        {
+          "id": "f6",
+          "daten": {
+            "de": "Ventilator bei 80 % Drehzahl; Leistung etwa proportional zur dritten Potenz der Drehzahl",
+            "fr": "Ventilateur à 80 % de vitesse ; puissance environ proportionnelle au cube de la vitesse"
+          },
+          "f": {
+            "de": "Welchen Anteil der Nennleistung braucht er etwa?",
+            "fr": "Quelle part de la puissance nominale consomme-t-il environ ?"
+          },
+          "a": [
+            "51 %",
+            "80 %",
+            "64 %",
+            "20 %"
+          ],
+          "r": 0,
+          "e": {
+            "de": "0,8³ = 0,512, also rund 51 %. Darum spart eine Druckregelung mit Umrichter viel Energie gegenüber fester Drehzahl. 64 % wäre die zweite Potenz (Druck).",
+            "fr": "0,8³ = 0,512, donc environ 51 %. C’est pourquoi une régulation de pression avec variateur économise beaucoup d’énergie par rapport à une vitesse fixe. 64 % serait le carré (pression)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "art": "mc",
+      "feld": "regelung",
+      "titel": {
+        "de": "Schnelle Strecken richtig behandeln",
+        "fr": "Bien traiter les systèmes rapides"
+      },
+      "auftrag": {
+        "de": "Beantworte die Fragen zur Regelung schneller Strecken in der Lüftung.",
+        "fr": "Réponds aux questions sur la régulation des systèmes rapides en ventilation."
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "f": {
+            "de": "Warum wird der Kanaldruck nicht mit einem Zweipunktregler geregelt?",
+            "fr": "Pourquoi ne régule-t-on pas la pression en gaine avec un tout ou rien ?"
+          },
+          "a": [
+            {
+              "de": "Die Strecke reagiert in Sekunden; der Ventilator würde ständig an- und ausgehen und der Druck stark pendeln.",
+              "fr": "Le système réagit en quelques secondes ; le ventilateur démarrerait et s’arrêterait sans cesse et la pression oscillerait fortement."
+            },
+            {
+              "de": "Weil Druck keine Regelgröße sein kann.",
+              "fr": "Parce que la pression ne peut pas être une grandeur réglée."
+            },
+            {
+              "de": "Weil der Transmitter kein Analogsignal liefert.",
+              "fr": "Parce que le transmetteur ne fournit pas de signal analogique."
+            },
+            {
+              "de": "Weil Zweipunktregler nur für Licht zugelassen sind.",
+              "fr": "Parce que les tout ou rien ne sont admis que pour l’éclairage."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Zweipunktregler passen zu trägen Strecken mit großem Speicher (Speicher, Raum). An schnellen Strecken ergeben sie hohe Schaltfrequenzen.",
+            "fr": "Les tout ou rien conviennent aux systèmes lents à grande capacité (ballon, pièce). Sur des systèmes rapides, ils donnent des fréquences de commutation élevées."
+          }
+        },
+        {
+          "id": "f2",
+          "f": {
+            "de": "Das Drucksignal zappelt um ± 3 Pa. Was bewirkt ein D-Anteil?",
+            "fr": "Le signal de pression fluctue de ± 3 Pa. Que produit une action D ?"
+          },
+          "a": [
+            {
+              "de": "Er verstärkt das Rauschen; die Drehzahl wird unruhig. Darum bleibt man beim PI-Regler.",
+              "fr": "Elle amplifie le bruit ; la vitesse devient agitée. C’est pourquoi on reste au PI."
+            },
+            {
+              "de": "Er filtert das Rauschen heraus.",
+              "fr": "Elle filtre le bruit."
+            },
+            {
+              "de": "Er beseitigt die bleibende Abweichung.",
+              "fr": "Elle supprime l’écart permanent."
+            },
+            {
+              "de": "Er hat keine Wirkung.",
+              "fr": "Elle n’a aucun effet."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Der D-Anteil reagiert auf die Änderungsgeschwindigkeit; schnelle Messschwankungen ergeben große Stellsprünge.",
+            "fr": "L’action D réagit à la vitesse de variation ; de rapides fluctuations de mesure donnent de grands sauts de commande."
+          }
+        },
+        {
+          "id": "f3",
+          "f": {
+            "de": "Warum braucht ein Druckregelkreis eine kurze Zykluszeit in der DDC (z. B. 100 ms)?",
+            "fr": "Pourquoi une boucle de pression a-t-elle besoin d’un temps de cycle court dans la DDC (p. ex. 100 ms) ?"
+          },
+          "a": [
+            {
+              "de": "Die Strecke ändert sich in Sekunden; ein Regler, der nur alle paar Sekunden rechnet, reagiert zu spät und kann schwingen.",
+              "fr": "Le système varie en quelques secondes ; un régulateur qui ne calcule que toutes les quelques secondes réagit trop tard et peut osciller."
+            },
+            {
+              "de": "Damit der Transmitter genauer misst.",
+              "fr": "Pour que le transmetteur mesure plus précisément."
+            },
+            {
+              "de": "Weil BACnet es vorschreibt.",
+              "fr": "Parce que BACnet l’impose."
+            },
+            {
+              "de": "Damit der Ventilator leiser läuft.",
+              "fr": "Pour que le ventilateur soit plus silencieux."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Eine lange Zykluszeit wirkt wie eine zusätzliche Totzeit im Kreis. Bei schnellen Strecken muss der Regler deutlich schneller rechnen, als die Strecke reagiert.",
+            "fr": "Un long temps de cycle agit comme un temps mort supplémentaire dans la boucle. Avec des systèmes rapides, le régulateur doit calculer nettement plus vite que le système ne réagit."
+          }
+        },
+        {
+          "id": "f4",
+          "f": {
+            "de": "Die Zulufttemperatur reagiert in rund einer Minute, der Kanaldruck in Sekunden. Was folgt daraus für die Einstellung?",
+            "fr": "La température de soufflage réagit en environ une minute, la pression en quelques secondes. Qu’en déduit-on pour le réglage ?"
+          },
+          "a": [
+            {
+              "de": "Die Nachstellzeit Tn des Temperaturreglers muss viel größer sein als die des Druckreglers.",
+              "fr": "Le temps d’intégration Tn du régulateur de température doit être bien plus grand que celui du régulateur de pression."
+            },
+            {
+              "de": "Beide Regler bekommen dieselben Parameter.",
+              "fr": "Les deux régulateurs reçoivent les mêmes paramètres."
+            },
+            {
+              "de": "Der Druckregler braucht die größere Nachstellzeit.",
+              "fr": "Le régulateur de pression a besoin du plus grand temps d’intégration."
+            },
+            {
+              "de": "Die Temperatur braucht keinen I-Anteil.",
+              "fr": "La température n’a pas besoin d’action I."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Tn richtet sich nach dem Zeitverhalten der Strecke (Einstellregeln: Tn aus Tu oder Tg). Parameter nie blind von einem Kreis in den anderen übernehmen.",
+            "fr": "Tn dépend du comportement temporel du système (règles de réglage : Tn à partir de Tu ou de Tg). Ne jamais copier les paramètres d’une boucle à l’autre."
+          }
+        }
+      ]
+    }
+  ]
+}

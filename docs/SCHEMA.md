@@ -28,7 +28,9 @@ Kein HTML, kein Markdown. Formelzeichen wie im Skript: w, x, y, z, e. Dezimalkom
 }
 ```
 
-`welt`: `home` oder `building`. `id` = Dateiname ohne `.json`.
+`welt`: `home`, `building` oder `regelung`. `id` = Dateiname ohne `.json`; die Szenarien der Welt Regelungstechnik heißen
+`r1-…` bis `r6-…` (`r1-raumtemperatur`, `r2-heizkreis-speicher`, `r3-lueftung`, `r4-co2-licht`, `r5-schwimmbad`,
+`r6-regler-einstellen`). Wahlweise `bild` (siehe „Bilder“): ein Verlauf für die Kachel, ohne Zahlen und Legende gezeichnet.
 
 ## Station (gemeinsam)
 
@@ -116,6 +118,43 @@ konkreten Gegenstand des Szenarios (z. B. `strecke` = „Schwimmbecken 25 m“),
 - 4 Antworten, alle plausibel, typische Fehler als falsche Antworten (z. B. den Nullpunkt 4 mA vergessen).
 - `e`: Rechenweg oder Begründung. Pflicht. Rechnungen zweimal nachrechnen.
 - 4 bis 7 Fragen je Station.
+
+## Bilder (`bild`): Verläufe und Kennlinien
+
+Ein `bild` zeichnet `js/kern/kurve.js` als SVG; gerechnet wird mit `berechneKurve` (läuft auch in Node, damit jeder Wert
+vor dem Schreiben nachgerechnet werden kann). Erlaubt am Szenario (Kachelbild), an der Station (über dem Auftrag),
+an `ziele[]` einer Zuordnung (Verlauf A, B, C …) und an `fragen[]` einer Auswahlstation.
+
+```json
+{ "art": "regelkreis",
+  "regler": { "typ": "PI", "kp": 9, "tn": 40, "min": 0, "max": 100, "y0": 12.5 },
+  "strecke": { "typ": "pt1", "ks": 0.4, "t1": 60, "tt": 10, "basis": 15, "x0": 20 },
+  "w0": 20, "w": 25, "tw": 10, "dauer": 300, "stoer": { "t": 120, "wert": -25, "bis": 200 },
+  "zeige": ["w", "x", "y"], "rechts": ["y"], "y2min": 0, "y2max": 100, "y2achse": {"de":"rechte Achse","fr":"axe de droite"},
+  "ymin": 18, "ymax": 28, "xachse": {"de":"t in s","fr":"t en s"}, "yachse": {"de":"ϑ in °C","fr":"ϑ en °C"} }
+```
+
+- `art`: `regelkreis` (geschlossener Kreis, Führungssprung bei `tw` und wahlweise Störung), `sprungantwort` (ein Glied
+  `glied` am Sprung der Höhe `hoehe` bei `t0`; die Strecke `i` heißt wie der I-Regler und
+  braucht deshalb `"alsStrecke": true`) oder `kennlinie` (`punkte`, wahlweise `punkte2`, je mindestens zwei Paare `[x, y]`,
+  Namen `name1`/`name2`).
+- Pflicht: `regelkreis` braucht `regler.typ` (`P`, `I`, `PI`, `PD`, `PID`, `ZWEIPUNKT`, `DREIPUNKT`) und `strecke`
+  (`typ`: `p`, `pt1`, `pt2`, `i`, `itt`, `tt`; `ks`, `t1`, `t2`, `tt` Totzeit); `sprungantwort` braucht `glied`.
+- Regler: `kp`, `tn`, `tv`, `min`, `max`, `y0`; Zweipunkt mit `hyst`; Dreipunkt mit `hyst`, `tot` und wahlweise
+  `laufzeit` (Schrittregler: Stellmotor fährt in `laufzeit` von min nach max); `windup: true` zeigt das Fehlerbild ohne
+  Begrenzung des I-Anteils. Ein negatives `kp` (zusammen mit negativem `ks`) bildet umgekehrten Wirksinn ab.
+- Strecke: `basis` ist der Ruhewert bei y = 0 (z. B. 15 °C), `x0` der Anfangswert. Die Störung `stoer.wert` wirkt am
+  Eingang der Strecke in Einheiten der Stellgröße, `stoer.bis` beendet sie.
+- Darstellung: `zeige` (Reihen `w`, `x`, `y` bzw. `u`, `v`), `rechts` (Reihen auf zweiter y-Achse mit `y2min`, `y2max`,
+  `y2achse`), `xmin`/`xmax`/`ymin`/`ymax`, feste Raster `xmarken`/`ymarken` (Zahlenlisten, Nachkommastellen über
+  `xschritt`/`yschritt`), `hilfslinien` (`[{ "y": 25.5, "name": T }]`, mit Namen in der Legende), `marken`
+  (`[{ "x", "y", "t": T, "lage": "o"|"u"|"l"|"r" }]`), `tangente: true` (Sprungantwort einer Strecke mit Wendetangente,
+  Endwertlinie und Maßen Tu, Tg), `rauschen` mit `saat` (reproduzierbares Messrauschen auf x).
+- Texte (`t`, `xachse`, `yachse`, `y2achse`, `name1`, `name2`, `hilfslinien[].name`, `marken[].t`) zweisprachig; eine bloße
+  Einheit wie `"%"` oder `"°C"` darf als einfacher Text stehen. Farben kommen nur aus den CSS-Klassen `ku-*`.
+- Ablesewerte so wählen, dass sie auf Rasterlinien liegen oder sich klar von den falschen Antworten unterscheiden, und
+  jeden Wert vor dem Schreiben mit `berechneKurve` nachrechnen. Zielfelder mit Bild: höchstens drei bis vier Ziele
+  nebeneinander (`spalten`); bei mehr als vier Zielen `stapel`.
 
 ## Fragenbank (`daten/theorie/<thema>.json`)
 

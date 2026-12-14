@@ -1,0 +1,103 @@
+/* Hilfe-Seite (js/hilfe.js): Klassen hi-…, Farben nur über die Variablen aus css/app.css (hell und dunkel). */
+.hilfe-seite { display: block; }
+.hi-hilfe { display: flex; flex-direction: column; gap: 22px; }
+
+/* ---------- Sprungleiste und PDF */
+.hi-oben { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: start; }
+.hi-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.hi-sprung { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 8px; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 999px; color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500; }
+.hi-sprung:hover { border-color: var(--akzent); color: var(--akzent); }
+.hi-nr { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 4px; border-radius: 999px; background: var(--flaeche2); color: var(--akzent); font: 600 12px/1 var(--f-mono); }
+.hi-pdf-feld { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; max-width: 280px; text-align: right; }
+.hi-pdf { white-space: nowrap; text-decoration: none; }
+.hi-pdf-text { color: var(--text2); font-size: 13px; line-height: 1.35; }
+.hi-pdf-hinweis { color: var(--text2); font-size: 14px; padding: 10px 14px; background: var(--flaeche); border: 1px dashed var(--linie); border-radius: var(--r); overflow-wrap: anywhere; }
+
+/* ---------- Kapitel */
+.hi-kapitel { background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r); padding: clamp(16px, 2.4vw, 28px); scroll-margin-top: 80px; }
+.hi-kapitel > h2 { display: flex; align-items: center; gap: 10px; font: 700 24px/1.2 var(--f-titel); margin-bottom: 14px; }
+.hi-kapitel > h2 .hi-nr { min-width: 30px; height: 30px; font-size: 15px; background: var(--akzent); color: var(--flaeche); }
+.hi-text { display: flex; flex-direction: column; gap: 14px; }
+.hi-text > p, .hi-text > ul, .hi-text > ol.hi-liste, .hi-text > .hi-kasten, .hi-text > .hi-frage { max-width: 82ch; }
+.hi-text p { line-height: 1.55; }
+.hi-unter { font: 700 18px/1.25 var(--f-titel); margin-top: 6px; }
+.hi-liste { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+.hi-liste li::marker { color: var(--akzent); }
+
+.hi-schritte { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; counter-reset: hi; }
+.hi-schritte li { counter-increment: hi; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 14px; background: var(--flaeche2); border-radius: var(--r); }
+.hi-schritte li::before { content: counter(hi); font: 600 22px/1 var(--f-mono); color: var(--akzent2); }
+.hi-schritte span { color: var(--text2); font-size: 14px; }
+
+.hi-begriffe { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 22px; margin: 0; }
+.hi-begriffe div { border-left: 3px solid var(--akzent); padding: 2px 0 2px 12px; }
+.hi-begriffe dt { font-weight: 600; }
+.hi-begriffe dd { margin: 0; color: var(--text2); font-size: 15px; }
+
+.hi-kasten { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border-left: 4px solid var(--akzent); background: var(--flaeche2); border-radius: 0 var(--r) var(--r) 0; }
+.hi-kasten.hi-achtung { border-left-color: var(--warn); background: var(--warn-f); }
+.hi-kasten.hi-info { border-left-color: var(--akzent2); }
+
+/* ---------- Stationsarten */
+.hi-arten { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.hi-art { display: flex; flex-direction: column; gap: 6px; padding: 12px; border: 1px solid var(--linie); border-radius: var(--r); background: var(--bg); }
+.hi-art h4 { font: 700 16px/1.2 var(--f-titel); }
+.hi-art p { font-size: 14px; color: var(--text2); line-height: 1.45; }
+.hi-art-bild { margin: 0; }
+.hi-art-bild svg { width: 100%; height: auto; max-height: 130px; display: block; }
+
+.hi-wege { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.hi-wege > div { padding: 10px 14px; background: var(--flaeche2); border-radius: var(--r); }
+.hi-wege p { font-size: 14px; color: var(--text2); margin-top: 2px; }
+.hi-taste { display: inline-block; padding: 0 6px; min-width: 1.6em; text-align: center; border: 1px solid var(--linie); border-bottom-width: 2px; border-radius: 4px; background: var(--flaeche); color: var(--text); font: 500 12px/1.6 var(--f-mono); }
+
+/* ---------- Fragen */
+.hi-frage { border: 1px solid var(--linie); border-radius: var(--r); padding: 0 14px; background: var(--bg); }
+.hi-frage summary { cursor: pointer; padding: 11px 0; font-weight: 600; }
+.hi-frage summary::marker { color: var(--akzent); }
+.hi-frage p { padding: 0 0 12px; color: var(--text2); }
+
+/* ---------- Schemata (SVG) */
+.hi-bild { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.hi-bild.hi-breit svg { width: 100%; max-width: 860px; height: auto; display: block; }
+.hi-bild figcaption { font: 400 12px/1.4 var(--f-mono); color: var(--text2); }
+.hi-s-kasten { fill: var(--flaeche); stroke: var(--linie); stroke-width: 1.5; }
+.hi-s-kasten.hi-s-akzent { stroke: var(--akzent); fill: var(--flaeche2); }
+.hi-s-kasten.hi-s-gut { stroke: var(--gut); fill: var(--gut-f); }
+.hi-s-titel { font: 600 15px var(--f-text); fill: var(--text); text-anchor: middle; }
+.hi-s-klein { font: 400 11.5px var(--f-text); fill: var(--text2); text-anchor: middle; }
+.hi-s-mini { font: 600 10px var(--f-mono); fill: var(--text2); }
+.hi-s-mitte { text-anchor: middle; }
+.hi-s-block { font: 500 8.5px var(--f-text); fill: var(--text); text-anchor: middle; }
+.hi-s-pfeil { fill: none; stroke: var(--text2); stroke-width: 1.5; }
+.hi-s-strich { stroke-dasharray: 4 3; stroke: var(--akzent); }
+.hi-s-spitze { fill: var(--text2); }
+.hi-s-vorrat { fill: var(--flaeche2); stroke: var(--linie); stroke-dasharray: 4 3; }
+.hi-s-ziel { fill: var(--flaeche2); stroke: var(--linie); }
+.hi-s-karte { fill: var(--flaeche); stroke: var(--text2); stroke-width: 1.2; }
+.hi-s-karte.hi-s-gewaehlt, .hi-s-antwort.hi-s-gewaehlt { stroke: var(--akzent); stroke-width: 2; }
+.hi-s-antwort { fill: var(--flaeche); stroke: var(--linie); }
+.hi-s-platz { fill: none; stroke: var(--text2); stroke-dasharray: 3 2; }
+.hi-s-flaeche { fill: var(--flaeche2); stroke: var(--linie); }
+.hi-s-wand { fill: none; stroke: var(--text); stroke-width: 3; }
+.hi-s-bus { fill: none; stroke: var(--c-bus); stroke-width: 2; stroke-dasharray: 6 4; }
+.hi-s-busfarbe { fill: var(--c-bus); }
+.hi-s-summe { fill: var(--flaeche); stroke: var(--text); stroke-width: 1.5; }
+.hi-s-achse { fill: none; stroke: var(--text2); stroke-width: 1.2; }
+.hi-s-soll { fill: none; stroke: var(--text2); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.hi-s-kurve { fill: none; stroke: var(--akzent); stroke-width: 2.4; }
+
+/* ---------- schmal */
+@media (max-width: 900px) { .hi-schritte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .hi-oben { grid-template-columns: 1fr; }
+  .hi-pdf-feld { align-items: stretch; text-align: left; max-width: none; }
+  .hi-pdf { text-align: center; }
+  .hi-kapitel > h2 { font-size: 21px; }
+  .hi-sprung { font-size: 13px; padding: 6px 10px 6px 6px; }
+}
+@media print {
+  .hi-oben { display: none; }
+  .hi-frage { break-inside: avoid; }
+  .hi-frage:not([open]) p { display: block; }
+}

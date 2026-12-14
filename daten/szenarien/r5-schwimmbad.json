@@ -1,0 +1,1566 @@
+{
+  "id": "r5-schwimmbad",
+  "welt": "regelung",
+  "nr": 5,
+  "titel": {
+    "de": "Hallenbad: Füllstand, Druckhaltung und Chlordosierung",
+    "fr": "Piscine couverte : niveau, maintien de pression et dosage du chlore"
+  },
+  "kurz": {
+    "de": "Strecke ohne Ausgleich beim Schwallwasserbehälter, Druckerhöhung mit Umrichter und eine Chlorregelung mit Totzeit, bei der ein scharfer Regler schwingt.",
+    "fr": "Système sans compensation pour le bac tampon, surpression avec variateur et régulation du chlore avec temps mort, où un régulateur trop vif oscille."
+  },
+  "lage": {
+    "de": "Ein kommunales Hallenbad mit einem 25-m-Becken (400 m³) erneuert seine Technik. Das über die Rinne abfließende Wasser sammelt sich im Schwallwasserbehälter, dessen Füllstand über ein Nachspeiseventil gehalten wird. Eine Druckerhöhungsanlage mit Frequenzumrichter versorgt die Duschen mit 4 bar. Das freie Chlor im Beckenwasser soll bei 0,5 mg/l liegen; gemessen wird in einer Messzelle, zu der das Messwasser über eine lange Leitung fließt. Seit der Umstellung schwankt der Chlorwert stark. Du untersuchst die drei Regelkreise.",
+    "fr": "Une piscine communale avec un bassin de 25 m (400 m³) renouvelle sa technique. L’eau qui déborde dans les goulottes est recueillie dans le bac tampon, dont le niveau est maintenu par une vanne d’appoint. Un surpresseur avec variateur de fréquence alimente les douches à 4 bar. Le chlore libre de l’eau du bassin doit être de 0,5 mg/l ; il est mesuré dans une cellule de mesure alimentée en eau par une longue conduite. Depuis la transformation, la valeur de chlore varie fortement. Tu examines les trois boucles."
+  },
+  "eckdaten": [
+    {
+      "k": {
+        "de": "Becken",
+        "fr": "Bassin"
+      },
+      "v": {
+        "de": "25 m × 12,5 m, 400 m³",
+        "fr": "25 m × 12,5 m, 400 m³"
+      }
+    },
+    {
+      "k": {
+        "de": "Schwallwasserbehälter",
+        "fr": "Bac tampon"
+      },
+      "v": {
+        "de": "Sollhöhe 60 cm, Nachspeisung max. 5 cm/min",
+        "fr": "Hauteur de consigne 60 cm, appoint max. 5 cm/min"
+      }
+    },
+    {
+      "k": {
+        "de": "Druckerhöhung",
+        "fr": "Surpresseur"
+      },
+      "v": {
+        "de": "Sollwert 4 bar, Frequenzumrichter",
+        "fr": "Consigne 4 bar, variateur de fréquence"
+      }
+    },
+    {
+      "k": {
+        "de": "Freies Chlor",
+        "fr": "Chlore libre"
+      },
+      "v": {
+        "de": "Sollwert 0,5 mg/l (zulässig 0,3–0,6 mg/l)",
+        "fr": "Consigne 0,5 mg/l (admis 0,3–0,6 mg/l)"
+      }
+    },
+    {
+      "k": {
+        "de": "Chlordosierung",
+        "fr": "Dosage du chlore"
+      },
+      "v": {
+        "de": "Dosierpumpe für Natriumhypochlorit, 0–100 %",
+        "fr": "Pompe doseuse d’hypochlorite de sodium, 0–100 %"
+      }
+    }
+  ],
+  "bild": {
+    "art": "regelkreis",
+    "regler": {
+      "typ": "PI",
+      "kp": 450,
+      "tn": 5
+    },
+    "strecke": {
+      "typ": "pt1",
+      "ks": 0.01,
+      "t1": 15,
+      "tt": 4,
+      "x0": 0.3
+    },
+    "w0": 0.5,
+    "w": 0.5,
+    "dauer": 180,
+    "ymin": 0.2,
+    "ymax": 0.7
+  },
+  "stationen": [
+    {
+      "id": "s1",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Drei Strecken im Bad",
+        "fr": "Trois systèmes dans la piscine"
+      },
+      "auftrag": {
+        "de": "Bei 5 min wurde jeweils die Stellgröße sprunghaft erhöht. Ordne Strecken und Aussagen dem passenden Verlauf zu.",
+        "fr": "À 5 min, la grandeur réglante a chaque fois été augmentée brusquement. Associe systèmes et affirmations à la bonne courbe."
+      },
+      "hinweis": {
+        "de": "Strecke ohne Ausgleich (I-Strecke): Die Regelgröße läuft immer weiter, solange Zu- und Abfluss nicht gleich sind. Totzeit: Die Strecke zeigt eine Zeit lang gar keine Reaktion.",
+        "fr": "Système sans compensation (système I) : la grandeur réglée évolue sans cesse tant que l’entrée et la sortie ne sont pas égales. Temps mort : le système ne montre aucune réaction pendant un certain temps."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "a",
+          "t": {
+            "de": "Verlauf A",
+            "fr": "Courbe A"
+          },
+          "bild": {
+            "art": "sprungantwort",
+            "glied": {
+              "ks": 1,
+              "typ": "i",
+              "t1": 40
+            },
+            "hoehe": 100,
+            "t0": 5,
+            "dauer": 60,
+            "xachse": {
+              "de": "t in min",
+              "fr": "t en min"
+            },
+            "yachse": "%",
+            "alsStrecke": true,
+            "ymax": 150
+          }
+        },
+        {
+          "id": "b",
+          "t": {
+            "de": "Verlauf B",
+            "fr": "Courbe B"
+          },
+          "bild": {
+            "art": "sprungantwort",
+            "glied": {
+              "ks": 1,
+              "typ": "pt1",
+              "t1": 1
+            },
+            "hoehe": 100,
+            "t0": 5,
+            "dauer": 60,
+            "xachse": {
+              "de": "t in min",
+              "fr": "t en min"
+            },
+            "yachse": "%"
+          }
+        },
+        {
+          "id": "c",
+          "t": {
+            "de": "Verlauf C",
+            "fr": "Courbe C"
+          },
+          "bild": {
+            "art": "sprungantwort",
+            "glied": {
+              "ks": 1,
+              "typ": "pt1",
+              "t1": 15,
+              "tt": 4
+            },
+            "hoehe": 100,
+            "t0": 5,
+            "dauer": 60,
+            "xachse": {
+              "de": "t in min",
+              "fr": "t en min"
+            },
+            "yachse": "%"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Schwallwasserbehälter nach Öffnen des Nachspeiseventils",
+            "fr": "Bac tampon après ouverture de la vanne d’appoint"
+          },
+          "ziel": "a",
+          "warum": {
+            "de": "Mehr Zulauf als Ablauf: Der Pegel steigt gleichmäßig weiter.",
+            "fr": "Plus d’arrivée que de sortie : le niveau continue de monter régulièrement."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Netzdruck nach Drehzahlsprung der Druckerhöhungspumpe",
+            "fr": "Pression du réseau après un saut de vitesse du surpresseur"
+          },
+          "ziel": "b",
+          "warum": {
+            "de": "Der Druck folgt der Drehzahl schnell und bleibt dann auf einem neuen Wert.",
+            "fr": "La pression suit rapidement la vitesse puis reste à une nouvelle valeur."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Freies Chlor an der Messzelle nach Dosiersprung",
+            "fr": "Chlore libre à la cellule après un saut de dosage"
+          },
+          "ziel": "c",
+          "warum": {
+            "de": "Das Mittel muss sich im Becken verteilen und mit dem Messwasser zur Zelle fließen: erst Totzeit, dann langsamer Anstieg.",
+            "fr": "Le produit doit se répartir dans le bassin et arriver à la cellule avec l’eau de mesure : d’abord temps mort, puis montée lente."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Strecke ohne Ausgleich",
+            "fr": "Système sans compensation"
+          },
+          "ziel": "a",
+          "warum": {
+            "de": "Es gibt keinen Endwert; der Verlauf ist eine Rampe.",
+            "fr": "Il n’y a pas de valeur finale ; la courbe est une rampe."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Läuft über, wenn niemand eingreift",
+            "fr": "Déborde si personne n’intervient"
+          },
+          "ziel": "a",
+          "warum": {
+            "de": "Ohne Regler steigt der Pegel bis zum Überlauf.",
+            "fr": "Sans régulateur, le niveau monte jusqu’au trop-plein."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Schnelle Strecke mit Ausgleich",
+            "fr": "Système rapide avec compensation"
+          },
+          "ziel": "b",
+          "warum": {
+            "de": "Endwert schon nach wenigen Minuten (Zeitkonstante 1 min).",
+            "fr": "Valeur finale atteinte en quelques minutes (constante de temps 1 min)."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Zeigt vier Minuten lang gar keine Reaktion",
+            "fr": "Ne montre aucune réaction pendant quatre minutes"
+          },
+          "ziel": "c",
+          "warum": {
+            "de": "Das ist die Totzeit aus Messwasserweg und Durchmischung.",
+            "fr": "C’est le temps mort dû au trajet de l’eau de mesure et au mélange."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Schon ein P-Regler bringt den Pegel ohne bleibende Abweichung auf einen neuen Sollwert",
+            "fr": "Un simple régulateur P amène le niveau à une nouvelle consigne sans écart permanent"
+          },
+          "ziel": "a",
+          "warum": {
+            "de": "Die I-Strecke integriert selbst; erst bei einem dauernden Abfluss braucht der P-Regler eine Abweichung.",
+            "fr": "Le système I intègre lui-même ; ce n’est qu’en cas de débit de sortie permanent que le régulateur P a besoin d’un écart."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Am schwierigsten zu regeln",
+            "fr": "Le plus difficile à réguler"
+          },
+          "ziel": "c",
+          "warum": {
+            "de": "Totzeit plus große Zeitkonstante: Der Regler sieht die Wirkung seiner Dosierung erst spät.",
+            "fr": "Temps mort et grande constante de temps : le régulateur ne voit que tard l’effet de son dosage."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Schwingt ohne Regler von selbst",
+            "fr": "Oscille d’elle-même sans régulateur"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Keine der drei Sprungantworten schwingt; Schwingungen entstehen erst im Regelkreis.",
+            "fr": "Aucune des trois réponses n’oscille ; les oscillations n’apparaissent que dans la boucle."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "art": "plan",
+      "feld": "regelung",
+      "titel": {
+        "de": "Regelkreis Chlordosierung",
+        "fr": "Boucle de dosage du chlore"
+      },
+      "auftrag": {
+        "de": "Baue den Regelkreis der Chlordosierung auf. Zwei Karten gehören nicht hinein.",
+        "fr": "Construis la boucle de dosage du chlore. Deux cartes n’en font pas partie."
+      },
+      "hinweis": {
+        "de": "Die Messzelle sitzt nicht im Becken, sondern am Ende einer Messwasserleitung. Diese Leitung und die Umwälzung erzeugen die Totzeit des Kreises.",
+        "fr": "La cellule n’est pas dans le bassin mais au bout d’une conduite d’eau de mesure. Cette conduite et le recyclage créent le temps mort de la boucle."
+      },
+      "plan": {
+        "vorlage": "regelkreis"
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Sollwert 0,5 mg/l",
+            "fr": "Consigne 0,5 mg/l"
+          },
+          "platz": "w",
+          "warum": {
+            "de": "Der geforderte Gehalt an freiem Chlor ist die Führungsgröße.",
+            "fr": "La teneur exigée en chlore libre est la grandeur de consigne."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "0,5 mg/l minus Messwert",
+            "fr": "0,5 mg/l moins mesure"
+          },
+          "platz": "e",
+          "warum": {
+            "de": "e = w − x.",
+            "fr": "e = w − x."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "PI-Regler der Messanlage",
+            "fr": "Régulateur PI de l’analyseur"
+          },
+          "platz": "regler",
+          "warum": {
+            "de": "Das Mess- und Regelgerät berechnet die Dosierleistung.",
+            "fr": "L’appareil de mesure et de régulation calcule le débit de dosage."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Hubfrequenz in %",
+            "fr": "Fréquence de course en %"
+          },
+          "platz": "y",
+          "warum": {
+            "de": "Die Hubfrequenz der Pumpe ist die Stellgröße.",
+            "fr": "La fréquence de course de la pompe est la grandeur réglante."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Dosierpumpe",
+            "fr": "Pompe doseuse"
+          },
+          "platz": "stellglied",
+          "warum": {
+            "de": "Sie gibt Natriumhypochlorit ins Reinwasser.",
+            "fr": "Elle injecte l’hypochlorite de sodium dans l’eau filtrée."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Beckenwasser im Kreislauf",
+            "fr": "Eau du bassin en circuit"
+          },
+          "platz": "strecke",
+          "warum": {
+            "de": "Becken, Rohrleitungen und Filter bilden die träge Strecke.",
+            "fr": "Le bassin, les conduites et le filtre forment le système lent."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Viele Badegäste",
+            "fr": "Nombreux baigneurs"
+          },
+          "platz": "z",
+          "warum": {
+            "de": "Badegäste bringen Verschmutzung ein, die Chlor verbraucht (Chlorzehrung).",
+            "fr": "Les baigneurs apportent des salissures qui consomment le chlore."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Freies Chlor im Becken",
+            "fr": "Chlore libre du bassin"
+          },
+          "platz": "x",
+          "warum": {
+            "de": "Die Regelgröße ist der Gehalt an freiem Chlor.",
+            "fr": "La grandeur réglée est la teneur en chlore libre."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Messzelle im Messwasser",
+            "fr": "Cellule de mesure"
+          },
+          "platz": "messglied",
+          "warum": {
+            "de": "Die amperometrische Zelle misst das freie Chlor und meldet es zurück.",
+            "fr": "La cellule ampérométrique mesure le chlore libre et le renvoie."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Nachspeiseventil",
+            "fr": "Vanne d’appoint"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Es gehört zum Füllstandsregelkreis des Schwallwasserbehälters.",
+            "fr": "Elle appartient à la boucle de niveau du bac tampon."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Drucktransmitter 4 bar",
+            "fr": "Transmetteur 4 bar"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Er gehört zur Druckerhöhungsanlage.",
+            "fr": "Il appartient au surpresseur."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "art": "mc",
+      "feld": "regelung",
+      "titel": {
+        "de": "P-Regler am Schwallwasserbehälter",
+        "fr": "Régulateur P sur le bac tampon"
+      },
+      "auftrag": {
+        "de": "Ein P-Regler (Kp = 10 %/cm) stellt das Nachspeiseventil. Bei 15 min beginnt eine Filterrückspülung, die Wasser aus dem Behälter entnimmt (Marke z). Der Verlauf zeigt Füllstand x, Sollwert w und Ventilstellung y (rechte Achse).",
+        "fr": "Un régulateur P (Kp = 10 %/cm) commande la vanne d’appoint. À 15 min commence un lavage à contre-courant du filtre qui prélève de l’eau du bac (repère z). La courbe montre le niveau x, la consigne w et la position de vanne y (axe de droite)."
+      },
+      "bild": {
+        "art": "regelkreis",
+        "regler": {
+          "typ": "P",
+          "kp": 10
+        },
+        "strecke": {
+          "typ": "i",
+          "ks": 1,
+          "t1": 20,
+          "x0": 40
+        },
+        "w0": 60,
+        "w": 60,
+        "stoer": {
+          "t": 15,
+          "wert": -30
+        },
+        "dauer": 40,
+        "ymin": 40,
+        "ymax": 65,
+        "zeige": [
+          "w",
+          "x",
+          "y"
+        ],
+        "rechts": [
+          "y"
+        ],
+        "y2min": 0,
+        "y2max": 100,
+        "y2achse": {
+          "de": "rechte Achse",
+          "fr": "axe de droite"
+        },
+        "xachse": {
+          "de": "t in min",
+          "fr": "t en min"
+        },
+        "yachse": {
+          "de": "h in cm",
+          "fr": "h en cm"
+        }
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "f": {
+            "de": "Erreicht der Füllstand vor der Rückspülung den Sollwert 60 cm?",
+            "fr": "Le niveau atteint-il la consigne de 60 cm avant le lavage ?"
+          },
+          "a": [
+            {
+              "de": "Ja, genau, weil die Strecke ohne Ausgleich selbst integriert",
+              "fr": "Oui, exactement, car le système sans compensation intègre lui-même"
+            },
+            {
+              "de": "Nein, er bleibt 3 cm darunter",
+              "fr": "Non, il reste 3 cm en dessous"
+            },
+            {
+              "de": "Nein, er schwingt dauernd",
+              "fr": "Non, il oscille en permanence"
+            },
+            {
+              "de": "Nein, er läuft über",
+              "fr": "Non, il déborde"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Ohne Abfluss steigt der Pegel, solange das Ventil offen ist; der P-Regler schließt es erst bei e = 0. Bei 15 min steht x bei 60 cm.",
+            "fr": "Sans sortie, le niveau monte tant que la vanne est ouverte ; le régulateur P ne la ferme qu’à e = 0. À 15 min, x est à 60 cm."
+          }
+        },
+        {
+          "id": "f2",
+          "f": {
+            "de": "Auf welchem Füllstand bleibt der Behälter während der Rückspülung stehen?",
+            "fr": "À quel niveau le bac se stabilise-t-il pendant le lavage ?"
+          },
+          "a": [
+            "57 cm",
+            "60 cm",
+            "54 cm",
+            "30 cm"
+          ],
+          "r": 0,
+          "e": {
+            "de": "x endet bei 57 cm: Es bleibt eine Abweichung von 3 cm.",
+            "fr": "x se termine à 57 cm : il reste un écart de 3 cm."
+          }
+        },
+        {
+          "id": "f3",
+          "f": {
+            "de": "Warum entsteht jetzt eine bleibende Abweichung?",
+            "fr": "Pourquoi un écart permanent apparaît-il maintenant ?"
+          },
+          "a": [
+            {
+              "de": "Der Zulauf muss den Abfluss dauernd ersetzen; dafür braucht der P-Regler y = 30 %, also e = 30 % / 10 %/cm = 3 cm.",
+              "fr": "L’appoint doit compenser en permanence la sortie ; pour cela, le régulateur P a besoin de y = 30 %, donc e = 30 % / 10 %/cm = 3 cm."
+            },
+            {
+              "de": "Weil das Ventil klemmt.",
+              "fr": "Parce que la vanne est bloquée."
+            },
+            {
+              "de": "Weil der Fühler falsch misst.",
+              "fr": "Parce que la sonde mesure mal."
+            },
+            {
+              "de": "Weil die Strecke eine Totzeit hat.",
+              "fr": "Parce que le système a un temps mort."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Gegen eine dauernde Störung braucht der P-Regler eine dauernde Abweichung. Die Ventilstellung bleibt bei 30 %.",
+            "fr": "Face à une perturbation permanente, le régulateur P a besoin d’un écart permanent. La vanne reste à 30 %."
+          }
+        },
+        {
+          "id": "f4",
+          "f": {
+            "de": "Wie wird die Abweichung bei dauerndem Abfluss beseitigt?",
+            "fr": "Comment supprime-t-on l’écart en cas de sortie permanente ?"
+          },
+          "a": [
+            {
+              "de": "Mit einem PI-Regler; den I-Anteil vorsichtig einstellen, weil die Strecke selbst schon integriert",
+              "fr": "Avec un régulateur PI ; régler l’action I avec prudence, car le système intègre déjà lui-même"
+            },
+            {
+              "de": "Mit einem größeren Behälter",
+              "fr": "Avec un bac plus grand"
+            },
+            {
+              "de": "Mit einer kleineren Verstärkung",
+              "fr": "Avec un gain plus faible"
+            },
+            {
+              "de": "Mit einem D-Anteil",
+              "fr": "Avec une action D"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Zwei Integratoren im Kreis (Regler und Strecke) neigen zum Schwingen; deshalb eine große Nachstellzeit. Oft genügt aber die kleine Abweichung, oder ein einfacher Zweipunktregler mit Schwimmerschalter.",
+            "fr": "Deux intégrateurs dans la boucle (régulateur et système) tendent à osciller ; d’où un grand temps d’intégration. Souvent, le petit écart suffit, ou un simple tout ou rien avec interrupteur à flotteur."
+          }
+        },
+        {
+          "id": "f5",
+          "f": {
+            "de": "Wie schnell steigt der Pegel bei voll geöffnetem Ventil ohne Abfluss?",
+            "fr": "À quelle vitesse le niveau monte-t-il avec la vanne grande ouverte sans sortie ?"
+          },
+          "a": [
+            "5 cm/min",
+            "10 cm/min",
+            "20 cm/min",
+            "1 cm/min"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Am Anfang (y = 100 %) steigt x in 2 min von 40 cm auf 50 cm: 5 cm/min, wie in den Eckdaten.",
+            "fr": "Au début (y = 100 %), x monte de 40 cm à 50 cm en 2 min : 5 cm/min, comme dans les caractéristiques."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Druckhaltung für die Duschen",
+        "fr": "Maintien de pression pour les douches"
+      },
+      "auftrag": {
+        "de": "Bei 30 s öffnen zusätzliche Duschen (Marke z). Die Verläufe zeigen den Wasserdruck mit drei Lösungen. Ordne Lösungen und Aussagen zu.",
+        "fr": "À 30 s, des douches supplémentaires s’ouvrent (repère z). Les courbes montrent la pression d’eau avec trois solutions. Associe solutions et affirmations."
+      },
+      "hinweis": {
+        "de": "Der Druckschalter ist ein Zweipunktregler: billig, aber die Pumpe taktet und der Druck schwankt um die Schaltdifferenz. Der Umrichter mit PI hält den Druck konstant und spart Energie.",
+        "fr": "Le pressostat est un régulateur tout ou rien : bon marché, mais la pompe démarre souvent et la pression varie du différentiel. Le variateur avec PI maintient la pression constante et économise de l’énergie."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "z",
+          "t": {
+            "de": "Verlauf A",
+            "fr": "Courbe A"
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "typ": "ZWEIPUNKT",
+              "hyst": 1
+            },
+            "strecke": {
+              "typ": "pt1",
+              "ks": 0.09,
+              "t1": 10,
+              "basis": -2,
+              "x0": 4
+            },
+            "w0": 4,
+            "w": 4,
+            "stoer": {
+              "t": 30,
+              "wert": -10
+            },
+            "dauer": 100,
+            "ymin": 3,
+            "ymax": 5,
+            "yachse": {
+              "de": "p in bar",
+              "fr": "p en bar"
+            }
+          }
+        },
+        {
+          "id": "pi",
+          "t": {
+            "de": "Verlauf B",
+            "fr": "Courbe B"
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "typ": "PI",
+              "kp": 20,
+              "tn": 5,
+              "y0": 66.67
+            },
+            "strecke": {
+              "typ": "pt1",
+              "ks": 0.09,
+              "t1": 10,
+              "basis": -2,
+              "x0": 4
+            },
+            "w0": 4,
+            "w": 4,
+            "stoer": {
+              "t": 30,
+              "wert": -10
+            },
+            "dauer": 100,
+            "ymin": 3,
+            "ymax": 5,
+            "yachse": {
+              "de": "p in bar",
+              "fr": "p en bar"
+            }
+          }
+        },
+        {
+          "id": "p",
+          "t": {
+            "de": "Verlauf C",
+            "fr": "Courbe C"
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "typ": "P",
+              "kp": 20,
+              "y0": 66.67
+            },
+            "strecke": {
+              "typ": "pt1",
+              "ks": 0.09,
+              "t1": 10,
+              "basis": -2,
+              "x0": 4
+            },
+            "w0": 4,
+            "w": 4,
+            "stoer": {
+              "t": 30,
+              "wert": -10
+            },
+            "dauer": 100,
+            "ymin": 3,
+            "ymax": 5,
+            "yachse": {
+              "de": "p in bar",
+              "fr": "p en bar"
+            }
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Pumpe mit Druckschalter 3,5 bar ein, 4,5 bar aus",
+            "fr": "Pompe avec pressostat marche 3,5 bar, arrêt 4,5 bar"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Der Druck pendelt zwischen den Schaltpunkten.",
+            "fr": "La pression oscille entre les points de commutation."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Frequenzumrichter mit PI-Regler",
+            "fr": "Variateur de fréquence avec régulateur PI"
+          },
+          "ziel": "pi",
+          "warum": {
+            "de": "Nach kurzem Einbruch steht der Druck wieder auf 4 bar.",
+            "fr": "Après une brève chute, la pression revient à 4 bar."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Frequenzumrichter mit reinem P-Regler",
+            "fr": "Variateur de fréquence avec régulateur P seul"
+          },
+          "ziel": "p",
+          "warum": {
+            "de": "Der Druck bleibt nach der Störung bei rund 3,7 bar.",
+            "fr": "La pression reste vers 3,7 bar après la perturbation."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Die Pumpe läuft an und aus, viele Male pro Minute",
+            "fr": "La pompe démarre et s’arrête plusieurs fois par minute"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Häufiges Takten belastet Motor und Schütz; ein größeres Druckgefäß würde es mildern.",
+            "fr": "Des démarrages fréquents usent le moteur et le contacteur ; un vase plus grand l’atténuerait."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Bleibende Abweichung von gut 0,3 bar",
+            "fr": "Écart permanent d’un peu plus de 0,3 bar"
+          },
+          "ziel": "p",
+          "warum": {
+            "de": "Störwirkung 0,9 bar / (1 + Kp · Ks) = 0,9 bar / 2,8 ≈ 0,32 bar.",
+            "fr": "Effet de la perturbation 0,9 bar / (1 + Kp · Ks) = 0,9 bar / 2,8 ≈ 0,32 bar."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Duschen haben knapp 20 s nach der Störung wieder vollen Druck",
+            "fr": "Les douches retrouvent leur pleine pression moins de 20 s après la perturbation"
+          },
+          "ziel": "pi",
+          "warum": {
+            "de": "Der I-Anteil erhöht die Drehzahl, bis wieder 4 bar anstehen.",
+            "fr": "L’action I augmente la vitesse jusqu’à retrouver 4 bar."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Druckschwankung entspricht der Schaltdifferenz von 1 bar",
+            "fr": "La variation de pression correspond au différentiel de 1 bar"
+          },
+          "ziel": "z",
+          "warum": {
+            "de": "Zwischen 3,5 bar und 4,5 bar wird geschaltet.",
+            "fr": "La commutation a lieu entre 3,5 bar et 4,5 bar."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Läuft im Teillastbetrieb mit kleiner Drehzahl und spart Energie",
+            "fr": "Tourne à faible vitesse en charge partielle et économise de l’énergie"
+          },
+          "ziel": [
+            "pi",
+            "p"
+          ],
+          "warum": {
+            "de": "Beide Umrichterlösungen passen die Drehzahl dem Bedarf an.",
+            "fr": "Les deux solutions avec variateur adaptent la vitesse au besoin."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Druck fällt nach der Störung dauerhaft auf 3 bar",
+            "fr": "La pression tombe durablement à 3 bar après la perturbation"
+          },
+          "ziel": null,
+          "warum": {
+            "de": "Keiner der drei Verläufe fällt dauerhaft auf 3 bar.",
+            "fr": "Aucune des trois courbes ne tombe durablement à 3 bar."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "art": "mc",
+      "feld": "regelung",
+      "titel": {
+        "de": "Chlor: Totzeit und Reglereinstellung",
+        "fr": "Chlore : temps mort et réglage"
+      },
+      "auftrag": {
+        "de": "Die Fragen zeigen einen Sprungversuch an der Dosierpumpe und zwei Einstellungen des PI-Reglers. Beantworte sie mit Hilfe der Abbildungen.",
+        "fr": "Les questions montrent un essai indiciel sur la pompe doseuse et deux réglages du régulateur PI. Réponds à l’aide des figures."
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "daten": {
+            "de": "Bei 5 min wird die Dosierleistung von Hand um 20 % erhöht.",
+            "fr": "À 5 min, le dosage est augmenté à la main de 20 %."
+          },
+          "f": {
+            "de": "Wie groß sind Verzugszeit Tu und Ausgleichszeit Tg?",
+            "fr": "Quels sont le temps de retard Tu et le temps de compensation Tg ?"
+          },
+          "a": [
+            {
+              "de": "Tu ≈ 4 min, Tg ≈ 15 min",
+              "fr": "Tu ≈ 4 min, Tg ≈ 15 min"
+            },
+            {
+              "de": "Tu ≈ 9 min, Tg ≈ 24 min",
+              "fr": "Tu ≈ 9 min, Tg ≈ 24 min"
+            },
+            {
+              "de": "Tu ≈ 15 min, Tg ≈ 4 min",
+              "fr": "Tu ≈ 15 min, Tg ≈ 4 min"
+            },
+            {
+              "de": "Tu ≈ 0 min, Tg ≈ 60 min",
+              "fr": "Tu ≈ 0 min, Tg ≈ 60 min"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Die Tangente schneidet die Anfangslinie bei etwa 9 min (Sprung bei 5 min: Tu ≈ 4 min) und die Endwertlinie bei etwa 24 min (Tg ≈ 15 min).",
+            "fr": "La tangente coupe la ligne initiale vers 9 min (échelon à 5 min : Tu ≈ 4 min) et la ligne finale vers 24 min (Tg ≈ 15 min)."
+          },
+          "bild": {
+            "art": "sprungantwort",
+            "glied": {
+              "typ": "pt1",
+              "ks": 0.01,
+              "t1": 15,
+              "tt": 4,
+              "basis": 0.3
+            },
+            "hoehe": 20,
+            "t0": 5,
+            "dauer": 60,
+            "zeige": [
+              "v"
+            ],
+            "tangente": true,
+            "xmarken": [
+              0,
+              5,
+              10,
+              15,
+              20,
+              25,
+              30,
+              35,
+              40,
+              45,
+              50,
+              55,
+              60
+            ],
+            "ymin": 0.2,
+            "ymax": 0.6,
+            "xachse": {
+              "de": "t in min",
+              "fr": "t en min"
+            },
+            "yachse": {
+              "de": "Cl in mg/l",
+              "fr": "Cl en mg/l"
+            }
+          }
+        },
+        {
+          "id": "f2",
+          "daten": {
+            "de": "Wie vorher: Der Chlorgehalt steigt von 0,3 mg/l auf 0,5 mg/l.",
+            "fr": "Comme avant : le chlore passe de 0,3 mg/l à 0,5 mg/l."
+          },
+          "f": {
+            "de": "Wie groß ist die Streckenverstärkung Ks?",
+            "fr": "Quel est le gain statique Ks ?"
+          },
+          "a": [
+            "0,01 (mg/l)/%",
+            "0,025 (mg/l)/%",
+            "0,2 (mg/l)/%",
+            "100 (mg/l)/%"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Ks = 0,2 mg/l / 20 % = 0,01 (mg/l)/%. 0,025 erhält, wer 0,5 mg/l / 20 % rechnet.",
+            "fr": "Ks = 0,2 mg/l / 20 % = 0,01 (mg/l)/%. On obtient 0,025 en calculant 0,5 mg/l / 20 %."
+          }
+        },
+        {
+          "id": "f3",
+          "daten": {
+            "de": "Einstellregel nach Chien/Hrones/Reswick (Skript, Tabelle 1), PI-Regler auf Störungen optimiert: Kp = 0,6 · Tg / (Tu · Ks), Tn = 4 · Tu",
+            "fr": "Règle de Chien/Hrones/Reswick (cours, tableau 1), PI optimisé sur les perturbations : Kp = 0,6 · Tg / (Tu · Ks), Tn = 4 · Tu"
+          },
+          "f": {
+            "de": "Welche Startwerte ergeben sich?",
+            "fr": "Quelles valeurs de départ obtient-on ?"
+          },
+          "a": [
+            {
+              "de": "Kp = 225 %/(mg/l), Tn = 16 min",
+              "fr": "Kp = 225 %/(mg/l), Tn = 16 min"
+            },
+            {
+              "de": "Kp = 2,25 %/(mg/l), Tn = 60 min",
+              "fr": "Kp = 2,25 %/(mg/l), Tn = 60 min"
+            },
+            {
+              "de": "Kp = 225 %/(mg/l), Tn = 4 min",
+              "fr": "Kp = 225 %/(mg/l), Tn = 4 min"
+            },
+            {
+              "de": "Kp = 600 %/(mg/l), Tn = 16 min",
+              "fr": "Kp = 600 %/(mg/l), Tn = 16 min"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Kp = 0,6 · 15 min / (4 min · 0,01 (mg/l)/%) = 225 %/(mg/l); Tn = 4 · 4 min = 16 min.",
+            "fr": "Kp = 0,6 · 15 min / (4 min · 0,01 (mg/l)/%) = 225 %/(mg/l) ; Tn = 4 · 4 min = 16 min."
+          }
+        },
+        {
+          "id": "f4",
+          "daten": {
+            "de": "Vor der Überprüfung war der Regler mit Kp = 450 %/(mg/l) und Tn = 5 min eingestellt.",
+            "fr": "Avant le contrôle, le régulateur était réglé avec Kp = 450 %/(mg/l) et Tn = 5 min."
+          },
+          "f": {
+            "de": "Was zeigt der Verlauf?",
+            "fr": "Que montre la courbe ?"
+          },
+          "a": [
+            {
+              "de": "Eine Dauerschwingung zwischen etwa 0,4 mg/l und 0,6 mg/l mit einer Periode von rund 20 min",
+              "fr": "Une oscillation permanente entre environ 0,4 mg/l et 0,6 mg/l avec une période d’environ 20 min"
+            },
+            {
+              "de": "Eine bleibende Abweichung von 0,1 mg/l",
+              "fr": "Un écart permanent de 0,1 mg/l"
+            },
+            {
+              "de": "Ein ruhiges Einschwingen ohne Überschwingen",
+              "fr": "Une stabilisation calme sans dépassement"
+            },
+            {
+              "de": "Eine Schwingung mit einer Periode von 2 min",
+              "fr": "Une oscillation avec une période de 2 min"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Die Spitzen liegen etwa bei 13, 32, 51 und 70 min: Periode rund 19 min. Der Regler ist für die Totzeit viel zu scharf (Kp zu groß, Tn viel zu klein).",
+            "fr": "Les pics sont vers 13, 32, 51 et 70 min : période d’environ 19 min. Le régulateur est bien trop vif pour le temps mort (Kp trop grand, Tn beaucoup trop petit)."
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "typ": "PI",
+              "kp": 450,
+              "tn": 5
+            },
+            "strecke": {
+              "typ": "pt1",
+              "ks": 0.01,
+              "t1": 15,
+              "tt": 4,
+              "x0": 0.3
+            },
+            "w0": 0.5,
+            "w": 0.5,
+            "dauer": 180,
+            "ymin": 0.2,
+            "ymax": 0.7,
+            "xachse": {
+              "de": "t in min",
+              "fr": "t en min"
+            },
+            "yachse": {
+              "de": "Cl in mg/l",
+              "fr": "Cl en mg/l"
+            }
+          }
+        },
+        {
+          "id": "f5",
+          "daten": {
+            "de": "Mit den Startwerten Kp = 225 %/(mg/l) und Tn = 16 min",
+            "fr": "Avec les valeurs de départ Kp = 225 %/(mg/l) et Tn = 16 min"
+          },
+          "f": {
+            "de": "Wie verhält sich der Chlorgehalt jetzt?",
+            "fr": "Comment se comporte maintenant le chlore ?"
+          },
+          "a": [
+            {
+              "de": "Er läuft ohne Überschwingen auf 0,5 mg/l und ist nach knapp einer Stunde eingeregelt.",
+              "fr": "Il atteint 0,5 mg/l sans dépassement et est stabilisé après un peu moins d’une heure."
+            },
+            {
+              "de": "Er schwingt stärker als vorher.",
+              "fr": "Il oscille plus qu’avant."
+            },
+            {
+              "de": "Er bleibt bei 0,3 mg/l.",
+              "fr": "Il reste à 0,3 mg/l."
+            },
+            {
+              "de": "Er erreicht 0,5 mg/l nach 2 min.",
+              "fr": "Il atteint 0,5 mg/l après 2 min."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Die Einstellung nach Chien/Hrones/Reswick (aperiodischer Fall) gibt ein ruhiges Verhalten. Schneller geht es nicht, weil der Regler die Wirkung erst nach der Totzeit sieht.",
+            "fr": "Le réglage selon Chien/Hrones/Reswick (cas apériodique) donne un comportement calme. Ce n’est pas possible plus vite, car le régulateur ne voit l’effet qu’après le temps mort."
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "typ": "PI",
+              "kp": 225,
+              "tn": 16
+            },
+            "strecke": {
+              "typ": "pt1",
+              "ks": 0.01,
+              "t1": 15,
+              "tt": 4,
+              "x0": 0.3
+            },
+            "w0": 0.5,
+            "w": 0.5,
+            "dauer": 180,
+            "ymin": 0.2,
+            "ymax": 0.7,
+            "xachse": {
+              "de": "t in min",
+              "fr": "t en min"
+            },
+            "yachse": {
+              "de": "Cl in mg/l",
+              "fr": "Cl en mg/l"
+            }
+          }
+        },
+        {
+          "id": "f6",
+          "f": {
+            "de": "Warum ist ein PID-Regler bei der Chlordosierung schwierig?",
+            "fr": "Pourquoi un régulateur PID est-il difficile pour le dosage du chlore ?"
+          },
+          "a": [
+            {
+              "de": "Der D-Anteil sieht wegen der Totzeit lange nichts und reagiert dann auf das Rauschen der Messzelle; die Pumpe kann zudem nur dosieren, nicht entziehen.",
+              "fr": "L’action D ne voit rien pendant longtemps à cause du temps mort, puis réagit au bruit de la cellule ; de plus, la pompe ne peut que doser, pas retirer."
+            },
+            {
+              "de": "Weil ein D-Anteil die bleibende Abweichung erzeugt.",
+              "fr": "Parce qu’une action D crée l’écart permanent."
+            },
+            {
+              "de": "Weil Chlor eine Strecke ohne Ausgleich ist.",
+              "fr": "Parce que le chlore est un système sans compensation."
+            },
+            {
+              "de": "Weil PID-Regler nur für Temperaturen erlaubt sind.",
+              "fr": "Parce que les PID ne sont admis que pour les températures."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Gegen Totzeit hilft kein Vorhalt: Was der Regler nicht misst, kann er nicht vorhersehen. Abhilfe bringen ein kurzer Messwasserweg und ein ruhiger PI-Regler.",
+            "fr": "Aucune action dérivée n’aide contre le temps mort : ce que le régulateur ne mesure pas, il ne peut pas l’anticiper. Un trajet d’eau de mesure court et un PI calme apportent le remède."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Welcher Regler für welche Aufgabe?",
+        "fr": "Quel régulateur pour quelle tâche ?"
+      },
+      "auftrag": {
+        "de": "Ordne jede Aufgabe aus Bad und Technikraum dem Reglertyp zu, der dort üblich ist.",
+        "fr": "Associe chaque tâche de la piscine et du local technique au type de régulateur habituel."
+      },
+      "hinweis": {
+        "de": "Zweipunkt für einfache, träge Aufgaben mit erlaubter Schwankung; P für einfache Geräte ohne Hilfsenergie mit kleiner Restabweichung; PI als Standard, wenn der Wert genau gehalten werden muss.",
+        "fr": "Tout ou rien pour des tâches simples et lentes où une variation est admise ; P pour des appareils simples sans énergie auxiliaire avec petit écart ; PI comme standard quand la valeur doit être tenue exactement."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "zp",
+          "t": {
+            "de": "Zweipunktregler",
+            "fr": "Tout ou rien"
+          }
+        },
+        {
+          "id": "p",
+          "t": {
+            "de": "P-Regler",
+            "fr": "Régulateur P"
+          }
+        },
+        {
+          "id": "pi",
+          "t": {
+            "de": "PI-Regler",
+            "fr": "Régulateur PI"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Hebeanlage im Keller: Pumpe ein bei hohem, aus bei tiefem Pegel",
+            "fr": "Station de relevage : pompe en marche au niveau haut, à l’arrêt au niveau bas"
+          },
+          "ziel": "zp",
+          "warum": {
+            "de": "Zwei Schwimmerschalter, große Schaltdifferenz, nur Ein und Aus.",
+            "fr": "Deux interrupteurs à flotteur, grand différentiel, seulement marche et arrêt."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Frostschutz-Begleitheizung an der Außenleitung",
+            "fr": "Câble chauffant antigel sur la conduite extérieure"
+          },
+          "ziel": "zp",
+          "warum": {
+            "de": "Ein Thermostat schaltet die Heizung unter +3 °C ein.",
+            "fr": "Un thermostat enclenche le chauffage sous +3 °C."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Nachspeisung mit Schwimmerschalter Ein/Aus",
+            "fr": "Appoint avec interrupteur à flotteur marche/arrêt"
+          },
+          "ziel": "zp",
+          "warum": {
+            "de": "Das Magnetventil ist nur auf oder zu.",
+            "fr": "L’électrovanne est seulement ouverte ou fermée."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Mechanischer Schwimmerregler mit Hebel am Zulaufventil",
+            "fr": "Régulateur à flotteur mécanique avec levier sur la vanne"
+          },
+          "ziel": "p",
+          "warum": {
+            "de": "Der Hebel überträgt den Pegel proportional auf das Ventil; die Übersetzung ist die Verstärkung.",
+            "fr": "Le levier transmet le niveau proportionnellement à la vanne ; le rapport de levier est le gain."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Thermostatventil am Heizkörper der Umkleide",
+            "fr": "Robinet thermostatique du radiateur des vestiaires"
+          },
+          "ziel": "p",
+          "warum": {
+            "de": "Regler ohne Hilfsenergie mit Proportionalbereich.",
+            "fr": "Régulateur sans énergie auxiliaire avec bande proportionnelle."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Federbelasteter Druckminderer im Trinkwasser",
+            "fr": "Réducteur de pression à ressort sur l’eau potable"
+          },
+          "ziel": "p",
+          "warum": {
+            "de": "Bei großer Entnahme sinkt der Hinterdruck etwas: bleibende Abweichung eines P-Reglers.",
+            "fr": "En cas de grand puisage, la pression aval baisse un peu : écart permanent d’un régulateur P."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Druckerhöhung mit Frequenzumrichter",
+            "fr": "Surpresseur avec variateur de fréquence"
+          },
+          "ziel": "pi",
+          "warum": {
+            "de": "Konstanter Druck ohne Abweichung verlangt einen I-Anteil.",
+            "fr": "Une pression constante sans écart demande une action I."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Chlordosierung",
+            "fr": "Dosage du chlore"
+          },
+          "ziel": "pi",
+          "warum": {
+            "de": "Der Wert muss genau gehalten werden; der Regler wird wegen der Totzeit langsam eingestellt.",
+            "fr": "La valeur doit être tenue exactement ; le régulateur est réglé lentement à cause du temps mort."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Beckenwassertemperatur über Wärmetauscher",
+            "fr": "Température de l’eau du bassin par échangeur"
+          },
+          "ziel": "pi",
+          "warum": {
+            "de": "Stetiges Ventil, genauer Sollwert, sehr träge Strecke.",
+            "fr": "Vanne continue, consigne précise, système très lent."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Hallenluftfeuchte über Außenluftklappen",
+            "fr": "Humidité du hall par clapets d’air neuf"
+          },
+          "ziel": "pi",
+          "warum": {
+            "de": "Die Klappen werden stetig gestellt, die Feuchte soll ohne Abweichung gehalten werden.",
+            "fr": "Les clapets sont réglés en continu, l’humidité doit être tenue sans écart."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "art": "mc",
+      "feld": "regelung",
+      "titel": {
+        "de": "Nachgerechnet im Technikraum",
+        "fr": "Calculs dans le local technique"
+      },
+      "auftrag": {
+        "de": "Rechne mit den angegebenen Daten.",
+        "fr": "Calcule avec les données indiquées."
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "daten": {
+            "de": "Schwallwasserbehälter mit 2 m² Grundfläche, Zulauf 6 m³/h, kein Abfluss",
+            "fr": "Bac tampon de 2 m² de surface, arrivée 6 m³/h, aucune sortie"
+          },
+          "f": {
+            "de": "Wie schnell steigt der Pegel?",
+            "fr": "À quelle vitesse le niveau monte-t-il ?"
+          },
+          "a": [
+            "5 cm/min",
+            "3 cm/min",
+            "12 cm/min",
+            "50 cm/min"
+          ],
+          "r": 0,
+          "e": {
+            "de": "6 m³/h / 2 m² = 3 m/h = 300 cm / 60 min = 5 cm/min. 3 ist der Wert in m/h, nicht in cm/min.",
+            "fr": "6 m³/h / 2 m² = 3 m/h = 300 cm / 60 min = 5 cm/min. 3 est la valeur en m/h, pas en cm/min."
+          }
+        },
+        {
+          "id": "f2",
+          "daten": {
+            "de": "Messwasserleitung 36 m, Fließgeschwindigkeit 0,3 m/s",
+            "fr": "Conduite d’eau de mesure 36 m, vitesse 0,3 m/s"
+          },
+          "f": {
+            "de": "Wie groß ist die Totzeit der Messwasserleitung?",
+            "fr": "Quel est le temps mort de la conduite de mesure ?"
+          },
+          "a": [
+            "2 min",
+            "12 s",
+            "10,8 s",
+            "20 min"
+          ],
+          "r": 0,
+          "e": {
+            "de": "36 m / 0,3 m/s = 120 s = 2 min.",
+            "fr": "36 m / 0,3 m/s = 120 s = 2 min."
+          }
+        },
+        {
+          "id": "f3",
+          "daten": {
+            "de": "Drucktransmitter 0–10 bar, 4–20 mA, gemessen 10,4 mA",
+            "fr": "Transmetteur 0–10 bar, 4–20 mA, mesure 10,4 mA"
+          },
+          "f": {
+            "de": "Welcher Druck liegt an?",
+            "fr": "Quelle pression y a-t-il ?"
+          },
+          "a": [
+            "4 bar",
+            "5,2 bar",
+            "6,5 bar",
+            "3,4 bar"
+          ],
+          "r": 0,
+          "e": {
+            "de": "(10,4 mA − 4 mA) / 16 mA = 0,4; 0,4 · 10 bar = 4 bar. 5,2 bar erhält, wer 10,4/20 rechnet.",
+            "fr": "(10,4 mA − 4 mA) / 16 mA = 0,4 ; 0,4 · 10 bar = 4 bar. On obtient 5,2 bar en calculant 10,4/20."
+          }
+        },
+        {
+          "id": "f4",
+          "daten": {
+            "de": "Becken 400 m³, das freie Chlor soll um 0,2 mg/l steigen",
+            "fr": "Bassin de 400 m³, le chlore libre doit augmenter de 0,2 mg/l"
+          },
+          "f": {
+            "de": "Wie viel wirksames Chlor muss dafür mindestens dosiert werden?",
+            "fr": "Quelle quantité de chlore actif faut-il doser au minimum ?"
+          },
+          "a": [
+            "80 g",
+            "8 g",
+            "800 g",
+            "2 g"
+          ],
+          "r": 0,
+          "e": {
+            "de": "400 m³ = 400 000 l; 400 000 l · 0,2 mg/l = 80 000 mg = 80 g (ohne Chlorzehrung).",
+            "fr": "400 m³ = 400 000 l ; 400 000 l · 0,2 mg/l = 80 000 mg = 80 g (sans consommation de chlore)."
+          }
+        },
+        {
+          "id": "f5",
+          "daten": {
+            "de": "Chlorstrecke Tu = 4 min, Tg = 15 min",
+            "fr": "Système de chlore Tu = 4 min, Tg = 15 min"
+          },
+          "f": {
+            "de": "Wie ist die Regelbarkeit nach dem Verhältnis Tu/Tg zu beurteilen?",
+            "fr": "Comment juger l’aptitude à la régulation d’après Tu/Tg ?"
+          },
+          "a": [
+            {
+              "de": "Tu/Tg ≈ 0,27: deutlich schwerer als 0,1, nahe an „schwierig“",
+              "fr": "Tu/Tg ≈ 0,27 : nettement plus difficile que 0,1, proche de « difficile »"
+            },
+            {
+              "de": "Tu/Tg ≈ 3,75: sehr gut regelbar",
+              "fr": "Tu/Tg ≈ 3,75 : très facile"
+            },
+            {
+              "de": "Tu/Tg ≈ 0,027: sehr gut regelbar",
+              "fr": "Tu/Tg ≈ 0,027 : très facile"
+            },
+            {
+              "de": "Tu/Tg = 19: nicht regelbar",
+              "fr": "Tu/Tg = 19 : impossible à réguler"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "4 / 15 ≈ 0,27. Unter 0,1 gilt eine Strecke als gut, über 0,3 als schwierig regelbar.",
+            "fr": "4 / 15 ≈ 0,27. Sous 0,1, un système est considéré comme facile, au-dessus de 0,3 comme difficile."
+          }
+        },
+        {
+          "id": "f6",
+          "daten": {
+            "de": "P-Regler am Schwallwasserbehälter mit Kp = 10 %/cm; die Rückspülung braucht 30 % Ventilöffnung als Ersatz",
+            "fr": "Régulateur P sur le bac tampon avec Kp = 10 %/cm ; le lavage demande 30 % d’ouverture de vanne en compensation"
+          },
+          "f": {
+            "de": "Wie groß ist die bleibende Abweichung bei Kp = 20 %/cm?",
+            "fr": "Quel est l’écart permanent avec Kp = 20 %/cm ?"
+          },
+          "a": [
+            "1,5 cm",
+            "3 cm",
+            "6 cm",
+            "0 cm"
+          ],
+          "r": 0,
+          "e": {
+            "de": "e = y / Kp = 30 % / (20 %/cm) = 1,5 cm: Doppelte Verstärkung halbiert hier die Abweichung, weil die I-Strecke keine eigene Verstärkung im Beharrungszustand hat.",
+            "fr": "e = y / Kp = 30 % / (20 %/cm) = 1,5 cm : doubler le gain divise ici l’écart par deux, car le système I n’a pas de gain propre en régime établi."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "art": "reihenfolge",
+      "feld": "regelung",
+      "titel": {
+        "de": "Die Chlorregelung schwingt: Vorgehen",
+        "fr": "La régulation du chlore oscille : démarche"
+      },
+      "auftrag": {
+        "de": "Bringe die Schritte der Fehlersuche und Neueinstellung in eine sinnvolle Reihenfolge.",
+        "fr": "Mets les étapes de dépannage et de nouveau réglage dans un ordre logique."
+      },
+      "glieder": [
+        {
+          "id": "g1",
+          "t": {
+            "de": "Messwert mit DPD prüfen",
+            "fr": "Contrôler la mesure au DPD"
+          }
+        },
+        {
+          "id": "g2",
+          "t": {
+            "de": "Messwasserfluss prüfen",
+            "fr": "Vérifier le débit de mesure"
+          }
+        },
+        {
+          "id": "g3",
+          "t": {
+            "de": "Sprungversuch fahren",
+            "fr": "Faire un essai indiciel"
+          }
+        },
+        {
+          "id": "g4",
+          "t": {
+            "de": "Tu, Tg und Ks ablesen",
+            "fr": "Lire Tu, Tg et Ks"
+          }
+        },
+        {
+          "id": "g5",
+          "t": {
+            "de": "Kp und Tn neu einstellen",
+            "fr": "Régler de nouveau Kp et Tn"
+          }
+        },
+        {
+          "id": "g6",
+          "t": {
+            "de": "Stundenlang beobachten",
+            "fr": "Contrôler la courbe sur des heures"
+          }
+        }
+      ],
+      "warum": {
+        "de": "Erst muss der Messwert stimmen (Vergleich mit der photometrischen DPD-Messung) und das Messwasser richtig fließen; dann wird die Strecke vermessen, aus Tu, Tg und Ks werden neue Parameter bestimmt und über mehrere Stunden kontrolliert.",
+        "fr": "Il faut d’abord une mesure juste (comparaison avec la mesure photométrique DPD) et un débit d’eau de mesure correct ; ensuite on mesure le système, on détermine de nouveaux paramètres à partir de Tu, Tg et Ks et on contrôle pendant plusieurs heures."
+      }
+    }
+  ]
+}

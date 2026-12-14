@@ -1,0 +1,1649 @@
+{
+  "id": "r2-heizkreis-speicher",
+  "welt": "regelung",
+  "nr": 2,
+  "titel": {
+    "de": "Warmwasserspeicher und Heizkreis mit Mischer",
+    "fr": "Ballon d’eau chaude et circuit de chauffage avec vanne mélangeuse"
+  },
+  "kurz": {
+    "de": "Heizkurve und witterungsgeführte Vorlauftemperatur, Mischer mit Dreipunkt-Stellmotor, Ventilkennlinien und Speicherladung mit Hysterese.",
+    "fr": "Courbe de chauffe et température de départ en fonction de la météo, vanne mélangeuse avec moteur à trois points, caractéristiques de vannes et charge du ballon avec hystérésis."
+  },
+  "lage": {
+    "de": "In einem Mehrfamilienhaus mit acht Wohnungen wird die Heizzentrale erneuert. Ein Brennwertkessel liefert 70 °C. Der Heizkreis der Heizkörper erhält ein Dreiwege-Mischventil mit Stellmotor; der Heizungsregler bildet den Vorlauf-Sollwert aus der Außentemperatur über die Heizkurve. Ein Warmwasserspeicher mit 500 l wird über eine Ladepumpe nachgeladen, einmal pro Woche läuft die Legionellenschaltung. Du stellst Kennlinien ein, liest Verläufe und prüfst die Inbetriebnahme.",
+    "fr": "Dans un immeuble de huit logements, la chaufferie est rénovée. Une chaudière à condensation fournit 70 °C. Le circuit des radiateurs reçoit une vanne mélangeuse trois voies avec servomoteur ; le régulateur de chauffage calcule la consigne de départ à partir de la température extérieure à l’aide de la courbe de chauffe. Un ballon d’eau chaude de 500 l est rechargé par une pompe de charge ; une fois par semaine, la fonction anti-légionelles est activée. Tu règles des caractéristiques, tu lis des courbes et tu contrôles la mise en service."
+  },
+  "eckdaten": [
+    {
+      "k": {
+        "de": "Gebäude",
+        "fr": "Bâtiment"
+      },
+      "v": {
+        "de": "8 Wohnungen, 640 m²",
+        "fr": "8 logements, 640 m²"
+      }
+    },
+    {
+      "k": {
+        "de": "Kessel",
+        "fr": "Chaudière"
+      },
+      "v": {
+        "de": "Brennwert, 70 °C",
+        "fr": "À condensation, 70 °C"
+      }
+    },
+    {
+      "k": {
+        "de": "Heizkreis",
+        "fr": "Circuit de chauffage"
+      },
+      "v": {
+        "de": "Heizkörper, Mischer mit Stellmotor 230 V, Laufzeit 180 s",
+        "fr": "Radiateurs, vanne mélangeuse avec moteur 230 V, temps de course 180 s"
+      }
+    },
+    {
+      "k": {
+        "de": "Norm-Außentemperatur",
+        "fr": "Température extérieure de base"
+      },
+      "v": "−10 °C"
+    },
+    {
+      "k": {
+        "de": "Speicher",
+        "fr": "Ballon"
+      },
+      "v": {
+        "de": "500 l, Ladung Ein 48 °C / Aus 55 °C",
+        "fr": "500 l, charge marche 48 °C / arrêt 55 °C"
+      }
+    },
+    {
+      "k": {
+        "de": "Legionellenschutz",
+        "fr": "Protection anti-légionelles"
+      },
+      "v": {
+        "de": "wöchentlich ≥ 60 °C",
+        "fr": "hebdomadaire ≥ 60 °C"
+      }
+    }
+  ],
+  "bild": {
+    "art": "kennlinie",
+    "punkte": [
+      [
+        -15,
+        72.5
+      ],
+      [
+        20,
+        20
+      ]
+    ],
+    "punkte2": [
+      [
+        -15,
+        37.5
+      ],
+      [
+        20,
+        20
+      ]
+    ],
+    "xmin": -15,
+    "xmax": 20,
+    "ymin": 20,
+    "ymax": 80
+  },
+  "stationen": [
+    {
+      "id": "s1",
+      "art": "plan",
+      "feld": "regelung",
+      "titel": {
+        "de": "Regelkreis Vorlauftemperatur",
+        "fr": "Boucle de la température de départ"
+      },
+      "auftrag": {
+        "de": "Baue den Regelkreis der Vorlauftemperatur hinter dem Mischer auf. Zwei Karten gehören nicht in diesen Regelkreis.",
+        "fr": "Construis la boucle de la température de départ en aval de la vanne mélangeuse. Deux cartes n’appartiennent pas à cette boucle."
+      },
+      "hinweis": {
+        "de": "Der Außenfühler liefert nicht den Istwert, sondern bestimmt über die Heizkurve den Sollwert: Er steuert die Führungsgröße. Geregelt wird die Vorlauftemperatur.",
+        "fr": "La sonde extérieure ne fournit pas la valeur réelle, elle détermine la consigne par la courbe de chauffe : elle commande la grandeur de consigne. C’est la température de départ qui est régulée."
+      },
+      "plan": {
+        "vorlage": "regelkreis"
+      },
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Vorlauf-Soll aus Heizkurve",
+            "fr": "Consigne de départ (courbe)"
+          },
+          "platz": "w",
+          "warum": {
+            "de": "Der Sollwert der Vorlauftemperatur wird aus der Außentemperatur über die Heizkurve gebildet.",
+            "fr": "La consigne de départ est calculée à partir de la température extérieure par la courbe de chauffe."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Soll minus Vorlauf-Ist",
+            "fr": "Consigne moins départ réel"
+          },
+          "platz": "e",
+          "warum": {
+            "de": "e = w − x: Sollwert minus gemessene Vorlauftemperatur.",
+            "fr": "e = w − x : consigne moins température de départ mesurée."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Heizungsregler",
+            "fr": "Régulateur de chauffage"
+          },
+          "platz": "regler",
+          "warum": {
+            "de": "Er vergleicht Soll- und Istwert und gibt die Befehle an den Mischermotor.",
+            "fr": "Il compare la consigne et la valeur réelle et donne les ordres au moteur de la vanne."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Befehl Auf / Halt / Zu",
+            "fr": "Ordre ouvrir / arrêt / fermer"
+          },
+          "platz": "y",
+          "warum": {
+            "de": "Der Dreipunktausgang ist die Stellgröße: zwei Relais für Auf und Zu, dazwischen Stillstand.",
+            "fr": "La sortie à trois points est la grandeur réglante : deux relais pour ouvrir et fermer, entre les deux l’arrêt."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Mischer mit Stellmotor",
+            "fr": "Vanne mélangeuse motorisée"
+          },
+          "platz": "stellglied",
+          "warum": {
+            "de": "Der Mischer verändert das Verhältnis von Kesselwasser und Rücklaufwasser.",
+            "fr": "La vanne mélangeuse modifie la proportion entre l’eau de la chaudière et l’eau de retour."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Vorlaufleitung Heizkreis",
+            "fr": "Conduite de départ"
+          },
+          "platz": "strecke",
+          "warum": {
+            "de": "In der Leitung hinter dem Mischer mischt sich das Wasser; hier entsteht die Regelgröße.",
+            "fr": "Dans la conduite en aval de la vanne, l’eau se mélange ; c’est là que naît la grandeur réglée."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Kesseltemperatur schwankt",
+            "fr": "Température chaudière variable"
+          },
+          "platz": "z",
+          "warum": {
+            "de": "Schwankt das Kesselwasser, ändert sich die Mischtemperatur ohne Zutun des Reglers: eine Störgröße.",
+            "fr": "Si l’eau de la chaudière varie, la température de mélange change sans intervention du régulateur : grandeur perturbatrice."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Vorlauftemperatur",
+            "fr": "Température de départ"
+          },
+          "platz": "x",
+          "warum": {
+            "de": "Die Temperatur des Wassers, das zu den Heizkörpern fließt, ist die Regelgröße.",
+            "fr": "La température de l’eau qui va vers les radiateurs est la grandeur réglée."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Anlegefühler am Vorlauf",
+            "fr": "Sonde applique au départ"
+          },
+          "platz": "messglied",
+          "warum": {
+            "de": "Er misst die Vorlauftemperatur hinter dem Mischer und meldet sie zurück.",
+            "fr": "Elle mesure la température de départ en aval de la vanne et la renvoie."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Außenfühler",
+            "fr": "Sonde extérieure"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Er misst nicht die Regelgröße, sondern liefert den Eingang der Heizkurve, also den Sollwert.",
+            "fr": "Elle ne mesure pas la grandeur réglée mais fournit l’entrée de la courbe de chauffe, donc la consigne."
+          }
+        },
+        {
+          "id": "k11",
+          "t": {
+            "de": "Speicherfühler oben",
+            "fr": "Sonde haut du ballon"
+          },
+          "platz": null,
+          "warum": {
+            "de": "Er gehört zum Regelkreis der Speicherladung, nicht zum Heizkreis.",
+            "fr": "Elle appartient à la boucle de charge du ballon, pas au circuit de chauffage."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "art": "mc",
+      "feld": "regelung",
+      "titel": {
+        "de": "Die Heizkurve lesen und einstellen",
+        "fr": "Lire et régler la courbe de chauffe"
+      },
+      "auftrag": {
+        "de": "Die Abbildung zeigt die Heizkurven des Heizkörperkreises und einer Fußbodenheizung (gerade Näherung, Fußpunkt 20 °C / 20 °C). Beantworte die Fragen.",
+        "fr": "La figure montre les courbes de chauffe du circuit des radiateurs et d’un plancher chauffant (approximation droite, pied de courbe 20 °C / 20 °C). Réponds aux questions."
+      },
+      "bild": {
+        "art": "kennlinie",
+        "punkte": [
+          [
+            -15,
+            72.5
+          ],
+          [
+            20,
+            20
+          ]
+        ],
+        "punkte2": [
+          [
+            -15,
+            37.5
+          ],
+          [
+            20,
+            20
+          ]
+        ],
+        "xmin": -15,
+        "xmax": 20,
+        "ymin": 20,
+        "ymax": 80,
+        "xachse": {
+          "de": "Außentemperatur ϑA in °C",
+          "fr": "Température extérieure ϑA en °C"
+        },
+        "yachse": {
+          "de": "Vorlauf ϑV in °C",
+          "fr": "Départ ϑV en °C"
+        },
+        "name1": {
+          "de": "Heizkurve Heizkörper",
+          "fr": "Courbe de chauffe radiateurs"
+        },
+        "name2": {
+          "de": "Heizkurve Fußbodenheizung",
+          "fr": "Courbe de chauffe plancher chauffant"
+        }
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "f": {
+            "de": "Welche Vorlauftemperatur verlangt die Heizkurve der Heizkörper bei 0 °C Außentemperatur?",
+            "fr": "Quelle température de départ la courbe des radiateurs demande-t-elle pour 0 °C extérieur ?"
+          },
+          "a": [
+            "50 °C",
+            "35 °C",
+            "65 °C",
+            "20 °C"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Bei ϑA = 0 °C liest man auf der oberen Kurve 50 °C ab: 20 °C + 1,5 · 20 K = 50 °C.",
+            "fr": "Pour ϑA = 0 °C, on lit 50 °C sur la courbe supérieure : 20 °C + 1,5 · 20 K = 50 °C."
+          }
+        },
+        {
+          "id": "f2",
+          "f": {
+            "de": "Wie groß ist die Steilheit der Heizkörper-Heizkurve?",
+            "fr": "Quelle est la pente de la courbe des radiateurs ?"
+          },
+          "a": [
+            "1,5",
+            "0,5",
+            "2,5",
+            "65"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Steilheit = Änderung des Vorlaufs / Änderung der Außentemperatur = (65 °C − 20 °C) / (20 °C − (−10 °C)) = 45 K / 30 K = 1,5.",
+            "fr": "Pente = variation du départ / variation de la température extérieure = (65 °C − 20 °C) / (20 °C − (−10 °C)) = 45 K / 30 K = 1,5."
+          }
+        },
+        {
+          "id": "f3",
+          "f": {
+            "de": "Welche Vorlauftemperatur braucht die Fußbodenheizung bei −10 °C?",
+            "fr": "Quelle température de départ faut-il au plancher chauffant à −10 °C ?"
+          },
+          "a": [
+            "35 °C",
+            "65 °C",
+            "30 °C",
+            "45 °C"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Untere Kurve bei −10 °C: 20 °C + 0,5 · 30 K = 35 °C. Die große Heizfläche kommt mit wenig Übertemperatur aus.",
+            "fr": "Courbe inférieure à −10 °C : 20 °C + 0,5 · 30 K = 35 °C. La grande surface chauffante se contente d’une faible surtempérature."
+          }
+        },
+        {
+          "id": "f4",
+          "daten": {
+            "de": "Der Planer verlangt für den Heizkörperkreis 56 °C Vorlauf bei −10 °C (Fußpunkt 20 °C / 20 °C).",
+            "fr": "Le bureau d’études demande 56 °C de départ à −10 °C pour les radiateurs (pied 20 °C / 20 °C)."
+          },
+          "f": {
+            "de": "Welche Steilheit stellst du ein?",
+            "fr": "Quelle pente règles-tu ?"
+          },
+          "a": [
+            "1,2",
+            "1,5",
+            "1,9",
+            "0,8"
+          ],
+          "r": 0,
+          "e": {
+            "de": "(56 °C − 20 °C) / (20 °C − (−10 °C)) = 36 K / 30 K = 1,2. 1,9 erhält, wer 56 / 30 rechnet und den Fußpunkt vergisst.",
+            "fr": "(56 °C − 20 °C) / (20 °C − (−10 °C)) = 36 K / 30 K = 1,2. On obtient 1,9 en calculant 56 / 30 et en oubliant le pied de courbe."
+          }
+        },
+        {
+          "id": "f5",
+          "daten": {
+            "de": "Die Wohnungen sind bei jeder Außentemperatur etwa 1 K zu kalt.",
+            "fr": "Les logements sont trop froids d’environ 1 K quelle que soit la température extérieure."
+          },
+          "f": {
+            "de": "Was stellst du am Regler um?",
+            "fr": "Que modifies-tu sur le régulateur ?"
+          },
+          "a": [
+            {
+              "de": "Niveau anheben: die Heizkurve parallel nach oben verschieben",
+              "fr": "Relever le niveau : décaler la courbe parallèlement vers le haut"
+            },
+            {
+              "de": "Steilheit erhöhen",
+              "fr": "Augmenter la pente"
+            },
+            {
+              "de": "Steilheit verringern",
+              "fr": "Diminuer la pente"
+            },
+            {
+              "de": "Außenfühler versetzen",
+              "fr": "Déplacer la sonde extérieure"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Ein gleich großer Fehler bei allen Außentemperaturen wird mit dem Niveau (Parallelverschiebung) behoben; die Steilheit bleibt.",
+            "fr": "Un écart identique à toutes les températures extérieures se corrige avec le niveau (décalage parallèle) ; la pente reste la même."
+          }
+        },
+        {
+          "id": "f6",
+          "daten": {
+            "de": "Bei mildem Wetter stimmt es, aber bei −10 °C werden die Räume zu kalt.",
+            "fr": "Par temps doux tout va bien, mais à −10 °C les pièces deviennent trop froides."
+          },
+          "f": {
+            "de": "Was stellst du um?",
+            "fr": "Que modifies-tu ?"
+          },
+          "a": [
+            {
+              "de": "Steilheit erhöhen",
+              "fr": "Augmenter la pente"
+            },
+            {
+              "de": "Niveau absenken",
+              "fr": "Abaisser le niveau"
+            },
+            {
+              "de": "Steilheit verringern",
+              "fr": "Diminuer la pente"
+            },
+            {
+              "de": "Sollwert der Speicherladung erhöhen",
+              "fr": "Augmenter la consigne du ballon"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Fehlt die Wärme nur bei großer Kälte, ist die Kurve zu flach: Eine größere Steilheit hebt den Vorlauf vor allem bei tiefen Außentemperaturen an.",
+            "fr": "S’il ne manque de chaleur que par grand froid, la courbe est trop plate : une pente plus forte relève le départ surtout aux basses températures extérieures."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "art": "mc",
+      "feld": "aktorik",
+      "titel": {
+        "de": "Linear oder gleichprozentig?",
+        "fr": "Linéaire ou égal pourcentage ?"
+      },
+      "auftrag": {
+        "de": "Die Abbildung zeigt die Kennlinien zweier Ventile: Durchfluss kv als Anteil von kvs über dem Hub. Das gleichprozentige Ventil hat ein Stellverhältnis von 50. Beantworte die Fragen.",
+        "fr": "La figure montre les caractéristiques de deux vannes : débit kv en part de kvs en fonction de la course. La vanne égal pourcentage a une rangeabilité de 50. Réponds aux questions."
+      },
+      "bild": {
+        "art": "kennlinie",
+        "punkte": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "punkte2": [
+          [
+            0,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            20,
+            4.4
+          ],
+          [
+            30,
+            6.5
+          ],
+          [
+            40,
+            9.6
+          ],
+          [
+            50,
+            14.1
+          ],
+          [
+            60,
+            20.9
+          ],
+          [
+            70,
+            30.9
+          ],
+          [
+            80,
+            45.7
+          ],
+          [
+            90,
+            67.6
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "xmin": 0,
+        "xmax": 100,
+        "ymin": 0,
+        "ymax": 100,
+        "xachse": {
+          "de": "Hub h in %",
+          "fr": "Course h en %"
+        },
+        "yachse": {
+          "de": "kv/kvs in %",
+          "fr": "kv/kvs en %"
+        },
+        "name1": {
+          "de": "linear",
+          "fr": "linéaire"
+        },
+        "name2": {
+          "de": "gleichprozentig",
+          "fr": "égal pourcentage"
+        }
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "f": {
+            "de": "Welchen Durchfluss lässt das gleichprozentige Ventil bei 50 % Hub ungefähr durch?",
+            "fr": "Quel débit la vanne égal pourcentage laisse-t-elle passer environ à 50 % de course ?"
+          },
+          "a": [
+            {
+              "de": "rund 14 % von kvs",
+              "fr": "environ 14 % de kvs"
+            },
+            {
+              "de": "50 % von kvs",
+              "fr": "50 % de kvs"
+            },
+            {
+              "de": "rund 30 % von kvs",
+              "fr": "environ 30 % de kvs"
+            },
+            {
+              "de": "2 % von kvs",
+              "fr": "2 % de kvs"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Auf der gleichprozentigen Kurve liest man bei 50 % Hub etwa 14 % ab (50 hoch −0,5 ≈ 0,14). 50 % gilt für das lineare Ventil.",
+            "fr": "Sur la courbe égal pourcentage, on lit environ 14 % à 50 % de course (50 puissance −0,5 ≈ 0,14). 50 % vaut pour la vanne linéaire."
+          }
+        },
+        {
+          "id": "f2",
+          "f": {
+            "de": "Was bedeutet „gleichprozentig“?",
+            "fr": "Que signifie « égal pourcentage » ?"
+          },
+          "a": [
+            {
+              "de": "Jede gleiche Hubänderung ändert den Durchfluss um denselben Prozentsatz des gerade vorhandenen Werts.",
+              "fr": "Chaque variation égale de course modifie le débit du même pourcentage de la valeur présente."
+            },
+            {
+              "de": "Jede gleiche Hubänderung ändert den Durchfluss um denselben Betrag.",
+              "fr": "Chaque variation égale de course modifie le débit de la même quantité."
+            },
+            {
+              "de": "Durchfluss und Hub sind immer gleich groß.",
+              "fr": "Débit et course sont toujours égaux."
+            },
+            {
+              "de": "Das Ventil öffnet auf beiden Seiten gleich weit.",
+              "fr": "La vanne s’ouvre de façon égale des deux côtés."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Hier wächst kv mit jeden 10 % Hub um den Faktor 50 hoch 0,1 ≈ 1,48, also jeweils um rund 48 % des vorherigen Werts. Beim linearen Ventil wächst er um gleiche Beträge.",
+            "fr": "Ici, kv est multiplié par 50 puissance 0,1 ≈ 1,48 à chaque 10 % de course, donc il augmente chaque fois d’environ 48 % de la valeur précédente. Avec la vanne linéaire, il augmente de quantités égales."
+          }
+        },
+        {
+          "id": "f3",
+          "f": {
+            "de": "Welchen Durchfluss hat das gleichprozentige Ventil bei 90 % Hub ungefähr?",
+            "fr": "Quel débit la vanne égal pourcentage a-t-elle environ à 90 % de course ?"
+          },
+          "a": [
+            {
+              "de": "rund 68 % von kvs",
+              "fr": "environ 68 % de kvs"
+            },
+            {
+              "de": "90 % von kvs",
+              "fr": "90 % de kvs"
+            },
+            {
+              "de": "rund 46 % von kvs",
+              "fr": "environ 46 % de kvs"
+            },
+            {
+              "de": "rund 14 % von kvs",
+              "fr": "environ 14 % de kvs"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Abgelesen etwa 68 % (50 hoch −0,1 ≈ 0,68). Erst im letzten Hubbereich steigt der Durchfluss kräftig.",
+            "fr": "On lit environ 68 % (50 puissance −0,1 ≈ 0,68). Ce n’est que dans la dernière partie de la course que le débit augmente fortement."
+          }
+        },
+        {
+          "id": "f4",
+          "f": {
+            "de": "Warum werden für Heizkörper und Lufterhitzer meist gleichprozentige Ventile gewählt?",
+            "fr": "Pourquoi choisit-on le plus souvent des vannes égal pourcentage pour les radiateurs et les batteries de chauffe ?"
+          },
+          "a": [
+            {
+              "de": "Ein Wärmetauscher gibt schon bei kleinem Durchfluss viel Leistung ab; die gleichprozentige Kennlinie gleicht das aus, die Wärmeleistung steigt dann etwa linear mit dem Hub.",
+              "fr": "Un échangeur fournit déjà beaucoup de puissance avec un faible débit ; la caractéristique égal pourcentage compense cela, la puissance augmente alors à peu près linéairement avec la course."
+            },
+            {
+              "de": "Weil gleichprozentige Ventile nie ganz schließen müssen.",
+              "fr": "Parce que les vannes égal pourcentage n’ont jamais besoin de se fermer complètement."
+            },
+            {
+              "de": "Weil sie den Differenzdruck konstant halten.",
+              "fr": "Parce qu’elles maintiennent la pression différentielle constante."
+            },
+            {
+              "de": "Weil sie keinen Stellantrieb brauchen.",
+              "fr": "Parce qu’elles n’ont pas besoin de servomoteur."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Ventil und Wärmetauscher bilden zusammen das Stellglied. Gekrümmt gegeneinander ergeben sie eine nahezu lineare Kennlinie; der Regelkreis verhält sich dann im ganzen Hubbereich ähnlich.",
+            "fr": "La vanne et l’échangeur forment ensemble l’organe de réglage. Courbés en sens inverse, ils donnent une caractéristique presque linéaire ; la boucle se comporte alors de façon semblable sur toute la course."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Woran erkennt man den Regler an seiner Stellgröße?",
+        "fr": "Reconnaître le régulateur à sa grandeur réglante"
+      },
+      "auftrag": {
+        "de": "In der Heizzentrale wurden drei Stellgrößen aufgezeichnet. Ordne Geräte und Aussagen dem passenden Verlauf zu.",
+        "fr": "Dans la chaufferie, trois grandeurs réglantes ont été enregistrées. Associe les appareils et les affirmations à la bonne courbe."
+      },
+      "hinweis": {
+        "de": "Zweipunkt: nur Ein und Aus. Dreipunkt-Schrittregler: Motor fährt auf, steht oder fährt zu, die Stellung ändert sich rampenförmig. Stetiger Regler: Stellgröße ändert sich fließend mit der Regeldifferenz.",
+        "fr": "Tout ou rien : seulement marche et arrêt. Régulateur à trois points pas à pas : le moteur ouvre, s’arrête ou ferme, la position varie en rampes. Régulateur continu : la grandeur réglante varie progressivement avec l’écart."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "zwei",
+          "t": {
+            "de": "Verlauf A",
+            "fr": "Courbe A"
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "typ": "ZWEIPUNKT",
+              "hyst": 7
+            },
+            "strecke": {
+              "typ": "pt1",
+              "basis": 20,
+              "ks": 0.5,
+              "t1": 60,
+              "x0": 50
+            },
+            "w": 51.5,
+            "dauer": 300,
+            "xachse": {
+              "de": "t in min",
+              "fr": "t en min"
+            },
+            "zeige": [
+              "y"
+            ],
+            "yachse": {
+              "de": "y in %",
+              "fr": "y en %"
+            },
+            "ymin": 0,
+            "ymax": 100
+          }
+        },
+        {
+          "id": "drei",
+          "t": {
+            "de": "Verlauf B",
+            "fr": "Courbe B"
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "typ": "DREIPUNKT",
+              "tot": 3,
+              "hyst": 0.5,
+              "laufzeit": 180,
+              "y0": 37.5
+            },
+            "strecke": {
+              "typ": "pt1",
+              "basis": 30,
+              "ks": 0.4,
+              "t1": 10,
+              "tt": 5,
+              "x0": 45
+            },
+            "w0": 45,
+            "w": 55,
+            "tw": 30,
+            "dauer": 300,
+            "zeige": [
+              "y"
+            ],
+            "yachse": {
+              "de": "y in %",
+              "fr": "y en %"
+            },
+            "ymin": 0,
+            "ymax": 100
+          }
+        },
+        {
+          "id": "pi",
+          "t": {
+            "de": "Verlauf C",
+            "fr": "Courbe C"
+          },
+          "bild": {
+            "art": "regelkreis",
+            "regler": {
+              "typ": "PI",
+              "kp": 2,
+              "tn": 30,
+              "y0": 37.5
+            },
+            "strecke": {
+              "typ": "pt1",
+              "basis": 30,
+              "ks": 0.4,
+              "t1": 10,
+              "tt": 5,
+              "x0": 45
+            },
+            "w0": 45,
+            "w": 55,
+            "tw": 30,
+            "dauer": 300,
+            "zeige": [
+              "y"
+            ],
+            "yachse": {
+              "de": "y in %",
+              "fr": "y en %"
+            },
+            "ymin": 0,
+            "ymax": 100
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Ladepumpe des Speichers über Thermostat",
+            "fr": "Pompe de charge du ballon par thermostat"
+          },
+          "ziel": "zwei",
+          "warum": {
+            "de": "Die Pumpe ist entweder an oder aus; Verlauf A springt zwischen 0 % und 100 %.",
+            "fr": "La pompe est soit en marche, soit à l’arrêt ; la courbe A saute entre 0 % et 100 %."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Mischer mit Stellmotor 230 V Auf/Zu",
+            "fr": "Vanne mélangeuse avec moteur 230 V ouvrir/fermer"
+          },
+          "ziel": "drei",
+          "warum": {
+            "de": "Der Motor fährt mit fester Geschwindigkeit; die Stellung steigt rampenförmig und bleibt dann stehen.",
+            "fr": "Le moteur tourne à vitesse fixe ; la position monte en rampe puis s’arrête."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Mischer mit stetigem Antrieb 0–10 V",
+            "fr": "Vanne mélangeuse avec servomoteur continu 0–10 V"
+          },
+          "ziel": "pi",
+          "warum": {
+            "de": "Ein stetiges Signal kann jeden Wert annehmen; Verlauf C ändert sich fließend.",
+            "fr": "Un signal continu peut prendre toute valeur ; la courbe C varie progressivement."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Nur zwei Zustände der Stellgröße",
+            "fr": "Seulement deux états de la grandeur réglante"
+          },
+          "ziel": "zwei",
+          "warum": {
+            "de": "Kennzeichen des Zweipunktreglers.",
+            "fr": "Marque du régulateur tout ou rien."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Stellung bleibt stehen, solange x in der Totzone liegt",
+            "fr": "La position s’arrête tant que x est dans la zone morte"
+          },
+          "ziel": "drei",
+          "warum": {
+            "de": "Liegt die Regeldifferenz innerhalb der Totzone, fährt der Motor weder auf noch zu.",
+            "fr": "Si l’écart reste dans la zone morte, le moteur ne s’ouvre ni ne se ferme."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Rampen mit konstanter Steigung",
+            "fr": "Rampes à pente constante"
+          },
+          "ziel": "drei",
+          "warum": {
+            "de": "Die Steigung ergibt sich aus der Laufzeit: 100 % in 180 s.",
+            "fr": "La pente résulte du temps de course : 100 % en 180 s."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Stellgröße ändert sich fließend mit der Regeldifferenz",
+            "fr": "La grandeur réglante varie progressivement avec l’écart"
+          },
+          "ziel": "pi",
+          "warum": {
+            "de": "Beim PI-Regler wirken P- und I-Anteil stetig auf die Stellgröße.",
+            "fr": "Avec le régulateur PI, les actions P et I agissent de façon continue sur la grandeur réglante."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Schaltdifferenz verhindert häufiges Takten",
+            "fr": "Le différentiel évite des cycles trop fréquents"
+          },
+          "ziel": "zwei",
+          "warum": {
+            "de": "Die Hysterese 48/55 °C sorgt für lange Lade- und Pausenzeiten.",
+            "fr": "L’hystérésis 48/55 °C assure de longues phases de charge et de pause."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Zwei Relaisausgänge am Regler",
+            "fr": "Deux sorties relais sur le régulateur"
+          },
+          "ziel": "drei",
+          "warum": {
+            "de": "Je ein Relais für Auf und für Zu; sind beide aus, steht der Motor.",
+            "fr": "Un relais pour ouvrir et un pour fermer ; si les deux sont ouverts, le moteur s’arrête."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Analogausgang des Reglers",
+            "fr": "Sortie analogique du régulateur"
+          },
+          "ziel": "pi",
+          "warum": {
+            "de": "Ein stetiger Antrieb braucht ein Analogsignal, z. B. 0–10 V.",
+            "fr": "Un servomoteur continu a besoin d’un signal analogique, p. ex. 0–10 V."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "art": "mc",
+      "feld": "regelung",
+      "titel": {
+        "de": "Speicherladung mit Hysterese",
+        "fr": "Charge du ballon avec hystérésis"
+      },
+      "auftrag": {
+        "de": "Die Kennlinie zeigt die Ladepumpe über der Temperatur oben im Speicher. Die Pfeile geben die Durchlaufrichtung an.",
+        "fr": "La caractéristique montre la pompe de charge en fonction de la température en haut du ballon. Les flèches indiquent le sens de parcours."
+      },
+      "bild": {
+        "art": "kennlinie",
+        "punkte": [
+          [
+            45,
+            100
+          ],
+          [
+            48,
+            100
+          ],
+          [
+            55,
+            100
+          ],
+          [
+            55,
+            0
+          ],
+          [
+            48,
+            0
+          ],
+          [
+            48,
+            100
+          ]
+        ],
+        "pfeile": true,
+        "xmin": 45,
+        "xmax": 58,
+        "xmarken": [
+          45,
+          48,
+          50,
+          52,
+          55,
+          58
+        ],
+        "ymin": -14,
+        "ymax": 114,
+        "ymarken": [
+          0,
+          100
+        ],
+        "xachse": {
+          "de": "Speichertemperatur oben in °C",
+          "fr": "Température haut du ballon en °C"
+        },
+        "yachse": {
+          "de": "Ladepumpe in %",
+          "fr": "Pompe de charge en %"
+        },
+        "name1": {
+          "de": "Ladepumpe Ein/Aus",
+          "fr": "Pompe de charge marche/arrêt"
+        }
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "f": {
+            "de": "Bei welcher Speichertemperatur beginnt die Nachladung?",
+            "fr": "À quelle température du ballon la recharge commence-t-elle ?"
+          },
+          "a": [
+            "48 °C",
+            "55 °C",
+            "51,5 °C",
+            "45 °C"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Bei fallender Temperatur springt die Pumpe am linken Ast bei 48 °C auf Ein.",
+            "fr": "Quand la température baisse, la pompe passe en marche sur la branche de gauche à 48 °C."
+          }
+        },
+        {
+          "id": "f2",
+          "f": {
+            "de": "Bei welcher Temperatur endet die Ladung?",
+            "fr": "À quelle température la charge s’arrête-t-elle ?"
+          },
+          "a": [
+            "55 °C",
+            "48 °C",
+            "58 °C",
+            "60 °C"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Bei steigender Temperatur schaltet die Pumpe am rechten Ast bei 55 °C aus.",
+            "fr": "Quand la température monte, la pompe s’arrête sur la branche de droite à 55 °C."
+          }
+        },
+        {
+          "id": "f3",
+          "f": {
+            "de": "Wie groß ist die Schaltdifferenz?",
+            "fr": "Quel est le différentiel de commutation ?"
+          },
+          "a": [
+            "7 K",
+            "3,5 K",
+            "55 K",
+            "10 K"
+          ],
+          "r": 0,
+          "e": {
+            "de": "55 °C − 48 °C = 7 K.",
+            "fr": "55 °C − 48 °C = 7 K."
+          }
+        },
+        {
+          "id": "f4",
+          "f": {
+            "de": "Warum ist die Schaltdifferenz beim Speicher so groß gewählt?",
+            "fr": "Pourquoi le différentiel du ballon est-il choisi si grand ?"
+          },
+          "a": [
+            {
+              "de": "Damit Pumpe und Kessel nicht bei jeder kleinen Zapfung anlaufen und lange, wirtschaftliche Ladezeiten entstehen",
+              "fr": "Pour que la pompe et la chaudière ne démarrent pas à chaque petit puisage et que les charges soient longues et économiques"
+            },
+            {
+              "de": "Damit die Warmwassertemperatur ganz konstant bleibt",
+              "fr": "Pour que la température de l’eau chaude reste parfaitement constante"
+            },
+            {
+              "de": "Damit keine Legionellen entstehen",
+              "fr": "Pour éviter les légionelles"
+            },
+            {
+              "de": "Weil ein Speicher eine Strecke ohne Ausgleich ist",
+              "fr": "Parce qu’un ballon est un système sans compensation"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Die große Wassermasse ist träge und gutmütig; eine große Hysterese verhindert das Takten und schont Pumpe und Brenner.",
+            "fr": "La grande masse d’eau est lente et docile ; une grande hystérésis évite les cycles courts et ménage la pompe et le brûleur."
+          }
+        },
+        {
+          "id": "f5",
+          "f": {
+            "de": "Einmal pro Woche heizt der Regler den Speicher auf mindestens 60 °C, obwohl der Ausschaltpunkt bei 55 °C liegt. Wie ist das einzuordnen?",
+            "fr": "Une fois par semaine, le régulateur chauffe le ballon à au moins 60 °C, bien que le point d’arrêt soit à 55 °C. Comment le comprendre ?"
+          },
+          "a": [
+            {
+              "de": "Legionellenschutz: eine Sicherheitsfunktion, die den Sparbetrieb übersteuert und nicht wegoptimiert werden darf",
+              "fr": "Protection anti-légionelles : une fonction de sécurité qui prime sur le mode économique et ne doit pas être supprimée"
+            },
+            {
+              "de": "Ein Fehler des Speicherfühlers",
+              "fr": "Un défaut de la sonde du ballon"
+            },
+            {
+              "de": "Überschwingen wegen zu großer Schaltdifferenz",
+              "fr": "Un dépassement dû à un différentiel trop grand"
+            },
+            {
+              "de": "Eine Störgröße",
+              "fr": "Une grandeur perturbatrice"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Die Legionellenschaltung ist gewollt und hygienisch vorgeschrieben; sie setzt den Sollwert zeitweise höher.",
+            "fr": "La fonction anti-légionelles est voulue et imposée pour l’hygiène ; elle relève temporairement la consigne."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "art": "mc",
+      "feld": "regelung",
+      "titel": {
+        "de": "Der Mischer als Dreipunkt-Schrittregler",
+        "fr": "La vanne mélangeuse en régulation à trois points pas à pas"
+      },
+      "auftrag": {
+        "de": "Bei 30 s springt der Vorlauf-Sollwert von 45 °C auf 55 °C. Der Verlauf zeigt Vorlauftemperatur x, Sollwert w und die Stellung des Mischers y (rechte Achse). Totzone des Reglers 3 K, Laufzeit des Motors 180 s.",
+        "fr": "À 30 s, la consigne de départ passe de 45 °C à 55 °C. La courbe montre la température de départ x, la consigne w et la position de la vanne y (axe de droite). Zone morte du régulateur 3 K, temps de course du moteur 180 s."
+      },
+      "bild": {
+        "art": "regelkreis",
+        "regler": {
+          "typ": "DREIPUNKT",
+          "tot": 3,
+          "hyst": 0.5,
+          "laufzeit": 180,
+          "y0": 37.5
+        },
+        "strecke": {
+          "typ": "pt1",
+          "basis": 30,
+          "ks": 0.4,
+          "t1": 10,
+          "tt": 5,
+          "x0": 45
+        },
+        "w0": 45,
+        "w": 55,
+        "tw": 30,
+        "dauer": 300,
+        "zeige": [
+          "w",
+          "x",
+          "y"
+        ],
+        "yachse": "°C",
+        "ymin": 40,
+        "ymax": 60,
+        "rechts": [
+          "y"
+        ],
+        "y2min": 0,
+        "y2max": 100,
+        "y2achse": {
+          "de": "rechte Achse",
+          "fr": "axe de droite"
+        }
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "f": {
+            "de": "Wie bewegt sich der Mischer nach dem Sollwertsprung?",
+            "fr": "Comment la vanne mélangeuse se déplace-t-elle après le saut de consigne ?"
+          },
+          "a": [
+            {
+              "de": "Er fährt mit konstanter Geschwindigkeit auf, bleibt stehen und fährt ein Stück zurück.",
+              "fr": "Elle s’ouvre à vitesse constante, s’arrête, puis revient un peu en arrière."
+            },
+            {
+              "de": "Er springt sofort auf 100 %.",
+              "fr": "Elle saute immédiatement à 100 %."
+            },
+            {
+              "de": "Er pendelt dauernd zwischen 0 % und 100 %.",
+              "fr": "Elle oscille en permanence entre 0 % et 100 %."
+            },
+            {
+              "de": "Er bewegt sich nicht.",
+              "fr": "Elle ne bouge pas."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Von etwa 30 s bis 85 s fährt der Motor auf (Rampe bis rund 67 %) und steht dann. Bei etwa 125 s ist der Vorlauf mehr als 1,5 K zu warm: Der Motor fährt etwas zu und bleibt bei rund 61 % stehen.",
+            "fr": "D’environ 30 s à 85 s, le moteur ouvre (rampe jusqu’à environ 67 %), puis s’arrête. Vers 125 s, le départ est trop chaud de plus de 1,5 K : le moteur ferme un peu et s’arrête vers 61 %."
+          }
+        },
+        {
+          "id": "f2",
+          "f": {
+            "de": "Wie weit darf die Vorlauftemperatur vom Sollwert abweichen, ohne dass der Motor fährt?",
+            "fr": "De combien la température de départ peut-elle s’écarter de la consigne sans que le moteur ne bouge ?"
+          },
+          "a": [
+            "± 1,5 K",
+            "± 3 K",
+            "± 0,5 K",
+            "0 K"
+          ],
+          "r": 0,
+          "e": {
+            "de": "Die Totzone von 3 K liegt symmetrisch um den Sollwert: ± 1,5 K. Innerhalb dieses Bands steht der Motor.",
+            "fr": "La zone morte de 3 K est symétrique autour de la consigne : ± 1,5 K. Dans cette bande, le moteur reste immobile."
+          }
+        },
+        {
+          "id": "f3",
+          "f": {
+            "de": "Bei welcher Temperatur bleibt der Vorlauf am Ende ungefähr stehen?",
+            "fr": "À quelle température le départ se stabilise-t-il environ à la fin ?"
+          },
+          "a": [
+            "54,5 °C",
+            "55,0 °C",
+            "57 °C",
+            "50 °C"
+          ],
+          "r": 0,
+          "e": {
+            "de": "x endet bei etwa 54,5 °C, innerhalb der Totzone (53,5 °C bis 56,5 °C). Die kleine Restabweichung ist der Preis für einen ruhigen Motor.",
+            "fr": "x se termine vers 54,5 °C, dans la zone morte (53,5 °C à 56,5 °C). Le petit écart résiduel est le prix d’un moteur calme."
+          }
+        },
+        {
+          "id": "f4",
+          "f": {
+            "de": "Wie hoch überschwingt die Vorlauftemperatur ungefähr?",
+            "fr": "De combien la température de départ dépasse-t-elle environ la consigne ?"
+          },
+          "a": [
+            {
+              "de": "etwa 2 K über den Sollwert",
+              "fr": "environ 2 K au-dessus de la consigne"
+            },
+            {
+              "de": "etwa 10 K",
+              "fr": "environ 10 K"
+            },
+            {
+              "de": "gar nicht",
+              "fr": "pas du tout"
+            },
+            {
+              "de": "etwa 0,1 K",
+              "fr": "environ 0,1 K"
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Höchstwert rund 56,8 °C bei etwa 125 s, also knapp 2 K über 55 °C. Wegen der Totzeit hat der Motor schon zu weit geöffnet, als die Wirkung am Fühler ankommt.",
+            "fr": "Valeur maximale environ 56,8 °C vers 125 s, donc presque 2 K au-dessus de 55 °C. À cause du temps mort, le moteur a déjà trop ouvert lorsque l’effet arrive à la sonde."
+          }
+        },
+        {
+          "id": "f5",
+          "f": {
+            "de": "Warum nennt man den Dreipunkt-Schrittregler mit Stellmotor „quasi-stetig“?",
+            "fr": "Pourquoi qualifie-t-on le régulateur à trois points avec moteur de « quasi continu » ?"
+          },
+          "a": [
+            {
+              "de": "Der Motor summiert die Auf- und Zu-Impulse zu einer Stellung auf; zusammen wirkt das ähnlich wie ein stetiger Regler mit I-Anteil.",
+              "fr": "Le moteur additionne les impulsions d’ouverture et de fermeture en une position ; ensemble, cela agit comme un régulateur continu avec action I."
+            },
+            {
+              "de": "Weil er drei Sollwerte hat.",
+              "fr": "Parce qu’il a trois consignes."
+            },
+            {
+              "de": "Weil er ein Analogsignal 0–10 V ausgibt.",
+              "fr": "Parce qu’il délivre un signal analogique 0–10 V."
+            },
+            {
+              "de": "Weil er keine Totzone hat.",
+              "fr": "Parce qu’il n’a pas de zone morte."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Jeder Impuls verstellt die Stellung ein Stück; die Stellung ist die aufsummierte Wirkung der Impulse. Das Ergebnis ähnelt einem stetigen PI-Verhalten.",
+            "fr": "Chaque impulsion déplace la position d’un pas ; la position est l’effet cumulé des impulsions. Le résultat ressemble à un comportement PI continu."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "art": "zuordnen",
+      "feld": "regelung",
+      "titel": {
+        "de": "Witterungsgeführt: steuern oder regeln?",
+        "fr": "En fonction de la météo : commande ou régulation ?"
+      },
+      "auftrag": {
+        "de": "Die Heizzentrale kombiniert Steuerung und Regelung. Ordne jeden Teil der Anlage zu.",
+        "fr": "La chaufferie combine commande et régulation. Classe chaque partie de l’installation."
+      },
+      "hinweis": {
+        "de": "Die Heizkurve steuert vorausschauend (offene Kette); die Vorlauf- und die Speicherregelung schließen den Kreis. Die Kombination vereint Schnelligkeit und Genauigkeit.",
+        "fr": "La courbe de chauffe commande par anticipation (chaîne ouverte) ; les régulations du départ et du ballon ferment la boucle. La combinaison réunit rapidité et précision."
+      },
+      "layout": "spalten",
+      "ziele": [
+        {
+          "id": "st",
+          "t": {
+            "de": "Steuerung (offene Wirkungskette)",
+            "fr": "Commande (chaîne ouverte)"
+          }
+        },
+        {
+          "id": "re",
+          "t": {
+            "de": "Regelung (geschlossener Kreis)",
+            "fr": "Régulation (boucle fermée)"
+          }
+        }
+      ],
+      "karten": [
+        {
+          "id": "k1",
+          "t": {
+            "de": "Außentemperatur bestimmt über die Heizkurve den Vorlauf-Sollwert",
+            "fr": "La température extérieure fixe la consigne de départ par la courbe"
+          },
+          "ziel": "st",
+          "warum": {
+            "de": "Ob die Räume dadurch warm genug werden, wird nicht gemessen.",
+            "fr": "On ne mesure pas si les pièces deviennent suffisamment chaudes."
+          }
+        },
+        {
+          "id": "k2",
+          "t": {
+            "de": "Mischer hält den Vorlauf auf dem Sollwert",
+            "fr": "La vanne maintient le départ à la consigne"
+          },
+          "ziel": "re",
+          "warum": {
+            "de": "Der Vorlauffühler meldet den Istwert zurück, der Regler stellt nach.",
+            "fr": "La sonde de départ renvoie la valeur réelle, le régulateur corrige."
+          }
+        },
+        {
+          "id": "k3",
+          "t": {
+            "de": "Ladepumpe hält den Speicher zwischen 48 °C und 55 °C",
+            "fr": "La pompe maintient le ballon entre 48 °C et 55 °C"
+          },
+          "ziel": "re",
+          "warum": {
+            "de": "Der Speicherfühler misst die Größe, die die Ladung verändert: Zweipunktregelung.",
+            "fr": "La sonde du ballon mesure la grandeur que la charge modifie : régulation tout ou rien."
+          }
+        },
+        {
+          "id": "k4",
+          "t": {
+            "de": "Sonne in den Südwohnungen wird nicht berücksichtigt",
+            "fr": "Le soleil dans les logements sud n’est pas pris en compte"
+          },
+          "ziel": "st",
+          "warum": {
+            "de": "Die Heizkurve kennt nur die Außentemperatur; die Raumwirkung wird nicht zurückgeführt.",
+            "fr": "La courbe ne connaît que la température extérieure ; l’effet dans la pièce n’est pas renvoyé."
+          }
+        },
+        {
+          "id": "k5",
+          "t": {
+            "de": "Raumfühler im Referenzraum korrigiert die Heizkurve",
+            "fr": "Une sonde dans la pièce de référence corrige la courbe"
+          },
+          "ziel": "re",
+          "warum": {
+            "de": "Mit der Raumaufschaltung fließt die Raumtemperatur zurück: Der Kreis ist geschlossen.",
+            "fr": "Avec l’influence de la sonde d’ambiance, la température de la pièce est renvoyée : la boucle est fermée."
+          }
+        },
+        {
+          "id": "k6",
+          "t": {
+            "de": "Zeitprogramm senkt nachts die Heizkurve um 10 K",
+            "fr": "Le programme horaire abaisse la courbe de 10 K la nuit"
+          },
+          "ziel": "st",
+          "warum": {
+            "de": "Die Uhrzeit löst die Absenkung aus, ohne Rückmeldung.",
+            "fr": "L’heure déclenche le réduit, sans retour."
+          }
+        },
+        {
+          "id": "k7",
+          "t": {
+            "de": "Thermostatventile halten die Wohnräume auf Sollwert",
+            "fr": "Les robinets thermostatiques maintiennent les pièces à la consigne"
+          },
+          "ziel": "re",
+          "warum": {
+            "de": "Das Fühlerelement im Ventilkopf misst die Raumtemperatur und verstellt das Ventil.",
+            "fr": "L’élément sensible de la tête mesure la température et ajuste la vanne."
+          }
+        },
+        {
+          "id": "k8",
+          "t": {
+            "de": "Sommerabschaltung ab 18 °C Außentemperatur",
+            "fr": "Arrêt été à partir de 18 °C extérieur"
+          },
+          "ziel": "st",
+          "warum": {
+            "de": "Ein Grenzwert der Außentemperatur schaltet fest ab; die Räume werden nicht gemessen.",
+            "fr": "Un seuil de température extérieure arrête l’installation ; les pièces ne sont pas mesurées."
+          }
+        },
+        {
+          "id": "k9",
+          "t": {
+            "de": "Legionellenschaltung startet jeden Montag um 3 Uhr",
+            "fr": "La fonction anti-légionelles démarre chaque lundi à 3 h"
+          },
+          "ziel": "st",
+          "warum": {
+            "de": "Der Start ist zeitgesteuert; das Aufheizen selbst wird dann wieder geregelt.",
+            "fr": "Le démarrage est commandé par l’horloge ; le chauffage lui-même est ensuite régulé."
+          }
+        },
+        {
+          "id": "k10",
+          "t": {
+            "de": "Kesseltemperatur wird auf 70 °C gehalten",
+            "fr": "La température de la chaudière est maintenue à 70 °C"
+          },
+          "ziel": "re",
+          "warum": {
+            "de": "Der Kesselfühler meldet den Istwert an den Brennerregler zurück.",
+            "fr": "La sonde de chaudière renvoie la valeur réelle au régulateur du brûleur."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "art": "mc",
+      "feld": "regelung",
+      "titel": {
+        "de": "Nachgerechnet in der Heizzentrale",
+        "fr": "Calculs dans la chaufferie"
+      },
+      "auftrag": {
+        "de": "Rechne mit den angegebenen Daten.",
+        "fr": "Calcule avec les données indiquées."
+      },
+      "fragen": [
+        {
+          "id": "f1",
+          "daten": {
+            "de": "Kessel 70 °C, Rücklauf 30 °C, gewünschter Vorlauf 46 °C; die Mischtemperatur ändert sich linear mit dem Kesselwasseranteil",
+            "fr": "Chaudière 70 °C, retour 30 °C, départ souhaité 46 °C ; la température de mélange varie linéairement avec la part d’eau de chaudière"
+          },
+          "f": {
+            "de": "Welcher Anteil Kesselwasser ist nötig?",
+            "fr": "Quelle part d’eau de chaudière faut-il ?"
+          },
+          "a": [
+            "40 %",
+            "66 %",
+            "60 %",
+            "23 %"
+          ],
+          "r": 0,
+          "e": {
+            "de": "(46 °C − 30 °C) / (70 °C − 30 °C) = 16 K / 40 K = 0,4, also 40 %. 66 % erhält, wer 46 / 70 rechnet.",
+            "fr": "(46 °C − 30 °C) / (70 °C − 30 °C) = 16 K / 40 K = 0,4, soit 40 %. On obtient 66 % en calculant 46 / 70."
+          }
+        },
+        {
+          "id": "f2",
+          "daten": {
+            "de": "Mischer mit stetigem Antrieb 2–10 V, Stellung 40 %",
+            "fr": "Vanne avec servomoteur continu 2–10 V, position 40 %"
+          },
+          "f": {
+            "de": "Welche Spannung braucht der Antrieb?",
+            "fr": "Quelle tension faut-il au servomoteur ?"
+          },
+          "a": [
+            "5,2 V",
+            "4,0 V",
+            "4,8 V",
+            "6,0 V"
+          ],
+          "r": 0,
+          "e": {
+            "de": "U = 2 V + 0,4 · 8 V = 5,2 V. 4,0 V ergibt sich, wenn man mit 0–10 V rechnet.",
+            "fr": "U = 2 V + 0,4 · 8 V = 5,2 V. 4,0 V résulte d’un calcul en 0–10 V."
+          }
+        },
+        {
+          "id": "f3",
+          "daten": {
+            "de": "Dreipunktmotor mit 180 s Laufzeit für 0–100 %",
+            "fr": "Moteur trois points avec 180 s de temps de course pour 0–100 %"
+          },
+          "f": {
+            "de": "Wie lange muss der Regler „Auf“ ausgeben, um von 25 % auf 40 % zu fahren?",
+            "fr": "Combien de temps le régulateur doit-il donner « ouvrir » pour passer de 25 % à 40 % ?"
+          },
+          "a": [
+            "27 s",
+            "15 s",
+            "72 s",
+            "45 s"
+          ],
+          "r": 0,
+          "e": {
+            "de": "15 % von 180 s = 0,15 · 180 s = 27 s.",
+            "fr": "15 % de 180 s = 0,15 · 180 s = 27 s."
+          }
+        },
+        {
+          "id": "f4",
+          "daten": {
+            "de": "Heizkurve Steilheit 1,5, Fußpunkt 20 °C / 20 °C",
+            "fr": "Courbe de chauffe pente 1,5, pied 20 °C / 20 °C"
+          },
+          "f": {
+            "de": "Welcher Vorlauf-Sollwert gilt bei −6 °C?",
+            "fr": "Quelle consigne de départ s’applique à −6 °C ?"
+          },
+          "a": [
+            "59 °C",
+            "29 °C",
+            "39 °C",
+            "51 °C"
+          ],
+          "r": 0,
+          "e": {
+            "de": "ϑV = 20 °C + 1,5 · (20 °C − (−6 °C)) = 20 °C + 39 K = 59 °C. 39 °C ist nur die Erhöhung, 29 °C die Rechnung mit +6 °C statt −6 °C.",
+            "fr": "ϑV = 20 °C + 1,5 · (20 °C − (−6 °C)) = 20 °C + 39 K = 59 °C. 39 °C n’est que l’augmentation, 29 °C le calcul avec +6 °C au lieu de −6 °C."
+          }
+        },
+        {
+          "id": "f5",
+          "daten": {
+            "de": "Vorlauffühler Pt1000, Messbereich 0–100 °C, Regler zeigt 46 °C, Kontrollthermometer am Rohr 52 °C",
+            "fr": "Sonde de départ Pt1000, plage 0–100 °C, le régulateur affiche 46 °C, thermomètre de contrôle sur le tube 52 °C"
+          },
+          "f": {
+            "de": "Was folgt für den Regelkreis?",
+            "fr": "Qu’en déduit-on pour la boucle ?"
+          },
+          "a": [
+            {
+              "de": "Der Regler regelt auf einen falschen Istwert; der Vorlauf ist 6 K zu warm. Fühlermontage (Wärmeleitpaste, Dämmung) prüfen.",
+              "fr": "Le régulateur régule sur une valeur réelle fausse ; le départ est trop chaud de 6 K. Vérifier le montage de la sonde (pâte thermique, isolation)."
+            },
+            {
+              "de": "Die Heizkurve ist zu steil.",
+              "fr": "La courbe est trop raide."
+            },
+            {
+              "de": "Der Mischer ist zu klein.",
+              "fr": "La vanne est trop petite."
+            },
+            {
+              "de": "Der Regler hat eine bleibende Abweichung von 6 K.",
+              "fr": "Le régulateur a un écart permanent de 6 K."
+            }
+          ],
+          "r": 0,
+          "e": {
+            "de": "Ein schlecht anliegender Anlegefühler misst zu wenig; der Regler gleicht das mit zu warmem Wasser aus. Der Fehler sitzt im Messglied, nicht im Regler.",
+            "fr": "Une sonde applique mal posée mesure trop bas ; le régulateur compense avec une eau trop chaude. L’erreur est dans l’organe de mesure, pas dans le régulateur."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "art": "reihenfolge",
+      "feld": "regelung",
+      "titel": {
+        "de": "Inbetriebnahme des Mischerkreises",
+        "fr": "Mise en service du circuit mélangé"
+      },
+      "auftrag": {
+        "de": "Bringe die Schritte der Inbetriebnahme des Heizkreises in die richtige Reihenfolge.",
+        "fr": "Mets les étapes de mise en service du circuit de chauffage dans le bon ordre."
+      },
+      "glieder": [
+        {
+          "id": "g1",
+          "t": {
+            "de": "Fühlerwerte kontrollieren",
+            "fr": "Contrôler les sondes"
+          }
+        },
+        {
+          "id": "g2",
+          "t": {
+            "de": "Mischer von Hand fahren",
+            "fr": "Manœuvrer la vanne à la main"
+          }
+        },
+        {
+          "id": "g3",
+          "t": {
+            "de": "Laufzeit eintragen",
+            "fr": "Saisir le temps de course"
+          }
+        },
+        {
+          "id": "g4",
+          "t": {
+            "de": "Heizkurve einstellen",
+            "fr": "Régler la courbe de chauffe"
+          }
+        },
+        {
+          "id": "g5",
+          "t": {
+            "de": "Automatik einschalten",
+            "fr": "Passer en automatique"
+          }
+        },
+        {
+          "id": "g6",
+          "t": {
+            "de": "Verlauf beobachten",
+            "fr": "Observer les courbes"
+          }
+        }
+      ],
+      "warum": {
+        "de": "Erst müssen die Messwerte stimmen und der Mischer in die richtige Richtung fahren; dann kennt der Regler die Laufzeit und die Heizkurve. Erst danach wird die Automatik eingeschaltet und das Regelverhalten über einige Stunden beobachtet.",
+        "fr": "Il faut d’abord des mesures correctes et une vanne qui tourne dans le bon sens ; ensuite, le régulateur connaît le temps de course et la courbe de chauffe. Ce n’est qu’après que l’on passe en automatique et que l’on observe le comportement pendant quelques heures."
+      }
+    }
+  ]
+}

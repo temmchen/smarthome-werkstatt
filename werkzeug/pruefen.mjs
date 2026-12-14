@@ -42,6 +42,7 @@ function frage(f, alleIds) {
   const vor = ort; ort = `${vor} › ${f.id}`;
   if (alleIds) { if (alleIds.has(f.id)) fehler('Frage-id doppelt'); alleIds.add(f.id); }
   text(f.f, 'f'); text(f.e, 'e'); text(f.daten, 'daten', { pflicht: false });
+  bild(f.bild, 'bild');
   if (!Array.isArray(f.a) || f.a.length < 3 || f.a.length > 5) fehler('a: 3 bis 5 Antworten nötig');
   else {
     f.a.forEach((a, i) => text(a, `a[${i}]`));
@@ -53,6 +54,41 @@ function frage(f, alleIds) {
     if (new Set(r).size !== r.length) fehler('r: Index doppelt');
     if (r.length === f.a.length) fehler('r: alle Antworten richtig');
   }
+  ort = vor;
+}
+
+// Verläufe und Kennlinien (js/kern/kurve.js): bekannte Art, Pflichtfelder, Texte zweisprachig
+const BILDART = ['regelkreis', 'sprungantwort', 'kennlinie'];
+const REGLERTYP = ['P', 'I', 'PI', 'PD', 'PID', 'ZWEIPUNKT', 'DREIPUNKT'];
+const STRECKENTYP = ['p', 'pt1', 'pt2', 'i', 'itt', 'tt'];
+const punktliste = p => Array.isArray(p) && p.length >= 2 && p.every(q => Array.isArray(q) && q.length === 2 && q.every(Number.isFinite));
+function bildText(t, was) {
+  // eine bloße Einheit (z. B. „%“, „°C“, „lx“) darf einsprachig sein, jeder Text mit Wörtern braucht de und fr
+  if (typeof t === 'string' && (/\s/.test(t) || t.length > 4) && /[A-Za-zÄÖÜäöüß]/.test(t)) { fehler(`${was}: nicht zweisprachig („${t}“)`); return; }
+  text(t, was, { pflicht: false });
+}
+function bild(b, wo) {
+  if (b == null) return;
+  const vor = ort; ort = `${vor} › ${wo}`;
+  if (typeof b !== 'object' || Array.isArray(b)) { fehler('bild: kein Objekt'); ort = vor; return; }
+  if (!BILDART.includes(b.art)) fehler(`bild.art „${b.art}“ unbekannt`);
+  if (b.dauer != null && !(Number.isFinite(b.dauer) && b.dauer > 0)) fehler('bild.dauer ungültig');
+  if (b.art === 'regelkreis') {
+    if (!b.regler || !REGLERTYP.includes(String(b.regler.typ || '').toUpperCase())) fehler(`bild.regler.typ „${b.regler?.typ}“ unbekannt`);
+    if (!b.strecke || !STRECKENTYP.includes(String(b.strecke.typ || 'pt1').toLowerCase())) fehler(`bild.strecke fehlt oder typ „${b.strecke?.typ}“ unbekannt`);
+    if (b.stoer && !Number.isFinite(b.stoer.t)) fehler('bild.stoer.t fehlt');
+    if (b.rechts && !Array.isArray(b.rechts)) fehler('bild.rechts: Liste erwartet');
+  } else if (b.art === 'sprungantwort') {
+    const typ = String(b.glied?.typ || '');
+    if (!b.glied || !(STRECKENTYP.includes(typ.toLowerCase()) || REGLERTYP.includes(typ.toUpperCase()))) fehler(`bild.glied fehlt oder typ „${typ}“ unbekannt`);
+  } else if (b.art === 'kennlinie') {
+    if (!punktliste(b.punkte)) fehler('bild.punkte: mindestens zwei Paare [x, y] nötig');
+    if (b.punkte2 != null && !punktliste(b.punkte2)) fehler('bild.punkte2 ungültig');
+  }
+  for (const k of ['xmarken', 'ymarken']) if (b[k] != null && !(Array.isArray(b[k]) && b[k].every(Number.isFinite))) fehler(`bild.${k}: Zahlenliste erwartet`);
+  for (const k of ['t', 'xachse', 'yachse', 'y2achse', 'name1', 'name2']) bildText(b[k], `bild.${k}`);
+  (b.hilfslinien || []).forEach((h, i) => { if (!Number.isFinite(h.y) && !Number.isFinite(h.x)) fehler(`bild.hilfslinien[${i}]: x oder y fehlt`); bildText(h.name, `bild.hilfslinien[${i}].name`); });
+  (b.marken || []).forEach((m, i) => { if (!Number.isFinite(m.x) || !Number.isFinite(m.y)) fehler(`bild.marken[${i}]: Ort fehlt`); bildText(m.t, `bild.marken[${i}].t`); });
   ort = vor;
 }
 
@@ -97,10 +133,11 @@ function plan(st) {
 function station(st) {
   text(st.titel, 'titel'); text(st.auftrag, 'auftrag'); text(st.hinweis, 'hinweis', { pflicht: false });
   if (!FELDER.includes(st.feld)) fehler(`feld „${st.feld}“ unbekannt`);
+  bild(st.bild, 'bild');
   if (st.art === 'zuordnen') {
     const ziele = eindeutig(st.ziele || [], 'ziele');
     if (ziele.size < 2) fehler('zu wenige Ziele');
-    (st.ziele || []).forEach(z => text(z.t, `Ziel ${z.id}.t`));
+    (st.ziele || []).forEach(z => { text(z.t, `Ziel ${z.id}.t`); bild(z.bild, `Ziel ${z.id}.bild`); });
     eindeutig(st.karten || [], 'karten');
     if ((st.karten || []).length < 5) fehler('zu wenige Karten');
     for (const k of st.karten || []) {
@@ -145,6 +182,7 @@ for (const f of json(szDir)) {
   if (!['home', 'building', 'regelung'].includes(s.welt)) fehler(`welt „${s.welt}“ unbekannt`);
   text(s.titel, 'titel'); text(s.kurz, 'kurz'); text(s.lage, 'lage');
   (s.eckdaten || []).forEach((e, i) => { text(e.k, `eckdaten[${i}].k`); text(e.v, `eckdaten[${i}].v`); });
+  bild(s.bild, 'bild');
   eindeutig(s.stationen || [], 'stationen');
   for (const st of s.stationen || []) {
     ort = `${f} › ${st.id}`; station(st); stationen++;

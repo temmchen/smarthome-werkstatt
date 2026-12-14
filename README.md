@@ -2,7 +2,7 @@
 
 Lernwerkstatt zur Gebäudeautomation für den Unterricht (DP2ET, Meisterkurs Modul M), Deutsch und Französisch.
 
-- **Home** und **Building**: zwölf Objekte aus der Praxis, je zehn Stationen. Karten ziehen: Sensoren, Aktoren,
+- **Home** und **Building**: zwölf Objekte aus der Praxis, je zehn Stationen; **Regelungstechnik**: sechs Objekte mit Verläufen und Kennlinien (Sprungantworten, Reglertypen, Einstellen, Fehlerbilder). Karten ziehen: Sensoren, Aktoren,
   Gewerke, Steuern oder Regeln, Größen im Regelkreis, ISO/OSI-Schichten, Bussysteme, Netz-Topologie; dazu Auswahlfragen
   mit Rechnungen (4–20 mA, 0–10 V, Rohwert, Auflösung).
 - **Theorie**: 360 Auswahlfragen in zehn Themen, mit Erklärung nach jeder Antwort.
