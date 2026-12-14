@@ -483,3 +483,53 @@ details > summary { cursor: pointer; }
 /* Kopfleiste: neun Einträge */
 .nav-eintrag { padding: 7px 9px; font-size: 14.5px; }
 @media (max-width: 1340px) { .kopf-stand span { display: none; } .kopf { gap: 12px; } }
+
+/* ---- Demo auf der Startseite ---- */
+.demo { margin: 0 0 22px; padding: 18px 20px 20px; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r); box-shadow: var(--schatten); }
+.dm-kopf { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+.dm-kopf h2 { font: 700 24px/1.15 var(--f-titel); margin: 2px 0 4px; }
+.dm-text { color: var(--text2); max-width: 62ch; }
+.dm-knoepfe { display: flex; gap: 8px; flex: none; }
+.dm-inhalt { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(220px, 1fr); gap: 18px; align-items: start; }
+.dm-buehne { position: relative; padding: 14px; background: var(--bg); border: 1px solid var(--linie); border-radius: 8px; overflow: hidden; user-select: none; pointer-events: none; min-height: 356px; }
+.dm-marke { font: 500 11px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text2); }
+.dm-auftrag { display: flex; flex-direction: column; gap: 3px; padding: 8px 10px; border-radius: 6px; border: 1.5px solid transparent; transition: border-color .3s, background .3s; }
+.dm-auftrag strong { font: 700 17px/1.2 var(--f-titel); }
+.dm-auftrag span:last-child { color: var(--text2); font-size: 14px; }
+.dm-lesen .dm-auftrag { border-color: var(--akzent); background: color-mix(in srgb, var(--akzent) 9%, transparent); }
+.dm-vorrat { margin-top: 10px; padding: 8px 10px; border: 1.5px dashed var(--linie); border-radius: 6px; min-height: 62px; }
+.dm-karten { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; min-height: 30px; }
+.dm-karte { display: inline-block; padding: 5px 9px; background: var(--flaeche); border: 1.5px solid var(--text2); border-radius: 5px; font-size: 13.5px; line-height: 1.2; position: relative; z-index: 1; }
+.dm-gegriffen { z-index: 3; box-shadow: 0 6px 16px rgb(0 0 0 / .28); border-color: var(--akzent); }
+.dm-ziele { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.dm-ziel { padding: 8px; background: var(--flaeche); border: 1px solid var(--linie); border-top: 3px solid var(--akzent); border-radius: 6px; min-height: 96px; }
+.dm-zieltitel { font-weight: 600; font-size: 14px; }
+.dm-fuss { display: flex; align-items: center; gap: 14px; margin-top: 12px; min-height: 34px; }
+.dm-pruefen { padding: 7px 16px; border-radius: 6px; background: var(--akzent); color: var(--flaeche); font-weight: 600; font-size: 14px; transition: transform .12s; }
+.dm-druck .dm-pruefen { transform: scale(.93); }
+.dm-urteil { opacity: 0; transition: opacity .4s; font-size: 14px; color: var(--text2); }
+.dm-urteil strong { font: 700 18px var(--f-mono); color: var(--warn); margin-right: 4px; }
+.dm-geprueft .dm-urteil { opacity: 1; }
+.dm-karte.dm-richtig { border-color: var(--gut); background: color-mix(in srgb, var(--gut) 14%, var(--flaeche)); }
+.dm-karte.dm-falsch { border-color: var(--schlecht); background: color-mix(in srgb, var(--schlecht) 14%, var(--flaeche)); text-decoration: line-through; text-decoration-color: var(--schlecht); }
+.dm-aufl { margin-top: 10px; padding: 8px 10px; border-left: 3px solid var(--schlecht); background: var(--flaeche); border-radius: 0 6px 6px 0; font-size: 13.5px; line-height: 1.4; opacity: 0; transition: opacity .5s; }
+.dm-aufgeloest .dm-aufl { opacity: 1; }
+.dm-zeiger { position: absolute; left: 0; top: 0; width: 26px; height: 26px; z-index: 5; opacity: 0; transition: transform .7s cubic-bezier(.3,.1,.2,1), opacity .3s; }
+.dm-zeiger path { fill: var(--text); stroke: var(--bg); stroke-width: 1.4; stroke-linejoin: round; }
+.dm-schritte { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.dm-schritt { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 9px 10px; border: 1px solid var(--linie); border-radius: 6px; opacity: .55; transition: opacity .3s, border-color .3s, background .3s; }
+.dm-schritt div { display: flex; flex-direction: column; gap: 2px; }
+.dm-schritt strong { font-size: 15px; } .dm-schritt div span { font-size: 13px; color: var(--text2); line-height: 1.35; }
+.dm-nr { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--text2); display: grid; place-items: center; font: 600 13px var(--f-mono); }
+.dm-schritt.an { opacity: 1; border-color: var(--akzent); background: color-mix(in srgb, var(--akzent) 8%, transparent); }
+.dm-schritt.an .dm-nr { background: var(--akzent); border-color: var(--akzent); color: var(--flaeche); }
+.dm-schritt.fertig { opacity: .85; } .dm-schritt.fertig .dm-nr { border-color: var(--gut); color: var(--gut); }
+@media (max-width: 860px) { .dm-inhalt { grid-template-columns: 1fr; } .dm-kopf { flex-direction: column; } .dm-ziele { grid-template-columns: 1fr; } .dm-ziel { min-height: 64px; } .dm-buehne { min-height: 0; } }
+@media print { .demo { display: none; } }
+
+/* ---- Umschalter hell / dunkel ---- */
+.thema-knopf { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border: 1px solid var(--linie); border-radius: 6px; background: var(--flaeche); color: var(--text); font: 600 12px/1 var(--f-mono); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
+.thema-knopf:hover { border-color: var(--akzent); color: var(--akzent); }
+.thema-knopf svg { width: 16px; height: 16px; flex: none; }
+:root[data-theme="light"] { color-scheme: light; } :root[data-theme="dark"] { color-scheme: dark; }
+@media (max-width: 1100px) { .thema-knopf span { display: none; } .thema-knopf { padding: 0 7px; } }

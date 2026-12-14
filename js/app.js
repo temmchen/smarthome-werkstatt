@@ -3,6 +3,7 @@ import { FELDER, auswertung, frageRichtig, legeModell, mische, pruefeFragen, pru
 import { ziehbar } from './kern/ziehen.js';
 import { zeichnePlan } from './kern/plan.js';
 import { zeichneKurve } from './kern/kurve.js';
+import { zeichneDemo } from './demo.js';
 
 const WELTNAME = { home: 'Home', building: 'Building', regelung: { de: 'Regelungstechnik', fr: 'Régulation' } };
 const WELTOBER = { home: 'wohnen', building: 'zweckbau', regelung: 'regeln' };
@@ -27,6 +28,25 @@ function h(tag, attrs, ...kinder) {
   }
   for (const k of kinder.flat()) if (k != null && k !== false) e.append(k);
   return e;
+}
+const THEMEN = ['auto', 'light', 'dark'];
+let THEMA = 'auto';
+function setzeThema(t) {
+  THEMA = THEMEN.includes(t) ? t : 'auto';
+  if (THEMA === 'auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', THEMA);
+}
+const THEMA_BILD = {
+  auto: '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',
+  light: '<circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g>',
+  dark: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="currentColor"/>',
+};
+function themaKnopf() {
+  const name = U('thema_' + THEMA);
+  const b = h('button', { type: 'button', class: 'thema-knopf', title: U('themaTitel') + ': ' + name, 'aria-label': U('themaTitel') + ': ' + name,
+    onclick: () => { const t = THEMEN[(THEMEN.indexOf(THEMA) + 1) % 3]; setzeThema(t); speicher(ABLAGE + '.thema', t); zeige(); } });
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + THEMA_BILD[THEMA] + '</svg><span>' + name + '</span>';
+  return b;
 }
 function speicher(schluessel, wert) {
   try {
@@ -58,6 +78,7 @@ const ctx = () => ({ sp: Z.sp, T, daten: Z.daten, zugang: Z.zugang });
 function ladeErgebnis() {
   const e = speicher(ABLAGE);
   if (e && typeof e === 'object') Z.erg = { st: e.st || {}, th: e.th || {} };
+  setzeThema(speicher(ABLAGE + '.thema'));
   const sp = speicher(ABLAGE + '.sp');
   if (sp === 'de' || sp === 'fr') Z.sp = sp;
   else if ((navigator.language || '').toLowerCase().startsWith('fr')) Z.sp = 'fr';
@@ -105,6 +126,7 @@ function zeichneKopf() {
       lehrkraft() ? eintrag('master', 'Master') : null),
     h('div', { class: 'kopf-rechts' },
       h('a', { href: '#ergebnis', class: 'kopf-stand', title: U('ergebnis') }, ring(p), h('span', {}, p == null ? U('nochNichts') : U('richtigKurz', a.gesamt.r, a.gesamt.g))),
+      themaKnopf(),
       h('div', { class: 'sprache', role: 'group', 'aria-label': 'Sprache / Langue' },
         ...['de', 'fr'].map(s => h('button', { type: 'button', class: Z.sp === s ? 'an' : '', 'aria-pressed': String(Z.sp === s), onclick: () => { Z.sp = s; speicher(ABLAGE + '.sp', s); document.documentElement.lang = s; zeige(); } }, s.toUpperCase())))),
   );
@@ -504,6 +526,7 @@ function seiteStart(el) {
       h('div', { class: 'auftakt-stand' }, ring(prozent(a.gesamt.r, a.gesamt.g), true),
         h('div', {}, h('strong', {}, a.gesamt.g ? U('standSatz', a.gesamt.r, a.gesamt.g) : U('standLeer')),
           h('span', {}, U('standOffen', a.gesamt.offen))))),
+    h('div', { class: 'demo-platz' }),
     h('section', { class: 'welten' },
       weltKachel('home', 'Home', U('homeText'), BILD_HOME),
       weltKachel('building', 'Building', U('buildingText'), BILD_BUILDING),
@@ -517,6 +540,7 @@ function seiteStart(el) {
       h('ol', {}, ...[1, 2, 3, 4].map(i => h('li', {}, h('strong', {}, U('schritt' + i + 't')), h('span', {}, U('schritt' + i))))),
       h('div', { class: 'feldliste' }, ...FELDER.map(feldPille))),
   );
+  try { zeichneDemo($('.demo-platz', el), ctx()); } catch (e) { console.error(e); }
 }
 
 // ---------------------------------------------------------------- Welt (Liste der Szenarien)

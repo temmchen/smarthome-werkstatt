@@ -167,9 +167,12 @@ function kapitel(ctx) {
         liste(T, [
           [D('Adresse:', 'Adresse :'), D(ONLINE + ' – im Unterricht über den QR-Code der Lehrkraft.', ONLINE + ' – en classe par le code QR de l’enseignant.')],
           [D('Sprache:', 'Langue :'), D('Knopf DE oder FR oben rechts. Die Wahl bleibt auf dem Gerät gespeichert; beim ersten Besuch gilt die Sprache des Browsers.', 'Bouton DE ou FR en haut à droite. Le choix reste enregistré sur l’appareil ; lors de la première visite, la langue du navigateur s’applique.')],
-          [D('Hell oder dunkel:', 'Clair ou sombre :'), D('folgt der Einstellung des Geräts, ohne eigenen Schalter.', 'suit le réglage de l’appareil, sans bouton propre.')],
+          [D('Hell oder dunkel:', 'Clair ou sombre :'), D('Knopf rechts neben dem Ergebnisring in der Kopfleiste, drei Stufen der Reihe nach: Auto (folgt dem Gerät), Hell, Dunkel. Die Wahl bleibt im Browser gespeichert.', 'bouton à droite de l’anneau de résultat dans la barre du haut, trois niveaux à tour de rôle : Auto (suit l’appareil), Clair, Sombre. Le choix reste enregistré dans le navigateur.')],
           [D('Anmeldung:', 'Connexion :'), D('auf der veröffentlichten Seite über die Einladung der Klasse (Kapitel „Für Lehrkräfte“). Die Stick-Fassung braucht keine Anmeldung.', 'sur la page publiée par l’invitation de la classe (chapitre « Pour les enseignants »). La version sur clé USB ne demande aucune connexion.')],
         ]),
+        h('p', {}, T(D('Zum Einstieg: Auf der Startseite zeigt die Demo „So läuft eine Station ab“ eine Musterstation in fünf Schritten, mit einer absichtlich falsch gelegten Karte. ',
+          'Pour commencer : sur la page d’accueil, la démo « Déroulement d’un poste » montre un poste modèle en cinq étapes, avec une carte placée faux exprès. ')),
+          h('a', { href: '#start', text: T(D('Zur Demo auf der Startseite', 'Vers la démo de l’accueil')) })),
         h('ol', { class: 'hi-schritte' },
           [[D('Objekt wählen', 'Choisir un objet'), D('Home oder Building öffnen, ein Objekt wählen und die Ausgangslage lesen.', 'Ouvrir Home ou Building, choisir un objet et lire la situation de départ.')],
             [D('Station bearbeiten', 'Traiter un poste'), D('Karten legen oder Antworten wählen.', 'Placer les cartes ou choisir les réponses.')],

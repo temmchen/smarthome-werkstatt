@@ -493,6 +493,56 @@ details > summary { cursor: pointer; }
 /* Kopfleiste: neun Einträge */
 .nav-eintrag { padding: 7px 9px; font-size: 14.5px; }
 @media (max-width: 1340px) { .kopf-stand span { display: none; } .kopf { gap: 12px; } }
+
+/* ---- Demo auf der Startseite ---- */
+.demo { margin: 0 0 22px; padding: 18px 20px 20px; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r); box-shadow: var(--schatten); }
+.dm-kopf { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+.dm-kopf h2 { font: 700 24px/1.15 var(--f-titel); margin: 2px 0 4px; }
+.dm-text { color: var(--text2); max-width: 62ch; }
+.dm-knoepfe { display: flex; gap: 8px; flex: none; }
+.dm-inhalt { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(220px, 1fr); gap: 18px; align-items: start; }
+.dm-buehne { position: relative; padding: 14px; background: var(--bg); border: 1px solid var(--linie); border-radius: 8px; overflow: hidden; user-select: none; pointer-events: none; min-height: 356px; }
+.dm-marke { font: 500 11px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text2); }
+.dm-auftrag { display: flex; flex-direction: column; gap: 3px; padding: 8px 10px; border-radius: 6px; border: 1.5px solid transparent; transition: border-color .3s, background .3s; }
+.dm-auftrag strong { font: 700 17px/1.2 var(--f-titel); }
+.dm-auftrag span:last-child { color: var(--text2); font-size: 14px; }
+.dm-lesen .dm-auftrag { border-color: var(--akzent); background: color-mix(in srgb, var(--akzent) 9%, transparent); }
+.dm-vorrat { margin-top: 10px; padding: 8px 10px; border: 1.5px dashed var(--linie); border-radius: 6px; min-height: 62px; }
+.dm-karten { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; min-height: 30px; }
+.dm-karte { display: inline-block; padding: 5px 9px; background: var(--flaeche); border: 1.5px solid var(--text2); border-radius: 5px; font-size: 13.5px; line-height: 1.2; position: relative; z-index: 1; }
+.dm-gegriffen { z-index: 3; box-shadow: 0 6px 16px rgb(0 0 0 / .28); border-color: var(--akzent); }
+.dm-ziele { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.dm-ziel { padding: 8px; background: var(--flaeche); border: 1px solid var(--linie); border-top: 3px solid var(--akzent); border-radius: 6px; min-height: 96px; }
+.dm-zieltitel { font-weight: 600; font-size: 14px; }
+.dm-fuss { display: flex; align-items: center; gap: 14px; margin-top: 12px; min-height: 34px; }
+.dm-pruefen { padding: 7px 16px; border-radius: 6px; background: var(--akzent); color: var(--flaeche); font-weight: 600; font-size: 14px; transition: transform .12s; }
+.dm-druck .dm-pruefen { transform: scale(.93); }
+.dm-urteil { opacity: 0; transition: opacity .4s; font-size: 14px; color: var(--text2); }
+.dm-urteil strong { font: 700 18px var(--f-mono); color: var(--warn); margin-right: 4px; }
+.dm-geprueft .dm-urteil { opacity: 1; }
+.dm-karte.dm-richtig { border-color: var(--gut); background: color-mix(in srgb, var(--gut) 14%, var(--flaeche)); }
+.dm-karte.dm-falsch { border-color: var(--schlecht); background: color-mix(in srgb, var(--schlecht) 14%, var(--flaeche)); text-decoration: line-through; text-decoration-color: var(--schlecht); }
+.dm-aufl { margin-top: 10px; padding: 8px 10px; border-left: 3px solid var(--schlecht); background: var(--flaeche); border-radius: 0 6px 6px 0; font-size: 13.5px; line-height: 1.4; opacity: 0; transition: opacity .5s; }
+.dm-aufgeloest .dm-aufl { opacity: 1; }
+.dm-zeiger { position: absolute; left: 0; top: 0; width: 26px; height: 26px; z-index: 5; opacity: 0; transition: transform .7s cubic-bezier(.3,.1,.2,1), opacity .3s; }
+.dm-zeiger path { fill: var(--text); stroke: var(--bg); stroke-width: 1.4; stroke-linejoin: round; }
+.dm-schritte { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.dm-schritt { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 9px 10px; border: 1px solid var(--linie); border-radius: 6px; opacity: .55; transition: opacity .3s, border-color .3s, background .3s; }
+.dm-schritt div { display: flex; flex-direction: column; gap: 2px; }
+.dm-schritt strong { font-size: 15px; } .dm-schritt div span { font-size: 13px; color: var(--text2); line-height: 1.35; }
+.dm-nr { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--text2); display: grid; place-items: center; font: 600 13px var(--f-mono); }
+.dm-schritt.an { opacity: 1; border-color: var(--akzent); background: color-mix(in srgb, var(--akzent) 8%, transparent); }
+.dm-schritt.an .dm-nr { background: var(--akzent); border-color: var(--akzent); color: var(--flaeche); }
+.dm-schritt.fertig { opacity: .85; } .dm-schritt.fertig .dm-nr { border-color: var(--gut); color: var(--gut); }
+@media (max-width: 860px) { .dm-inhalt { grid-template-columns: 1fr; } .dm-kopf { flex-direction: column; } .dm-ziele { grid-template-columns: 1fr; } .dm-ziel { min-height: 64px; } .dm-buehne { min-height: 0; } }
+@media print { .demo { display: none; } }
+
+/* ---- Umschalter hell / dunkel ---- */
+.thema-knopf { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border: 1px solid var(--linie); border-radius: 6px; background: var(--flaeche); color: var(--text); font: 600 12px/1 var(--f-mono); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
+.thema-knopf:hover { border-color: var(--akzent); color: var(--akzent); }
+.thema-knopf svg { width: 16px; height: 16px; flex: none; }
+:root[data-theme="light"] { color-scheme: light; } :root[data-theme="dark"] { color-scheme: dark; }
+@media (max-width: 1100px) { .thema-knopf span { display: none; } .thema-knopf { padding: 0 7px; } }
 </style>
 <style>/* css/wissen.css */
 /* Wissen: Erklärseiten. Alle Klassen mit Vorsatz w-, Farben nur über die Variablen aus app.css. */
@@ -2118,6 +2168,186 @@ function zeichneKurve(sp, T) {
 }
 };
 
+// ── js/demo.js ──
+__def["js/demo.js"] = function (__ns, __hole) {
+'use strict';
+__exportiere(__ns, { "zeichneDemo": () => zeichneDemo });
+// Demo auf der Startseite: eine Musterstation läuft von selbst ab und zeigt, was zu tun ist.
+// Karten wandern mit einem Zeiger in die Felder, danach wird geprüft und die Auflösung gezeigt.
+
+const TX = {
+  ober: { de: 'Demo', fr: 'Démo' },
+  titel: { de: 'So läuft eine Station ab', fr: 'Déroulement d’un poste' },
+  text: {
+    de: 'Die Musterstation läuft von selbst. Genau so arbeitest du in Home, Building und Regelungstechnik.',
+    fr: 'Le poste modèle se déroule tout seul. C’est exactement ainsi que tu travailles dans Home, Building et Régulation.',
+  },
+  pause: { de: 'Anhalten', fr: 'Pause' },
+  weiter: { de: 'Abspielen', fr: 'Lecture' },
+  neu: { de: 'Von vorn', fr: 'Recommencer' },
+  station: { de: 'Musterstation · Zuordnen · 4 Punkte', fr: 'Poste modèle · Associer · 4 points' },
+  frage: { de: 'Wer misst, wer stellt, wer entscheidet?', fr: 'Qui mesure, qui agit, qui décide ?' },
+  auftrag: {
+    de: 'Ordne jedes Gerät seiner Rolle zu: Sensor, Aktor oder Regel- und Steuergerät.',
+    fr: 'Associe chaque appareil à son rôle : capteur, actionneur ou appareil de régulation et de commande.',
+  },
+  vorrat: { de: 'Vorrat', fr: 'Réserve' },
+  pruefen: { de: 'Prüfen', fr: 'Vérifier' },
+  urteil: { de: '3 von 4 richtig', fr: '3 sur 4 corrects' },
+  aufl: { de: 'Auflösung', fr: 'Correction' },
+  grund: {
+    de: 'Raumtemperaturregler → Regel- und Steuergerät: Er vergleicht Sollwert und Istwert und gibt die Stellgröße aus. Er bewegt selbst nichts.',
+    fr: 'Régulateur de température ambiante → appareil de régulation et de commande : il compare la consigne et la valeur mesurée et délivre la grandeur réglante. Il ne déplace rien lui-même.',
+  },
+};
+const ZIELE = [
+  { id: 'sensor', t: { de: 'Sensor', fr: 'Capteur' } },
+  { id: 'aktor', t: { de: 'Aktor', fr: 'Actionneur' } },
+  { id: 'regler', t: { de: 'Regel- und Steuergerät', fr: 'Régulation et commande' } },
+];
+const KARTEN = [
+  { id: 'k1', t: { de: 'CO₂-Fühler', fr: 'Sonde de CO₂' }, nach: 'sensor', ok: true },
+  { id: 'k2', t: { de: 'Stellantrieb Heizkreis', fr: 'Servomoteur du circuit de chauffage' }, nach: 'aktor', ok: true },
+  { id: 'k3', t: { de: 'Raumtemperaturregler', fr: 'Régulateur de température ambiante' }, nach: 'aktor', ok: false },
+  { id: 'k4', t: { de: 'Präsenzmelder', fr: 'Détecteur de présence' }, nach: 'sensor', ok: true },
+];
+const SCHRITTE = [
+  { t: { de: 'Auftrag lesen', fr: 'Lire la consigne' }, s: { de: 'Oben steht, was zuzuordnen ist.', fr: 'En haut figure ce qu’il faut associer.' } },
+  { t: { de: 'Karten legen', fr: 'Placer les cartes' }, s: { de: 'Karte ziehen – oder Karte antippen und dann das Feld antippen.', fr: 'Glisser la carte – ou toucher la carte puis la zone.' } },
+  { t: { de: 'Prüfen', fr: 'Vérifier' }, s: { de: 'Der erste Versuch zählt für das Ergebnis.', fr: 'Le premier essai compte pour le résultat.' } },
+  { t: { de: 'Auflösung lesen', fr: 'Lire la correction' }, s: { de: 'Grün ist richtig, rot ist falsch – mit Begründung.', fr: 'Vert = correct, rouge = faux – avec justification.' } },
+  { t: { de: 'Ergebnis in Prozent', fr: 'Résultat en pour cent' }, s: { de: 'Je Station, Objekt und Kompetenzfeld.', fr: 'Par poste, objet et domaine de compétence.' } },
+];
+
+function e(tag, klasse, ...kinder) {
+  const el = document.createElement(tag);
+  if (klasse) el.className = klasse;
+  for (const k of kinder) if (k != null) el.append(k);
+  return el;
+}
+
+function zeichneDemo(ziel, ctx) {
+  const T = ctx.T;
+  const ruhig = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  let laeuft = !ruhig, lauf = 0;
+
+  const knopfPause = e('button', 'knopf still dm-knopf', T(TX.pause)); knopfPause.type = 'button';
+  const knopfNeu = e('button', 'knopf still dm-knopf', T(TX.neu)); knopfNeu.type = 'button';
+  const kopf = e('div', 'dm-kopf',
+    e('div', '', e('p', 'ober', T(TX.ober)), e('h2', '', T(TX.titel)), e('p', 'dm-text', T(TX.text))),
+    e('div', 'dm-knoepfe', knopfPause, knopfNeu));
+
+  const auftrag = e('div', 'dm-auftrag', e('span', 'dm-marke', T(TX.station)), e('strong', '', T(TX.frage)), e('span', '', T(TX.auftrag)));
+  const vorratKarten = e('div', 'dm-karten');
+  const vorrat = e('div', 'dm-vorrat', e('span', 'dm-marke', T(TX.vorrat)), vorratKarten);
+  const zielEl = {};
+  const ziele = e('div', 'dm-ziele', ...ZIELE.map(z => {
+    const karten = e('div', 'dm-karten');
+    zielEl[z.id] = karten;
+    return e('div', 'dm-ziel', e('span', 'dm-zieltitel', T(z.t)), karten);
+  }));
+  const pruefen = e('span', 'dm-pruefen', T(TX.pruefen));
+  const urteil = e('span', 'dm-urteil', e('strong', '', '75 %'), ' ', T(TX.urteil));
+  const fuss = e('div', 'dm-fuss', pruefen, urteil);
+  const aufl = e('div', 'dm-aufl', e('strong', '', T(TX.aufl) + ' '), T(TX.grund));
+  const zeiger = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  zeiger.setAttribute('viewBox', '0 0 24 24'); zeiger.setAttribute('class', 'dm-zeiger'); zeiger.setAttribute('aria-hidden', 'true');
+  zeiger.innerHTML = '<path d="M4 2 L4 19 L8.6 14.9 L11.6 21.6 L14.3 20.4 L11.4 13.8 L17.6 13.8 Z"/>';
+  const buehne = e('div', 'dm-buehne', auftrag, vorrat, ziele, fuss, aufl, zeiger);
+  buehne.setAttribute('aria-hidden', 'true');
+
+  const schrittEl = SCHRITTE.map((s, i) => e('li', 'dm-schritt', e('span', 'dm-nr', String(i + 1)), e('div', '', e('strong', '', T(s.t)), e('span', '', T(s.s)))));
+  const liste = e('ol', 'dm-schritte', ...schrittEl);
+  const abschnitt = e('section', 'demo', kopf, e('div', 'dm-inhalt', buehne, liste));
+  ziel.append(abschnitt);
+
+  const karteEl = {};
+  const aufbau = () => {
+    vorratKarten.replaceChildren(); for (const z of ZIELE) zielEl[z.id].replaceChildren();
+    for (const k of KARTEN) { const el = e('span', 'dm-karte', T(k.t)); karteEl[k.id] = el; vorratKarten.append(el); }
+    buehne.classList.remove('dm-geprueft', 'dm-aufgeloest', 'dm-lesen', 'dm-druck');
+    zeiger.style.opacity = '0';
+    schritt(-1);
+  };
+  const schritt = n => schrittEl.forEach((el, i) => { el.classList.toggle('an', i === n); el.classList.toggle('fertig', i < n); });
+  const lebt = nr => abschnitt.isConnected && nr === lauf;
+  const warte = async (ms, nr) => {
+    let rest = ms;
+    while (rest > 0) { await new Promise(r => setTimeout(r, 60)); if (!lebt(nr)) throw 0; if (laeuft) rest -= 60; }
+  };
+  const mitte = el => { const r = el.getBoundingClientRect(), b = buehne.getBoundingClientRect(); return [r.left - b.left + r.width / 2, r.top - b.top + r.height / 2]; };
+  const zeigerNach = async (el, nr, ms = 700) => {
+    const [x, y] = mitte(el);
+    zeiger.style.transitionDuration = ms + 'ms'; zeiger.style.opacity = '1';
+    zeiger.style.transform = `translate(${x - 4}px, ${y - 2}px)`;
+    await warte(ms + 60, nr);
+  };
+  const lege = async (k, nr) => {
+    const el = karteEl[k.id], zielKarten = zielEl[k.nach];
+    await zeigerNach(el, nr);
+    el.classList.add('dm-gegriffen');
+    const vor = el.getBoundingClientRect();
+    zielKarten.append(el);
+    const nach = el.getBoundingClientRect();
+    el.style.transition = 'none';
+    el.style.transform = `translate(${vor.left - nach.left}px, ${vor.top - nach.top}px)`;
+    el.getBoundingClientRect();
+    el.style.transition = 'transform 800ms cubic-bezier(.3,.1,.2,1)';
+    el.style.transform = '';
+    const [x, y] = mitte(zielKarten.parentElement);
+    zeiger.style.transitionDuration = '800ms';
+    zeiger.style.transform = `translate(${x - 4}px, ${y + 6}px)`;
+    await warte(900, nr);
+    el.classList.remove('dm-gegriffen');
+    await warte(250, nr);
+  };
+
+  const ablauf = async () => {
+    const nr = ++lauf;
+    try {
+      for (;;) {
+        aufbau();
+        await warte(700, nr);
+        schritt(0); buehne.classList.add('dm-lesen');
+        await warte(2600, nr);
+        buehne.classList.remove('dm-lesen'); schritt(1);
+        for (const k of KARTEN) await lege(k, nr);
+        schritt(2);
+        await zeigerNach(pruefen, nr, 800);
+        buehne.classList.add('dm-druck'); await warte(260, nr); buehne.classList.remove('dm-druck');
+        buehne.classList.add('dm-geprueft');
+        for (const k of KARTEN) karteEl[k.id].classList.add(k.ok ? 'dm-richtig' : 'dm-falsch');
+        zeiger.style.opacity = '0';
+        await warte(1900, nr);
+        schritt(3); buehne.classList.add('dm-aufgeloest');
+        await warte(4200, nr);
+        schritt(4);
+        await warte(3600, nr);
+      }
+    } catch { /* Seite gewechselt oder neu gestartet */ }
+  };
+  const standbild = () => { // ohne Bewegung: fertiger Zustand
+    lauf++; aufbau();
+    for (const k of KARTEN) { zielEl[k.nach].append(karteEl[k.id]); karteEl[k.id].classList.add(k.ok ? 'dm-richtig' : 'dm-falsch'); }
+    buehne.classList.add('dm-geprueft', 'dm-aufgeloest'); schrittEl.forEach(el => el.classList.add('fertig'));
+  };
+
+  knopfPause.onclick = () => {
+    if (ruhig && !laeuft) { laeuft = true; knopfPause.textContent = T(TX.pause); ablauf(); return; }
+    laeuft = !laeuft; knopfPause.textContent = T(laeuft ? TX.pause : TX.weiter);
+  };
+  knopfNeu.onclick = () => { laeuft = true; knopfPause.textContent = T(TX.pause); ablauf(); };
+
+  if (ruhig) { knopfPause.textContent = T(TX.weiter); standbild(); return; }
+  aufbau();
+  // erst starten, wenn die Demo im Bild ist
+  if (globalThis.IntersectionObserver) {
+    const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); ablauf(); } }, { threshold: 0.35 });
+    io.observe(abschnitt);
+  } else ablauf();
+}
+};
+
 // ── js/texte.js ──
 __def["js/texte.js"] = function (__ns, __hole) {
 'use strict';
@@ -2151,6 +2381,10 @@ const UI = {
   hilfe: { de: 'Hilfe', fr: 'Aide' },
   handbuch: { de: 'Handbuch', fr: 'Manuel' },
   hilfeLang: { de: 'So arbeitest du mit der Werkstatt: Aufbau, Stationen, Wertung, Klassen und Stick-Fassung.', fr: 'Comment travailler avec l’atelier : structure, postes, évaluation, classes et version sur clé USB.' },
+  themaTitel: { de: 'Darstellung', fr: 'Affichage' },
+  thema_auto: { de: 'Auto', fr: 'Auto' },
+  thema_light: { de: 'Hell', fr: 'Clair' },
+  thema_dark: { de: 'Dunkel', fr: 'Sombre' },
   zweckbau: { de: 'Zweckgebäude und Anlagen', fr: 'Bâtiments fonctionnels et installations' },
   training: { de: 'Training', fr: 'Entraînement' },
   nachschlagen: { de: 'Nachschlagen', fr: 'Référence' },
@@ -2295,6 +2529,7 @@ const { FELDER, auswertung, frageRichtig, legeModell, mische, pruefeFragen, prue
 const { ziehbar } = __hole('js/kern/ziehen.js');
 const { zeichnePlan } = __hole('js/kern/plan.js');
 const { zeichneKurve } = __hole('js/kern/kurve.js');
+const { zeichneDemo } = __hole('js/demo.js');
 
 const WELTNAME = { home: 'Home', building: 'Building', regelung: { de: 'Regelungstechnik', fr: 'Régulation' } };
 const WELTOBER = { home: 'wohnen', building: 'zweckbau', regelung: 'regeln' };
@@ -2319,6 +2554,25 @@ function h(tag, attrs, ...kinder) {
   }
   for (const k of kinder.flat()) if (k != null && k !== false) e.append(k);
   return e;
+}
+const THEMEN = ['auto', 'light', 'dark'];
+let THEMA = 'auto';
+function setzeThema(t) {
+  THEMA = THEMEN.includes(t) ? t : 'auto';
+  if (THEMA === 'auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', THEMA);
+}
+const THEMA_BILD = {
+  auto: '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',
+  light: '<circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g>',
+  dark: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="currentColor"/>',
+};
+function themaKnopf() {
+  const name = U('thema_' + THEMA);
+  const b = h('button', { type: 'button', class: 'thema-knopf', title: U('themaTitel') + ': ' + name, 'aria-label': U('themaTitel') + ': ' + name,
+    onclick: () => { const t = THEMEN[(THEMEN.indexOf(THEMA) + 1) % 3]; setzeThema(t); speicher(ABLAGE + '.thema', t); zeige(); } });
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + THEMA_BILD[THEMA] + '</svg><span>' + name + '</span>';
+  return b;
 }
 function speicher(schluessel, wert) {
   try {
@@ -2350,6 +2604,7 @@ const ctx = () => ({ sp: Z.sp, T, daten: Z.daten, zugang: Z.zugang });
 function ladeErgebnis() {
   const e = speicher(ABLAGE);
   if (e && typeof e === 'object') Z.erg = { st: e.st || {}, th: e.th || {} };
+  setzeThema(speicher(ABLAGE + '.thema'));
   const sp = speicher(ABLAGE + '.sp');
   if (sp === 'de' || sp === 'fr') Z.sp = sp;
   else if ((navigator.language || '').toLowerCase().startsWith('fr')) Z.sp = 'fr';
@@ -2397,6 +2652,7 @@ function zeichneKopf() {
       lehrkraft() ? eintrag('master', 'Master') : null),
     h('div', { class: 'kopf-rechts' },
       h('a', { href: '#ergebnis', class: 'kopf-stand', title: U('ergebnis') }, ring(p), h('span', {}, p == null ? U('nochNichts') : U('richtigKurz', a.gesamt.r, a.gesamt.g))),
+      themaKnopf(),
       h('div', { class: 'sprache', role: 'group', 'aria-label': 'Sprache / Langue' },
         ...['de', 'fr'].map(s => h('button', { type: 'button', class: Z.sp === s ? 'an' : '', 'aria-pressed': String(Z.sp === s), onclick: () => { Z.sp = s; speicher(ABLAGE + '.sp', s); document.documentElement.lang = s; zeige(); } }, s.toUpperCase())))),
   );
@@ -2796,6 +3052,7 @@ function seiteStart(el) {
       h('div', { class: 'auftakt-stand' }, ring(prozent(a.gesamt.r, a.gesamt.g), true),
         h('div', {}, h('strong', {}, a.gesamt.g ? U('standSatz', a.gesamt.r, a.gesamt.g) : U('standLeer')),
           h('span', {}, U('standOffen', a.gesamt.offen))))),
+    h('div', { class: 'demo-platz' }),
     h('section', { class: 'welten' },
       weltKachel('home', 'Home', U('homeText'), BILD_HOME),
       weltKachel('building', 'Building', U('buildingText'), BILD_BUILDING),
@@ -2809,6 +3066,7 @@ function seiteStart(el) {
       h('ol', {}, ...[1, 2, 3, 4].map(i => h('li', {}, h('strong', {}, U('schritt' + i + 't')), h('span', {}, U('schritt' + i))))),
       h('div', { class: 'feldliste' }, ...FELDER.map(feldPille))),
   );
+  try { zeichneDemo($('.demo-platz', el), ctx()); } catch (e) { console.error(e); }
 }
 
 // ---------------------------------------------------------------- Welt (Liste der Szenarien)
@@ -3443,9 +3701,12 @@ function kapitel(ctx) {
         liste(T, [
           [D('Adresse:', 'Adresse :'), D(ONLINE + ' – im Unterricht über den QR-Code der Lehrkraft.', ONLINE + ' – en classe par le code QR de l’enseignant.')],
           [D('Sprache:', 'Langue :'), D('Knopf DE oder FR oben rechts. Die Wahl bleibt auf dem Gerät gespeichert; beim ersten Besuch gilt die Sprache des Browsers.', 'Bouton DE ou FR en haut à droite. Le choix reste enregistré sur l’appareil ; lors de la première visite, la langue du navigateur s’applique.')],
-          [D('Hell oder dunkel:', 'Clair ou sombre :'), D('folgt der Einstellung des Geräts, ohne eigenen Schalter.', 'suit le réglage de l’appareil, sans bouton propre.')],
+          [D('Hell oder dunkel:', 'Clair ou sombre :'), D('Knopf rechts neben dem Ergebnisring in der Kopfleiste, drei Stufen der Reihe nach: Auto (folgt dem Gerät), Hell, Dunkel. Die Wahl bleibt im Browser gespeichert.', 'bouton à droite de l’anneau de résultat dans la barre du haut, trois niveaux à tour de rôle : Auto (suit l’appareil), Clair, Sombre. Le choix reste enregistré dans le navigateur.')],
           [D('Anmeldung:', 'Connexion :'), D('auf der veröffentlichten Seite über die Einladung der Klasse (Kapitel „Für Lehrkräfte“). Die Stick-Fassung braucht keine Anmeldung.', 'sur la page publiée par l’invitation de la classe (chapitre « Pour les enseignants »). La version sur clé USB ne demande aucune connexion.')],
         ]),
+        h('p', {}, T(D('Zum Einstieg: Auf der Startseite zeigt die Demo „So läuft eine Station ab“ eine Musterstation in fünf Schritten, mit einer absichtlich falsch gelegten Karte. ',
+          'Pour commencer : sur la page d’accueil, la démo « Déroulement d’un poste » montre un poste modèle en cinq étapes, avec une carte placée faux exprès. ')),
+          h('a', { href: '#start', text: T(D('Zur Demo auf der Startseite', 'Vers la démo de l’accueil')) })),
         h('ol', { class: 'hi-schritte' },
           [[D('Objekt wählen', 'Choisir un objet'), D('Home oder Building öffnen, ein Objekt wählen und die Ausgangslage lesen.', 'Ouvrir Home ou Building, choisir un objet et lire la situation de départ.')],
             [D('Station bearbeiten', 'Traiter un poste'), D('Karten legen oder Antworten wählen.', 'Placer les cartes ou choisir les réponses.')],
