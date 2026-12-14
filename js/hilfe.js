@@ -4,7 +4,7 @@
 // Gestaltung über css/hilfe.css (Klassen hi-…), Farben nur über die Variablen aus css/app.css.
 // Alle Texte gehen über textContent bzw. stammen aus dieser Datei.
 
-const PDF = 'handbuch/Handbuch-Smarthome-Smartbuilding.pdf';
+const PDF = { de: 'handbuch/Handbuch-Smarthome-Smartbuilding.pdf', fr: 'handbuch/Manuel-Smarthome-Smartbuilding.pdf' };
 const ONLINE = 'https://temmchen.github.io/smarthome-werkstatt/';
 const D = (de, fr) => ({ de, fr });
 
@@ -152,6 +152,8 @@ function stationsArt(T, titel, text, bild) {
 
 function kapitel(ctx) {
   const T = ctx.T;
+  // Stick-Fassung und lokale Vorschau: alles offen, mit Master. Veröffentlichte Seite: kein Master, Lehrkraft nur „Einladen“.
+  const offen = ctx.zugang?.art === 'offen';
   const sz = ctx.daten?.szenarien || [];
   const th = ctx.daten?.theorie || [];
   const nStationen = sz.reduce((n, s) => n + (s.stationen || []).length, 0);
@@ -170,8 +172,8 @@ function kapitel(ctx) {
           [D('Hell oder dunkel:', 'Clair ou sombre :'), D('Knopf rechts neben dem Ergebnisring in der Kopfleiste, drei Stufen der Reihe nach: Auto (folgt dem Gerät), Hell, Dunkel. Die Wahl bleibt im Browser gespeichert.', 'bouton à droite de l’anneau de résultat dans la barre du haut, trois niveaux à tour de rôle : Auto (suit l’appareil), Clair, Sombre. Le choix reste enregistré dans le navigateur.')],
           [D('Anmeldung:', 'Connexion :'), D('auf der veröffentlichten Seite über die Einladung der Klasse (Kapitel „Für Lehrkräfte“). Die Stick-Fassung braucht keine Anmeldung.', 'sur la page publiée par l’invitation de la classe (chapitre « Pour les enseignants »). La version sur clé USB ne demande aucune connexion.')],
         ]),
-        h('p', {}, T(D('Zum Einstieg: Auf der Startseite zeigt die Demo „So läuft eine Station ab“ eine Musterstation in fünf Schritten, mit einer absichtlich falsch gelegten Karte. ',
-          'Pour commencer : sur la page d’accueil, la démo « Déroulement d’un poste » montre un poste modèle en cinq étapes, avec une carte placée faux exprès. ')),
+        h('p', {}, T(D('Zum Einstieg: Auf der Startseite zeigt die Demo „So läuft eine Station ab“ nach einem Klick auf „▶ Demo starten“ in neun Schritten die Bedienung – an einem Beispiel aus dem Auto, das nicht zu den Aufgaben gehört und nicht zählt. Eine Karte liegt dort absichtlich falsch. ',
+          'Pour commencer : sur la page d’accueil, après un clic sur « ▶ Lancer la démo », la démo « Déroulement d’un poste » montre la manipulation en neuf étapes – avec un exemple tiré de l’automobile, qui ne fait pas partie des exercices et ne compte pas. Une carte y est placée faux exprès. ')),
           h('a', { href: '#start', text: T(D('Zur Demo auf der Startseite', 'Vers la démo de l’accueil')) })),
         h('ol', { class: 'hi-schritte' },
           [[D('Objekt wählen', 'Choisir un objet'), D('Home oder Building öffnen, ein Objekt wählen und die Ausgangslage lesen.', 'Ouvrir Home ou Building, choisir un objet et lire la situation de départ.')],
@@ -194,7 +196,9 @@ function kapitel(ctx) {
           [D('Wissen', 'Savoir'), D('Gezeichnete Erklärseiten zum Nachschlagen, teils mit Rechnern und Simulator.', 'Pages explicatives illustrées à consulter, en partie avec calculateurs et simulateur.')],
           [D('Ergebnis', 'Résultat'), D('Prozent je Kompetenzfeld, Bereich, Objekt und Thema, dazu die Fehlerliste mit Begründung.', 'Pour cent par domaine de compétence, rubrique, objet et thème, avec la liste des erreurs et leur justification.')],
           [D('Hilfe', 'Aide'), D('Diese Seite.', 'Cette page.')],
-          ['Master', D('Bereich für Lehrkräfte: Klasse einladen, Lösungen, Umfang. Nur nach Anmeldung als Lehrkraft sichtbar.', 'Espace enseignants : inviter une classe, solutions, étendue. Visible seulement après connexion comme enseignant.')],
+          offen
+            ? ['Master', D('Bereich für Lehrkräfte: Klasse einladen, Lösungen, Umfang. Nur in der Stick-Fassung und der lokalen Vorschau.', 'Espace enseignants : inviter une classe, solutions, étendue. Seulement dans la version sur clé USB et l’aperçu local.')]
+            : [D('Einladen', 'Inviter'), D('Nur für die mit Passkey angemeldete Lehrkraft: Einladung und QR-Code der Klasse zeigen.', 'Seulement pour l’enseignant connecté avec une clé d’accès : afficher l’invitation et le code QR de la classe.')],
         ].map(([t, x]) => h('div', {}, h('dt', { text: T(t) }), h('dd', { text: T(x) })))),
         absatz(T, D(`Zurzeit: ${sz.length} Objekte mit ${nStationen} Stationen und ${nPunkte} Punkten.`, `Actuellement : ${sz.length} objets avec ${nStationen} postes et ${nPunkte} points.`)),
       ],
@@ -241,16 +245,21 @@ function kapitel(ctx) {
     {
       id: 'lehrkraefte', titel: D('Für Lehrkräfte', 'Pour les enseignants'),
       inhalt: () => [
+        offen ? null : kasten(T, D('Zugang nur auf Einladung', 'Accès uniquement sur invitation'),
+          D('Die veröffentlichte Seite ist nur nach Einladung und Freigabe durch Tom BLEYER zugänglich. Sie enthält alles zum Üben, aber keinen Master: keine Lösungen, keinen Umfang. Lösungen gibt es nur in der Stick-Fassung (Masterfassung).',
+            'La page publiée n’est accessible que sur invitation et après validation par Tom BLEYER. Elle contient tout pour s’exercer, mais pas de Master : ni solutions, ni étendue. Les solutions se trouvent uniquement dans la version sur clé USB (version maître).'), 'hi-info'),
         absatz(T, D('Die Werkstatt nutzt dieselbe Anmeldung wie die Werkbank Elektrotechnik. Wer dort zugelassen ist, ist es hier auch.',
           'L’atelier utilise la même connexion que l’établi d’électrotechnique. Qui y est accepté l’est aussi ici.')),
         h('ol', { class: 'hi-liste' }, [
-          D('Auf der Freigabeseite der Werkbank eine Einladung für die Klasse anlegen (Bezeichnung, Ablaufdatum).', 'Sur la page de validation de l’établi, créer une invitation pour la classe (désignation, date d’expiration).'),
-          D('Im Bereich Master › „Klasse einladen“ den QR-Code der Einladung zeigen, auf Wunsch groß für den Beamer.', 'Dans Master › « Inviter une classe », afficher le code QR de l’invitation, en grand pour le projecteur si besoin.'),
-          D('Die Lernenden scannen, geben einen Vornamen oder ein Kürzel ein und warten; die Anfragen auf der Freigabeseite zulassen.', 'Les élèves scannent, saisissent un prénom ou des initiales et attendent ; accepter les demandes sur la page de validation.'),
+          D('Auf der Freigabeseite der Werkbank oder in der App „Werkbank-Zugänge“ eine Einladung für die Klasse anlegen (Bezeichnung, Ablaufdatum).', 'Sur la page de validation de l’établi ou dans l’app « Werkbank-Zugänge », créer une invitation pour la classe (désignation, date d’expiration).'),
+          offen
+            ? D('Im Bereich Master › „Klasse einladen“ den QR-Code der Einladung zeigen, auf Wunsch groß für den Beamer.', 'Dans Master › « Inviter une classe », afficher le code QR de l’invitation, en grand pour le projecteur si besoin.')
+            : D('Auf der Anmeldeseite mit Passkey als Lehrkraft anmelden; dann im Menüpunkt „Einladen“ den QR-Code der Einladung zeigen, auf Wunsch groß für den Beamer.', 'Se connecter comme enseignant avec une clé d’accès sur la page de connexion ; puis, dans la rubrique « Inviter », afficher le code QR de l’invitation, en grand pour le projecteur si besoin.'),
+          D('Die Lernenden scannen, geben einen Vornamen oder ein Kürzel ein und warten; die Anfragen auf der Freigabeseite bzw. in „Werkbank-Zugänge“ zulassen.', 'Les élèves scannent, saisissent un prénom ou des initiales et attendent ; accepter les demandes sur la page de validation ou dans « Werkbank-Zugänge ».'),
         ].map(t => h('li', { text: T(t) }))),
-        absatz(T, D('Master zeigt außerdem alle Lösungen (aufklappbar, druckfreundlich) und den Umfang je Objekt. Lehrkräfte sehen in jeder Station den Knopf „Lösung ansehen (Lehrkraft)“. Anmelden als Lehrkraft: mit Passkey im Bereich Master.',
-          'Master montre en outre toutes les solutions (dépliables, imprimables) et l’étendue par objet. Les enseignants voient dans chaque poste le bouton « Voir la solution (enseignant) ». Connexion comme enseignant : avec une clé d’accès dans Master.')),
-        kasten(T, D('Ehrlicher Hinweis', 'Remarque honnête'), D('Die Anmeldung schützt die veröffentlichte Seite, nicht den Quelltext: Das Repository ist öffentlich und enthält die Lösungen.', 'La connexion protège la page publiée, pas le code source : le dépôt est public et contient les solutions.'), 'hi-info'),
+        offen ? absatz(T, D('Master zeigt außerdem alle Lösungen (aufklappbar, druckfreundlich) und den Umfang je Objekt; in jeder Station gibt es den Knopf „Lösung ansehen (Lehrkraft)“. Das gibt es nur hier in der Stick-Fassung bzw. der lokalen Vorschau.',
+          'Master montre en outre toutes les solutions (dépliables, imprimables) et l’étendue par objet ; chaque poste a le bouton « Voir la solution (enseignant) ». Cela n’existe qu’ici, dans la version sur clé USB ou l’aperçu local.')) : null,
+        kasten(T, D('Ehrlicher Hinweis', 'Remarque honnête'), D('Die Anmeldung schützt die veröffentlichte Seite, nicht den Quelltext: Das Repository ist öffentlich und enthält auch die Aufgaben samt Lösungen. Die Werkstatt dient zum Üben, nicht für Prüfungen.', 'La connexion protège la page publiée, pas le code source : le dépôt est public et contient aussi les tâches avec leurs solutions. L’atelier sert à s’exercer, pas aux épreuves.'), 'hi-info'),
       ],
     },
     {
@@ -259,7 +268,8 @@ function kapitel(ctx) {
         absatz(T, D('Die Stick-Fassung ist eine einzige HTML-Datei „Smarthome-Smartbuilding.html“ im Ordner „Programme“ des Schulsticks, mit einer LIESMICH-Datei auf Deutsch und Französisch. Doppelklick genügt: kein Internet, keine Anmeldung, keine Installation, in jedem aktuellen Browser.',
           'La version sur clé USB est un seul fichier HTML « Smarthome-Smartbuilding.html » dans le dossier « Programme » de la clé de l’école, avec un fichier LIESMICH en allemand et en français. Un double-clic suffit : ni Internet, ni connexion, ni installation, dans tout navigateur récent.')),
         liste(T, [
-          D('Inhalt wie online, ohne Webschriften. Ohne Anmeldung ist auch der Bereich Master mit allen Lösungen offen.', 'Contenu identique à la version en ligne, sans polices web. Sans connexion, la rubrique Master avec toutes les solutions est également ouverte.'),
+          D('Masterfassung: zu 100 % frei, ohne Anmeldung, mit Master (Lösungen und Umfang). Die Datei liegt nur auf dem Schulstick, nicht im öffentlichen Repository.', 'Version maître : entièrement libre, sans connexion, avec Master (solutions et étendue). Le fichier se trouve uniquement sur la clé de l’école, pas dans le dépôt public.'),
+          D('Die Handbücher (Deutsch und Französisch, PDF) liegen im selben Ordner; der Schulstick nimmt sie mit „Programme auf den Stick kopieren“ mit.', 'Les manuels (allemand et français, PDF) se trouvent dans le même dossier ; la clé de l’école les emporte avec « Programme auf den Stick kopieren ».'),
           D('Ergebnisse bleiben im Browser des Rechners, auf dem die Datei geöffnet wurde.', 'Les résultats restent dans le navigateur de l’ordinateur sur lequel le fichier a été ouvert.'),
           D('Am iPhone: Seite in Safari öffnen, Teilen › „Zum Home-Bildschirm“; dann startet die Werkstatt wie eine App.', 'Sur iPhone : ouvrir la page dans Safari, Partager › « Sur l’écran d’accueil » ; l’atelier démarre alors comme une app.'),
           D('iPhone am Monitor oder Beamer: In der App „Schreibtisch“ läuft die Stick-Fassung als Fenster „Smarthome Smartbuilding“, ohne Netz; das iPhone dient als Tastfläche.', 'iPhone sur écran ou projecteur : dans l’app « Schreibtisch », la version sur clé USB s’ouvre comme fenêtre « Smarthome Smartbuilding », sans réseau ; l’iPhone sert de pavé tactile.'),
@@ -274,7 +284,7 @@ function kapitel(ctx) {
           [D('Eine Karte lässt sich nicht ziehen.', 'Une carte ne se laisse pas glisser.'), D('Nach dem Prüfen sind die Karten fest. „Neu üben“ gibt sie wieder frei. Am Tablet: antippen, dann das Ziel antippen.', 'Après la vérification, les cartes sont figées. « Recommencer » les libère. Sur tablette : toucher, puis toucher la cible.')],
           [D('Ich habe mich verklickt und schon geprüft.', 'J’ai vérifié trop vite.'), D('Der erste Versuch bleibt gewertet. Üben geht weiter; ganz neu nur mit „Ergebnis löschen“.', 'Le premier essai reste évalué. On peut continuer à s’exercer ; tout recommencer seulement avec « Effacer le résultat ».')],
           [D('Ich sehe nur die Anmeldemaske.', 'Je ne vois que le masque de connexion.'), D('Den QR-Code der Klasse scannen und auf die Freigabe der Lehrkraft warten, oder mit Zugang und Passwort anmelden.', 'Scanner le code QR de la classe et attendre la validation de l’enseignant, ou se connecter avec identifiant et mot de passe.')],
-          [D('Der Bereich Master fehlt.', 'La rubrique Master manque.'), D('Online erscheint er nur nach der Anmeldung als Lehrkraft. In der lokalen Vorschau und in der Stick-Fassung ist er offen.', 'En ligne, elle n’apparaît qu’après la connexion comme enseignant. Dans l’aperçu local et dans la version sur clé USB, elle est ouverte.')],
+          [D('Der Bereich Master fehlt.', 'La rubrique Master manque.'), D('Auf der veröffentlichten Seite gibt es keinen Master; die Lehrkraft sieht dort nur „Einladen“. Lösungen und Umfang gibt es in der Stick-Fassung.', 'La page publiée n’a pas de Master ; l’enseignant n’y voit que « Inviter ». Solutions et étendue se trouvent dans la version sur clé USB.')],
           [D('Die Seite bleibt leer oder meldet einen Ladefehler.', 'La page reste vide ou signale une erreur de chargement.'), D('Seite neu laden. Hilft das nicht, einen aktuellen Browser nehmen oder die Stick-Fassung benutzen.', 'Recharger la page. Si cela ne suffit pas, utiliser un navigateur récent ou la version sur clé USB.')],
           [D('Die Sprache stimmt nicht.', 'La langue ne convient pas.'), D('Oben rechts DE oder FR wählen; die Wahl bleibt gespeichert.', 'Choisir DE ou FR en haut à droite ; le choix reste enregistré.')],
         ].map(([f, a]) => h('details', { class: 'hi-frage' }, h('summary', { text: T(f) }), h('p', { text: T(a) }))),
@@ -291,9 +301,12 @@ export function zeichneHilfe(el, ctx) {
   const kap = kapitel(ctx);
   el.replaceChildren();
 
-  const pdf = stick
-    ? h('p', { class: 'hi-pdf-hinweis', text: T(D(`Das Handbuch als PDF gibt es in der Online-Fassung: ${ONLINE} › Hilfe.`, `Le manuel en PDF se trouve dans la version en ligne : ${ONLINE} › Aide.`)) })
-    : h('a', { class: 'knopf haupt hi-pdf', href: PDF, target: '_blank', rel: 'noopener', text: T(D('Handbuch als PDF öffnen', 'Ouvrir le manuel en PDF')) });
+  // Online liegen die PDFs unter handbuch/, auf dem Stick im selben Ordner wie die HTML-Datei.
+  const pdfDatei = (ctx.sp === 'fr' ? PDF.fr : PDF.de).replace(stick ? 'handbuch/' : '', '');
+  const pdf = h('a', { class: 'knopf haupt hi-pdf', href: pdfDatei, target: '_blank', rel: 'noopener', text: T(D('Handbuch als PDF öffnen', 'Ouvrir le manuel (PDF)')) });
+  const pdfHinweis = stick
+    ? h('p', { class: 'hi-pdf-hinweis', text: T(D(`Das PDF liegt im selben Ordner wie diese Datei. Online: ${ONLINE} › Hilfe.`, `Le PDF se trouve dans le même dossier que ce fichier. En ligne : ${ONLINE} › Aide.`)) })
+    : null;
 
   const nav = h('nav', { class: 'hi-nav', 'aria-label': T(D('Kapitel der Hilfe', 'Chapitres de l’aide')) },
     kap.map((k, i) => h('a', {
@@ -302,7 +315,7 @@ export function zeichneHilfe(el, ctx) {
     }, h('span', { class: 'hi-nr', text: String(i + 1) }), T(k.titel))));
 
   const wurzel = h('div', { class: 'hi-hilfe' },
-    h('div', { class: 'hi-oben' }, nav, h('div', { class: 'hi-pdf-feld' }, pdf, stick ? null : h('span', { class: 'hi-pdf-text', text: T(D('ausführlich, mit Bildern, Übersicht aller Objekte und Glossar DE/FR', 'détaillé, avec images, vue d’ensemble des objets et glossaire DE/FR')) }))),
+    h('div', { class: 'hi-oben' }, nav, h('div', { class: 'hi-pdf-feld' }, pdf, pdfHinweis, stick ? null : h('span', { class: 'hi-pdf-text', text: T(D('ausführlich, mit Bildern, Übersicht aller Objekte und Glossar DE/FR', 'détaillé, avec images, vue d’ensemble des objets et glossaire FR/DE')) }))),
     kap.map((k, i) => h('section', { class: 'hi-kapitel', id: 'hi-' + k.id },
       h('h2', {}, h('span', { class: 'hi-nr', text: String(i + 1) }), T(k.titel)),
       h('div', { class: 'hi-text' }, k.inhalt()))));
