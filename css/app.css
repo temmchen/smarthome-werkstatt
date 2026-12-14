@@ -533,3 +533,18 @@ details > summary { cursor: pointer; }
 .thema-knopf svg { width: 16px; height: 16px; flex: none; }
 :root[data-theme="light"] { color-scheme: light; } :root[data-theme="dark"] { color-scheme: dark; }
 @media (max-width: 1100px) { .thema-knopf span { display: none; } .thema-knopf { padding: 0 7px; } }
+
+.fuss-recht { font-weight: 600; color: var(--text); letter-spacing: .03em; }
+.fuss { flex-wrap: wrap; }
+
+/* ---- Handbuch auf der Startseite ---- */
+.handbuch-zeile { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin: 18px 0; padding: 16px 20px; background: var(--flaeche); border: 1px solid var(--linie); border-left: 4px solid var(--akzent); border-radius: var(--r); }
+.handbuch-zeile h2 { font: 700 22px/1.2 var(--f-titel); margin: 2px 0 4px; }
+.handbuch-zeile p { color: var(--text2); max-width: 60ch; }
+.handbuch-knoepfe { display: flex; flex-direction: column; gap: 8px; }
+.handbuch-satz { display: flex; align-items: center; gap: 8px; }
+.handbuch-satz strong { min-width: 74px; font: 600 13px var(--f-mono); }
+.handbuch-satz .knopf { text-decoration: none; }
+@media print { .handbuch-zeile { display: none; } }
+.handbuch-satz .knopf { white-space: nowrap; }
+@media (max-width: 520px) { .handbuch-knoepfe { width: 100%; } .handbuch-satz .knopf { padding: 8px 10px; font-size: 13.5px; } .handbuch-satz strong { min-width: 64px; } }

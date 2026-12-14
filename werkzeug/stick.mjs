@@ -27,7 +27,7 @@
 // Die Getter stehen vor den Importen eines Moduls; zusammen mit dem Hochziehen von Funktionen sind zirkuläre
 // Importe von Funktionen damit sicher. Zirkuläre Importe von Konstanten lehnt das Werkzeug ab.
 // Oberstes await ist nur im Einstiegsmodul erlaubt (es wird als async-Funktion ausgeführt).
-import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, readdirSync, copyFileSync } from 'node:fs';
 import { join, dirname, posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
@@ -419,7 +419,11 @@ function kopiereNach(ordner, html) {
     const text = lies(LIESMICH).replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\n/g, '\r\n');
     writeFileSync(join(ziel, 'LIESMICH.txt'), '\uFEFF' + text);
   } else warne(`${LIESMICH} fehlt – nicht kopiert`);
-  console.log(`kopiert nach ${ziel}`);
+  // Handbücher (Deutsch, Französisch) liegen neben der Werkstatt, damit sie mit auf den Stick kommen
+  const hb = join(WURZEL, 'handbuch');
+  let n = 0;
+  if (existsSync(hb)) for (const f of readdirSync(hb)) if (f.toLowerCase().endsWith('.pdf')) { copyFileSync(join(hb, f), join(ziel, f)); n++; }
+  console.log(`kopiert nach ${ziel}` + (n ? ` (mit ${n} Handbuch-PDF)` : ''));
 }
 
 try {

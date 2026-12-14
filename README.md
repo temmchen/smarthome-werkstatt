@@ -26,4 +26,9 @@ python3 -m http.server 8746           # lokal ansehen
 
 ## Stick-Fassung
 
-`stick/Smarthome-Smartbuilding.html` läuft per Doppelklick ohne Internet, ohne Server und ohne Anmeldung.
+Die Stick-Fassung ist eine einzige Datei `Smarthome-Smartbuilding.html`. Sie läuft per Doppelklick ohne Internet, ohne Server und ohne Anmeldung und enthält auch den Master (Lösungen, Umfang). Sie liegt nicht in diesem Repository; `node werkzeug/stick.mjs --schreiben --ziel <Ordner>` erzeugt sie.
+
+Die veröffentlichte Seite ist nur auf Einladung zugänglich und zeigt keinen Master.
+
+---
+© 2026 Tom BLEYER

@@ -1,15 +1,16 @@
-// Demo auf der Startseite: eine Musterstation läuft von selbst ab und zeigt, was zu tun ist.
+// Demo auf der Startseite: eine Musterstation zeigt auf Knopfdruck, was zu tun ist (kein Selbststart).
 // Karten wandern mit einem Zeiger in die Felder, danach wird geprüft und die Auflösung gezeigt.
 
 const TX = {
   ober: { de: 'Demo', fr: 'Démo' },
   titel: { de: 'So läuft eine Station ab', fr: 'Déroulement d’un poste' },
   text: {
-    de: 'Die Musterstation läuft von selbst. Genau so arbeitest du in Home, Building und Regelungstechnik.',
-    fr: 'Le poste modèle se déroule tout seul. C’est exactement ainsi que tu travailles dans Home, Building et Régulation.',
+    de: 'Starte die Demo: Die Musterstation zeigt Schritt für Schritt, wie du in Home, Building und Regelungstechnik arbeitest.',
+    fr: 'Lance la démo : le poste modèle montre pas à pas comment tu travailles dans Home, Building et Régulation.',
   },
   pause: { de: 'Anhalten', fr: 'Pause' },
-  weiter: { de: 'Abspielen', fr: 'Lecture' },
+  weiter: { de: 'Weiter', fr: 'Continuer' },
+  start: { de: '▶ Demo starten', fr: '▶ Lancer la démo' },
   neu: { de: 'Von vorn', fr: 'Recommencer' },
   station: { de: 'Musterstation · Zuordnen · 4 Punkte', fr: 'Poste modèle · Associer · 4 points' },
   frage: { de: 'Wer misst, wer stellt, wer entscheidet?', fr: 'Qui mesure, qui agit, qui décide ?' },
@@ -55,9 +56,9 @@ function e(tag, klasse, ...kinder) {
 export function zeichneDemo(ziel, ctx) {
   const T = ctx.T;
   const ruhig = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  let laeuft = !ruhig, lauf = 0;
+  let laeuft = false, lauf = 0, aktiv = false;
 
-  const knopfPause = e('button', 'knopf still dm-knopf', T(TX.pause)); knopfPause.type = 'button';
+  const knopfPause = e('button', 'knopf haupt dm-knopf', T(TX.start)); knopfPause.type = 'button';
   const knopfNeu = e('button', 'knopf still dm-knopf', T(TX.neu)); knopfNeu.type = 'button';
   const kopf = e('div', 'dm-kopf',
     e('div', '', e('p', 'ober', T(TX.ober)), e('h2', '', T(TX.titel)), e('p', 'dm-text', T(TX.text))),
@@ -130,8 +131,10 @@ export function zeichneDemo(ziel, ctx) {
 
   const ablauf = async () => {
     const nr = ++lauf;
+    aktiv = true; laeuft = true;
+    knopfPause.textContent = T(TX.pause); knopfPause.className = 'knopf still dm-knopf'; knopfNeu.hidden = false;
     try {
-      for (;;) {
+      {
         aufbau();
         await warte(700, nr);
         schritt(0); buehne.classList.add('dm-lesen');
@@ -148,7 +151,9 @@ export function zeichneDemo(ziel, ctx) {
         schritt(3); buehne.classList.add('dm-aufgeloest');
         await warte(4200, nr);
         schritt(4);
-        await warte(3600, nr);
+        await warte(2400, nr);
+        schrittEl.forEach(el => { el.classList.remove('an'); el.classList.add('fertig'); });
+        aktiv = false; laeuft = false; knopfPause.textContent = T(TX.start); knopfPause.className = 'knopf haupt dm-knopf';
       }
     } catch { /* Seite gewechselt oder neu gestartet */ }
   };
@@ -159,16 +164,10 @@ export function zeichneDemo(ziel, ctx) {
   };
 
   knopfPause.onclick = () => {
-    if (ruhig && !laeuft) { laeuft = true; knopfPause.textContent = T(TX.pause); ablauf(); return; }
+    if (!aktiv) { if (ruhig) { standbild(); return; } ablauf(); return; }
     laeuft = !laeuft; knopfPause.textContent = T(laeuft ? TX.pause : TX.weiter);
   };
-  knopfNeu.onclick = () => { laeuft = true; knopfPause.textContent = T(TX.pause); ablauf(); };
-
-  if (ruhig) { knopfPause.textContent = T(TX.weiter); standbild(); return; }
+  knopfNeu.onclick = () => { if (ruhig) standbild(); else ablauf(); };
+  knopfNeu.hidden = true;
   aufbau();
-  // erst starten, wenn die Demo im Bild ist
-  if (globalThis.IntersectionObserver) {
-    const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); ablauf(); } }, { threshold: 0.35 });
-    io.observe(abschnitt);
-  } else ablauf();
 }

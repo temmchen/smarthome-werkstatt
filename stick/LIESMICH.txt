@@ -9,6 +9,11 @@ Starten
   nötig. Läuft in jedem aktuellen Browser (Edge, Chrome, Firefox,
   Safari).
 
+Handbuch
+  „Handbuch-Smarthome-Smartbuilding.pdf“ (Deutsch) und
+  „Manuel-Smarthome-Smartbuilding.pdf“ (Französisch) liegen im selben
+  Ordner. In der Werkstatt führt der Menüpunkt „Hilfe“ dorthin.
+
 Ergebnisse
   Ergebnisse und Einstellungen bleiben im Browser DIESES Rechners.
   Schul-PCs löschen sie oft beim Abmelden. Auf einem anderen Rechner
@@ -25,6 +30,11 @@ Démarrer
   s’ouvre dans le navigateur. Ni Internet, ni connexion, ni
   installation. Fonctionne dans tout navigateur récent (Edge, Chrome,
   Firefox, Safari).
+
+Manuel
+  « Manuel-Smarthome-Smartbuilding.pdf » (français) et
+  « Handbuch-Smarthome-Smartbuilding.pdf » (allemand) se trouvent dans
+  le même dossier. Dans l’atelier, le menu « Aide » y conduit.
 
 Résultats
   Les résultats et réglages restent dans le navigateur de CET

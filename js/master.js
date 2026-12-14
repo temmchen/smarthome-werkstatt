@@ -115,13 +115,15 @@ export function zeichneMaster(el, ctx) {
     return;
   }
 
+  const nurEinladen = ctx.nurEinladen === true || art !== 'offen';
+  if (nurEinladen) reiter = 'einladen';
   const reiterNamen = {
     einladen: T('Klasse einladen', 'Inviter une classe'),
     loesungen: T('Lösungen', 'Solutions'),
     umfang: T('Umfang', 'Étendue'),
   };
   const nav = h('nav', { class: 'm-nav', 'aria-label': T('Lehrkraft-Bereich', 'Espace enseignant') },
-    REITER.map((r) => h('button', {
+    (nurEinladen ? ['einladen'] : REITER).map((r) => h('button', {
       type: 'button', class: 'm-reiter', 'aria-pressed': String(r === reiter), text: reiterNamen[r],
       onclick: () => { reiter = r; zeichneMaster(el, ctx); },
     })));

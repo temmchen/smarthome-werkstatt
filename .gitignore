@@ -3,3 +3,4 @@ node_modules/
 # nur lokal: Rohübersetzung und Pfade zu den Unterrichtsskripten
 werkzeug/uebersetzen.mjs
 docs/QUELLEN.md
+stick/Smarthome-Smartbuilding.html

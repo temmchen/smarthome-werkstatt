@@ -72,7 +72,10 @@ const Z = {
 };
 const T = t => (t == null ? '' : typeof t === 'string' ? t : t[Z.sp] || t.de || '');
 const U = (k, ...a) => { const t = UI[k]; const v = t ? T(t) : k; return a.length ? v.replace(/\{(\d)\}/g, (_, i) => a[i]) : v; };
-const lehrkraft = () => Z.zugang.art === 'lehrer' || Z.zugang.art === 'offen';
+// Master (Lösungen, Umfang) gibt es nur ohne Zugangstor: Stick-Fassung und lokale Vorschau.
+// Auf der veröffentlichten Seite sieht niemand den Master; die Lehrkraft bekommt dort nur „Einladen“.
+const lehrkraft = () => Z.zugang.art === 'offen';
+const darfEinladen = () => Z.zugang.art === 'lehrer';
 const ctx = () => ({ sp: Z.sp, T, daten: Z.daten, zugang: Z.zugang });
 
 function ladeErgebnis() {
@@ -123,7 +126,8 @@ function zeichneKopf() {
     h('nav', { class: 'nav', 'aria-label': U('bereiche') },
       eintrag('start', U('start')), eintrag('home', 'Home'), eintrag('building', 'Building'), eintrag('regelung', T(WELTNAME.regelung)),
       eintrag('theorie', U('theorie')), eintrag('wissen', U('wissen')), eintrag('ergebnis', U('ergebnis')), eintrag('hilfe', U('hilfe')),
-      lehrkraft() ? eintrag('master', 'Master') : null),
+      lehrkraft() ? eintrag('master', 'Master') : null,
+      darfEinladen() ? eintrag('einladen', U('einladen')) : null),
     h('div', { class: 'kopf-rechts' },
       h('a', { href: '#ergebnis', class: 'kopf-stand', title: U('ergebnis') }, ring(p), h('span', {}, p == null ? U('nochNichts') : U('richtigKurz', a.gesamt.r, a.gesamt.g))),
       themaKnopf(),
@@ -156,6 +160,7 @@ function zeige() {
   else if (hash === 'ergebnis') seiteErgebnis(inhalt);
   else if (hash === 'hilfe') seiteHilfe(inhalt);
   else if (hash === 'master' && lehrkraft()) seiteMaster(inhalt);
+  else if (hash === 'einladen' && darfEinladen()) seiteMaster(inhalt, true);
   else seiteStart(inhalt);
 }
 function geheZu(hash) {
@@ -535,6 +540,15 @@ function seiteStart(el) {
       klein('theorie', U('training'), U('theorie'), U('theorieText'), U('nFragen', nFragen, Z.daten.theorie.length)),
       klein('wissen', U('nachschlagen'), U('wissen'), U('wissenText'), U('nSeiten', Z.wissen.length)),
       klein('ergebnis', U('auswertung'), U('ergebnis'), U('ergebnisText'), a.gesamt.g ? prozent(a.gesamt.r, a.gesamt.g) + ' %' : U('nochNichts'))),
+    h('section', { class: 'handbuch-zeile' },
+      h('div', {}, h('p', { class: 'ober' }, U('handbuch')), h('h2', {}, U('handbuchTitel')), h('p', {}, U('handbuchText'))),
+      h('div', { class: 'handbuch-knoepfe' },
+        ...[['Handbuch-Smarthome-Smartbuilding.pdf', 'Deutsch'], ['Manuel-Smarthome-Smartbuilding.pdf', 'Français']].map(([datei, sprache]) => {
+          const pfad = (globalThis.__WERKSTATT_STICK === true ? '' : 'handbuch/') + datei;
+          return h('div', { class: 'handbuch-satz' }, h('strong', {}, sprache),
+            h('a', { href: pfad, target: '_blank', rel: 'noopener', class: 'knopf haupt' }, U('oeffnenPdf')),
+            h('a', { href: pfad, download: datei, class: 'knopf still' }, U('laden')));
+        }))),
     h('section', { class: 'ablauf' },
       h('h2', {}, U('soGehts')),
       h('ol', {}, ...[1, 2, 3, 4].map(i => h('li', {}, h('strong', {}, U('schritt' + i + 't')), h('span', {}, U('schritt' + i))))),
@@ -948,11 +962,11 @@ function seiteHilfe(el) {
   else flaeche.append(h('p', { class: 'leer' }, U('keineDaten')));
 }
 
-function seiteMaster(el) {
-  el.append(h('header', { class: 'seitenkopf' }, h('p', { class: 'ober' }, U('lehrkraefte')), h('h1', {}, 'Master'), h('p', { class: 'vorspann' }, U('masterLang'))));
+function seiteMaster(el, nurEinladen = false) {
+  el.append(h('header', { class: 'seitenkopf' }, h('p', { class: 'ober' }, U('lehrkraefte')), h('h1', {}, nurEinladen ? U('einladen') : 'Master'), h('p', { class: 'vorspann' }, U(nurEinladen ? 'einladenLang' : 'masterLang'))));
   const flaeche = h('section', { class: 'master-seite' });
   el.append(flaeche);
-  if (Z.master) { try { Z.master(flaeche, ctx()); } catch (e) { console.error(e); flaeche.append(h('p', { class: 'leer' }, U('fehlerSeite'))); } }
+  if (Z.master) { try { Z.master(flaeche, { ...ctx(), nurEinladen }); } catch (e) { console.error(e); flaeche.append(h('p', { class: 'leer' }, U('fehlerSeite'))); } }
   else flaeche.append(h('p', { class: 'leer' }, U('keineDaten')));
 }
 
