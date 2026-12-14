@@ -7,6 +7,10 @@ import { rufe } from './zugang/api.js';
 import { qrMatrix, qrSvg } from './zugang/qr.js';
 
 const FREIGABE = 'https://temmchen.github.io/werkbank-elektrotechnik/zugang/';
+const SOFTWARE = 'smarthome';
+
+/** Nur Einladungen dieser Werkstatt (Dienst 1.3.0: Feld `software`; ohne Feld = nur Elektrotechnik). */
+const fuerWerkstatt = (e) => Array.isArray(e.software) && e.software.includes(SOFTWARE);
 const LEHRKRAFT = new Set(['lehrer', 'offen']);
 const REITER = ['einladen', 'loesungen', 'umfang'];
 
@@ -178,12 +182,12 @@ function erklaerung(T, zusatz = []) {
   return h('section', { class: 'm-karte' },
     h('h3', { text: T('So kommt eine Klasse herein', 'Comment une classe obtient l’accès') }),
     h('ol', { class: 'm-schritte' },
-      h('li', { text: T('Auf der Freigabeseite der Werkbank mit Face ID anmelden und eine Einladung anlegen (Bezeichnung = Klasse, Ablaufdatum).',
-        'Se connecter avec Face ID sur la page de validation de l’établi et créer une invitation (désignation = classe, date d’expiration).') }),
+      h('li', { text: T('In der App „Werkbank-Zugänge“ unter „Smarthome Smartbuilding“ eine Einladung anlegen – oder auf der Freigabeseite der Werkbank mit „Gilt für: Smarthome Smartbuilding“ (Bezeichnung = Klasse, Ablaufdatum).',
+        'Créer une invitation dans l’app « Werkbank-Zugänge » sous « Smarthome Smartbuilding » – ou sur la page de validation de l’établi avec « Valable pour : Smarthome Smartbuilding » (désignation = classe, date d’expiration).') }),
       h('li', { text: T('Den QR-Code hier oder dort groß zeigen. Die Schüler scannen ihn und geben einen Vornamen oder ein Kürzel ein.',
         'Afficher le code QR en grand ici ou là-bas. Les élèves le scannent et saisissent un prénom ou des initiales.') }),
-      h('li', { text: T('Die Anfragen auf der Freigabeseite zulassen. Die Einladung gilt für die Werkbank und diese Werkstatt.',
-        'Accepter les demandes sur la page de validation. L’invitation vaut pour l’établi et pour cet atelier.') })),
+      h('li', { text: T('Die Anfragen in der App oder auf der Freigabeseite zulassen. Hier erscheinen nur Einladungen, die für diese Werkstatt gelten; ein Zugang der Werkbank allein öffnet die Werkstatt nicht.',
+        'Accepter les demandes dans l’app ou sur la page de validation. Seules les invitations valables pour cet atelier apparaissent ici ; un accès à l’établi seul n’ouvre pas l’atelier.') })),
     h('p', {}, h('a', { class: 'm-link', href: FREIGABE, target: '_blank', rel: 'noopener', text: T('Freigabeseite öffnen', 'Ouvrir la page de validation') })),
     zusatz);
 }
@@ -234,14 +238,15 @@ async function einladen(inhalt, el, ctx, T, art, aktuell) {
     return;
   }
 
-  const aktiv = r.daten.einladungen.filter((e) => e.zustand === 'offen' || e.zustand === 'geschlossen');
-  const andere = r.daten.einladungen.length - aktiv.length;
+  const eigene = r.daten.einladungen.filter(fuerWerkstatt);
+  const aktiv = eigene.filter((e) => e.zustand === 'offen' || e.zustand === 'geschlossen');
+  const andere = eigene.length - aktiv.length;
   const kopf = h('div', { class: 'm-zeile' },
     h('button', { type: 'button', class: 'm-knopf', text: T('Aktualisieren', 'Actualiser'), onclick: () => zeichneMaster(el, ctx) }),
     h('a', { class: 'm-link', href: FREIGABE, target: '_blank', rel: 'noopener', text: T('Freigabeseite (Anfragen zulassen)', 'Page de validation (accepter les demandes)') }));
   inhalt.replaceChildren(kopf);
   if (!aktiv.length) {
-    inhalt.append(erklaerung(T, [h('p', { class: 'm-hinweis', text: T('Zurzeit gibt es keine gültige Einladung.', 'Aucune invitation valable pour le moment.') })]));
+    inhalt.append(erklaerung(T, [h('p', { class: 'm-hinweis', text: T('Zurzeit gibt es keine gültige Einladung für diese Werkstatt.', 'Aucune invitation valable pour cet atelier pour le moment.') })]));
   }
   const raster = h('div', { class: 'm-einladungen' });
   for (const e of aktiv) raster.append(einladungsKarte(e, ctx, T));

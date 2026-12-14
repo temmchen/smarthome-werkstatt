@@ -1,4 +1,4 @@
-// Zugangstor der Werkstatt (übernommen aus der Werkbank Elektrotechnik, gleicher Dienst, gleiche Ablage):
+// Zugangstor der Werkstatt (übernommen aus der Werkbank Elektrotechnik, gleicher Dienst, eigene Ablage, eigene Software):
 // `pruefeZugang()` entscheidet, ob die Werkstatt starten darf, und zeichnet sonst eine eigene Anmeldemaske über die
 // Seite, bis der Zugang frei ist. Liefert { frei, name, art } – art: 'lehrer' | 'schueler' | 'gast' | 'offen'.
 //
@@ -14,7 +14,7 @@
 //   - Zugang beantragen (nur wenn /api/lage es meldet): Name + Passwort → wartet auf Freigabe (Nachfragen alle 4 s),
 //     danach frei; der Antrag steht wie die Gastanfrage im Speicher des Browsers.
 import { NetzFehler, ladeKonfig, rufe, torAktiv } from './api.js';
-import { entfernen, geraeteKennung, lesen, schreiben } from './ablage.js';
+import { entfernen, geraeteKennung, lesen, lesenWerkbank, schreiben } from './ablage.js';
 import { passkeyAnmelden, passkeysMoeglich } from './passkey.js';
 import { spracheWechseln, t } from './texte.js';
 
@@ -24,6 +24,9 @@ const ANTRAG = 'antrag';
 const CODE_FORM = /^[A-Za-z0-9_-]{22,64}$/;
 const ANMELDENAME_FORM = /^[A-Za-z0-9.-]{3,24}$/;
 const NACHFRAGEN_MS = 4000;
+// Software dieses Tors (Dienst 1.3.0, docs/LIZENZEN.md › „Software je Zugang“): geht bei jeder Prüfung, Anfrage,
+// Anmeldung und jedem Antrag mit; der Dienst gibt nur frei, wenn der Zugang diese Software enthält.
+export const SOFTWARE = 'smarthome';
 
 // ------------------------------------------------------------------ Entscheidung ohne Oberfläche (getestet)
 
@@ -63,7 +66,7 @@ export async function entscheide(umg) {
       ? { frei: true, name: z.name || '', art: z.art, offline: true } : { maske: { zustand: 'offline' } });
     let r;
     try {
-      r = await rufe(umg.holen, umg.server, '/api/zeichen/pruefen', { zeichen: z.zeichen }, { zeitMs: 6000 });
+      r = await rufe(umg.holen, umg.server, '/api/zeichen/pruefen', { zeichen: z.zeichen, software: SOFTWARE }, { zeitMs: 6000 });
     } catch (e) {
       if (e instanceof NetzFehler) return offlineFrei();
       throw e;
@@ -74,9 +77,9 @@ export async function entscheide(umg) {
     }
     if (r.status === 200 && r.daten.gueltig === false) {
       entfernen(ZEICHEN);
-      grund = r.daten.grund === 'abgelaufen' ? 'abgelaufen' : 'widerrufen';
+      grund = r.daten.grund === 'abgelaufen' ? 'abgelaufen' : r.daten.grund === 'software' ? 'software' : 'widerrufen';
       if (z.quelle === 'zugang') {
-        grund = `zugang_${grund}`;
+        if (grund !== 'software') grund = `zugang_${grund}`;
         zugangVorher = typeof z.kennung === 'string' ? z.kennung : '';
       }
     } else {
@@ -94,6 +97,7 @@ export async function entscheide(umg) {
     if (n.zustand === 'gesperrt' || n.zustand === 'abgelaufen') {
       return { maske: { zustand: 'zugang', kennung: n.kennung || '', grund: `zugang_${n.zustand}` } };
     }
+    if (n.zustand === 'software') return { maske: { zustand: 'zugang', kennung: n.kennung || '', grund: 'software' } };
     if (n.zustand === 'abgelehnt') grund = 'antrag_abgelehnt';
   }
   const offen = lesen(ANFRAGE);
@@ -115,7 +119,7 @@ export async function entscheide(umg) {
 /** Fehlerkennungen des Dienstes → Texte der Zugangs-Anmeldung. */
 const ZUGANG_FEHLER = {
   anmeldung: 'zugang_anmeldung', gesperrt: 'zugang_gesperrt', abgelaufen: 'zugang_abgelaufen',
-  zu_viele: 'zugang_zu_viele', eingabe: 'zugang_eingabe', wartet: 'zugang_wartet',
+  zu_viele: 'zugang_zu_viele', eingabe: 'zugang_eingabe', wartet: 'zugang_wartet', software: 'software',
 };
 
 // ------------------------------------------------------------------ Zugang beantragen (getestet)
@@ -130,7 +134,7 @@ export async function lageLaden(umg) {
 
 const ANTRAG_FEHLER = {
   aus: 'antrag_aus', voll: 'antrag_voll', name: 'antrag_name', passwort: 'antrag_passwort', notiz: 'antrag_notiz',
-  zu_viele: 'zu_viele', nicht_eingerichtet: 'nicht_eingerichtet',
+  zu_viele: 'zu_viele', nicht_eingerichtet: 'nicht_eingerichtet', software: 'software',
 };
 
 /**
@@ -138,7 +142,7 @@ const ANTRAG_FEHLER = {
  * Wirft NetzFehler ohne Netz. Gespeichert werden nur Antrag, Abholschlüssel, Anmeldename und Name, nie das Passwort.
  */
 export async function antragStellen(umg, name, passwort, notiz = '') {
-  const body = { name, passwort };
+  const body = { name, passwort, software: SOFTWARE };
   if (typeof notiz === 'string' && notiz.trim()) body.notiz = notiz.trim();
   const r = await rufe(umg.holen, umg.server, '/api/antrag/stellen', body);
   const d = r.daten;
@@ -151,13 +155,14 @@ export async function antragStellen(umg, name, passwort, notiz = '') {
 
 /**
  * Fragt einmal nach, ob der Antrag freigegeben ist. Liefert { zustand: 'frei', name, art } |
- * { zustand: 'beantragt', kennung, name, fehler? } | { zustand: 'abgelehnt' | 'gesperrt' | 'abgelaufen', kennung? }.
+ * { zustand: 'beantragt', kennung, name, fehler? } | { zustand: 'abgelehnt' | 'gesperrt' | 'abgelaufen' | 'software', kennung? }.
+ * 'software': freigegeben, aber nicht für diese Software.
  * Wirft NetzFehler ohne Netz.
  */
 export async function antragNachfragen(umg) {
   const a = lesen(ANTRAG);
   if (!a || a.server !== umg.server) return { zustand: 'abgelehnt' };
-  const r = await rufe(umg.holen, umg.server, '/api/antrag/status', { antrag: a.antrag, schluessel: a.schluessel });
+  const r = await rufe(umg.holen, umg.server, '/api/antrag/status', { antrag: a.antrag, schluessel: a.schluessel, software: SOFTWARE });
   const d = r.daten;
   if (r.status === 200) {
     if (d.zustand === 'aktiv' && typeof d.zeichen === 'string') {
@@ -167,7 +172,9 @@ export async function antragNachfragen(umg) {
     }
     if (d.zustand === 'beantragt') return { zustand: 'beantragt', kennung: d.kennung || a.kennung, name: d.name || a.name };
     entfernen(ANTRAG);
-    if (d.zustand === 'gesperrt' || d.zustand === 'abgelaufen') return { zustand: d.zustand, kennung: d.kennung || a.kennung };
+    if (d.zustand === 'gesperrt' || d.zustand === 'abgelaufen' || d.zustand === 'software') {
+      return { zustand: d.zustand, kennung: d.kennung || a.kennung };
+    }
     return { zustand: 'abgelehnt' };
   }
   if (r.status === 404 || r.status === 400) { entfernen(ANTRAG); return { zustand: 'abgelehnt' }; }
@@ -186,7 +193,7 @@ export async function zugangAnmelden(umg, kennung, passwort) {
   if (!k || typeof passwort !== 'string' || !passwort.trim() || k.length > 100 || passwort.length > 200) {
     return { fehler: 'zugang_eingabe' };
   }
-  const r = await rufe(umg.holen, umg.server, '/api/lizenz/anmelden', { kennung: k, passwort });
+  const r = await rufe(umg.holen, umg.server, '/api/lizenz/anmelden', { kennung: k, passwort, software: SOFTWARE });
   if (r.status === 200 && typeof r.daten.zeichen === 'string') {
     zeichenSpeichern(umg, { ...r.daten, quelle: 'zugang', kennung: k.toLowerCase() });
     entfernen(ANFRAGE);
@@ -198,7 +205,7 @@ export async function zugangAnmelden(umg, kennung, passwort) {
 
 /** Sendet die Anfrage eines Gasts. Liefert { zustand, fehler?, name? }. Wirft NetzFehler ohne Netz. */
 export async function anfrageSenden(umg, code, name) {
-  const r = await rufe(umg.holen, umg.server, '/api/gast/anfrage', { einladung: code, name, geraet: geraeteKennung() });
+  const r = await rufe(umg.holen, umg.server, '/api/gast/anfrage', { einladung: code, name, geraet: geraeteKennung(), software: SOFTWARE });
   if (r.status !== 200) return { zustand: 'fehler', fehler: r.daten.fehler || 'fehler' };
   const d = r.daten;
   if (d.zustand === 'frei' && d.zeichen) {
@@ -214,7 +221,7 @@ export async function anfrageSenden(umg, code, name) {
 export async function nachfragen(umg) {
   const offen = lesen(ANFRAGE);
   if (!offen) return { zustand: 'fehler', fehler: null };
-  const r = await rufe(umg.holen, umg.server, '/api/gast/status', { gast: offen.gast, schluessel: offen.schluessel });
+  const r = await rufe(umg.holen, umg.server, '/api/gast/status', { gast: offen.gast, schluessel: offen.schluessel, software: SOFTWARE });
   const d = r.daten;
   if (r.status === 200) {
     if (d.zustand === 'frei' && d.zeichen) {
@@ -225,7 +232,7 @@ export async function nachfragen(umg) {
     if (d.zustand === 'abgelehnt' || d.zustand === 'gesperrt') { entfernen(ANFRAGE); return { zustand: d.zustand }; }
     return { zustand: 'wartet', name: d.name };
   }
-  if (r.status === 404 || r.status === 410) {
+  if (r.status === 404 || r.status === 410 || (r.status === 403 && d.fehler === 'software')) {
     entfernen(ANFRAGE);
     return { zustand: 'fehler', fehler: d.fehler === 'unbekannt' ? 'widerrufen' : d.fehler };
   }
@@ -289,13 +296,19 @@ export async function pruefeZugang(opt = {}) {
 
 const SITZUNG = 'sitzung'; // Verwaltungssitzung, gleicher Schlüssel wie die Freigabeseite der Werkbank
 
-/** Gültige Verwaltungssitzung (Bearer) für diesen Server oder null. */
+/**
+ * Gültige Verwaltungssitzung (Bearer) für diesen Server oder null: zuerst die eigene (Passkey-Anmeldung hier), sonst
+ * die der Freigabeseite der Werkbank im selben Browser (nur gelesen; die Lehrkraft verwaltet beide Softwaren).
+ */
 export function verwaltungsSitzung(server) {
-  const s = lesen(SITZUNG);
-  return s && server && s.server === server && typeof s.sitzung === 'string' && s.bis > Date.now() ? s.sitzung : null;
+  const gueltig = (s) => s && server && s.server === server && typeof s.sitzung === 'string' && s.bis > Date.now();
+  const eigene = lesen(SITZUNG);
+  if (gueltig(eigene)) return eigene.sitzung;
+  const werkbank = lesenWerkbank(SITZUNG);
+  return gueltig(werkbank) ? werkbank.sitzung : null;
 }
 
-/** Verwaltungssitzung vergessen (z. B. nach 401). */
+/** Eigene Verwaltungssitzung vergessen (z. B. nach 401); die der Freigabeseite bleibt dort unberührt. */
 export function verwaltungsSitzungVergessen() { entfernen(SITZUNG); }
 
 /** Ob dieses Gerät Passkeys kann (für den Knopf „Lehrkraft-Anmeldung“). */
@@ -321,14 +334,15 @@ export async function lehrkraftAnmelden(opt = {}) {
 }
 
 /**
- * Abmelden auf diesem Gerät: Zugangszeichen, offene Anfrage, Antrag und Verwaltungssitzung entfernen (die Sitzung
- * auch beim Dienst beenden). Gilt wegen der gemeinsamen Ablage auch für die Werkbank im selben Browser.
- * Danach die Seite neu laden, damit das Tor wieder entscheidet.
+ * Abmelden auf diesem Gerät: Zugangszeichen, offene Anfrage, Antrag und die eigene Verwaltungssitzung entfernen (die
+ * Sitzung auch beim Dienst beenden). Gilt nur für die Werkstatt (eigene Ablage); die Werkbank im selben Browser bleibt
+ * angemeldet. Danach die Seite neu laden, damit das Tor wieder entscheidet.
  */
 export async function abmelden(opt = {}) {
   const einst = await zugangsEinstellung(opt);
   if (einst.tor) {
-    const token = verwaltungsSitzung(einst.server);
+    const s = lesen(SITZUNG);
+    const token = s && s.server === einst.server && typeof s.sitzung === 'string' ? s.sitzung : null;
     if (token) {
       const holen = opt.fetch ?? ((...a) => globalThis.fetch(...a));
       try { await rufe(holen, einst.server, '/api/abmelden', {}, { token, zeitMs: 4000 }); } catch { /* lokal trotzdem */ }
@@ -448,8 +462,8 @@ function zeigeMaske(umg, start) {
         if (n.zustand === 'frei') return frei(n.name, n.art);
         if (n.zustand === 'beantragt') {
           if (zustand.netz === false || zustand.grund !== (n.fehler || null)) setze({ ...zustand, netz: true, grund: n.fehler || null });
-        } else if (n.zustand === 'gesperrt' || n.zustand === 'abgelaufen') {
-          return setze({ zustand: 'zugang', kennung: n.kennung || '', grund: `zugang_${n.zustand}` });
+        } else if (n.zustand === 'gesperrt' || n.zustand === 'abgelaufen' || n.zustand === 'software') {
+          return setze({ zustand: 'zugang', kennung: n.kennung || '', grund: n.zustand === 'software' ? 'software' : `zugang_${n.zustand}` });
         } else return setze({ zustand: 'start', grund: 'antrag_abgelehnt' });
       } catch {
         if (zustand.netz !== false) setze({ ...zustand, netz: false });
